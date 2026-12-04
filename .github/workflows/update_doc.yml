@@ -12,7 +12,8 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Clone CPython Repo
-        run: git clone https://github.com/python/cpython venv/cpython
+        # Clone the target branch so its own Doc/requirements.txt is installed below.
+        run: git clone --branch ${{ github.ref_name }} https://github.com/python/cpython venv/cpython
 
       - name: Set Up Python 3.12
         uses: actions/setup-python@v5
