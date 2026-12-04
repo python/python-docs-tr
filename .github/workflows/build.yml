@@ -60,6 +60,8 @@ jobs:
           pwd
           tree -L 2
           git clone https://github.com/python/cpython.git venv/cpython/
+          # Install the doc requirements of the commit `make` builds, not of main.
+          git -C venv/cpython checkout "$(sed -n 's/^CPYTHON_CURRENT_COMMIT := //p' Makefile)"
           pip install -r venv/cpython/Doc/requirements.txt
           # blurb 2.x rejects a malformed entry in the pinned commit's Misc/NEWS.d.
           pip install "blurb<2"
