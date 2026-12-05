@@ -25,7 +25,7 @@ Bu proje gönüllü çevirmenler ve python-docs-tr ekibi iş birliğinde sürdü
 
 1. `Issues > New Issue > Get started` düğmelerini takip ederek rezervasyon formunu açın.
 2. foo/bar.po taslağını, çalışmak istediğiniz dosyanın yolu ile değiştirin.
-   - Örnegin, "library/functions.po üzerinde çalışmak istiyorum".
+   - Örnegin, "builtins/functions.po üzerinde çalışmak istiyorum".
 3. Submit new issue düğmesine tıklayarak rezervasyonunuzu oluşturun ve çeviriyi üstlenin.
 
 #### Projeye ilk başlarken
@@ -33,31 +33,34 @@ Bu proje gönüllü çevirmenler ve python-docs-tr ekibi iş birliğinde sürdü
 1. Projeyi GitHub üzerinden forklayın.
 2. Forkladığınız projeyi bilgisayarınıza klonlayın.
    - ``git clone https://github.com/<kullaniciadi>/python-docs-tr.git``
-3. Çevirmek istediğiniz dosyanın ismiyle bir branch oluşturun.
-   - Örneğin, ``library/functions.po`` dosyasını çevirmek istiyorsanız, ``library-functions`` adında bir branch oluşturun.
-   - ``git checkout -b library-functions``
-4. Gerekli paketleri yükleyin.
+3. Ana projeyi ``upstream`` olarak ekleyin.
+   - ``git remote add upstream https://github.com/python/python-docs-tr.git``
+4. Çevirmek istediğiniz dosyanın ismiyle, ana projenin ``3.15`` branch'inden bir branch oluşturun.
+   - Örneğin, ``builtins/functions.po`` dosyasını çevirmek istiyorsanız, ``builtins-functions`` adında bir branch oluşturun.
+   - ``git fetch upstream``
+   - ``git checkout -b builtins-functions upstream/3.15``
+5. Gerekli paketleri yükleyin.
    - ``python -m pip install --upgrade -r requirements-dev.txt``
-5. Syntax hatalarını commit öncesi otomatik kontrol eden ``pre-commit`` 'i kurun.
+6. Syntax hatalarını commit öncesi otomatik kontrol eden ``pre-commit`` 'i kurun.
    - ``pre-commit install``
 
 
 #### Çalışma döngüsü
 
 1. Doğru branchte olduğunuzdan emin olun.
-   - ``git checkout library-functions``
+   - ``git checkout builtins-functions``
 2. Çevirmek istediğiniz dosyayı poedit ile açın.
 3. Çevirilerinizi yapın ve kaydedin.
 4. Çevirilerinizi kendi forkunuza yükleyin.
-   - ``git add library/functions.po``
+   - ``git add builtins/functions.po``
    - ``git commit -m "Çeviri tamamlandı."``
-   - ``git push origin library-functions``
+   - ``git push origin builtins-functions``
 
 
 #### Çeviri tamamlandıktan sonra
 
 1. TRANSLATORS dosyasına isminizi ekleyin. (Çeviri kabul edilirse yaptığınız katkı için övgü toplayabilirsiniz.)
-2. GitHub üzerinden çevirilerinizi göndermek için bir pull request oluşturun.
+2. GitHub üzerinden çevirilerinizi göndermek için ``3.15`` branch'ine bir pull request oluşturun.
 3. Çevirilerinizin kabul edilmesini bekleyin.
    - Bu süreçte çevirileriniz, uygunluğunu ve yazım hatalarını değerlendirmek için birkaç kişi tarafından incelenecektir.
    - İncelemenin sonucunda bazı değişiklikler yapmanız istenebilir.
@@ -73,3 +76,6 @@ Bu proje gönüllü çevirmenler ve python-docs-tr ekibi iş birliğinde sürdü
    - ``string`` terimi, Python'da metinleri temsil etmek için kullanılan bir veri tipi olup, ``str`` ise bu veri tipiyle ilgili fonksiyonlar ve metotlarda kullanılan bir kısaltmadır.
 3. Çevirilerinizde bir terimin birden fazla çevirisi olması durumunda, önceki çevirilerde kullanılan çeviriyi kullanın.
    - Örneğin, ``string`` terimi için ``dize`` ve ``metin`` çevirileri kullanılmıştır. Bu durumda ``dize`` terimini tercih edin.
+4. Bağlantı ve rol hedeflerini çevirmeyin, yoksa dokümantasyon build'i hata verir.
+   - ``:term:``, ``:func:``, ``:mod:`` gibi rollerde hedef İngilizce kalmalıdır. Türkçe metin göstermek için `` :term:`dosya nesnesi <file object>` `` biçimini kullanın.
+   - `` `Documentation bugs`_ `` gibi isimli bağlantıların metnini değiştirmeyin.
