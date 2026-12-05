@@ -61,6 +61,7 @@ Bu proje gönüllü çevirmenler ve python-docs-tr ekibi iş birliğinde sürdü
 
 1. TRANSLATORS dosyasına isminizi ekleyin. (Çeviri kabul edilirse yaptığınız katkı için övgü toplayabilirsiniz.)
 2. GitHub üzerinden çevirilerinizi göndermek için ``3.15`` branch'ine bir pull request oluşturun.
+   - Aynı anda en fazla **3** açık pull request'iniz olabilir. Daha fazlasını açarsanız pull request'iniz ``too-many-prs`` etiketiyle işaretlenir. Yeni bir pull request açmadan önce açık olanlardan birinin birleştirilmesini ya da kapatılmasını bekleyin.
 3. Çevirilerinizin kabul edilmesini bekleyin.
    - Bu süreçte çevirileriniz, uygunluğunu ve yazım hatalarını değerlendirmek için birkaç kişi tarafından incelenecektir.
    - İncelemenin sonucunda bazı değişiklikler yapmanız istenebilir.

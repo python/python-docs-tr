@@ -1,0 +1,79 @@
+# AGENTS.md
+
+Guidance for coding agents (Claude Code, Codex, Copilot, Cursor, and others)
+working in this repository.
+The human-facing guide is [README.md](README.md), written in Turkish.
+When the two disagree, the README wins.
+
+## What this repository is
+
+The Turkish translation of the Python documentation.
+Each `.po` file mirrors one `.rst` file under `Doc/` in
+[python/cpython](https://github.com/python/cpython),
+at the path and branch named in the `Makefile`
+(`BRANCH` and `CPYTHON_CURRENT_COMMIT`).
+
+- The default branch is `3.15`. Open pull requests against it.
+- `msgid` is the English source. Only `msgstr` is translated.
+- Never edit a `msgid`, the file header, or the `#:` location comments by hand.
+  `merge.py` regenerates them from CPython once a month (`.github/workflows/update_doc.yml`).
+
+## Contribution rules
+
+- **At most 3 open pull requests per author at a time.**
+  `.github/workflows/pr_limit.yml` labels and comments on PRs over the limit.
+  Finish or close one before you open another.
+- Work on one `.po` file per branch and pull request, as the README's steps do.
+- Reserve a file before translating it,
+  with the "Rezervasyon" issue template (`.github/ISSUE_TEMPLATE/file_reservation.md`).
+  Do not translate a file someone else has reserved.
+- Entries flagged `#, fuzzy` are not used in the build.
+  Remove the flag only after you have checked and updated the translation.
+
+## Translation rules
+
+- Keep role and link targets in English, or the Sphinx build fails
+  (`i18n.inconsistent_references`).
+  - Roles: translate only the shown text,
+    e.g. `` :term:`dosya nesnesi <file object>` ``.
+    A bare `` :func:`len` `` stays as it is.
+  - Named links: leave `` `Documentation bugs`_ `` untouched.
+- Keep reST markup, code samples, literals (` ``...`` `), and placeholders
+  (`%s`, `{name}`) exactly as in the `msgid`.
+- Use the term already used elsewhere in the repository.
+  For example `string` is `dize`, not `metin`.
+  Search existing `msgstr` entries with `rg` before choosing a term.
+- Write correct Turkish spelling, checked against the
+  [TDK dictionary](https://sozluk.gov.tr/).
+
+## Commands
+
+Set up:
+
+```sh
+python -m pip install --upgrade -r requirements-dev.txt
+pre-commit install
+```
+
+Before committing a `.po` file:
+
+```sh
+powrap path/to/file.po      # rewrap to the project's line width
+pre-commit run --files path/to/file.po
+```
+
+Build the HTML docs locally (clones CPython into `venv/cpython`):
+
+```sh
+make
+```
+
+Other `Makefile` targets: `make todo` (progress), `make fuzzy`, `make verifs`.
+
+## Layout
+
+- `*.po`, `<section>/*.po`: translations, laid out like CPython's `Doc/`.
+- `merge.py`: pulls new strings from CPython into the `.po` files.
+- `scripts/`: helper scripts (`format_check.py`, `progress.py`, `translate.py`).
+- `.github/workflows/`: CI, monthly CPython sync, rewrap, and the PR limit check.
+- `TRANSLATORS`: contributor credits.
