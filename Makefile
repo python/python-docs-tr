@@ -21,7 +21,7 @@
 
 CPYTHON_CURRENT_COMMIT := d212fdb9a8a5d894116c5f1f4feeae0cef8451b6
 LANGUAGE := tr
-BRANCH := 3.12
+BRANCH := 3.15
 
 EXCLUDED := \
 	whatsnew/2.?.po \
