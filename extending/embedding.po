@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: 2022-12-29 00:34-0500\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -126,36 +126,58 @@ msgid ""
 "int\n"
 "main(int argc, char *argv[])\n"
 "{\n"
-"    wchar_t *program = Py_DecodeLocale(argv[0], NULL);\n"
-"    if (program == NULL) {\n"
-"        fprintf(stderr, \"Fatal error: cannot decode argv[0]\\n\");\n"
-"        exit(1);\n"
+"    PyStatus status;\n"
+"    PyConfig config;\n"
+"    PyConfig_InitPythonConfig(&config);\n"
+"\n"
+"    /* optional but recommended */\n"
+"    status = PyConfig_SetBytesString(&config, &config.program_name, "
+"argv[0]);\n"
+"    if (PyStatus_Exception(status)) {\n"
+"        goto exception;\n"
 "    }\n"
-"    Py_SetProgramName(program);  /* optional but recommended */\n"
-"    Py_Initialize();\n"
+"\n"
+"    status = Py_InitializeFromConfig(&config);\n"
+"    if (PyStatus_Exception(status)) {\n"
+"        goto exception;\n"
+"    }\n"
+"    PyConfig_Clear(&config);\n"
+"\n"
 "    PyRun_SimpleString(\"from time import time,ctime\\n\"\n"
 "                       \"print('Today is', ctime(time()))\\n\");\n"
 "    if (Py_FinalizeEx() < 0) {\n"
 "        exit(120);\n"
 "    }\n"
-"    PyMem_RawFree(program);\n"
 "    return 0;\n"
+"\n"
+"  exception:\n"
+"     PyConfig_Clear(&config);\n"
+"     Py_ExitStatusException(status);\n"
 "}"
 msgstr ""
 
-#: extending/embedding.rst:78
+#: extending/embedding.rst:92
 msgid ""
-"The :c:func:`Py_SetProgramName` function should be called "
-"before :c:func:`Py_Initialize` to inform the interpreter about paths to "
-"Python run-time libraries.  Next, the Python interpreter is initialized "
-"with :c:func:`Py_Initialize`, followed by the execution of a hard-coded "
-"Python script that prints the date and time.  Afterwards, "
-"the :c:func:`Py_FinalizeEx` call shuts the interpreter down, followed by the "
-"end of the program.  In a real program, you may want to get the Python "
-"script from another source, perhaps a text-editor routine, a file, or a "
-"database.  Getting the Python code from a file can better be done by using "
-"the :c:func:`PyRun_SimpleFile` function, which saves you the trouble of "
-"allocating memory space and loading the file contents."
+"``#define PY_SSIZE_T_CLEAN`` was used to indicate that ``Py_ssize_t`` should "
+"be used in some APIs instead of ``int``. It is not necessary since Python "
+"3.13, but we keep it here for backward compatibility. See :ref:`arg-parsing-"
+"string-and-buffers` for a description of this macro."
+msgstr ""
+
+#: extending/embedding.rst:97
+#, fuzzy
+msgid ""
+"Setting :c:member:`PyConfig.program_name` should be called "
+"before :c:func:`Py_InitializeFromConfig` to inform the interpreter about "
+"paths to Python run-time libraries.  Next, the Python interpreter is "
+"initialized with :c:func:`Py_InitializeFromConfig`, followed by the "
+"execution of a hard-coded Python script that prints the date and time.  "
+"Afterwards, the :c:func:`Py_FinalizeEx` call shuts the interpreter down, "
+"followed by the end of the program.  In a real program, you may want to get "
+"the Python script from another source, perhaps a text-editor routine, a "
+"file, or a database.  Getting the Python code from a file can better be done "
+"by using the :c:func:`PyRun_SimpleFile` function, which saves you the "
+"trouble of allocating memory space and loading the file contents."
 msgstr ""
 ":c:func:`Py_SetProgramName` işlevi, yorumlayıcıyı Python çalışma zamanı "
 "kütüphanelerine giden yollar hakkında bilgilendirmek "
@@ -169,11 +191,11 @@ msgstr ""
 "sizi bellek alanı ayırma ve dosya içeriğini yükleme zahmetinden "
 "kurtaran :c:func:`PyRun_SimpleFile` işlevi kullanılarak daha iyi yapılabilir."
 
-#: extending/embedding.rst:93
+#: extending/embedding.rst:113
 msgid "Beyond Very High Level Embedding: An overview"
 msgstr "Çok Yüksek Düzeyde Gömmenin Ötesinde: Genel Bir Bakış"
 
-#: extending/embedding.rst:95
+#: extending/embedding.rst:115
 msgid ""
 "The high level interface gives you the ability to execute arbitrary pieces "
 "of Python code from your application, but exchanging data values is quite "
@@ -187,7 +209,7 @@ msgstr ""
 "kullanmalısınız. Daha fazla C kodu yazmak zorunda kalma pahasına neredeyse "
 "her şeyi başarabilirsiniz."
 
-#: extending/embedding.rst:100
+#: extending/embedding.rst:120
 msgid ""
 "It should be noted that extending Python and embedding Python is quite the "
 "same activity, despite the different intent. Most topics discussed in the "
@@ -199,28 +221,28 @@ msgstr ""
 "Bunu göstermek için Python'dan C'ye uzantı kodunun gerçekten ne yaptığını "
 "düşünün:"
 
-#: extending/embedding.rst:105
+#: extending/embedding.rst:125
 msgid "Convert data values from Python to C,"
 msgstr "Veri değerlerini Python'dan C'ye çevirin,"
 
-#: extending/embedding.rst:107
+#: extending/embedding.rst:127
 msgid "Perform a function call to a C routine using the converted values, and"
 msgstr ""
 "Çevrilen değerleri kullanarak bir C rutinine bir fonksiyon çağrısı yapın, ve"
 
-#: extending/embedding.rst:109
+#: extending/embedding.rst:129
 msgid "Convert the data values from the call from C to Python."
 msgstr "Çağrıdaki veri değerlerini C'den Python'a çevirin."
 
-#: extending/embedding.rst:111
+#: extending/embedding.rst:131
 msgid "When embedding Python, the interface code does:"
 msgstr "Python'u yerleştirirken, arayüz kodu şunları yapar:"
 
-#: extending/embedding.rst:113
+#: extending/embedding.rst:133
 msgid "Convert data values from C to Python,"
 msgstr "Veri değerlerini C'den Python'a çevirin,"
 
-#: extending/embedding.rst:115
+#: extending/embedding.rst:135
 msgid ""
 "Perform a function call to a Python interface routine using the converted "
 "values, and"
@@ -228,11 +250,11 @@ msgstr ""
 "Çevrilen değerleri kullanarak bir Python arabirim rutinine bir fonksiyon "
 "çağrısı gerçekleştirin ve"
 
-#: extending/embedding.rst:118
+#: extending/embedding.rst:138
 msgid "Convert the data values from the call from Python to C."
 msgstr "Çağrıdaki veri değerlerini C'den Python'a dönüştürün."
 
-#: extending/embedding.rst:120
+#: extending/embedding.rst:140
 msgid ""
 "As you can see, the data conversion steps are simply swapped to accommodate "
 "the different direction of the cross-language transfer. The only difference "
@@ -244,7 +266,7 @@ msgstr ""
 "dönüşümü arasında çağırdığınız rutindir. Uzatırken C rutini çağırırsınız, "
 "gömerken Python rutini çağırırsınız."
 
-#: extending/embedding.rst:125
+#: extending/embedding.rst:145
 msgid ""
 "This chapter will not discuss how to convert data from Python to C and vice "
 "versa.  Also, proper use of references and dealing with errors is assumed to "
@@ -257,11 +279,11 @@ msgstr ""
 "genişletilmesinden farklı olmadığı için, gerekli bilgiler için önceki "
 "bölümlere başvurabilirsiniz."
 
-#: extending/embedding.rst:134
+#: extending/embedding.rst:154
 msgid "Pure Embedding"
 msgstr "Saf Gömme"
 
-#: extending/embedding.rst:136
+#: extending/embedding.rst:156
 msgid ""
 "The first program aims to execute a function in a Python script. Like in the "
 "section about the very high level interface, the Python interpreter does not "
@@ -273,11 +295,11 @@ msgstr ""
 "uygulama ile doğrudan etkileşime girmez (ancak bu bir sonraki bölümde "
 "değişecektir)."
 
-#: extending/embedding.rst:141
+#: extending/embedding.rst:161
 msgid "The code to run a function defined in a Python script is:"
 msgstr "Python betiğinde tanımlanan bir işlevi çalıştırma kodu:"
 
-#: extending/embedding.rst:143
+#: extending/embedding.rst:163
 msgid ""
 "#define PY_SSIZE_T_CLEAN\n"
 "#include <Python.h>\n"
@@ -353,7 +375,7 @@ msgid ""
 "}\n"
 msgstr ""
 
-#: extending/embedding.rst:146
+#: extending/embedding.rst:166
 msgid ""
 "This code loads a Python script using ``argv[1]``, and calls the function "
 "named in ``argv[2]``.  Its integer arguments are the other values of the "
@@ -368,7 +390,7 @@ msgstr ""
 "adlandıralım) ve onu aşağıdaki gibi bir Python betiğini çalıştırmak için "
 "kullanırsanız:"
 
-#: extending/embedding.rst:152
+#: extending/embedding.rst:172
 msgid ""
 "def multiply(a,b):\n"
 "    print(\"Will compute\", a, \"times\", b)\n"
@@ -378,18 +400,18 @@ msgid ""
 "    return c"
 msgstr ""
 
-#: extending/embedding.rst:161
+#: extending/embedding.rst:181
 msgid "then the result should be:"
 msgstr "o zaman sonuç olmalıdır:"
 
-#: extending/embedding.rst:163
+#: extending/embedding.rst:183
 msgid ""
 "$ call multiply multiply 3 2\n"
 "Will compute 3 times 2\n"
 "Result of call: 6"
 msgstr ""
 
-#: extending/embedding.rst:169
+#: extending/embedding.rst:189
 msgid ""
 "Although the program is quite large for its functionality, most of the code "
 "is for data conversion between Python and C, and for error reporting.  The "
@@ -399,7 +421,7 @@ msgstr ""
 "Python ve C arasında veri dönüştürme ve hata raporlama içindir. Python'u "
 "gömmekle ilgili ilginç kısım şununla başlar ::"
 
-#: extending/embedding.rst:173
+#: extending/embedding.rst:193
 msgid ""
 "Py_Initialize();\n"
 "pName = PyUnicode_DecodeFSDefault(argv[1]);\n"
@@ -407,7 +429,7 @@ msgid ""
 "pModule = PyImport_Import(pName);"
 msgstr ""
 
-#: extending/embedding.rst:178
+#: extending/embedding.rst:198
 #, fuzzy
 msgid ""
 "After initializing the interpreter, the script is loaded "
@@ -420,7 +442,7 @@ msgstr ""
 "olarak :c:func:`PyUnicode_FromString` veri dönüştürme rutini kullanılarak "
 "oluşturulan bir Python dizesine ihtiyaç duyar. ::"
 
-#: extending/embedding.rst:183
+#: extending/embedding.rst:203
 msgid ""
 "pFunc = PyObject_GetAttrString(pModule, argv[2]);\n"
 "/* pFunc is a new reference */\n"
@@ -431,7 +453,7 @@ msgid ""
 "Py_XDECREF(pFunc);"
 msgstr ""
 
-#: extending/embedding.rst:191
+#: extending/embedding.rst:211
 msgid ""
 "Once the script is loaded, the name we're looking for is retrieved "
 "using :c:func:`PyObject_GetAttrString`.  If the name exists, and the object "
@@ -445,11 +467,11 @@ msgstr ""
 "varsayabilirsiniz. Program daha sonra normal olarak bir dizi argüman "
 "oluşturarak devam eder. Python işlevine yapılan çağrı şu şekilde yapılır:"
 
-#: extending/embedding.rst:197
+#: extending/embedding.rst:217
 msgid "pValue = PyObject_CallObject(pFunc, pArgs);"
 msgstr ""
 
-#: extending/embedding.rst:199
+#: extending/embedding.rst:219
 msgid ""
 "Upon return of the function, ``pValue`` is either ``NULL`` or it contains a "
 "reference to the return value of the function.  Be sure to release the "
@@ -459,11 +481,11 @@ msgstr ""
 "dönüş değerine bir başvuru içerir. Değeri inceledikten sonra referans "
 "bıraktığınızdan emin olun."
 
-#: extending/embedding.rst:207
+#: extending/embedding.rst:227
 msgid "Extending Embedded Python"
 msgstr "Gömülü Python'u Genişletme"
 
-#: extending/embedding.rst:209
+#: extending/embedding.rst:229
 msgid ""
 "Until now, the embedded Python interpreter had no access to functionality "
 "from the application itself.  The Python API allows this by extending the "
@@ -483,7 +505,7 @@ msgstr ""
 "Python uzantısı yazacağınız gibi, Python'un bu rutinlere erişmesini sağlayan "
 "bir tutkal kodu yazın. Örneğin::"
 
-#: extending/embedding.rst:218
+#: extending/embedding.rst:238
 msgid ""
 "static int numargs=0;\n"
 "\n"
@@ -496,25 +518,27 @@ msgid ""
 "    return PyLong_FromLong(numargs);\n"
 "}\n"
 "\n"
-"static PyMethodDef EmbMethods[] = {\n"
+"static PyMethodDef emb_module_methods[] = {\n"
 "    {\"numargs\", emb_numargs, METH_VARARGS,\n"
 "     \"Return the number of arguments received by the process.\"},\n"
 "    {NULL, NULL, 0, NULL}\n"
 "};\n"
 "\n"
-"static PyModuleDef EmbModule = {\n"
-"    PyModuleDef_HEAD_INIT, \"emb\", NULL, -1, EmbMethods,\n"
-"    NULL, NULL, NULL, NULL\n"
+"static struct PyModuleDef emb_module = {\n"
+"    .m_base = PyModuleDef_HEAD_INIT,\n"
+"    .m_name = \"emb\",\n"
+"    .m_size = 0,\n"
+"    .m_methods = emb_module_methods,\n"
 "};\n"
 "\n"
 "static PyObject*\n"
 "PyInit_emb(void)\n"
 "{\n"
-"    return PyModule_Create(&EmbModule);\n"
+"    return PyModuleDef_Init(&emb_module);\n"
 "}"
 msgstr ""
 
-#: extending/embedding.rst:246
+#: extending/embedding.rst:268
 msgid ""
 "Insert the above code just above the :c:func:`main` function. Also, insert "
 "the following two statements before the call to :c:func:`Py_Initialize`::"
@@ -523,13 +547,13 @@ msgstr ""
 "Ayrıca, :c:func:`Py_Initialize`: çağrısından önce aşağıdaki iki ifadeyi "
 "ekleyin::"
 
-#: extending/embedding.rst:249
+#: extending/embedding.rst:271
 msgid ""
 "numargs = argc;\n"
 "PyImport_AppendInittab(\"emb\", &PyInit_emb);"
 msgstr ""
 
-#: extending/embedding.rst:252
+#: extending/embedding.rst:274
 #, fuzzy
 msgid ""
 "These two lines initialize the ``numargs`` variable, and make the :func:`!"
@@ -540,24 +564,24 @@ msgstr ""
 "fonksiyonunu gömülü Python yorumlayıcısı için erişilebilir kılar. Bu "
 "uzantılarla Python betiği şekilde gibi şeyler yapabilir"
 
-#: extending/embedding.rst:256
+#: extending/embedding.rst:278
 msgid ""
 "import emb\n"
 "print(\"Number of arguments\", emb.numargs())"
 msgstr ""
 
-#: extending/embedding.rst:261
+#: extending/embedding.rst:283
 msgid ""
 "In a real application, the methods will expose an API of the application to "
 "Python."
 msgstr ""
 "Gerçek bir uygulamada, yöntemler uygulamanın API'sini Python'a gösterir."
 
-#: extending/embedding.rst:271
+#: extending/embedding.rst:293
 msgid "Embedding Python in C++"
 msgstr "Python'u C++'a Gömmek"
 
-#: extending/embedding.rst:273
+#: extending/embedding.rst:295
 msgid ""
 "It is also possible to embed Python in a C++ program; precisely how this is "
 "done will depend on the details of the C++ system used; in general you will "
@@ -571,11 +595,11 @@ msgstr ""
 "bağlamak için C++ derleyicisini kullanmanız gerekecektir. Python'un "
 "kendisini C++ kullanarak yeniden derlemeye gerek yoktur."
 
-#: extending/embedding.rst:282
+#: extending/embedding.rst:304
 msgid "Compiling and Linking under Unix-like systems"
 msgstr "Unix benzeri sistemler altında Derleme ve Bağlama"
 
-#: extending/embedding.rst:284
+#: extending/embedding.rst:306
 msgid ""
 "It is not necessarily trivial to find the right flags to pass to your "
 "compiler (and linker) in order to embed the Python interpreter into your "
@@ -588,7 +612,7 @@ msgstr ""
 "(:file:`.so`  dosyaları) olarak uygulanan kütüphane modüllerini yüklemesi "
 "gerektiğinden."
 
-#: extending/embedding.rst:290
+#: extending/embedding.rst:312
 msgid ""
 "To find out the required compiler and linker flags, you can execute "
 "the :file:`python{X.Y}-config` script which is generated as part of the "
@@ -601,7 +625,7 @@ msgstr ""
 "çalıştırabilirsiniz (bir :file:`python3-config` betiği de mevcut olabilir). "
 "Bu komut dosyası, size doğrudan yardımcı olacak birkaç seçeneğe sahiptir:"
 
-#: extending/embedding.rst:296
+#: extending/embedding.rst:318
 msgid ""
 "``pythonX.Y-config --cflags`` will give you the recommended flags when "
 "compiling:"
@@ -609,14 +633,14 @@ msgstr ""
 "``pythonX.Y-config --cflags`` derleme sırasında size önerilen bayrakları "
 "verecektir:"
 
-#: extending/embedding.rst:299
+#: extending/embedding.rst:321
 msgid ""
 "$ /opt/bin/python3.11-config --cflags\n"
 "-I/opt/include/python3.11 -I/opt/include/python3.11 -Wsign-compare  -DNDEBUG "
 "-g -fwrapv -O3 -Wall"
 msgstr ""
 
-#: extending/embedding.rst:304
+#: extending/embedding.rst:326
 msgid ""
 "``pythonX.Y-config --ldflags --embed`` will give you the recommended flags "
 "when linking:"
@@ -624,14 +648,14 @@ msgstr ""
 "``pythonX.Y-config --ldflags --embed``, bağlantı kurarken size önerilen "
 "bayrakları verecektir:"
 
-#: extending/embedding.rst:307
+#: extending/embedding.rst:329
 msgid ""
 "$ /opt/bin/python3.11-config --ldflags --embed\n"
 "-L/opt/lib/python3.11/config-3.11-x86_64-linux-gnu -L/opt/lib -lpython3.11 "
 "-lpthread -ldl  -lutil -lm"
 msgstr ""
 
-#: extending/embedding.rst:313
+#: extending/embedding.rst:335
 msgid ""
 "To avoid confusion between several Python installations (and especially "
 "between the system Python and your own compiled Python), it is recommended "
@@ -642,7 +666,7 @@ msgstr ""
 "derlenmiş Python'unuz arasında) karışıklığı önlemek için, yukarıdaki örnekte "
 "olduğu gibi mutlak :file:`python{X.Y}-config` yolunu kullanmanız önerilir."
 
-#: extending/embedding.rst:318
+#: extending/embedding.rst:340
 msgid ""
 "If this procedure doesn't work for you (it is not guaranteed to work for all "
 "Unix-like platforms; however, we welcome :ref:`bug reports <reporting-"
@@ -662,11 +686,234 @@ msgstr ""
 "birleştirmek isteyeceğiniz konfigürasyon değerlerini programlı olarak "
 "çıkarmak için kullanışlı bir araçtır. Örneğin:"
 
-#: extending/embedding.rst:327
+#: extending/embedding.rst:349
 msgid ""
 ">>> import sysconfig\n"
 ">>> sysconfig.get_config_var('LIBS')\n"
 "'-lpthread -ldl  -lutil'\n"
 ">>> sysconfig.get_config_var('LINKFORSHARED')\n"
 "'-Xlinker -export-dynamic'"
+msgstr ""
+
+#: extending/embedding.rst:364
+msgid "Linking for one or several Python versions on Linux"
+msgstr ""
+
+#: extending/embedding.rst:366
+msgid ""
+"The flags obtained from ``pythonX.Y-config --ldflags --embed`` link the "
+"application against one minor version of Python. If that Python was built as "
+"a shared library, the executable records a dependency on the versioned "
+"library, such as :file:`libpython3.12.so.1.0`, and expected that specific "
+"minor version at runtime. This is the recommended setup for most host "
+"(embedding) applications. Build the application for each Python version that "
+"it supports, or distribute it together with the Python that it was built "
+"with."
+msgstr ""
+
+#: extending/embedding.rst:375
+msgid ""
+"Using the :ref:`Limited API <limited-c-api>` does not change this. "
+"Defining :c:macro:`Py_LIMITED_API` restricts your source code to API that is "
+"compatible across minor versions, but the library dependency is recorded "
+"when linking, so the executable still requires :file:`libpython3.12.so.1.0`."
+msgstr ""
+
+#: extending/embedding.rst:380
+msgid ""
+"A binary that needs to run with several minor Python versions must use only "
+"the Limited API and must *also* avoid the versioned dependency."
+msgstr ""
+
+#: extending/embedding.rst:385
+msgid ""
+"Host applications that use the :ref:`Limited API <limited-c-api>` must be "
+"aware of the following limitations:"
+msgstr ""
+
+#: extending/embedding.rst:388
+msgid ""
+"It can only initialize Python with :c:func:`Py_Initialize` "
+"or :c:func:`Py_InitializeEx`, which set Python up much like "
+"the :program:`python` command does. They honor :envvar:`PYTHONHOME` "
+"and :envvar:`PYTHONPATH`, add the :data:`user site-packages directory "
+"<site.USER_SITE>` to :data:`sys.path`, and terminate the process if "
+"initialization fails. They set :data:`sys.executable` to "
+"the :program:`python3` program found on :envvar:`!PATH`, which can belong to "
+"a different Python installation than the library that was loaded. The "
+"functions that accept an :ref:`isolated configuration <init-isolated-"
+"conf>`, :c:func:`Py_InitializeFromConfig` "
+"and :c:func:`Py_InitializeFromInitConfig`, are not part of the Limited API."
+msgstr ""
+
+#: extending/embedding.rst:401
+msgid ""
+"The Python that gets loaded is only known at run-time. Checking that it is "
+"suitable is up to the application. An incompatible Python, such as a too-old "
+"or too-new version, is not rejected automatically."
+msgstr ""
+
+#: extending/embedding.rst:405
+msgid ""
+"The Stable ABI keeps functions available in later versions, but it does not "
+"guarantee identical behavior. The default configuration and the "
+"way :data:`sys.path` is computed can change between Python versions, and "
+"between installations of the same version. Test the application with every "
+"Python version and installation that it is meant to support. See "
+"also :ref:`limited-api-caveats`."
+msgstr ""
+
+#: extending/embedding.rst:414
+msgid ""
+"A Python built with :option:`--enable-shared` and without :option:`--with-"
+"pydebug` installs :file:`libpython3.so` next to the versioned library. When "
+"the dynamic loader loads this library, it also loads the versioned library "
+"that it was built with, and symbols looked up through :file:`libpython3.so` "
+"are found in the versioned library. An application can therefore "
+"load :file:`libpython3.so` with :manpage:`dlopen(3)` and look up each "
+"function that it uses with :manpage:`dlsym(3)`."
+msgstr ""
+
+#: extending/embedding.rst:424
+msgid ""
+"This only works at run time. When linking an executable, the linker does not "
+"use the dependencies of a library to resolve symbols, "
+"and :file:`libpython3.so` defines no Python symbols of its own, so linking "
+"with ``-lpython3`` fails with ``undefined reference`` errors."
+msgstr ""
+
+#: extending/embedding.rst:430
+msgid "For example, with Python 3.12 as the oldest supported version::"
+msgstr ""
+
+#: extending/embedding.rst:432
+msgid ""
+"#define Py_LIMITED_API 0x030c0000  /* Limited API 3.12 */\n"
+"#include <Python.h>\n"
+"#include <dlfcn.h>\n"
+"#include <stdio.h>\n"
+"\n"
+"/* The API this application uses, declared as in Python.h.\n"
+"   Everything is reached through these pointers. */\n"
+"static struct {\n"
+"    const unsigned long *Version;\n"
+"    const char *(*GetVersion)(void);\n"
+"    void (*InitializeEx)(int);\n"
+"    int (*FinalizeEx)(void);\n"
+"} py;\n"
+"\n"
+"#define LOAD(lib, pointer, name) \\\n"
+"    ((*(void **)&(pointer) = dlsym(lib, name)) != NULL)\n"
+"\n"
+"int\n"
+"main(int argc, char *argv[])\n"
+"{\n"
+"    /* For brevity, the path comes from the command line.  A real\n"
+"       application reads it from its own configuration. */\n"
+"    if (argc != 2 || argv[1][0] != '/') {\n"
+"        fprintf(stderr, \"usage: %s /absolute/path/to/libpython3.so\\n\",\n"
+"                argv[0]);\n"
+"        return 2;\n"
+"    }\n"
+"    /* RTLD_GLOBAL is required: it lets the extension modules that\n"
+"       Python imports find Python's symbols. */\n"
+"    void *lib = dlopen(argv[1], RTLD_NOW | RTLD_GLOBAL);\n"
+"    if (lib == NULL) {\n"
+"        fprintf(stderr, \"Python is not available: %s\\n\", dlerror());\n"
+"        return 1;\n"
+"    }\n"
+"    if (!LOAD(lib, py.Version, \"Py_Version\")\n"
+"        || !LOAD(lib, py.GetVersion, \"Py_GetVersion\")\n"
+"        || !LOAD(lib, py.InitializeEx, \"Py_InitializeEx\")\n"
+"        || !LOAD(lib, py.FinalizeEx, \"Py_FinalizeEx\"))\n"
+"    {\n"
+"        fprintf(stderr, \"Unsupported Python: %s\\n\", dlerror());\n"
+"        return 1;\n"
+"    }\n"
+"    if (*py.Version < Py_LIMITED_API) {\n"
+"        fprintf(stderr, \"Python %s is older than 3.12\\n\", "
+"py.GetVersion());\n"
+"        return 1;\n"
+"    }\n"
+"\n"
+"    py.InitializeEx(0);\n"
+"    printf(\"Loaded Python %s\\n\", py.GetVersion());\n"
+"    return py.FinalizeEx() < 0 ? 120 : 0;\n"
+"}"
+msgstr ""
+
+#: extending/embedding.rst:484
+msgid ""
+"Compile the program with Python's headers, but without the output of ``--"
+"ldflags``:"
+msgstr ""
+
+#: extending/embedding.rst:487
+msgid ""
+"$ gcc $(/opt/bin/python3.12-config --includes) -o myapp myapp.c\n"
+"$ ./myapp /usr/local/lib/libpython3.so\n"
+"Loaded Python 3.14.10 (main, Nov  5 2026, 09:47:10) [GCC 14.2.0]"
+msgstr ""
+
+#: extending/embedding.rst:493
+msgid ""
+"No Python library is passed to the linker, so the executable does not depend "
+"on one. You can check this with ``readelf``:"
+msgstr ""
+
+#: extending/embedding.rst:497
+msgid ""
+"$ readelf -d myapp | grep NEEDED\n"
+" 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]"
+msgstr ""
+
+#: extending/embedding.rst:502
+msgid ""
+"For the same reason, Python functions can only be called through such "
+"pointers. This includes the functions that macros in :file:`Python.h` expand "
+"to: for example, call :c:func:`Py_DecRef` through a pointer instead of "
+"using :c:func:`Py_DECREF`."
+msgstr ""
+
+#: extending/embedding.rst:508
+msgid ""
+"The path passed to ``dlopen()`` selects the code that runs in your process. "
+"It should come from a trusted source and name a file that only trusted users "
+"can replace."
+msgstr ""
+
+#: extending/embedding.rst:511
+msgid ""
+"Use an absolute path. The dynamic loader looks for a name without a slash in "
+"its usual search path, such as :envvar:`!LD_LIBRARY_PATH` and the system "
+"library directories. It looks for the versioned library "
+"that :file:`libpython3.so` depends on in the same way, and not next "
+"to :file:`libpython3.so`. To choose the exact file, pass the absolute path "
+"of the versioned library to ``dlopen()`` instead."
+msgstr ""
+
+#: extending/embedding.rst:518
+msgid ""
+"``RTLD_GLOBAL`` is required. Extension modules are generally not linked "
+"against a Python library, so Python can only import them if its symbols are "
+"visible globally."
+msgstr ""
+
+#: extending/embedding.rst:523
+msgid "Unsupported workaround: renaming the dependency after linking"
+msgstr ""
+
+#: extending/embedding.rst:524
+msgid ""
+"Some applications are instead linked against a versioned library as "
+"described :ref:`above <compiling>`, and the dependency recorded in the "
+"executable is then renamed to :file:`libpython3.so`, for example with "
+"``patchelf``."
+msgstr ""
+
+#: extending/embedding.rst:530
+msgid ""
+"Renaming the dependency this way is unsupported. Nothing checks that such an "
+"executable only uses the Stable ABI, and it can contain copies of Python "
+"data, such as ``PyLong_Type``, whose size differs between Python versions."
 msgstr ""

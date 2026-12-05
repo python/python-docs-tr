@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -20,99 +20,428 @@ msgstr ""
 msgid ":mod:`!unicodedata` --- Unicode Database"
 msgstr ""
 
-#: library/unicodedata.rst:18
+#: library/unicodedata.rst:14
 msgid ""
 "This module provides access to the Unicode Character Database (UCD) which "
 "defines character properties for all Unicode characters. The data contained "
-"in this database is compiled from the `UCD version 15.0.0 <https://"
-"www.unicode.org/Public/15.0.0/ucd>`_."
+"in this database is compiled from the `UCD version 17.0.0 <https://"
+"www.unicode.org/Public/17.0.0/ucd>`_."
 msgstr ""
 
-#: library/unicodedata.rst:23
+#: library/unicodedata.rst:19
 msgid ""
 "The module uses the same names and symbols as defined by Unicode Standard "
 "Annex #44, `\"Unicode Character Database\" <https://www.unicode.org/reports/"
-"tr44/>`_.  It defines the following functions:"
+"tr44/>`_."
 msgstr ""
 
-#: library/unicodedata.rst:31
+#: library/unicodedata.rst:25
 msgid ""
-"Look up character by name.  If a character with the given name is found, "
-"return the corresponding character.  If not found, :exc:`KeyError` is raised."
+"The :ref:`unicode-howto` for more information about Unicode and how to use "
+"this module."
 msgstr ""
 
-#: library/unicodedata.rst:34
-msgid "Support for name aliases [#]_ and named sequences [#]_ has been added."
+#: library/unicodedata.rst:30
+msgid "**Lookup**"
+msgstr ""
+
+#: library/unicodedata.rst:32
+msgid ":func:`lookup(name) <lookup>`"
+msgstr ""
+
+#: library/unicodedata.rst:32
+msgid "Look up character by name"
+msgstr ""
+
+#: library/unicodedata.rst:33
+msgid ":func:`name(chr) <name>`"
+msgstr ""
+
+#: library/unicodedata.rst:33
+msgid "Return the name assigned to a character"
+msgstr ""
+
+#: library/unicodedata.rst:35
+msgid "**Numeric values**"
+msgstr ""
+
+#: library/unicodedata.rst:37
+msgid ":func:`decimal(chr) <unicodedata.decimal>`"
+msgstr ""
+
+#: library/unicodedata.rst:37
+msgid "Decimal value of a character"
+msgstr ""
+
+#: library/unicodedata.rst:39
+msgid ":func:`digit(chr) <digit>`"
+msgstr ""
+
+#: library/unicodedata.rst:39
+msgid "Digit value of a character"
 msgstr ""
 
 #: library/unicodedata.rst:40
-msgid ""
-"Returns the name assigned to the character *chr* as a string. If no name is "
-"defined, *default* is returned, or, if not given, :exc:`ValueError` is "
-"raised."
+msgid ":func:`numeric(chr) <numeric>`"
+msgstr ""
+
+#: library/unicodedata.rst:40
+msgid "Numeric value of a character"
+msgstr ""
+
+#: library/unicodedata.rst:42
+msgid "**Properties**"
+msgstr ""
+
+#: library/unicodedata.rst:44
+msgid ":func:`bidirectional(chr) <bidirectional>`"
+msgstr ""
+
+#: library/unicodedata.rst:44
+msgid "Bidirectional class of a character"
+msgstr ""
+
+#: library/unicodedata.rst:45
+msgid ":func:`block(chr) <block>`"
+msgstr ""
+
+#: library/unicodedata.rst:45
+msgid "Unicode block of a character"
+msgstr ""
+
+#: library/unicodedata.rst:46
+msgid ":func:`category(chr) <category>`"
+msgstr ""
+
+#: library/unicodedata.rst:46
+msgid "General category of a character"
 msgstr ""
 
 #: library/unicodedata.rst:47
-msgid ""
-"Returns the decimal value assigned to the character *chr* as integer. If no "
-"such value is defined, *default* is returned, or, if not "
-"given, :exc:`ValueError` is raised."
+msgid ":func:`combining(chr) <combining>`"
+msgstr ""
+
+#: library/unicodedata.rst:47
+msgid "Canonical combining class of a character"
+msgstr ""
+
+#: library/unicodedata.rst:48
+msgid ":func:`decomposition(chr) <decomposition>`"
+msgstr ""
+
+#: library/unicodedata.rst:48
+msgid "Character decomposition mapping"
+msgstr ""
+
+#: library/unicodedata.rst:49
+msgid ":func:`east_asian_width(chr) <east_asian_width>`"
+msgstr ""
+
+#: library/unicodedata.rst:49
+msgid "East Asian width of a character"
+msgstr ""
+
+#: library/unicodedata.rst:50
+msgid ":func:`extended_pictographic(chr) <extended_pictographic>`"
+msgstr ""
+
+#: library/unicodedata.rst:50
+msgid "Check if a character has the Extended_Pictographic property"
+msgstr ""
+
+#: library/unicodedata.rst:51
+msgid ":func:`grapheme_cluster_break(chr) <grapheme_cluster_break>`"
+msgstr ""
+
+#: library/unicodedata.rst:51
+msgid "Grapheme_Cluster_Break property of a character"
+msgstr ""
+
+#: library/unicodedata.rst:52
+msgid ":func:`indic_conjunct_break(chr) <indic_conjunct_break>`"
+msgstr ""
+
+#: library/unicodedata.rst:52
+msgid "Indic_Conjunct_Break property of a character"
+msgstr ""
+
+#: library/unicodedata.rst:53
+msgid ":func:`isxidcontinue(chr) <isxidcontinue>`"
+msgstr ""
+
+#: library/unicodedata.rst:53
+msgid "Check if a character is a valid identifier continuation"
 msgstr ""
 
 #: library/unicodedata.rst:54
-msgid ""
-"Returns the digit value assigned to the character *chr* as integer. If no "
-"such value is defined, *default* is returned, or, if not "
-"given, :exc:`ValueError` is raised."
+msgid ":func:`isxidstart(chr) <isxidstart>`"
 msgstr ""
 
-#: library/unicodedata.rst:61
-msgid ""
-"Returns the numeric value assigned to the character *chr* as float. If no "
-"such value is defined, *default* is returned, or, if not "
-"given, :exc:`ValueError` is raised."
+#: library/unicodedata.rst:54
+msgid "Check if a character is a valid identifier start"
 msgstr ""
 
-#: library/unicodedata.rst:68
-msgid "Returns the general category assigned to the character *chr* as string."
+#: library/unicodedata.rst:55
+msgid ":func:`mirrored(chr) <mirrored>`"
+msgstr ""
+
+#: library/unicodedata.rst:55
+msgid "Mirrored property of a character"
+msgstr ""
+
+#: library/unicodedata.rst:57
+msgid "**Normalization**"
+msgstr ""
+
+#: library/unicodedata.rst:59
+msgid ":func:`normalize(form, unistr) <normalize>`"
+msgstr ""
+
+#: library/unicodedata.rst:59
+msgid "Return the normalized form of a string"
+msgstr ""
+
+#: library/unicodedata.rst:60
+msgid ":func:`is_normalized(form, unistr) <is_normalized>`"
+msgstr ""
+
+#: library/unicodedata.rst:60
+msgid "Check if a Unicode string is normalized"
+msgstr ""
+
+#: library/unicodedata.rst:62
+msgid "**Text segmentation**"
+msgstr ""
+
+#: library/unicodedata.rst:64
+msgid ":func:`iter_graphemes(unistr) <iter_graphemes>`"
+msgstr ""
+
+#: library/unicodedata.rst:64
+msgid "Iterate over grapheme clusters in a string"
+msgstr ""
+
+#: library/unicodedata.rst:70
+msgid ""
+"Look up character by name.  If a character with the given name is found, "
+"return the corresponding character.  If not found, :exc:`KeyError` is "
+"raised. For example::"
 msgstr ""
 
 #: library/unicodedata.rst:74
 msgid ""
-"Returns the bidirectional class assigned to the character *chr* as string. "
-"If no such value is defined, an empty string is returned."
+">>> unicodedata.lookup('LEFT CURLY BRACKET')\n"
+"'{'"
+msgstr ""
+
+#: library/unicodedata.rst:77
+msgid ""
+"The characters returned by this function are the same as those produced by "
+"``\\N`` escape sequence in string literals. For example::"
 msgstr ""
 
 #: library/unicodedata.rst:80
 msgid ""
+">>> unicodedata.lookup('MIDDLE DOT') == '\\N{MIDDLE DOT}'\n"
+"True"
+msgstr ""
+
+#: library/unicodedata.rst:83
+msgid "Support for name aliases [#]_ and named sequences [#]_ has been added."
+msgstr ""
+
+#: library/unicodedata.rst:89
+msgid ""
+"Returns the name assigned to the character *chr* as a string. If no name is "
+"defined, *default* is returned, or, if not given, :exc:`ValueError` is "
+"raised. For example::"
+msgstr ""
+
+#: library/unicodedata.rst:93
+msgid ""
+">>> unicodedata.name('½')\n"
+"'VULGAR FRACTION ONE HALF'\n"
+">>> unicodedata.name('\\uFFFF', 'fallback')\n"
+"'fallback'"
+msgstr ""
+
+#: library/unicodedata.rst:101
+msgid ""
+"Returns the decimal value assigned to the character *chr* as integer. If no "
+"such value is defined, *default* is returned, or, if not "
+"given, :exc:`ValueError` is raised. For example::"
+msgstr ""
+
+#: library/unicodedata.rst:105
+msgid ""
+">>> unicodedata.decimal('\\N{ARABIC-INDIC DIGIT NINE}')\n"
+"9\n"
+">>> unicodedata.decimal('\\N{SUPERSCRIPT NINE}', -1)\n"
+"-1"
+msgstr ""
+
+#: library/unicodedata.rst:113
+msgid ""
+"Returns the digit value assigned to the character *chr* as integer. If no "
+"such value is defined, *default* is returned, or, if not "
+"given, :exc:`ValueError` is raised::"
+msgstr ""
+
+#: library/unicodedata.rst:117
+msgid ""
+">>> unicodedata.digit('\\N{SUPERSCRIPT NINE}')\n"
+"9"
+msgstr ""
+
+#: library/unicodedata.rst:123
+msgid ""
+"Returns the numeric value assigned to the character *chr* as float. If no "
+"such value is defined, *default* is returned, or, if not "
+"given, :exc:`ValueError` is raised::"
+msgstr ""
+
+#: library/unicodedata.rst:127
+msgid ""
+">>> unicodedata.numeric('½')\n"
+"0.5"
+msgstr ""
+
+#: library/unicodedata.rst:133
+msgid ""
+"Returns the general category assigned to the character *chr* as string. "
+"General category names consist of two letters. See the `General Category "
+"Values section of the Unicode Character Database documentation <https://"
+"www.unicode.org/reports/tr44/#General_Category_Values>`_ for a list of "
+"category codes. For example::"
+msgstr ""
+
+#: library/unicodedata.rst:139
+msgid ""
+">>> unicodedata.category('A')  # 'L'etter, 'u'ppercase\n"
+"'Lu'"
+msgstr ""
+
+#: library/unicodedata.rst:145
+msgid ""
+"Returns the bidirectional class assigned to the character *chr* as string. "
+"If no such value is defined, an empty string is returned. See the "
+"`Bidirectional Class Values section of the Unicode Character Database "
+"<https://www.unicode.org/reports/tr44/#Bidi_Class_Values>`_ documentation "
+"for a list of bidirectional codes. For example::"
+msgstr ""
+
+#: library/unicodedata.rst:151
+msgid ""
+">>> unicodedata.bidirectional('\\N{ARABIC-INDIC DIGIT SEVEN}') # 'A'rabic, "
+"'N'umber\n"
+"'AN'"
+msgstr ""
+
+#: library/unicodedata.rst:157
+msgid ""
 "Returns the canonical combining class assigned to the character *chr* as "
-"integer. Returns ``0`` if no combining class is defined."
+"integer. Returns ``0`` if no combining class is defined. See the `Canonical "
+"Combining Class Values section of the Unicode Character Database <https://"
+"www.unicode.org/reports/tr44/#Canonical_Combining_Class_Values>`_ for more "
+"information."
 msgstr ""
 
-#: library/unicodedata.rst:86
-msgid "Returns the east asian width assigned to the character *chr* as string."
+#: library/unicodedata.rst:166
+msgid ""
+"Returns the east asian width assigned to the character *chr* as string. For "
+"a list of widths and or more information, see the `Unicode Standard Annex "
+"#11 <https://www.unicode.org/reports/tr11/>`_."
 msgstr ""
 
-#: library/unicodedata.rst:92
+#: library/unicodedata.rst:173
+msgid ""
+"Returns the `block <https://www.unicode.org/versions/Unicode17.0.0/core-spec/"
+"chapter-3/#G64189>`_ assigned to the character *chr*. For example::"
+msgstr ""
+
+#: library/unicodedata.rst:177
+msgid ""
+">>> unicodedata.block('S')\n"
+"'Basic Latin'"
+msgstr ""
+
+#: library/unicodedata.rst:185
 msgid ""
 "Returns the mirrored property assigned to the character *chr* as integer. "
 "Returns ``1`` if the character has been identified as a \"mirrored\" "
-"character in bidirectional text, ``0`` otherwise."
+"character in bidirectional text, ``0`` otherwise. For example::"
 msgstr ""
 
-#: library/unicodedata.rst:99
+#: library/unicodedata.rst:189
+msgid ""
+">>> unicodedata.mirrored('>')\n"
+"1"
+msgstr ""
+
+#: library/unicodedata.rst:195
+msgid ""
+"Return ``True`` if *chr* is a valid identifier start per the `Unicode "
+"Standard Annex #31 <https://www.unicode.org/reports/tr31/>`_, that is, it "
+"has the ``XID_Start`` property. Return ``False`` otherwise. For example::"
+msgstr ""
+
+#: library/unicodedata.rst:200
+msgid ""
+">>> unicodedata.isxidstart('S')\n"
+"True\n"
+">>> unicodedata.isxidstart('0')\n"
+"False"
+msgstr ""
+
+#: library/unicodedata.rst:210
+msgid ""
+"Return ``True`` if *chr* is a valid identifier character per the `Unicode "
+"Standard Annex #31 <https://www.unicode.org/reports/tr31/>`_, that is, it "
+"has the ``XID_Continue`` property. Return ``False`` otherwise. For example::"
+msgstr ""
+
+#: library/unicodedata.rst:215
+msgid ""
+">>> unicodedata.isxidcontinue('S')\n"
+"True\n"
+">>> unicodedata.isxidcontinue(' ')\n"
+"False"
+msgstr ""
+
+#: library/unicodedata.rst:225
 msgid ""
 "Returns the character decomposition mapping assigned to the character *chr* "
-"as string. An empty string is returned in case no such mapping is defined."
+"as string. An empty string is returned in case no such mapping is defined. "
+"For example::"
 msgstr ""
 
-#: library/unicodedata.rst:106
+#: library/unicodedata.rst:229
+msgid ""
+">>> unicodedata.decomposition('Ã')\n"
+"'0041 0303'"
+msgstr ""
+
+#: library/unicodedata.rst:235
+msgid "Returns the Grapheme_Cluster_Break property assigned to the character."
+msgstr ""
+
+#: library/unicodedata.rst:242
+msgid "Returns the Indic_Conjunct_Break property assigned to the character."
+msgstr ""
+
+#: library/unicodedata.rst:249
+msgid ""
+"Returns ``True`` if the character has the Extended_Pictographic property, "
+"``False`` otherwise."
+msgstr ""
+
+#: library/unicodedata.rst:257
 msgid ""
 "Return the normal form *form* for the Unicode string *unistr*. Valid values "
 "for *form* are 'NFC', 'NFKC', 'NFD', and 'NFKD'."
 msgstr ""
 
-#: library/unicodedata.rst:109
+#: library/unicodedata.rst:260
 msgid ""
 "The Unicode standard defines various normalization forms of a Unicode "
 "string, based on the definition of canonical equivalence and compatibility "
@@ -122,7 +451,7 @@ msgid ""
 "(COMBINING CEDILLA)."
 msgstr ""
 
-#: library/unicodedata.rst:115
+#: library/unicodedata.rst:266
 msgid ""
 "For each character, there are two normal forms: normal form C and normal "
 "form D. Normal form D (NFD) is also known as canonical decomposition, and "
@@ -131,76 +460,93 @@ msgid ""
 "characters again."
 msgstr ""
 
-#: library/unicodedata.rst:120
+#: library/unicodedata.rst:271
 msgid ""
 "In addition to these two forms, there are two additional normal forms based "
 "on compatibility equivalence. In Unicode, certain characters are supported "
 "which normally would be unified with other characters. For example, U+2160 "
 "(ROMAN NUMERAL ONE) is really the same thing as U+0049 (LATIN CAPITAL LETTER "
 "I). However, it is supported in Unicode for compatibility with existing "
-"character sets (e.g. gb2312)."
+"character sets (for example, gb2312)."
 msgstr ""
 
-#: library/unicodedata.rst:127
+#: library/unicodedata.rst:278
 msgid ""
-"The normal form KD (NFKD) will apply the compatibility decomposition, i.e. "
-"replace all compatibility characters with their equivalents. The normal form "
-"KC (NFKC) first applies the compatibility decomposition, followed by the "
-"canonical composition."
+"The normal form KD (NFKD) will apply the compatibility decomposition, that "
+"is, replace all compatibility characters with their equivalents. The normal "
+"form KC (NFKC) first applies the compatibility decomposition, followed by "
+"the canonical composition."
 msgstr ""
 
-#: library/unicodedata.rst:132
+#: library/unicodedata.rst:283
 msgid ""
 "Even if two unicode strings are normalized and look the same to a human "
 "reader, if one has combining characters and the other doesn't, they may not "
 "compare equal."
 msgstr ""
 
-#: library/unicodedata.rst:138
+#: library/unicodedata.rst:290
 msgid ""
 "Return whether the Unicode string *unistr* is in the normal form *form*. "
 "Valid values for *form* are 'NFC', 'NFKC', 'NFD', and 'NFKD'."
 msgstr ""
 
-#: library/unicodedata.rst:144
-msgid "In addition, the module exposes the following constant:"
+#: library/unicodedata.rst:298
+msgid ""
+"Returns an iterator to iterate over grapheme clusters. With optional "
+"*start*, iteration begins at that position. With optional *end*, iteration "
+"stops at that position."
 msgstr ""
 
-#: library/unicodedata.rst:148
+#: library/unicodedata.rst:302
+msgid ""
+"Converting an emitted item to string returns a substring corresponding to "
+"the grapheme cluster. Its ``start`` and ``end`` attributes denote the start "
+"and end of the grapheme cluster."
+msgstr ""
+
+#: library/unicodedata.rst:307
+msgid ""
+"It uses extended grapheme cluster rules defined by Unicode Standard Annex "
+"#29, `\"Unicode Text Segmentation\" <https://www.unicode.org/reports/tr29/"
+">`_."
+msgstr ""
+
+#: library/unicodedata.rst:314
+msgid "In addition, the module exposes the following constants:"
+msgstr ""
+
+#: library/unicodedata.rst:318
 msgid "The version of the Unicode database used in this module."
 msgstr ""
 
-#: library/unicodedata.rst:153
+#: library/unicodedata.rst:323
 msgid ""
-"This is an object that has the same methods as the entire module, but uses "
-"the Unicode database version 3.2 instead, for applications that require this "
-"specific version of the Unicode database (such as IDNA)."
+"This is an object that has most of the methods of the entire module, but "
+"uses the Unicode database version 3.2 instead, for applications that require "
+"this specific version of the Unicode database (such as IDNA)."
 msgstr ""
 
-#: library/unicodedata.rst:157
-msgid "Examples:"
-msgstr ""
-
-#: library/unicodedata.rst:177
+#: library/unicodedata.rst:329
 msgid "Footnotes"
 msgstr ""
 
-#: library/unicodedata.rst:178
-msgid "https://www.unicode.org/Public/15.0.0/ucd/NameAliases.txt"
+#: library/unicodedata.rst:330
+msgid "https://www.unicode.org/Public/17.0.0/ucd/NameAliases.txt"
 msgstr ""
 
-#: library/unicodedata.rst:180
-msgid "https://www.unicode.org/Public/15.0.0/ucd/NamedSequences.txt"
+#: library/unicodedata.rst:332
+msgid "https://www.unicode.org/Public/17.0.0/ucd/NamedSequences.txt"
 msgstr ""
 
-#: library/unicodedata.rst:11
+#: library/unicodedata.rst:7
 msgid "Unicode"
 msgstr ""
 
-#: library/unicodedata.rst:11
+#: library/unicodedata.rst:7
 msgid "character"
 msgstr ""
 
-#: library/unicodedata.rst:11
+#: library/unicodedata.rst:7
 msgid "database"
 msgstr ""

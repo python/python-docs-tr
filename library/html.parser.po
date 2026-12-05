@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -84,7 +84,7 @@ msgstr ""
 msgid ""
 "As a basic example, below is a simple HTML parser that uses "
 "the :class:`HTMLParser` class to print out start tags, end tags, and data as "
-"they are encountered::"
+"they are encountered:"
 msgstr ""
 
 #: library/html.parser.rst:55
@@ -106,11 +106,11 @@ msgid ""
 "            '<body><h1>Parse me!</h1></body></html>')"
 msgstr ""
 
-#: library/html.parser.rst:71
+#: library/html.parser.rst:73
 msgid "The output will then be:"
 msgstr ""
 
-#: library/html.parser.rst:73
+#: library/html.parser.rst:75
 msgid ""
 "Encountered a start tag: html\n"
 "Encountered a start tag: head\n"
@@ -126,22 +126,22 @@ msgid ""
 "Encountered an end tag : html"
 msgstr ""
 
-#: library/html.parser.rst:90
+#: library/html.parser.rst:92
 msgid ":class:`.HTMLParser` Methods"
 msgstr ""
 
-#: library/html.parser.rst:92
+#: library/html.parser.rst:94
 msgid ":class:`HTMLParser` instances have the following methods:"
 msgstr ""
 
-#: library/html.parser.rst:97
+#: library/html.parser.rst:99
 msgid ""
 "Feed some text to the parser.  It is processed insofar as it consists of "
 "complete elements; incomplete data is buffered until more data is fed "
 "or :meth:`close` is called.  *data* must be :class:`str`."
 msgstr ""
 
-#: library/html.parser.rst:104
+#: library/html.parser.rst:106
 msgid ""
 "Force processing of all buffered data as if it were followed by an end-of-"
 "file mark.  This method may be redefined by a derived class to define "
@@ -149,17 +149,17 @@ msgid ""
 "should always call the :class:`HTMLParser` base class method :meth:`close`."
 msgstr ""
 
-#: library/html.parser.rst:112
+#: library/html.parser.rst:114
 msgid ""
 "Reset the instance.  Loses all unprocessed data.  This is called implicitly "
 "at instantiation time."
 msgstr ""
 
-#: library/html.parser.rst:118
+#: library/html.parser.rst:120
 msgid "Return current line number and offset."
 msgstr ""
 
-#: library/html.parser.rst:123
+#: library/html.parser.rst:125
 msgid ""
 "Return the text of the most recently opened start tag.  This should not "
 "normally be needed for structured processing, but may be useful in dealing "
@@ -167,7 +167,7 @@ msgid ""
 "(whitespace between attributes can be preserved, etc.)."
 msgstr ""
 
-#: library/html.parser.rst:129
+#: library/html.parser.rst:131
 msgid ""
 "The following methods are called when data or markup elements are "
 "encountered and they are meant to be overridden in a subclass.  The base "
@@ -175,44 +175,45 @@ msgid ""
 "for :meth:`~HTMLParser.handle_startendtag`):"
 msgstr ""
 
-#: library/html.parser.rst:136
+#: library/html.parser.rst:138
 msgid ""
 "This method is called to handle the start tag of an element (e.g. ``<div "
 "id=\"main\">``)."
 msgstr ""
 
-#: library/html.parser.rst:138
+#: library/html.parser.rst:140
 msgid ""
 "The *tag* argument is the name of the tag converted to lower case. The "
 "*attrs* argument is a list of ``(name, value)`` pairs containing the "
 "attributes found inside the tag's ``<>`` brackets.  The *name* will be "
 "translated to lower case, and quotes in the *value* have been removed, and "
-"character and entity references have been replaced."
+"character and entity references have been replaced.  For empty attributes, "
+"*value* is ``None``."
 msgstr ""
 
-#: library/html.parser.rst:144
+#: library/html.parser.rst:146
 msgid ""
 "For instance, for the tag ``<A HREF=\"https://www.cwi.nl/\">``, this method "
 "would be called as ``handle_starttag('a', [('href', 'https://"
 "www.cwi.nl/')])``."
 msgstr ""
 
-#: library/html.parser.rst:147
+#: library/html.parser.rst:149
 msgid ""
 "All entity references from :mod:`html.entities` are replaced in the "
 "attribute values."
 msgstr ""
 
-#: library/html.parser.rst:153
+#: library/html.parser.rst:155
 msgid ""
 "This method is called to handle the end tag of an element (e.g. ``</div>``)."
 msgstr ""
 
-#: library/html.parser.rst:155
+#: library/html.parser.rst:157
 msgid "The *tag* argument is the name of the tag converted to lower case."
 msgstr ""
 
-#: library/html.parser.rst:160
+#: library/html.parser.rst:162
 msgid ""
 "Similar to :meth:`handle_starttag`, but called when the parser encounters an "
 "XHTML-style empty tag (``<img ... />``).  This method may be overridden by "
@@ -221,20 +222,20 @@ msgid ""
 "and :meth:`handle_endtag`."
 msgstr ""
 
-#: library/html.parser.rst:168
+#: library/html.parser.rst:170
 msgid ""
 "This method is called to process arbitrary data (e.g. text nodes and the "
 "content of elements like ``script`` and ``style``)."
 msgstr ""
 
-#: library/html.parser.rst:174
+#: library/html.parser.rst:176
 msgid ""
 "This method is called to process a named character reference of the form "
 "``&name;`` (e.g. ``&gt;``), where *name* is a general entity reference (e.g. "
 "``'gt'``). This method is only called if *convert_charrefs* is false."
 msgstr ""
 
-#: library/html.parser.rst:182
+#: library/html.parser.rst:184
 msgid ""
 "This method is called to process decimal and hexadecimal numeric character "
 "references of the form :samp:`&#{NNN};` and :samp:`&#x{NNN};`.  For example, "
@@ -243,19 +244,19 @@ msgid ""
 "method is only called if *convert_charrefs* is false."
 msgstr ""
 
-#: library/html.parser.rst:191
+#: library/html.parser.rst:193
 msgid ""
 "This method is called when a comment is encountered (e.g. ``<!--comment--"
 ">``)."
 msgstr ""
 
-#: library/html.parser.rst:193
+#: library/html.parser.rst:195
 msgid ""
 "For example, the comment ``<!-- comment -->`` will cause this method to be "
 "called with the argument ``' comment '``."
 msgstr ""
 
-#: library/html.parser.rst:196
+#: library/html.parser.rst:198
 msgid ""
 "The content of Internet Explorer conditional comments (condcoms) will also "
 "be sent to this method, so, for ``<!--[if IE 9]>IE9-specific content<!"
@@ -263,19 +264,19 @@ msgid ""
 "[endif]'``."
 msgstr ""
 
-#: library/html.parser.rst:203
+#: library/html.parser.rst:205
 msgid ""
 "This method is called to handle an HTML doctype declaration (e.g. ``<!"
 "DOCTYPE html>``)."
 msgstr ""
 
-#: library/html.parser.rst:206
+#: library/html.parser.rst:208
 msgid ""
 "The *decl* parameter will be the entire contents of the declaration inside "
 "the ``<!...>`` markup (e.g. ``'DOCTYPE html'``)."
 msgstr ""
 
-#: library/html.parser.rst:212
+#: library/html.parser.rst:214
 msgid ""
 "Method called when a processing instruction is encountered.  The *data* "
 "parameter will contain the entire processing instruction. For example, for "
@@ -284,36 +285,36 @@ msgid ""
 "overridden by a derived class; the base class implementation does nothing."
 msgstr ""
 
-#: library/html.parser.rst:220
+#: library/html.parser.rst:222
 msgid ""
 "The :class:`HTMLParser` class uses the SGML syntactic rules for processing "
 "instructions.  An XHTML processing instruction using the trailing ``'?'`` "
 "will cause the ``'?'`` to be included in *data*."
 msgstr ""
 
-#: library/html.parser.rst:227
+#: library/html.parser.rst:229
 msgid ""
 "This method is called when an unrecognized declaration is read by the parser."
 msgstr ""
 
-#: library/html.parser.rst:229
+#: library/html.parser.rst:231
 msgid ""
 "The *data* parameter will be the entire contents of the declaration inside "
 "the ``<![...]>`` markup.  It is sometimes useful to be overridden by a "
 "derived class.  The base class implementation does nothing."
 msgstr ""
 
-#: library/html.parser.rst:237
+#: library/html.parser.rst:239
 msgid "Examples"
 msgstr ""
 
-#: library/html.parser.rst:239
+#: library/html.parser.rst:241
 msgid ""
 "The following class implements a parser that will be used to illustrate more "
-"examples::"
+"examples:"
 msgstr ""
 
-#: library/html.parser.rst:242
+#: library/html.parser.rst:244
 msgid ""
 "from html.parser import HTMLParser\n"
 "from html.entities import name2codepoint\n"
@@ -350,11 +351,11 @@ msgid ""
 "parser = MyHTMLParser()"
 msgstr ""
 
-#: library/html.parser.rst:276
-msgid "Parsing a doctype::"
+#: library/html.parser.rst:280
+msgid "Parsing a doctype:"
 msgstr ""
 
-#: library/html.parser.rst:278
+#: library/html.parser.rst:282
 msgid ""
 ">>> parser.feed('<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01//EN\" '\n"
 "...             '\"http://www.w3.org/TR/html4/strict.dtd\">')\n"
@@ -362,11 +363,11 @@ msgid ""
 "www.w3.org/TR/html4/strict.dtd\""
 msgstr ""
 
-#: library/html.parser.rst:282
-msgid "Parsing an element with a few attributes and a title::"
+#: library/html.parser.rst:288
+msgid "Parsing an element with a few attributes and a title:"
 msgstr ""
 
-#: library/html.parser.rst:284
+#: library/html.parser.rst:290
 msgid ""
 ">>> parser.feed('<img src=\"python-logo.png\" alt=\"The Python logo\">')\n"
 "Start tag: img\n"
@@ -379,13 +380,13 @@ msgid ""
 "End tag  : h1"
 msgstr ""
 
-#: library/html.parser.rst:294
+#: library/html.parser.rst:302
 msgid ""
 "The content of elements like ``script`` and ``style`` is returned as is, "
-"without further parsing::"
+"without further parsing:"
 msgstr ""
 
-#: library/html.parser.rst:297
+#: library/html.parser.rst:305
 msgid ""
 ">>> parser.feed('<style type=\"text/css\">#python { color: green }</"
 "style>')\n"
@@ -402,56 +403,79 @@ msgid ""
 "End tag  : script"
 msgstr ""
 
-#: library/html.parser.rst:310
-msgid "Parsing comments::"
+#: library/html.parser.rst:320
+msgid ""
+"Attribute names are converted to lowercase, quotes from attribute values "
+"removed, and ``None`` is returned as *value* for empty attributes (such as "
+"``checked``):"
 msgstr ""
 
-#: library/html.parser.rst:312
+#: library/html.parser.rst:323
 msgid ""
-">>> parser.feed('<!-- a comment -->'\n"
+">>> parser.feed(\"<input TYPE='checkbox' checked required='' "
+"disabled=disabled>\")\n"
+"Start tag: input\n"
+"     attr: ('type', 'checkbox')\n"
+"     attr: ('checked', None)\n"
+"     attr: ('required', '')\n"
+"     attr: ('disabled', 'disabled')"
+msgstr ""
+
+#: library/html.parser.rst:332
+msgid "Parsing comments:"
+msgstr ""
+
+#: library/html.parser.rst:334
+msgid ""
+">>> parser.feed('<!--a comment-->'\n"
 "...             '<!--[if IE 9]>IE-specific content<![endif]-->')\n"
-"Comment  :  a comment\n"
+"Comment  : a comment\n"
 "Comment  : [if IE 9]>IE-specific content<![endif]"
 msgstr ""
 
-#: library/html.parser.rst:317
+#: library/html.parser.rst:341
 msgid ""
 "Parsing named and numeric character references and converting them to the "
-"correct char (note: these 3 references are all equivalent to ``'>'``)::"
+"correct char (note: these 3 references are all equivalent to ``'>'``):"
 msgstr ""
 
-#: library/html.parser.rst:320
+#: library/html.parser.rst:344
 msgid ""
+">>> parser = MyHTMLParser()\n"
+">>> parser.feed('&gt;&#62;&#x3E;')\n"
+"Data     : >>>\n"
+"\n"
+">>> parser = MyHTMLParser(convert_charrefs=False)\n"
 ">>> parser.feed('&gt;&#62;&#x3E;')\n"
 "Named ent: >\n"
 "Num ent  : >\n"
 "Num ent  : >"
 msgstr ""
 
-#: library/html.parser.rst:325
+#: library/html.parser.rst:356
 msgid ""
 "Feeding incomplete chunks to :meth:`~HTMLParser.feed` works, "
 "but :meth:`~HTMLParser.handle_data` might be called more than once if "
-"*convert_charrefs* is false::"
+"*convert_charrefs* is false:"
 msgstr ""
 
-#: library/html.parser.rst:329
+#: library/html.parser.rst:360
 msgid ""
-">>> for chunk in ['<sp', 'an>buff', 'ered ', 'text</s', 'pan>']:\n"
+">>> for chunk in ['<sp', 'an>buff', 'ered', ' text</s', 'pan>']:\n"
 "...     parser.feed(chunk)\n"
 "...\n"
 "Start tag: span\n"
 "Data     : buff\n"
 "Data     : ered\n"
-"Data     : text\n"
+"Data     :  text\n"
 "End tag  : span"
 msgstr ""
 
-#: library/html.parser.rst:338
-msgid "Parsing invalid HTML (e.g. unquoted attributes) also works::"
+#: library/html.parser.rst:371
+msgid "Parsing invalid HTML (e.g. unquoted attributes) also works:"
 msgstr ""
 
-#: library/html.parser.rst:340
+#: library/html.parser.rst:373
 msgid ""
 ">>> parser.feed('<p><a class=link href=#main>tag soup</p ></a>')\n"
 "Start tag: p\n"

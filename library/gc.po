@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -20,7 +20,7 @@ msgstr ""
 msgid ":mod:`!gc` --- Garbage Collector interface"
 msgstr ""
 
-#: library/gc.rst:12
+#: library/gc.rst:9
 msgid ""
 "This module provides an interface to the optional garbage collector.  It "
 "provides the ability to disable the collector, tune the collection "
@@ -34,31 +34,31 @@ msgid ""
 "saved in gc.garbage for inspection."
 msgstr ""
 
-#: library/gc.rst:23
-msgid "The :mod:`gc` module provides the following functions:"
+#: library/gc.rst:20
+msgid "The :mod:`!gc` module provides the following functions:"
 msgstr ""
 
-#: library/gc.rst:28
+#: library/gc.rst:25
 msgid "Enable automatic garbage collection."
 msgstr ""
 
-#: library/gc.rst:33
+#: library/gc.rst:30
 msgid "Disable automatic garbage collection."
 msgstr ""
 
-#: library/gc.rst:38
+#: library/gc.rst:35
 msgid "Return ``True`` if automatic collection is enabled."
 msgstr ""
 
-#: library/gc.rst:43
+#: library/gc.rst:40
 msgid ""
 "With no arguments, run a full collection.  The optional argument "
 "*generation* may be an integer specifying which generation to collect (from "
-"0 to 2).  A :exc:`ValueError` is raised if the generation number  is "
-"invalid. The number of unreachable objects found is returned."
+"0 to 2).  A :exc:`ValueError` is raised if the generation number is invalid. "
+"The sum of collected objects and uncollectable objects is returned."
 msgstr ""
 
-#: library/gc.rst:48
+#: library/gc.rst:45
 msgid ""
 "The free lists maintained for a number of built-in types are cleared "
 "whenever a full collection or collection of the highest generation (2) is "
@@ -66,71 +66,111 @@ msgid ""
 "implementation, in particular :class:`float`."
 msgstr ""
 
-#: library/gc.rst:53
+#: library/gc.rst:50
 msgid ""
 "The effect of calling ``gc.collect()`` while the interpreter is already "
 "performing a collection is undefined."
 msgstr ""
 
-#: library/gc.rst:59
+#: library/gc.rst:53
+msgid "``generation=1`` performs an increment of collection."
+msgstr ""
+
+#: library/gc.rst:56
+msgid "``generation=1`` performs collection of the middle generation."
+msgstr ""
+
+#: library/gc.rst:62
 msgid ""
 "Set the garbage collection debugging flags. Debugging information will be "
 "written to ``sys.stderr``.  See below for a list of debugging flags which "
 "can be combined using bit operations to control debugging."
 msgstr ""
 
-#: library/gc.rst:66
+#: library/gc.rst:69
 msgid "Return the debugging flags currently set."
 msgstr ""
 
-#: library/gc.rst:71
+#: library/gc.rst:74
 msgid ""
 "Returns a list of all objects tracked by the collector, excluding the list "
 "returned. If *generation* is not ``None``, return only the objects tracked "
 "by the collector that are in that generation."
 msgstr ""
 
-#: library/gc.rst:75
+#: library/gc.rst:79
+msgid ""
+"Care must be taken when using objects returned by :func:`get_objects` "
+"because some of them could still be under construction and hence in a "
+"temporarily invalid state. Avoid using :func:`get_objects` for any purpose "
+"other than debugging."
+msgstr ""
+
+#: library/gc.rst:84
 msgid "New *generation* parameter."
 msgstr ""
 
-#: library/gc.rst:78
+#: library/gc.rst:87
+msgid "Generation 1 is removed"
+msgstr ""
+
+#: library/gc.rst:90
+msgid "Generation 1 is reintroduced to maintain GC behavior from 3.13."
+msgstr ""
+
+#: library/gc.rst:93
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``gc.get_objects`` with argument "
 "``generation``."
 msgstr ""
 
-#: library/gc.rst:82
+#: library/gc.rst:97
 msgid ""
 "Return a list of three per-generation dictionaries containing collection "
 "statistics since interpreter start.  The number of keys may change in the "
 "future, but currently each dictionary will contain the following items:"
 msgstr ""
 
-#: library/gc.rst:87
+#: library/gc.rst:102
 msgid "``collections`` is the number of times this generation was collected;"
 msgstr ""
 
-#: library/gc.rst:89
+#: library/gc.rst:104
 msgid ""
 "``collected`` is the total number of objects collected inside this "
 "generation;"
 msgstr ""
 
-#: library/gc.rst:92
+#: library/gc.rst:107
 msgid ""
 "``uncollectable`` is the total number of objects which were found to be "
 "uncollectable (and were therefore moved to the :data:`garbage` list) inside "
-"this generation."
+"this generation;"
 msgstr ""
 
-#: library/gc.rst:101
+#: library/gc.rst:111
+msgid ""
+"``candidates`` is the total number of objects in this generation which were "
+"considered for collection and traversed;"
+msgstr ""
+
+#: library/gc.rst:114
+msgid ""
+"``duration`` is the total time in seconds spent in collections for this "
+"generation."
+msgstr ""
+
+#: library/gc.rst:119
+msgid "Add ``duration`` and ``candidates``."
+msgstr ""
+
+#: library/gc.rst:125
 msgid ""
 "Set the garbage collection thresholds (the collection frequency). Setting "
 "*threshold0* to zero disables collection."
 msgstr ""
 
-#: library/gc.rst:104
+#: library/gc.rst:128
 msgid ""
 "The GC classifies objects into three generations depending on how many "
 "collection sweeps they have survived.  New objects are placed in the "
@@ -144,24 +184,39 @@ msgid ""
 "examined.  If generation ``0`` has been examined more than *threshold1* "
 "times since generation ``1`` has been examined, then generation ``1`` is "
 "examined as well. With the third generation, things are a bit more "
-"complicated, see `Collecting the oldest generation <https://"
-"devguide.python.org/garbage_collector/#collecting-the-oldest-generation>`_ "
-"for more information."
+"complicated, see `Collecting the oldest generation <https://github.com/"
+"python/cpython/blob/ff0ef0a54bef26fc507fbf9b7a6009eb7d3f17f5/InternalDocs/"
+"garbage_collector.md#collecting-the-oldest-generation>`_ for more "
+"information."
 msgstr ""
 
-#: library/gc.rst:121
+#: library/gc.rst:142
+msgid ""
+"See `Garbage collector design <https://github.com/python/cpython/blob/3.15/"
+"InternalDocs/garbage_collector.md>`_ for more information."
+msgstr ""
+
+#: library/gc.rst:144
+msgid "*threshold2* is ignored"
+msgstr ""
+
+#: library/gc.rst:147
+msgid "*threshold2* is restored to match Python 3.13 behavior."
+msgstr ""
+
+#: library/gc.rst:153
 msgid ""
 "Return the current collection  counts as a tuple of ``(count0, count1, "
 "count2)``."
 msgstr ""
 
-#: library/gc.rst:127
+#: library/gc.rst:159
 msgid ""
 "Return the current collection thresholds as a tuple of ``(threshold0, "
 "threshold1, threshold2)``."
 msgstr ""
 
-#: library/gc.rst:133
+#: library/gc.rst:165
 msgid ""
 "Return the list of objects that directly refer to any of objs. This function "
 "will only locate those containers which support garbage collection; "
@@ -169,7 +224,7 @@ msgid ""
 "collection will not be found."
 msgstr ""
 
-#: library/gc.rst:138
+#: library/gc.rst:170
 msgid ""
 "Note that objects which have already been dereferenced, but which live in "
 "cycles and have not yet been collected by the garbage collector can be "
@@ -177,7 +232,7 @@ msgid ""
 "call :func:`collect` before calling :func:`get_referrers`."
 msgstr ""
 
-#: library/gc.rst:144
+#: library/gc.rst:176
 msgid ""
 "Care must be taken when using objects returned by :func:`get_referrers` "
 "because some of them could still be under construction and hence in a "
@@ -185,13 +240,13 @@ msgid ""
 "other than debugging."
 msgstr ""
 
-#: library/gc.rst:149
+#: library/gc.rst:181
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``gc.get_referrers`` with "
 "argument ``objs``."
 msgstr ""
 
-#: library/gc.rst:154
+#: library/gc.rst:186
 msgid ""
 "Return a list of objects directly referred to by any of the arguments. The "
 "referents returned are those objects visited by the arguments' C-"
@@ -204,13 +259,13 @@ msgid ""
 "appear in the result list."
 msgstr ""
 
-#: library/gc.rst:162
+#: library/gc.rst:194
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``gc.get_referents`` with "
 "argument ``objs``."
 msgstr ""
 
-#: library/gc.rst:166
+#: library/gc.rst:198
 msgid ""
 "Returns ``True`` if the object is currently tracked by the garbage "
 "collector, ``False`` otherwise.  As a general rule, instances of atomic "
@@ -220,7 +275,7 @@ msgid ""
 "instances (e.g. dicts containing only atomic keys and values)::"
 msgstr ""
 
-#: library/gc.rst:173
+#: library/gc.rst:205
 msgid ""
 ">>> gc.is_tracked(0)\n"
 "False\n"
@@ -231,18 +286,16 @@ msgid ""
 ">>> gc.is_tracked({})\n"
 "False\n"
 ">>> gc.is_tracked({\"a\": 1})\n"
-"False\n"
-">>> gc.is_tracked({\"a\": []})\n"
 "True"
 msgstr ""
 
-#: library/gc.rst:191
+#: library/gc.rst:221
 msgid ""
 "Returns ``True`` if the given object has been finalized by the garbage "
 "collector, ``False`` otherwise. ::"
 msgstr ""
 
-#: library/gc.rst:194
+#: library/gc.rst:224
 msgid ""
 ">>> x = None\n"
 ">>> class Lazarus:\n"
@@ -258,13 +311,13 @@ msgid ""
 "True"
 msgstr ""
 
-#: library/gc.rst:212
+#: library/gc.rst:242
 msgid ""
 "Freeze all the objects tracked by the garbage collector; move them to a "
 "permanent generation and ignore them in all the future collections."
 msgstr ""
 
-#: library/gc.rst:215
+#: library/gc.rst:245
 msgid ""
 "If a process will ``fork()`` without ``exec()``, avoiding unnecessary copy-"
 "on-write in child processes will maximize memory sharing and reduce overall "
@@ -276,23 +329,23 @@ msgid ""
 "``gc.enable()`` early in child processes."
 msgstr ""
 
-#: library/gc.rst:229
+#: library/gc.rst:259
 msgid ""
 "Unfreeze the objects in the permanent generation, put them back into the "
 "oldest generation."
 msgstr ""
 
-#: library/gc.rst:237
+#: library/gc.rst:267
 msgid "Return the number of objects in the permanent generation."
 msgstr ""
 
-#: library/gc.rst:242
+#: library/gc.rst:272
 msgid ""
 "The following variables are provided for read-only access (you can mutate "
 "the values but should not rebind them):"
 msgstr ""
 
-#: library/gc.rst:247
+#: library/gc.rst:277
 msgid ""
 "A list of objects which the collector found to be unreachable but could not "
 "be freed (uncollectable objects).  Starting with Python 3.4, this list "
@@ -300,13 +353,13 @@ msgid ""
 "types with a non-``NULL`` ``tp_del`` slot."
 msgstr ""
 
-#: library/gc.rst:252
+#: library/gc.rst:282
 msgid ""
 "If :const:`DEBUG_SAVEALL` is set, then all unreachable objects will be added "
 "to this list rather than freed."
 msgstr ""
 
-#: library/gc.rst:255
+#: library/gc.rst:285
 msgid ""
 "If this list is non-empty at :term:`interpreter shutdown`, "
 "a :exc:`ResourceWarning` is emitted, which is silent by default.  "
@@ -314,105 +367,121 @@ msgid ""
 "objects are printed."
 msgstr ""
 
-#: library/gc.rst:261
+#: library/gc.rst:291
 msgid ""
 "Following :pep:`442`, objects with a :meth:`~object.__del__` method don't "
 "end up in :data:`gc.garbage` anymore."
 msgstr ""
 
-#: library/gc.rst:267
+#: library/gc.rst:297
 msgid ""
 "A list of callbacks that will be invoked by the garbage collector before and "
 "after collection.  The callbacks will be called with two arguments, *phase* "
 "and *info*."
 msgstr ""
 
-#: library/gc.rst:271
+#: library/gc.rst:301
 msgid "*phase* can be one of two values:"
 msgstr ""
 
-#: library/gc.rst:273
+#: library/gc.rst:303
 msgid "\"start\": The garbage collection is about to start."
 msgstr ""
 
-#: library/gc.rst:275
+#: library/gc.rst:305
 msgid "\"stop\": The garbage collection has finished."
 msgstr ""
 
-#: library/gc.rst:277
+#: library/gc.rst:307
 msgid ""
 "*info* is a dict providing more information for the callback.  The following "
 "keys are currently defined:"
 msgstr ""
 
-#: library/gc.rst:280
+#: library/gc.rst:310
 msgid "\"generation\": The oldest generation being collected."
 msgstr ""
 
-#: library/gc.rst:282
+#: library/gc.rst:312
 msgid ""
 "\"collected\": When *phase* is \"stop\", the number of objects successfully "
 "collected."
 msgstr ""
 
-#: library/gc.rst:285
+#: library/gc.rst:315
 msgid ""
 "\"uncollectable\": When *phase* is \"stop\", the number of objects that "
 "could not be collected and were put in :data:`garbage`."
 msgstr ""
 
-#: library/gc.rst:288
+#: library/gc.rst:318
+msgid ""
+"\"candidates\": When *phase* is \"stop\", the total number of objects in "
+"this generation which were considered for collection and traversed."
+msgstr ""
+
+#: library/gc.rst:321
+msgid ""
+"\"duration\": When *phase* is \"stop\", the time in seconds spent in the "
+"collection."
+msgstr ""
+
+#: library/gc.rst:324
 msgid ""
 "Applications can add their own callbacks to this list.  The primary use "
 "cases are:"
 msgstr ""
 
-#: library/gc.rst:291
+#: library/gc.rst:327
 msgid ""
 "Gathering statistics about garbage collection, such as how often various "
 "generations are collected, and how long the collection takes."
 msgstr ""
 
-#: library/gc.rst:295
+#: library/gc.rst:331
 msgid ""
 "Allowing applications to identify and clear their own uncollectable types "
 "when they appear in :data:`garbage`."
 msgstr ""
 
-#: library/gc.rst:301
+#: library/gc.rst:336
+msgid "Add \"duration\" and \"candidates\"."
+msgstr ""
+
+#: library/gc.rst:340
 msgid "The following constants are provided for use with :func:`set_debug`:"
 msgstr ""
 
-#: library/gc.rst:306
+#: library/gc.rst:345
 msgid ""
 "Print statistics during collection.  This information can be useful when "
 "tuning the collection frequency."
 msgstr ""
 
-#: library/gc.rst:312
+#: library/gc.rst:351
 msgid "Print information on collectable objects found."
 msgstr ""
 
-#: library/gc.rst:317
+#: library/gc.rst:356
 msgid ""
 "Print information of uncollectable objects found (objects which are not "
 "reachable but cannot be freed by the collector).  These objects will be "
 "added to the ``garbage`` list."
 msgstr ""
 
-#: library/gc.rst:321
+#: library/gc.rst:360
 msgid ""
 "Also print the contents of the :data:`garbage` list at :term:`interpreter "
 "shutdown`, if it isn't empty."
 msgstr ""
 
-#: library/gc.rst:327
+#: library/gc.rst:366
 msgid ""
 "When set, all unreachable objects found will be appended to *garbage* rather "
 "than being freed.  This can be useful for debugging a leaking program."
 msgstr ""
 
-#: library/gc.rst:333
+#: library/gc.rst:372
 msgid ""
 "The debugging flags necessary for the collector to print information about a "
 "leaking program (equal to ``DEBUG_COLLECTABLE | DEBUG_UNCOLLECTABLE | "

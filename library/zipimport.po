@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -20,20 +20,20 @@ msgstr ""
 msgid ":mod:`!zipimport` --- Import modules from Zip archives"
 msgstr ""
 
-#: library/zipimport.rst:9
+#: library/zipimport.rst:7
 msgid "**Source code:** :source:`Lib/zipimport.py`"
 msgstr ""
 
-#: library/zipimport.rst:13
+#: library/zipimport.rst:11
 msgid ""
 "This module adds the ability to import Python modules "
 "(:file:`\\*.py`, :file:`\\*.pyc`) and packages from ZIP-format archives. It "
-"is usually not needed to use the :mod:`zipimport` module explicitly; it is "
+"is usually not needed to use the :mod:`!zipimport` module explicitly; it is "
 "automatically used by the built-in :keyword:`import` mechanism "
 "for :data:`sys.path` items that are paths to ZIP archives."
 msgstr ""
 
-#: library/zipimport.rst:19
+#: library/zipimport.rst:17
 msgid ""
 "Typically, :data:`sys.path` is a list of directory names as strings.  This "
 "module also allows an item of :data:`sys.path` to be a string naming a ZIP "
@@ -44,7 +44,7 @@ msgid ""
 "archive."
 msgstr ""
 
-#: library/zipimport.rst:26
+#: library/zipimport.rst:24
 msgid ""
 "Any files may be present in the ZIP archive, but importers are only invoked "
 "for :file:`.py` and :file:`.pyc` files.  ZIP import of dynamic modules "
@@ -54,27 +54,35 @@ msgid ""
 "doesn't contain :file:`.pyc` files, importing may be rather slow."
 msgstr ""
 
-#: library/zipimport.rst:33
+#: library/zipimport.rst:31
+msgid "Zstandard (*zstd*) compressed zip file entries are supported."
+msgstr ""
+
+#: library/zipimport.rst:34
+msgid "ZIP64 is supported"
+msgstr ""
+
+#: library/zipimport.rst:37
 msgid "Previously, ZIP archives with an archive comment were not supported."
 msgstr ""
 
-#: library/zipimport.rst:38
+#: library/zipimport.rst:42
 msgid ""
 "`PKZIP Application Note <https://pkware.cachefly.net/webdocs/casestudies/"
 "APPNOTE.TXT>`_"
 msgstr ""
 
-#: library/zipimport.rst:39
+#: library/zipimport.rst:43
 msgid ""
 "Documentation on the ZIP file format by Phil Katz, the creator of the format "
 "and algorithms used."
 msgstr ""
 
-#: library/zipimport.rst:42
+#: library/zipimport.rst:46
 msgid ":pep:`273` - Import Modules from Zip Archives"
 msgstr ""
 
-#: library/zipimport.rst:43
+#: library/zipimport.rst:47
 msgid ""
 "Written by James C. Ahlstrom, who also provided an implementation. Python "
 "2.3 follows the specification in :pep:`273`, but uses an implementation "
@@ -82,34 +90,34 @@ msgid ""
 "in :pep:`302`."
 msgstr ""
 
-#: library/zipimport.rst:47
+#: library/zipimport.rst:51
 msgid ":mod:`importlib` - The implementation of the import machinery"
 msgstr ""
 
-#: library/zipimport.rst:48
+#: library/zipimport.rst:52
 msgid ""
 "Package providing the relevant protocols for all importers to implement."
 msgstr ""
 
-#: library/zipimport.rst:52
+#: library/zipimport.rst:56
 msgid "This module defines an exception:"
 msgstr ""
 
-#: library/zipimport.rst:56
+#: library/zipimport.rst:60
 msgid ""
 "Exception raised by zipimporter objects. It's a subclass "
 "of :exc:`ImportError`, so it can be caught as :exc:`ImportError`, too."
 msgstr ""
 
-#: library/zipimport.rst:63
+#: library/zipimport.rst:67
 msgid "zipimporter Objects"
 msgstr ""
 
-#: library/zipimport.rst:65
+#: library/zipimport.rst:69
 msgid ":class:`zipimporter` is the class for importing ZIP files."
 msgstr ""
 
-#: library/zipimport.rst:69
+#: library/zipimport.rst:73
 msgid ""
 "Create a new zipimporter instance. *archivepath* must be a path to a ZIP "
 "file, or to a specific path within a ZIP file.  For example, an "
@@ -118,127 +126,119 @@ msgid ""
 "that it exists)."
 msgstr ""
 
-#: library/zipimport.rst:74
+#: library/zipimport.rst:78
 msgid ""
 ":exc:`ZipImportError` is raised if *archivepath* doesn't point to a valid "
 "ZIP archive."
 msgstr ""
 
-#: library/zipimport.rst:79
+#: library/zipimport.rst:83
 msgid ""
 "Methods ``find_loader()`` and ``find_module()``, deprecated in 3.10 are now "
 "removed.  Use :meth:`find_spec` instead."
 msgstr ""
 
-#: library/zipimport.rst:84
+#: library/zipimport.rst:88
 msgid ""
 "Implementation of :meth:`importlib.abc.Loader.create_module` that "
 "returns :const:`None` to explicitly request the default semantics."
 msgstr ""
 
-#: library/zipimport.rst:92
+#: library/zipimport.rst:96
 msgid "Implementation of :meth:`importlib.abc.Loader.exec_module`."
 msgstr ""
 
-#: library/zipimport.rst:99
+#: library/zipimport.rst:103
 msgid "An implementation of :meth:`importlib.abc.PathEntryFinder.find_spec`."
 msgstr ""
 
-#: library/zipimport.rst:106
+#: library/zipimport.rst:110
 msgid ""
 "Return the code object for the specified module. Raise :exc:`ZipImportError` "
 "if the module couldn't be imported."
 msgstr ""
 
-#: library/zipimport.rst:112
+#: library/zipimport.rst:116
 msgid ""
 "Return the data associated with *pathname*. Raise :exc:`OSError` if the file "
 "wasn't found."
 msgstr ""
 
-#: library/zipimport.rst:115
+#: library/zipimport.rst:119
 msgid ":exc:`IOError` used to be raised, it is now an alias of :exc:`OSError`."
 msgstr ""
 
-#: library/zipimport.rst:121
+#: library/zipimport.rst:125
 msgid ""
 "Return the value ``__file__`` would be set to if the specified module was "
-"imported. Raise :exc:`ZipImportError` if the module couldn't be imported."
+"imported. Raise :exc:`ZipImportError` if the module couldn't be found."
 msgstr ""
 
-#: library/zipimport.rst:130
+#: library/zipimport.rst:134
 msgid ""
 "Return the source code for the specified module. Raise :exc:`ZipImportError` "
 "if the module couldn't be found, return :const:`None` if the archive does "
 "contain the module, but has no source for it."
 msgstr ""
 
-#: library/zipimport.rst:138
+#: library/zipimport.rst:142
 msgid ""
 "Return ``True`` if the module specified by *fullname* is a package. "
 "Raise :exc:`ZipImportError` if the module couldn't be found."
 msgstr ""
 
-#: library/zipimport.rst:144
-msgid ""
-"Load the module specified by *fullname*. *fullname* must be the fully "
-"qualified (dotted) module name. Returns the imported module on success, "
-"raises :exc:`ZipImportError` on failure."
-msgstr ""
-
-#: library/zipimport.rst:150
-msgid "Use :meth:`exec_module` instead."
-msgstr ""
-
-#: library/zipimport.rst:155
+#: library/zipimport.rst:148
 msgid ""
 "Clear out the internal cache of information about files found within the ZIP "
 "archive."
 msgstr ""
 
-#: library/zipimport.rst:163
+#: library/zipimport.rst:156
 msgid ""
 "The file name of the importer's associated ZIP file, without a possible "
 "subpath."
 msgstr ""
 
-#: library/zipimport.rst:169
+#: library/zipimport.rst:162
 msgid ""
 "The subpath within the ZIP file where modules are searched.  This is the "
 "empty string for zipimporter objects which point to the root of the ZIP file."
 msgstr ""
 
-#: library/zipimport.rst:173
+#: library/zipimport.rst:166
 msgid ""
 "The :attr:`archive` and :attr:`prefix` attributes, when combined with a "
 "slash, equal the original *archivepath* argument given to "
 "the :class:`zipimporter` constructor."
 msgstr ""
 
-#: library/zipimport.rst:181
+#: library/zipimport.rst:174
 msgid "Examples"
 msgstr ""
 
-#: library/zipimport.rst:183
+#: library/zipimport.rst:176
 msgid ""
 "Here is an example that imports a module from a ZIP archive - note that "
-"the :mod:`zipimport` module is not explicitly used."
+"the :mod:`!zipimport` module is not explicitly used."
 msgstr ""
 
-#: library/zipimport.rst:186
+#: library/zipimport.rst:179
 msgid ""
-"$ unzip -l example.zip\n"
-"Archive:  example.zip\n"
+"$ unzip -l example_archive.zip\n"
+"Archive:  example_archive.zip\n"
 "  Length     Date   Time    Name\n"
 " --------    ----   ----    ----\n"
-"     8467  11-26-02 22:30   jwzthreading.py\n"
+"     8467  01-01-00 12:30   example.py\n"
 " --------                   -------\n"
-"     8467                   1 file\n"
-"$ ./python\n"
-"Python 2.3 (#1, Aug 1 2003, 19:54:32)\n"
+"     8467                   1 file"
+msgstr ""
+
+#: library/zipimport.rst:189
+msgid ""
 ">>> import sys\n"
-">>> sys.path.insert(0, 'example.zip')  # Add .zip file to front of path\n"
-">>> import jwzthreading\n"
-">>> jwzthreading.__file__\n"
-"'example.zip/jwzthreading.py'"
+">>> # Add the archive to the front of the module search path\n"
+">>> sys.path.insert(0, 'example_archive.zip')\n"
+">>> import example\n"
+">>> example.__file__\n"
+"'example_archive.zip/example.py'"
 msgstr ""

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-06-01 00:16+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -20,21 +20,21 @@ msgstr ""
 msgid ":mod:`!tkinter.font` --- Tkinter font wrapper"
 msgstr ""
 
-#: library/tkinter.font.rst:8
+#: library/tkinter.font.rst:7
 msgid "**Source code:** :source:`Lib/tkinter/font.py`"
 msgstr ""
 
-#: library/tkinter.font.rst:12
+#: library/tkinter.font.rst:11
 msgid ""
-"The :mod:`tkinter.font` module provides the :class:`Font` class for creating "
-"and using named fonts."
+"The :mod:`!tkinter.font` module provides the :class:`Font` class for "
+"creating and using named fonts."
 msgstr ""
 
-#: library/tkinter.font.rst:15
+#: library/tkinter.font.rst:14
 msgid "The different font weights and slants are:"
 msgstr ""
 
-#: library/tkinter.font.rst:24
+#: library/tkinter.font.rst:23
 msgid ""
 "The :class:`Font` class represents a named font. *Font* instances are given "
 "unique names and can be specified by their family, size, and style "
@@ -43,125 +43,150 @@ msgid ""
 "each occurrence."
 msgstr ""
 
-#: library/tkinter.font.rst:30
+#: library/tkinter.font.rst:29
+msgid ""
+"Two fonts now compare equal (``==``) only when both are :class:`Font`   "
+"instances with the same name belonging to the same Tcl interpreter."
+msgstr ""
+
+#: library/tkinter.font.rst:33
 msgid "arguments:"
 msgstr ""
 
-#: library/tkinter.font.rst:0
+#: library/tkinter.font.rst:35
 msgid "*font* - font specifier tuple (family, size, options)"
 msgstr ""
 
-#: library/tkinter.font.rst:0
+#: library/tkinter.font.rst:36
 msgid "*name* - unique font name"
 msgstr ""
 
-#: library/tkinter.font.rst:0
+#: library/tkinter.font.rst:37
 msgid "*exists* - self points to existing named font if true"
 msgstr ""
 
-#: library/tkinter.font.rst:36
+#: library/tkinter.font.rst:39
 msgid "additional keyword options (ignored if *font* is specified):"
 msgstr ""
 
-#: library/tkinter.font.rst:0
-msgid "*family* - font family i.e. Courier, Times"
+#: library/tkinter.font.rst:41
+msgid "*family* - font family, for example, Courier, Times"
 msgstr ""
 
-#: library/tkinter.font.rst:0
+#: library/tkinter.font.rst:42
 msgid "*size* - font size"
 msgstr ""
 
-#: library/tkinter.font.rst:0
+#: library/tkinter.font.rst:43
 msgid "If *size* is positive it is interpreted as size in points."
 msgstr ""
 
-#: library/tkinter.font.rst:0
+#: library/tkinter.font.rst:44
 msgid "If *size* is a negative number its absolute value is treated"
 msgstr ""
 
-#: library/tkinter.font.rst:0
+#: library/tkinter.font.rst:45
 msgid "as size in pixels."
 msgstr ""
 
-#: library/tkinter.font.rst:0
+#: library/tkinter.font.rst:46
 msgid "*weight* - font emphasis (NORMAL, BOLD)"
 msgstr ""
 
-#: library/tkinter.font.rst:0
+#: library/tkinter.font.rst:47
 msgid "*slant* - ROMAN, ITALIC"
 msgstr ""
 
-#: library/tkinter.font.rst:0
+#: library/tkinter.font.rst:48
 msgid "*underline* - font underlining (0 - none, 1 - underline)"
 msgstr ""
 
-#: library/tkinter.font.rst:0
+#: library/tkinter.font.rst:49
 msgid "*overstrike* - font strikeout (0 - none, 1 - strikeout)"
 msgstr ""
 
-#: library/tkinter.font.rst:50
-msgid "Return the attributes of the font."
-msgstr ""
-
-#: library/tkinter.font.rst:54
-msgid "Retrieve an attribute of the font."
-msgstr ""
-
-#: library/tkinter.font.rst:58
-msgid "Modify attributes of the font."
+#: library/tkinter.font.rst:53
+msgid ""
+"Return the actual attributes of the font, which may differ from the "
+"requested ones because of platform limitations. With no *option*, return a "
+"dictionary of all the attributes; if *option* is given, return the value of "
+"that single attribute. The attributes are resolved on the display of the "
+"*displayof* widget, or the main application window if it is not specified."
 msgstr ""
 
 #: library/tkinter.font.rst:62
-msgid "Return new instance of the current font."
+msgid "Retrieve an attribute of the font."
 msgstr ""
 
-#: library/tkinter.font.rst:66
+#: library/tkinter.font.rst:69
 msgid ""
-"Return amount of space the text would occupy on the specified display when "
-"formatted in the current font. If no display is specified then the main "
-"application window is assumed."
+"Modify one or more attributes of the font. With no arguments, return a "
+"dictionary of the current attributes."
 msgstr ""
 
 #: library/tkinter.font.rst:72
-msgid "Return font-specific data. Options include:"
+msgid ":meth:`config` is an alias of :meth:`!configure`."
 msgstr ""
 
-#: library/tkinter.font.rst:75
-msgid "*ascent* - distance between baseline and highest point that a"
-msgstr ""
-
-#: library/tkinter.font.rst:79
-msgid "character of the font can occupy"
-msgstr ""
-
-#: library/tkinter.font.rst:78
-msgid "*descent* - distance between baseline and lowest point that a"
-msgstr ""
-
-#: library/tkinter.font.rst:81
-msgid "*linespace* - minimum vertical separation necessary between any two"
-msgstr ""
-
-#: library/tkinter.font.rst:82
-msgid "characters of the font that ensures no vertical overlap between lines."
+#: library/tkinter.font.rst:76
+msgid ""
+"Return a distinct copy of the current font: a new named font with the same "
+"attributes but a different name, which can be reconfigured independently of "
+"the original. If the current font wraps a font description, the copy is "
+"instead a named font with its resolved attributes."
 msgstr ""
 
 #: library/tkinter.font.rst:84
-msgid "*fixed* - 1 if font is fixed-width else 0"
+msgid ""
+"Return amount of space the text would occupy on the specified display when "
+"formatted in the current font, as an integer number of pixels. If no display "
+"is specified then the main application window is assumed."
 msgstr ""
 
-#: library/tkinter.font.rst:88
-msgid "Return the different font families."
-msgstr ""
-
-#: library/tkinter.font.rst:92
-msgid "Return the names of defined fonts."
+#: library/tkinter.font.rst:90
+msgid ""
+"Return font-specific data. With no options, return a dictionary mapping each "
+"metric name to its integer value; if one option name is given, return that "
+"metric's value as an integer. Options include:"
 msgstr ""
 
 #: library/tkinter.font.rst:96
-msgid "Return a :class:`Font` representation of a tk named font."
+msgid ""
+"*ascent* - distance between baseline and highest point that a character of "
+"the font can occupy"
 msgstr ""
 
-#: library/tkinter.font.rst:98
+#: library/tkinter.font.rst:99
+msgid ""
+"*descent* - distance between baseline and lowest point that a character of "
+"the font can occupy"
+msgstr ""
+
+#: library/tkinter.font.rst:102
+msgid ""
+"*linespace* - minimum vertical separation necessary between any two "
+"characters of the font that ensures no vertical overlap between lines."
+msgstr ""
+
+#: library/tkinter.font.rst:105
+msgid "*fixed* - 1 if font is fixed-width else 0"
+msgstr ""
+
+#: library/tkinter.font.rst:109
+msgid "Return a tuple of the names of the available font families."
+msgstr ""
+
+#: library/tkinter.font.rst:113
+msgid "Return a tuple of the names of all the defined fonts."
+msgstr ""
+
+#: library/tkinter.font.rst:117
+msgid ""
+"Return a :class:`Font` representation of the existing named font *name*. "
+"*root* is the widget whose Tcl interpreter owns the font; if omitted, the "
+"default root window is used."
+msgstr ""
+
+#: library/tkinter.font.rst:121
 msgid "The *root* parameter was added."
 msgstr ""

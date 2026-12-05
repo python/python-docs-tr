@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: 2024-04-15 00:06-0400\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -21,18 +21,18 @@ msgstr ""
 msgid ":mod:`!datetime` --- Basic date and time types"
 msgstr ":mod:`datetime` --- Temel tarih ve saat türleri"
 
-#: library/datetime.rst:11
+#: library/datetime.rst:7
 msgid "**Source code:** :source:`Lib/datetime.py`"
 msgstr "**Kaynak kod:** :source:`Lib/datetime.py`"
 
-#: library/datetime.rst:17
+#: library/datetime.rst:11
 #, fuzzy
 msgid ""
 "The :mod:`!datetime` module supplies classes for manipulating dates and "
 "times."
 msgstr ":mod:`datetime` modülü tarih ve zaman işlemleri için sınıflar sağlar."
 
-#: library/datetime.rst:19
+#: library/datetime.rst:13
 msgid ""
 "While date and time arithmetic is supported, the focus of the implementation "
 "is on efficient attribute extraction for output formatting and manipulation."
@@ -40,52 +40,52 @@ msgstr ""
 "Tarih ve saat aritmetiği desteklenirken, uygulamanın odak noktası çıktı "
 "biçimlendirme ve manipülasyon için verimli öznitelik çıkarımıdır."
 
-#: library/datetime.rst:24
+#: library/datetime.rst:18
 msgid "Skip to :ref:`the format codes <format-codes>`."
 msgstr ":ref:`Biçim kodları <format-codes>` kısmına atlayın."
 
-#: library/datetime.rst:28
+#: library/datetime.rst:22
 msgid "Module :mod:`calendar`"
 msgstr "Modül :mod:`calendar`"
 
-#: library/datetime.rst:29
+#: library/datetime.rst:23
 msgid "General calendar related functions."
 msgstr "Takvimle ilgili genel fonksiyonlar."
 
-#: library/datetime.rst:31
+#: library/datetime.rst:25
 msgid "Module :mod:`time`"
 msgstr "Modül :mod:`time`"
 
-#: library/datetime.rst:32
+#: library/datetime.rst:26
 msgid "Time access and conversions."
 msgstr "Zamana erişim ve dönüşümler."
 
-#: library/datetime.rst:34
+#: library/datetime.rst:28
 msgid "Module :mod:`zoneinfo`"
 msgstr "Modül :mod:`zoneinfo`"
 
-#: library/datetime.rst:35
+#: library/datetime.rst:29
 msgid "Concrete time zones representing the IANA time zone database."
 msgstr "IANA zaman dilimi veritabanını temsil eden somut zaman dilimleri."
 
-#: library/datetime.rst:37
+#: library/datetime.rst:31
 msgid "Package `dateutil <https://dateutil.readthedocs.io/en/stable/>`_"
 msgstr "Paket `dateutil <https://dateutil.readthedocs.io/en/stable/>`_"
 
-#: library/datetime.rst:38
+#: library/datetime.rst:32
 msgid "Third-party library with expanded time zone and parsing support."
 msgstr ""
 "Genişletilmiş saat dilimi ve ayrıştırma desteğine sahip üçüncü-parti "
 "kütüphane."
 
-#: library/datetime.rst:40
+#: library/datetime.rst:34
 msgid "Package :pypi:`DateType`"
 msgstr ""
 
-#: library/datetime.rst:41
+#: library/datetime.rst:35
 #, fuzzy
 msgid ""
-"Third-party library that introduces distinct static types to e.g. "
+"Third-party library that introduces distinct static types to for example, "
 "allow :term:`static type checkers <static type checker>` to differentiate "
 "between naive and aware datetimes."
 msgstr ""
@@ -93,11 +93,12 @@ msgstr ""
 "ayrım yapmasına izin vermek için farklı statik türler sunan üçüncü taraf bir "
 "kütüphane."
 
-#: library/datetime.rst:48
-msgid "Aware and Naive Objects"
+#: library/datetime.rst:43
+#, fuzzy
+msgid "Aware and naive objects"
 msgstr "Bilinçli ve Bilinçsiz Nesneler"
 
-#: library/datetime.rst:50
+#: library/datetime.rst:45
 #, fuzzy
 msgid ""
 "Date and time objects may be categorized as \"aware\" or \"naive\" depending "
@@ -106,7 +107,7 @@ msgstr ""
 "Tarih ve zaman nesneleri, zaman dilimi içerip içermediklerine göre "
 "\"bilinçli\" veya \"bilinçsiz\" olarak kategorize edilebilir."
 
-#: library/datetime.rst:53
+#: library/datetime.rst:48
 msgid ""
 "With sufficient knowledge of applicable algorithmic and political time "
 "adjustments, such as time zone and daylight saving time information, an "
@@ -119,7 +120,7 @@ msgstr ""
 "kendisini diğer farkında nesnelere göre konumlandırabilir. Bilinçli bir "
 "nesne, zaman içinde yoruma açık olmayan belirli bir anı temsil eder. [#]_"
 
-#: library/datetime.rst:59
+#: library/datetime.rst:54
 #, fuzzy
 msgid ""
 "A **naive** object does not contain enough information to unambiguously "
@@ -138,12 +139,13 @@ msgstr ""
 "programa bağlı olması gibi. Bilinçsiz nesnelerin anlaşılması ve üzerinde "
 "çalışılması, gerçekliğin bazı yönlerini göz ardı etme pahasına kolaydır."
 
-#: library/datetime.rst:66
+#: library/datetime.rst:61
+#, fuzzy
 msgid ""
 "For applications requiring aware objects, :class:`.datetime` "
 "and :class:`.time` objects have an optional time zone information "
 "attribute, :attr:`!tzinfo`, that can be set to an instance of a subclass of "
-"the abstract :class:`tzinfo` class. These :class:`tzinfo` objects capture "
+"the abstract :class:`!tzinfo` class. These :class:`tzinfo` objects capture "
 "information about the offset from UTC time, the time zone name, and whether "
 "daylight saving time is in effect."
 msgstr ""
@@ -154,7 +156,7 @@ msgstr ""
 "zamanından sapma, saat dilimi adı ve yaz saati uygulamasının geçerli olup "
 "olmadığına ilişkin bilgileri yakalar."
 
-#: library/datetime.rst:72
+#: library/datetime.rst:67
 #, fuzzy
 msgid ""
 "Only one concrete :class:`tzinfo` class, the :class:`timezone` class, is "
@@ -174,16 +176,16 @@ msgstr ""
 "çok politiktir, sık sık değişir ve UTC dışında her uygulama için uygun bir "
 "standart yoktur."
 
-#: library/datetime.rst:81
+#: library/datetime.rst:77
 msgid "Constants"
 msgstr "Sabitler"
 
-#: library/datetime.rst:83
+#: library/datetime.rst:79
 #, fuzzy
 msgid "The :mod:`!datetime` module exports the following constants:"
 msgstr ":mod:`datetime` modülü aşağıdaki sabitleri dışa aktarır:"
 
-#: library/datetime.rst:87
+#: library/datetime.rst:83
 #, fuzzy
 msgid ""
 "The smallest year number allowed in a :class:`date` or :class:`.datetime` "
@@ -192,7 +194,7 @@ msgstr ""
 "Bir :class:`date` veya :class:`.datetime` nesnesinde izin verilen en küçük "
 "yıl sayısı. :const:`MINYEAR`, ``1``'e eşittir."
 
-#: library/datetime.rst:93
+#: library/datetime.rst:89
 #, fuzzy
 msgid ""
 "The largest year number allowed in a :class:`date` or :class:`.datetime` "
@@ -201,17 +203,18 @@ msgstr ""
 "Bir :class:`date` veya :class:`.datetime` nesnesinde izin verilen en büyük "
 "yıl sayısı. :const:`MAXYEAR`, ``9999``'a eşittir."
 
-#: library/datetime.rst:98
+#: library/datetime.rst:95
 #, fuzzy
 msgid "Alias for the UTC time zone singleton :attr:`datetime.timezone.utc`."
 msgstr ""
 "UTC zaman dilimi singleton :attr:`datetime.timezone.utc` için takma ad."
 
-#: library/datetime.rst:103
-msgid "Available Types"
+#: library/datetime.rst:101
+#, fuzzy
+msgid "Available types"
 msgstr "Mevcut Türler"
 
-#: library/datetime.rst:108
+#: library/datetime.rst:106
 msgid ""
 "An idealized naive date, assuming the current Gregorian calendar always was, "
 "and always will be, in effect. Attributes: :attr:`year`, :attr:`month`, "
@@ -221,7 +224,7 @@ msgstr ""
 "olacağı varsayılarak idealleştirilmiş bilinçsiz bir tarih. "
 "Öznitelikler: :attr:`year`, :attr:`month`, ve :attr:`day`."
 
-#: library/datetime.rst:116
+#: library/datetime.rst:114
 msgid ""
 "An idealized time, independent of any particular day, assuming that every "
 "day has exactly 24\\*60\\*60 seconds.  (There is no notion of \"leap "
@@ -235,7 +238,7 @@ msgstr ""
 "Öznitelikler: :attr:`hour`, :attr:`minute`, :attr:`second`, :attr:`microsecond`, "
 "ve :attr:`.tzinfo`."
 
-#: library/datetime.rst:125
+#: library/datetime.rst:123
 msgid ""
 "A combination of a date and a time. "
 "Attributes: :attr:`year`, :attr:`month`, :attr:`day`, :attr:`hour`, :attr:`minute`, :attr:`second`, :attr:`microsecond`, "
@@ -245,7 +248,7 @@ msgstr ""
 "Öznitelikler: :attr:`year`, :attr:`month`, :attr:`day`, :attr:`hour`, :attr:`minute`, :attr:`second`, :attr:`microsecond` "
 "ve :attr:`.tzinfo`."
 
-#: library/datetime.rst:133
+#: library/datetime.rst:131
 #, fuzzy
 msgid ""
 "A duration expressing the difference between two :class:`.datetime` "
@@ -254,7 +257,7 @@ msgstr ""
 "İki :class:`date`, :class:`.time` veya :class:`.datetime` örneği arasındaki "
 "farkı mikrosaniye çözünürlüğünde ifade eden bir süre."
 
-#: library/datetime.rst:140
+#: library/datetime.rst:138
 msgid ""
 "An abstract base class for time zone information objects. These are used by "
 "the :class:`.datetime` and :class:`.time` classes to provide a customizable "
@@ -266,7 +269,7 @@ msgstr ""
 "özelleştirilebilir bir zaman ayarlaması sağlamak için kullanılır (örneğin, "
 "saat dilimini ve/veya yaz saati uygulamasını hesaba katmak için)."
 
-#: library/datetime.rst:148
+#: library/datetime.rst:147
 msgid ""
 "A class that implements the :class:`tzinfo` abstract base class as a fixed "
 "offset from the UTC."
@@ -274,30 +277,27 @@ msgstr ""
 "UTC'den sabit bir ofset olarak :class:`tzinfo` soyut temel sınıfını "
 "uygulayan bir sınıf."
 
-#: library/datetime.rst:171
+#: library/datetime.rst:170
 msgid "Objects of these types are immutable."
 msgstr "Bu türdeki nesneler değiştirilemezdir."
 
 #: library/datetime.rst:155
-msgid "Subclass relationships::"
+#, fuzzy
+msgid "Subclass relationships:"
 msgstr "Alt sınıf ilişkileri::"
 
 #: library/datetime.rst:157
 msgid ""
-"object\n"
-"    timedelta\n"
-"    tzinfo\n"
-"        timezone\n"
-"    time\n"
-"    date\n"
-"        datetime"
+"timedelta, tzinfo, time, and date inherit from object; timezone inherits\n"
+"from tzinfo; and datetime inherits from date."
 msgstr ""
 
-#: library/datetime.rst:166
-msgid "Common Properties"
+#: library/datetime.rst:165
+#, fuzzy
+msgid "Common properties"
 msgstr "Ortak Özellikler"
 
-#: library/datetime.rst:168
+#: library/datetime.rst:167
 msgid ""
 "The :class:`date`, :class:`.datetime`, :class:`.time`, and :class:`timezone` "
 "types share these common features:"
@@ -305,7 +305,7 @@ msgstr ""
 ":class:`date`, :class:`.datetime`, :class:`.time` ve :class:`timezone` "
 "türleri bu ortak özellikleri paylaşır:"
 
-#: library/datetime.rst:172
+#: library/datetime.rst:171
 msgid ""
 "Objects of these types are :term:`hashable`, meaning that they can be used "
 "as dictionary keys."
@@ -313,7 +313,7 @@ msgstr ""
 "Bu türdeki nesneler :term:`hashable` 'dır, yani sözlük anahtarları olarak "
 "kullanılabilirler."
 
-#: library/datetime.rst:174
+#: library/datetime.rst:173
 msgid ""
 "Objects of these types support efficient pickling via the :mod:`pickle` "
 "module."
@@ -322,7 +322,8 @@ msgstr ""
 "destekler."
 
 #: library/datetime.rst:177
-msgid "Determining if an Object is Aware or Naive"
+#, fuzzy
+msgid "Determining if an object is aware or naive"
 msgstr "Bir Nesnenin Bilinçli veya Bilinçsiz Olduğunu Belirleme"
 
 #: library/datetime.rst:179
@@ -337,47 +338,18 @@ msgstr ""
 "bilinçsiz olabilir."
 
 #: library/datetime.rst:183
-#, fuzzy
 msgid ""
-"A :class:`.datetime` object ``d`` is aware if both of the following hold:"
+"A :class:`.datetime` object ``d`` is aware if :meth:`d.utcoffset() "
+"<datetime.utcoffset>` does not return ``None``. Otherwise, ``d`` is naive."
 msgstr ""
-"Bir :class:`.datetime` nesnesi *d* aşağıdakilerin her ikisi de geçerliyse "
-"bilinçlidir:"
 
-#: library/datetime.rst:185
-msgid "``d.tzinfo`` is not ``None``"
-msgstr "``d.tzinfo``, ``None`` değildir"
-
-#: library/datetime.rst:186
-msgid "``d.tzinfo.utcoffset(d)`` does not return ``None``"
-msgstr "``d.tzinfo.utcoffset(d)``, ``None`` döndürmez"
-
-#: library/datetime.rst:188
-#, fuzzy
-msgid "Otherwise, ``d`` is naive."
-msgstr "Aksi halde, *d* bilinçsizdir."
-
-#: library/datetime.rst:190
-#, fuzzy
-msgid "A :class:`.time` object ``t`` is aware if both of the following hold:"
+#: library/datetime.rst:187
+msgid ""
+"A :class:`.time` object ``t`` is aware if :meth:`t.utcoffset() "
+"<time.utcoffset>` does not return ``None``. Otherwise, ``t`` is naive."
 msgstr ""
-"Bir :class:`.time` nesnesi *t* aşağıdakilerin her ikisi de geçerliyse "
-"bilinçlidir:"
 
-#: library/datetime.rst:192
-msgid "``t.tzinfo`` is not ``None``"
-msgstr "``t.tzinfo``, ``None`` değildir"
-
-#: library/datetime.rst:193
-msgid "``t.tzinfo.utcoffset(None)`` does not return ``None``."
-msgstr "``t.tzinfo.utcoffset(None)``, ``None`` döndürmez."
-
-#: library/datetime.rst:195
-#, fuzzy
-msgid "Otherwise, ``t`` is naive."
-msgstr "Aksi takdirde, *t* bilinçsizdir."
-
-#: library/datetime.rst:197
+#: library/datetime.rst:191
 msgid ""
 "The distinction between aware and naive doesn't apply to :class:`timedelta` "
 "objects."
@@ -385,11 +357,12 @@ msgstr ""
 "Bilinçli ve bilinçsiz nesneler arasındaki ayrım :class:`timedelta` nesneleri "
 "için geçerli değildir."
 
-#: library/datetime.rst:203
-msgid ":class:`timedelta` Objects"
+#: library/datetime.rst:198
+#, fuzzy
+msgid ":class:`!timedelta` objects"
 msgstr ":class:`timedelta` Nesneleri"
 
-#: library/datetime.rst:205
+#: library/datetime.rst:200
 msgid ""
 "A :class:`timedelta` object represents a duration, the difference between "
 "two :class:`.datetime` or :class:`date` instances."
@@ -397,7 +370,7 @@ msgstr ""
 "Bir :class:`timedelta` nesnesi, iki :class:`.datetime` veya :class:`date` "
 "örneği arasındaki fark olan bir süreyi temsil eder."
 
-#: library/datetime.rst:210
+#: library/datetime.rst:205
 #, fuzzy
 msgid ""
 "All arguments are optional and default to 0. Arguments may be integers or "
@@ -407,7 +380,7 @@ msgstr ""
 "değişkenler tamsayı veya ondalıklı sayı olabilir ve pozitif veya negatif "
 "olabilir."
 
-#: library/datetime.rst:213
+#: library/datetime.rst:208
 msgid ""
 "Only *days*, *seconds* and *microseconds* are stored internally. Arguments "
 "are converted to those units:"
@@ -415,23 +388,23 @@ msgstr ""
 "Yalnızca *gün*, *saniye* ve *mikrosaniye* dahili olarak saklanır. Argümanlar "
 "bu birimlere dönüştürülür:"
 
-#: library/datetime.rst:216
+#: library/datetime.rst:211
 msgid "A millisecond is converted to 1000 microseconds."
 msgstr "Bir milisaniye 1000 mikrosaniyeye dönüştürülür."
 
-#: library/datetime.rst:217
+#: library/datetime.rst:212
 msgid "A minute is converted to 60 seconds."
 msgstr "Bir dakika 60 saniyeye dönüştürülür."
 
-#: library/datetime.rst:218
+#: library/datetime.rst:213
 msgid "An hour is converted to 3600 seconds."
 msgstr "Bir saat 3600 saniyeye dönüştürülür."
 
-#: library/datetime.rst:219
+#: library/datetime.rst:214
 msgid "A week is converted to 7 days."
 msgstr "Bir hafta 7 güne dönüştürülür."
 
-#: library/datetime.rst:221
+#: library/datetime.rst:216
 msgid ""
 "and days, seconds and microseconds are then normalized so that the "
 "representation is unique, with"
@@ -439,19 +412,19 @@ msgstr ""
 "ve günler, saniyeler ve mikrosaniyeler daha sonra gösterimin benzersiz "
 "olması için aşağıdaki şekilde normalleştirilir."
 
-#: library/datetime.rst:224
+#: library/datetime.rst:219
 msgid "``0 <= microseconds < 1000000``"
 msgstr "``0 <= mikrosaniye < 1000000``"
 
-#: library/datetime.rst:225
+#: library/datetime.rst:220
 msgid "``0 <= seconds < 3600*24`` (the number of seconds in one day)"
 msgstr "``0 <= saniye < 3600*24`` (bir gündeki saniye sayısı)"
 
-#: library/datetime.rst:226
+#: library/datetime.rst:221
 msgid "``-999999999 <= days <= 999999999``"
 msgstr "``-999999999 <= gün <= 999999999``"
 
-#: library/datetime.rst:228
+#: library/datetime.rst:223
 msgid ""
 "The following example illustrates how any arguments besides *days*, "
 "*seconds* and *microseconds* are \"merged\" and normalized into those three "
@@ -461,10 +434,10 @@ msgstr ""
 "argümanların nasıl \"birleştirildiği\" ve sonuçta ortaya çıkan bu üç "
 "özelliğe normalleştirildiği gösterilmektedir::"
 
-#: library/datetime.rst:232
+#: library/datetime.rst:227
 msgid ""
-">>> from datetime import timedelta\n"
-">>> delta = timedelta(\n"
+">>> import datetime as dt\n"
+">>> delta = dt.timedelta(\n"
 "...     days=50,\n"
 "...     seconds=27,\n"
 "...     microseconds=10,\n"
@@ -478,7 +451,15 @@ msgid ""
 "datetime.timedelta(days=64, seconds=29156, microseconds=10)"
 msgstr ""
 
-#: library/datetime.rst:246
+#: library/datetime.rst:242
+msgid ""
+"``import datetime as dt`` instead of ``import datetime`` or ``from datetime "
+"import datetime`` to avoid confusion between the module and the class. See "
+"`How I Import Python’s datetime Module <https://adamj.eu/tech/2019/09/12/how-"
+"i-import-pythons-datetime-module/>`__."
+msgstr ""
+
+#: library/datetime.rst:247
 msgid ""
 "If any argument is a float and there are fractional microseconds, the "
 "fractional microseconds left over from all arguments are combined and their "
@@ -493,7 +474,7 @@ msgstr ""
 "dönüştürme ve normalleştirme işlemleri tam olarak yapılır (hiçbir bilgi "
 "kaybı olmaz)."
 
-#: library/datetime.rst:253
+#: library/datetime.rst:254
 msgid ""
 "If the normalized value of days lies outside the indicated "
 "range, :exc:`OverflowError` is raised."
@@ -501,7 +482,7 @@ msgstr ""
 "Günlerin normalleştirilmiş değeri belirtilen aralığın dışında "
 "kalıyorsa, :exc:`OverflowError` ortaya çıkar."
 
-#: library/datetime.rst:256
+#: library/datetime.rst:257
 msgid ""
 "Note that normalization of negative values may be surprising at first. For "
 "example::"
@@ -509,23 +490,43 @@ msgstr ""
 "Negatif değerlerin normalleştirilmesinin ilk başta şaşırtıcı olabileceğini "
 "unutmayın. Örneğin::"
 
-#: library/datetime.rst:259
+#: library/datetime.rst:260
 msgid ""
-">>> from datetime import timedelta\n"
-">>> d = timedelta(microseconds=-1)\n"
+">>> import datetime as dt\n"
+">>> d = dt.timedelta(microseconds=-1)\n"
 ">>> (d.days, d.seconds, d.microseconds)\n"
 "(-1, 86399, 999999)"
 msgstr ""
 
-#: library/datetime.rst:566 library/datetime.rst:1720 library/datetime.rst:2322
+#: library/datetime.rst:265
+msgid ""
+"Since the string representation of :class:`!timedelta` objects can be "
+"confusing, use the following recipe to produce a more readable format:"
+msgstr ""
+
+#: library/datetime.rst:268
+msgid ""
+">>> def pretty_timedelta(td):\n"
+"...     if td.days >= 0:\n"
+"...         return str(td)\n"
+"...     return f'-({-td!s})'\n"
+"...\n"
+">>> d = timedelta(hours=-1)\n"
+">>> str(d)  # not human-friendly\n"
+"'-1 day, 23:00:00'\n"
+">>> pretty_timedelta(d)\n"
+"'-(1:00:00)'"
+msgstr ""
+
+#: library/datetime.rst:622 library/datetime.rst:1844 library/datetime.rst:2480
 msgid "Class attributes:"
 msgstr "Sınıf özellikleri:"
 
-#: library/datetime.rst:269
+#: library/datetime.rst:286
 msgid "The most negative :class:`timedelta` object, ``timedelta(-999999999)``."
 msgstr "En düşük :class:`timedelta` nesnesi, ``timedelta(-999999999)``."
 
-#: library/datetime.rst:274
+#: library/datetime.rst:291
 msgid ""
 "The most positive :class:`timedelta` object, ``timedelta(days=999999999, "
 "hours=23, minutes=59, seconds=59, microseconds=999999)``."
@@ -533,7 +534,7 @@ msgstr ""
 "En yüksek :class:`timedelta` nesnesi, ``timedelta(days=999999999, hours=23, "
 "minutes=59, seconds=59, microseconds=999999)``."
 
-#: library/datetime.rst:280
+#: library/datetime.rst:297
 msgid ""
 "The smallest possible difference between non-equal :class:`timedelta` "
 "objects, ``timedelta(microseconds=1)``."
@@ -541,7 +542,7 @@ msgstr ""
 "Eşit olmayan :class:`timedelta` nesneleri arasındaki mümkün olan en küçük "
 "fark, ``timedelta(microseconds=1)``."
 
-#: library/datetime.rst:283
+#: library/datetime.rst:301
 #, fuzzy
 msgid ""
 "Note that, because of normalization, ``timedelta.max`` is greater than ``-"
@@ -552,59 +553,59 @@ msgstr ""
 "dikkat edin. ``-timedelta.max`` bir :class:`timedelta` nesnesi olarak temsil "
 "edilemez."
 
-#: library/datetime.rst:584 library/datetime.rst:1740
+#: library/datetime.rst:640 library/datetime.rst:1864
 msgid "Instance attributes (read-only):"
 msgstr "Örnek özellikleri (salt okunur):"
 
-#: library/datetime.rst:291
+#: library/datetime.rst:309
 #, fuzzy
 msgid "Between -999,999,999 and 999,999,999 inclusive."
 msgstr "999999999 ile -999999999 dahil arasında"
 
-#: library/datetime.rst:296
+#: library/datetime.rst:314
 #, fuzzy
 msgid "Between 0 and 86,399 inclusive."
 msgstr "0 ile 86399 dahil arasında"
 
-#: library/datetime.rst:300
+#: library/datetime.rst:318
 msgid ""
 "It is a somewhat common bug for code to unintentionally use this attribute "
 "when it is actually intended to get a :meth:`~timedelta.total_seconds` value "
 "instead:"
 msgstr ""
 
-#: library/datetime.rst:304
+#: library/datetime.rst:322
 msgid ""
-">>> from datetime import timedelta\n"
-">>> duration = timedelta(seconds=11235813)\n"
+">>> import datetime as dt\n"
+">>> duration = dt.timedelta(seconds=11235813)\n"
 ">>> duration.days, duration.seconds\n"
 "(130, 3813)\n"
 ">>> duration.total_seconds()\n"
 "11235813.0"
 msgstr ""
 
-#: library/datetime.rst:315
+#: library/datetime.rst:334
 #, fuzzy
 msgid "Between 0 and 999,999 inclusive."
 msgstr "0 ile 999999 dahil arasında"
 
-#: library/datetime.rst:601 library/datetime.rst:1162
+#: library/datetime.rst:657 library/datetime.rst:1269
 msgid "Supported operations:"
 msgstr "Desteklenen operasyonlar:"
 
-#: library/datetime.rst:604 library/datetime.rst:1165
+#: library/datetime.rst:660 library/datetime.rst:1272
 msgid "Operation"
 msgstr "Operasyon"
 
-#: library/datetime.rst:604 library/datetime.rst:1165
+#: library/datetime.rst:660 library/datetime.rst:1272
 msgid "Result"
 msgstr "Sonuç"
 
-#: library/datetime.rst:325
+#: library/datetime.rst:342
 msgid "``t1 = t2 + t3``"
 msgstr "``t1 = t2 + t3``"
 
-#: library/datetime.rst:325
+#: library/datetime.rst:342
 #, fuzzy
 msgid ""
 "Sum of ``t2`` and ``t3``. Afterwards ``t1 - t2 == t3`` and ``t1 - t3 == t2`` "
@@ -613,11 +614,11 @@ msgstr ""
 "*t2* ve *t3* 'ün toplamıdır. Daha sonra *t1*-*t2* == *t3* ve *t1*-*t3* == "
 "*t2* doğrudur. (1)"
 
-#: library/datetime.rst:329
+#: library/datetime.rst:346
 msgid "``t1 = t2 - t3``"
 msgstr "``t1 = t2 - t3``"
 
-#: library/datetime.rst:329
+#: library/datetime.rst:346
 #, fuzzy
 msgid ""
 "Difference of ``t2``  and ``t3``. Afterwards ``t1 == t2 - t3`` and ``t2 == "
@@ -626,143 +627,143 @@ msgstr ""
 "*t2* ve *t3* 'ün farkı. Daha sonra *t1* == *t2* - *t3* ve *t2* == *t1* + "
 "*t3* doğrudur. (1)(6)"
 
-#: library/datetime.rst:333
+#: library/datetime.rst:350
 msgid "``t1 = t2 * i or t1 = i * t2``"
 msgstr ""
 
-#: library/datetime.rst:333
+#: library/datetime.rst:350
 msgid ""
 "Delta multiplied by an integer. Afterwards ``t1 // i == t2`` is true, "
 "provided ``i != 0``."
 msgstr ""
 
-#: library/datetime.rst:337
+#: library/datetime.rst:354
 msgid "In general, ``t1  * i == t1 * (i-1) + t1`` is true. (1)"
 msgstr ""
 
-#: library/datetime.rst:340
+#: library/datetime.rst:357
 msgid "``t1 = t2 * f or t1 = f * t2``"
 msgstr ""
 
-#: library/datetime.rst:340
+#: library/datetime.rst:357
 msgid ""
 "Delta multiplied by a float. The result is rounded to the nearest multiple "
 "of timedelta.resolution using round-half-to-even."
 msgstr ""
 
-#: library/datetime.rst:344
+#: library/datetime.rst:361
 msgid "``f = t2 / t3``"
 msgstr ""
 
-#: library/datetime.rst:344
+#: library/datetime.rst:361
 msgid ""
 "Division (3) of overall duration ``t2`` by interval unit ``t3``. Returns "
 "a :class:`float` object."
 msgstr ""
 
-#: library/datetime.rst:348
+#: library/datetime.rst:365
 msgid "``t1 = t2 / f or t1 = t2 / i``"
 msgstr ""
 
-#: library/datetime.rst:348
+#: library/datetime.rst:365
 msgid ""
 "Delta divided by a float or an int. The result is rounded to the nearest "
 "multiple of timedelta.resolution using round-half-to-even."
 msgstr ""
 
-#: library/datetime.rst:352
+#: library/datetime.rst:369
 msgid "``t1 = t2 // i`` or ``t1 = t2 // t3``"
 msgstr ""
 
-#: library/datetime.rst:352
+#: library/datetime.rst:369
 msgid ""
 "The floor is computed and the remainder (if any) is thrown away. In the "
 "second case, an integer is returned. (3)"
 msgstr ""
 
-#: library/datetime.rst:356
+#: library/datetime.rst:373
 msgid "``t1 = t2 % t3``"
 msgstr ""
 
-#: library/datetime.rst:356
+#: library/datetime.rst:373
 msgid "The remainder is computed as a :class:`timedelta` object. (3)"
 msgstr ""
 
-#: library/datetime.rst:359
+#: library/datetime.rst:376
 msgid "``q, r = divmod(t1, t2)``"
 msgstr ""
 
-#: library/datetime.rst:359
+#: library/datetime.rst:376
 msgid ""
 "Computes the quotient and the remainder: ``q = t1 // t2`` (3) and ``r = t1 % "
 "t2``. ``q`` is an integer and ``r`` is a :class:`timedelta` object."
 msgstr ""
 
-#: library/datetime.rst:364
+#: library/datetime.rst:381
 msgid "``+t1``"
 msgstr ""
 
-#: library/datetime.rst:364
+#: library/datetime.rst:381
 msgid "Returns a :class:`timedelta` object with the same value. (2)"
 msgstr ""
 
-#: library/datetime.rst:367
+#: library/datetime.rst:384
 msgid "``-t1``"
 msgstr ""
 
-#: library/datetime.rst:367
+#: library/datetime.rst:384
 msgid ""
 "Equivalent to ``timedelta(-t1.days, -t1.seconds, -t1.microseconds)``, and to "
 "``t1 * -1``. (1)(4)"
 msgstr ""
 
-#: library/datetime.rst:371
+#: library/datetime.rst:388
 msgid "``abs(t)``"
 msgstr ""
 
-#: library/datetime.rst:371
+#: library/datetime.rst:388
 msgid ""
 "Equivalent to ``+t`` when ``t.days >= 0``, and to ``-t`` when ``t.days < "
 "0``. (2)"
 msgstr ""
 
-#: library/datetime.rst:374
+#: library/datetime.rst:391
 msgid "``str(t)``"
 msgstr ""
 
-#: library/datetime.rst:374
+#: library/datetime.rst:391
 msgid ""
 "Returns a string in the form ``[D day[s], ][H]H:MM:SS[.UUUUUU]``, where D is "
 "negative for negative ``t``. (5)"
 msgstr ""
 
-#: library/datetime.rst:378
+#: library/datetime.rst:395
 msgid "``repr(t)``"
 msgstr ""
 
-#: library/datetime.rst:378
+#: library/datetime.rst:395
 msgid ""
 "Returns a string representation of the :class:`timedelta` object as a "
 "constructor call with canonical attribute values."
 msgstr ""
 
-#: library/datetime.rst:623 library/datetime.rst:2570
+#: library/datetime.rst:679 library/datetime.rst:2797
 msgid "Notes:"
 msgstr ""
 
-#: library/datetime.rst:387
+#: library/datetime.rst:403
 msgid "This is exact but may overflow."
 msgstr ""
 
-#: library/datetime.rst:390
+#: library/datetime.rst:406
 msgid "This is exact and cannot overflow."
 msgstr ""
 
-#: library/datetime.rst:393
+#: library/datetime.rst:409
 msgid "Division by zero raises :exc:`ZeroDivisionError`."
 msgstr ""
 
-#: library/datetime.rst:396
+#: library/datetime.rst:412
 #, fuzzy
 msgid "``-timedelta.max`` is not representable as a :class:`timedelta` object."
 msgstr ""
@@ -770,14 +771,14 @@ msgstr ""
 "dikkat edin. ``-timedelta.max`` bir :class:`timedelta` nesnesi olarak temsil "
 "edilemez."
 
-#: library/datetime.rst:399
+#: library/datetime.rst:415
 msgid ""
 "String representations of :class:`timedelta` objects are normalized "
 "similarly to their internal representation. This leads to somewhat unusual "
 "results for negative timedeltas. For example::"
 msgstr ""
 
-#: library/datetime.rst:403
+#: library/datetime.rst:419
 msgid ""
 ">>> timedelta(hours=-5)\n"
 "datetime.timedelta(days=-1, seconds=68400)\n"
@@ -785,84 +786,84 @@ msgid ""
 "-1 day, 19:00:00"
 msgstr ""
 
-#: library/datetime.rst:409
+#: library/datetime.rst:425
 msgid ""
 "The expression ``t2 - t3`` will always be equal to the expression ``t2 + (-"
 "t3)`` except when t3 is equal to ``timedelta.max``; in that case the former "
 "will produce a result while the latter will overflow."
 msgstr ""
 
-#: library/datetime.rst:413
+#: library/datetime.rst:429
 msgid ""
 "In addition to the operations listed above, :class:`timedelta` objects "
 "support certain additions and subtractions with :class:`date` "
 "and :class:`.datetime` objects (see below)."
 msgstr ""
 
-#: library/datetime.rst:417
+#: library/datetime.rst:433
 msgid ""
 "Floor division and true division of a :class:`timedelta` object by "
-"another :class:`timedelta` object are now supported, as are remainder "
+"another :class:`!timedelta` object are now supported, as are remainder "
 "operations and the :func:`divmod` function. True division and multiplication "
-"of a :class:`timedelta` object by a :class:`float` object are now supported."
+"of a :class:`!timedelta` object by a :class:`float` object are now supported."
 msgstr ""
 
-#: library/datetime.rst:423
+#: library/datetime.rst:439
 msgid ":class:`timedelta` objects support equality and order comparisons."
 msgstr ""
 
-#: library/datetime.rst:425
+#: library/datetime.rst:441
 msgid ""
 "In Boolean contexts, a :class:`timedelta` object is considered to be true if "
 "and only if it isn't equal to ``timedelta(0)``."
 msgstr ""
 
-#: library/datetime.rst:649 library/datetime.rst:1847
+#: library/datetime.rst:721 library/datetime.rst:1989
 msgid "Instance methods:"
 msgstr ""
 
-#: library/datetime.rst:432
+#: library/datetime.rst:448
 msgid ""
 "Return the total number of seconds contained in the duration. Equivalent to "
 "``td / timedelta(seconds=1)``. For interval units other than seconds, use "
-"the division form directly (e.g. ``td / timedelta(microseconds=1)``)."
+"the division form directly (for example, ``td / timedelta(microseconds=1)``)."
 msgstr ""
 
-#: library/datetime.rst:436
+#: library/datetime.rst:452
 msgid ""
 "Note that for very large time intervals (greater than 270 years on most "
 "platforms) this method will lose microsecond accuracy."
 msgstr ""
 
-#: library/datetime.rst:442
-msgid "Examples of usage: :class:`timedelta`"
+#: library/datetime.rst:459
+msgid "Examples of usage: :class:`!timedelta`"
 msgstr ""
 
-#: library/datetime.rst:444
+#: library/datetime.rst:461
 msgid "An additional example of normalization::"
 msgstr ""
 
-#: library/datetime.rst:446
+#: library/datetime.rst:463
 msgid ""
 ">>> # Components of another_year add up to exactly 365 days\n"
-">>> from datetime import timedelta\n"
-">>> year = timedelta(days=365)\n"
-">>> another_year = timedelta(weeks=40, days=84, hours=23,\n"
-"...                          minutes=50, seconds=600)\n"
+">>> import datetime as dt\n"
+">>> year = dt.timedelta(days=365)\n"
+">>> another_year = dt.timedelta(weeks=40, days=84, hours=23,\n"
+"...                             minutes=50, seconds=600)\n"
 ">>> year == another_year\n"
 "True\n"
 ">>> year.total_seconds()\n"
 "31536000.0"
 msgstr ""
 
-#: library/datetime.rst:456
+#: library/datetime.rst:473
 msgid "Examples of :class:`timedelta` arithmetic::"
 msgstr ""
 
-#: library/datetime.rst:458
+#: library/datetime.rst:475
 msgid ""
-">>> from datetime import timedelta\n"
-">>> year = timedelta(days=365)\n"
+">>> import datetime as dt\n"
+">>> year = dt.timedelta(days=365)\n"
 ">>> ten_years = 10 * year\n"
 ">>> ten_years\n"
 "datetime.timedelta(days=3650)\n"
@@ -876,65 +877,66 @@ msgid ""
 "(datetime.timedelta(days=1095), 3)"
 msgstr ""
 
-#: library/datetime.rst:475
-msgid ":class:`date` Objects"
-msgstr ""
+#: library/datetime.rst:493
+#, fuzzy
+msgid ":class:`!date` objects"
+msgstr ":class:`timedelta` Nesneleri"
 
-#: library/datetime.rst:477
+#: library/datetime.rst:495
 msgid ""
 "A :class:`date` object represents a date (year, month and day) in an "
 "idealized calendar, the current Gregorian calendar indefinitely extended in "
 "both directions."
 msgstr ""
 
-#: library/datetime.rst:481
+#: library/datetime.rst:499
 msgid ""
 "January 1 of year 1 is called day number 1, January 2 of year 1 is called "
 "day number 2, and so on. [#]_"
 msgstr ""
 
-#: library/datetime.rst:486
+#: library/datetime.rst:504
 msgid ""
 "All arguments are required. Arguments must be integers, in the following "
 "ranges:"
 msgstr ""
 
-#: library/datetime.rst:489
+#: library/datetime.rst:507
 msgid "``MINYEAR <= year <= MAXYEAR``"
 msgstr ""
 
-#: library/datetime.rst:490
+#: library/datetime.rst:508
 msgid "``1 <= month <= 12``"
 msgstr ""
 
-#: library/datetime.rst:491
+#: library/datetime.rst:509
 msgid "``1 <= day <= number of days in the given month and year``"
 msgstr ""
 
-#: library/datetime.rst:864
+#: library/datetime.rst:942
 msgid ""
 "If an argument outside those ranges is given, :exc:`ValueError` is raised."
 msgstr ""
 
-#: library/datetime.rst:869
+#: library/datetime.rst:948
 msgid "Other constructors, all class methods:"
 msgstr ""
 
-#: library/datetime.rst:500
+#: library/datetime.rst:518
 msgid "Return the current local date."
 msgstr ""
 
-#: library/datetime.rst:502
+#: library/datetime.rst:520
 msgid "This is equivalent to ``date.fromtimestamp(time.time())``."
 msgstr ""
 
-#: library/datetime.rst:506
+#: library/datetime.rst:525
 msgid ""
-"Return the local date corresponding to the POSIX timestamp, such as is "
+"Return the local date corresponding to the POSIX *timestamp*, such as is "
 "returned by :func:`time.time`."
 msgstr ""
 
-#: library/datetime.rst:509
+#: library/datetime.rst:528
 msgid ""
 "This may raise :exc:`OverflowError`, if the timestamp is out of the range of "
 "values supported by the platform C :c:func:`localtime` function, "
@@ -944,7 +946,7 @@ msgid ""
 "seconds are ignored by :meth:`fromtimestamp`."
 msgstr ""
 
-#: library/datetime.rst:516
+#: library/datetime.rst:535
 msgid ""
 "Raise :exc:`OverflowError` instead of :exc:`ValueError` if the timestamp is "
 "out of the range of values supported by the platform C :c:func:`localtime` "
@@ -952,148 +954,190 @@ msgid ""
 "on :c:func:`localtime` failure."
 msgstr ""
 
-#: library/datetime.rst:525
+#: library/datetime.rst:1036 library/datetime.rst:1076
+msgid "Accepts any real number as *timestamp*, not only integer or float."
+msgstr ""
+
+#: library/datetime.rst:547
 msgid ""
-"Return the date corresponding to the proleptic Gregorian ordinal, where "
+"Return the date corresponding to the proleptic Gregorian *ordinal*, where "
 "January 1 of year 1 has ordinal 1."
 msgstr ""
 
-#: library/datetime.rst:528
+#: library/datetime.rst:550
 msgid ""
 ":exc:`ValueError` is raised unless ``1 <= ordinal <= date.max.toordinal()``. "
 "For any date ``d``, ``date.fromordinal(d.toordinal()) == d``."
 msgstr ""
 
-#: library/datetime.rst:535
+#: library/datetime.rst:557
 msgid ""
 "Return a :class:`date` corresponding to a *date_string* given in any valid "
 "ISO 8601 format, with the following exceptions:"
 msgstr ""
 
-#: library/datetime.rst:1029
+#: library/datetime.rst:1117
 msgid ""
 "Reduced precision dates are not currently supported (``YYYY-MM``, ``YYYY``)."
 msgstr ""
 
-#: library/datetime.rst:1031
+#: library/datetime.rst:1119
 msgid ""
 "Extended date representations are not currently supported (``±YYYYYY-MM-"
 "DD``)."
 msgstr ""
 
-#: library/datetime.rst:1033
+#: library/datetime.rst:1121
 msgid "Ordinal dates are not currently supported (``YYYY-OOO``)."
 msgstr ""
 
-#: library/datetime.rst:1035 library/datetime.rst:1476
+#: library/datetime.rst:1123 library/datetime.rst:1598
 msgid "Examples::"
 msgstr ""
 
-#: library/datetime.rst:546
+#: library/datetime.rst:568
 msgid ""
-">>> from datetime import date\n"
-">>> date.fromisoformat('2019-12-04')\n"
+">>> import datetime as dt\n"
+">>> dt.date.fromisoformat('2019-12-04')\n"
 "datetime.date(2019, 12, 4)\n"
-">>> date.fromisoformat('20191204')\n"
+">>> dt.date.fromisoformat('20191204')\n"
 "datetime.date(2019, 12, 4)\n"
-">>> date.fromisoformat('2021-W01-1')\n"
+">>> dt.date.fromisoformat('2021-W01-1')\n"
 "datetime.date(2021, 1, 4)"
 msgstr ""
 
-#: library/datetime.rst:555
+#: library/datetime.rst:577
 msgid "Previously, this method only supported the format ``YYYY-MM-DD``."
 msgstr ""
 
-#: library/datetime.rst:560
+#: library/datetime.rst:583
 msgid ""
 "Return a :class:`date` corresponding to the ISO calendar date specified by "
-"year, week and day. This is the inverse of the "
+"*year*, *week* and *day*. This is the inverse of the "
 "function :meth:`date.isocalendar`."
 msgstr ""
 
-#: library/datetime.rst:570
+#: library/datetime.rst:591
+msgid ""
+"Return a :class:`.date` corresponding to *date_string*, parsed according to "
+"*format*. This is equivalent to::"
+msgstr ""
+
+#: library/datetime.rst:594
+msgid "date(*(time.strptime(date_string, format)[0:3]))"
+msgstr ""
+
+#: library/datetime.rst:596
+msgid ""
+":exc:`ValueError` is raised if the date_string and format can't be parsed "
+"by :func:`time.strptime` or if it returns a value which isn't a time tuple.  "
+"See also :ref:`strftime-strptime-behavior` and :meth:`date.fromisoformat`."
+msgstr ""
+
+#: library/datetime.rst:1178
+msgid ""
+"If *format* specifies a day of month (``%d``) without a "
+"year, :exc:`ValueError` is raised.  This is to avoid a quadrennial leap year "
+"bug in code seeking to parse only a month and day as the default year used "
+"in absence of one in the format is not a leap year. The workaround is to "
+"always include a year in your *format*.  If parsing *date_string* values "
+"that do not have a year, explicitly add a year that is a leap year before "
+"parsing:"
+msgstr ""
+
+#: library/datetime.rst:611
+msgid ""
+">>> import datetime as dt\n"
+">>> date_string = \"02/29\"\n"
+">>> when = dt.date.strptime(f\"{date_string};1984\", \"%m/%d;%Y\")  # Avoids "
+"leap year bug.\n"
+">>> when.strftime(\"%B %d\")\n"
+"'February 29'"
+msgstr ""
+
+#: library/datetime.rst:626
 msgid "The earliest representable date, ``date(MINYEAR, 1, 1)``."
 msgstr ""
 
-#: library/datetime.rst:575
+#: library/datetime.rst:631
 msgid "The latest representable date, ``date(MAXYEAR, 12, 31)``."
 msgstr ""
 
-#: library/datetime.rst:580
+#: library/datetime.rst:636
 msgid ""
 "The smallest possible difference between non-equal date objects, "
 "``timedelta(days=1)``."
 msgstr ""
 
-#: library/datetime.rst:1113
+#: library/datetime.rst:1219
 msgid "Between :const:`MINYEAR` and :const:`MAXYEAR` inclusive."
 msgstr ""
 
-#: library/datetime.rst:1118
+#: library/datetime.rst:1224
 msgid "Between 1 and 12 inclusive."
 msgstr ""
 
-#: library/datetime.rst:1123
+#: library/datetime.rst:1229
 msgid "Between 1 and the number of days in the given month of the given year."
 msgstr ""
 
-#: library/datetime.rst:606
+#: library/datetime.rst:662
 msgid "``date2 = date1 + timedelta``"
 msgstr ""
 
-#: library/datetime.rst:606
+#: library/datetime.rst:662
 msgid "``date2`` will be ``timedelta.days`` days after ``date1``. (1)"
 msgstr ""
 
-#: library/datetime.rst:609
+#: library/datetime.rst:665
 msgid "``date2 = date1 - timedelta``"
 msgstr ""
 
-#: library/datetime.rst:609
+#: library/datetime.rst:665
 msgid "Computes ``date2`` such that ``date2 + timedelta == date1``. (2)"
 msgstr ""
 
-#: library/datetime.rst:612
+#: library/datetime.rst:668
 msgid "``timedelta = date1 - date2``"
 msgstr ""
 
-#: library/datetime.rst:1171
+#: library/datetime.rst:1278
 msgid "\\(3)"
 msgstr ""
 
-#: library/datetime.rst:0
+#: library/datetime.rst:670
 msgid "``date1 == date2``"
 msgstr ""
 
-#: library/datetime.rst:0
+#: library/datetime.rst:671
 msgid "``date1 != date2``"
 msgstr ""
 
-#: library/datetime.rst:1173
+#: library/datetime.rst:1280
 msgid "Equality comparison. (4)"
 msgstr ""
 
-#: library/datetime.rst:0
+#: library/datetime.rst:673
 msgid "``date1 < date2``"
 msgstr ""
 
-#: library/datetime.rst:0
+#: library/datetime.rst:674
 msgid "``date1 > date2``"
 msgstr ""
 
-#: library/datetime.rst:0
+#: library/datetime.rst:675
 msgid "``date1 <= date2``"
 msgstr ""
 
-#: library/datetime.rst:0
+#: library/datetime.rst:676
 msgid "``date1 >= date2``"
 msgstr ""
 
-#: library/datetime.rst:1176
+#: library/datetime.rst:1283
 msgid "Order comparison. (5)"
 msgstr ""
 
-#: library/datetime.rst:626
+#: library/datetime.rst:682
 msgid ""
 "*date2* is moved forward in time if ``timedelta.days > 0``, or backward if "
 "``timedelta.days < 0``. Afterward ``date2 - date1 == timedelta.days``. "
@@ -1102,108 +1146,137 @@ msgid ""
 "than :const:`MINYEAR` or larger than :const:`MAXYEAR`."
 msgstr ""
 
-#: library/datetime.rst:633
+#: library/datetime.rst:689
 msgid "``timedelta.seconds`` and ``timedelta.microseconds`` are ignored."
 msgstr ""
 
-#: library/datetime.rst:636
+#: library/datetime.rst:692
 msgid ""
 "This is exact, and cannot overflow. ``timedelta.seconds`` and "
 "``timedelta.microseconds`` are 0, and ``date2 + timedelta == date1`` after."
 msgstr ""
 
-#: library/datetime.rst:640
+#: library/datetime.rst:696
 msgid ":class:`date` objects are equal if they represent the same date."
 msgstr ""
 
-#: library/datetime.rst:643
+#: library/datetime.rst:698
+msgid ""
+":class:`!date` objects that are not also :class:`.datetime` instances are "
+"never equal to :class:`!datetime` objects, even if they represent the same "
+"date."
+msgstr ""
+
+#: library/datetime.rst:703
 msgid ""
 "*date1* is considered less than *date2* when *date1* precedes *date2* in "
 "time. In other words, ``date1 < date2`` if and only if ``date1.toordinal() < "
 "date2.toordinal()``."
 msgstr ""
 
-#: library/datetime.rst:647
+#: library/datetime.rst:707
+msgid ""
+"Order comparison between a :class:`date` object that is not also "
+"a :class:`.datetime` instance and a :class:`!datetime` object "
+"raises :exc:`TypeError`."
+msgstr ""
+
+#: library/datetime.rst:1351
+msgid ""
+"Comparison between :class:`.datetime` object and an instance of "
+"the :class:`date` subclass that is not a :class:`!datetime` subclass no "
+"longer converts the latter to :class:`!date`, ignoring the time part and the "
+"time zone. The default behavior can be changed by overriding the special "
+"comparison methods in subclasses."
+msgstr ""
+
+#: library/datetime.rst:719
 msgid ""
 "In Boolean contexts, all :class:`date` objects are considered to be true."
 msgstr ""
 
-#: library/datetime.rst:653
+#: library/datetime.rst:725
 msgid ""
 "Return a new :class:`date` object with the same values, but with specified "
 "parameters updated."
 msgstr ""
 
-#: library/datetime.rst:1890
+#: library/datetime.rst:2035
 msgid "Example::"
 msgstr ""
 
-#: library/datetime.rst:658
+#: library/datetime.rst:730
 msgid ""
-">>> from datetime import date\n"
-">>> d = date(2002, 12, 31)\n"
+">>> import datetime as dt\n"
+">>> d = dt.date(2002, 12, 31)\n"
 ">>> d.replace(day=26)\n"
 "datetime.date(2002, 12, 26)"
 msgstr ""
 
-#: library/datetime.rst:1361
+#: library/datetime.rst:735
+msgid ""
+"The generic function :func:`copy.replace` also supports :class:`date` "
+"objects."
+msgstr ""
+
+#: library/datetime.rst:1476
 msgid ""
 "Return a :class:`time.struct_time` such as returned "
 "by :func:`time.localtime`."
 msgstr ""
 
-#: library/datetime.rst:668
+#: library/datetime.rst:743
 msgid "The hours, minutes and seconds are 0, and the DST flag is -1."
 msgstr ""
 
-#: library/datetime.rst:1363
+#: library/datetime.rst:1478
 msgid "``d.timetuple()`` is equivalent to::"
 msgstr ""
 
-#: library/datetime.rst:672
+#: library/datetime.rst:747
 msgid ""
 "time.struct_time((d.year, d.month, d.day, 0, 0, 0, d.weekday(), yday, -1))"
 msgstr ""
 
-#: library/datetime.rst:674
+#: library/datetime.rst:749
 msgid ""
 "where ``yday = d.toordinal() - date(d.year, 1, 1).toordinal() + 1`` is the "
 "day number within the current year starting with 1 for January 1st."
 msgstr ""
 
-#: library/datetime.rst:680
+#: library/datetime.rst:755
 msgid ""
 "Return the proleptic Gregorian ordinal of the date, where January 1 of year "
 "1 has ordinal 1. For any :class:`date` object ``d``, "
 "``date.fromordinal(d.toordinal()) == d``."
 msgstr ""
 
-#: library/datetime.rst:687
+#: library/datetime.rst:762
 msgid ""
 "Return the day of the week as an integer, where Monday is 0 and Sunday is 6. "
 "For example, ``date(2002, 12, 4).weekday() == 2``, a Wednesday. See "
 "also :meth:`isoweekday`."
 msgstr ""
 
-#: library/datetime.rst:694
+#: library/datetime.rst:769
 msgid ""
 "Return the day of the week as an integer, where Monday is 1 and Sunday is 7. "
 "For example, ``date(2002, 12, 4).isoweekday() == 3``, a Wednesday. See "
 "also :meth:`weekday`, :meth:`isocalendar`."
 msgstr ""
 
-#: library/datetime.rst:701
+#: library/datetime.rst:776
 msgid ""
 "Return a :term:`named tuple` object with three components: ``year``, "
 "``week`` and ``weekday``."
 msgstr ""
 
-#: library/datetime.rst:704
+#: library/datetime.rst:779
 msgid ""
 "The ISO calendar is a widely used variant of the Gregorian calendar. [#]_"
 msgstr ""
 
-#: library/datetime.rst:706
+#: library/datetime.rst:781
 msgid ""
 "The ISO year consists of 52 or 53 full weeks, and where a week starts on a "
 "Monday and ends on a Sunday. The first week of an ISO year is the first "
@@ -1212,68 +1285,68 @@ msgid ""
 "Gregorian year."
 msgstr ""
 
-#: library/datetime.rst:711
+#: library/datetime.rst:786
 msgid ""
 "For example, 2004 begins on a Thursday, so the first week of ISO year 2004 "
 "begins on Monday, 29 Dec 2003 and ends on Sunday, 4 Jan 2004::"
 msgstr ""
 
-#: library/datetime.rst:714
+#: library/datetime.rst:789
 msgid ""
-">>> from datetime import date\n"
-">>> date(2003, 12, 29).isocalendar()\n"
+">>> import datetime as dt\n"
+">>> dt.date(2003, 12, 29).isocalendar()\n"
 "datetime.IsoCalendarDate(year=2004, week=1, weekday=1)\n"
-">>> date(2004, 1, 4).isocalendar()\n"
+">>> dt.date(2004, 1, 4).isocalendar()\n"
 "datetime.IsoCalendarDate(year=2004, week=1, weekday=7)"
 msgstr ""
 
-#: library/datetime.rst:720
+#: library/datetime.rst:795
 msgid "Result changed from a tuple to a :term:`named tuple`."
 msgstr ""
 
-#: library/datetime.rst:725
+#: library/datetime.rst:801
 msgid ""
 "Return a string representing the date in ISO 8601 format, ``YYYY-MM-DD``::"
 msgstr ""
 
-#: library/datetime.rst:727
+#: library/datetime.rst:803
 msgid ""
-">>> from datetime import date\n"
-">>> date(2002, 12, 4).isoformat()\n"
+">>> import datetime as dt\n"
+">>> dt.date(2002, 12, 4).isoformat()\n"
 "'2002-12-04'"
 msgstr ""
 
-#: library/datetime.rst:733
+#: library/datetime.rst:810
 msgid "For a date ``d``, ``str(d)`` is equivalent to ``d.isoformat()``."
 msgstr ""
 
-#: library/datetime.rst:738
+#: library/datetime.rst:815
 msgid "Return a string representing the date::"
 msgstr ""
 
-#: library/datetime.rst:740
+#: library/datetime.rst:817
 msgid ""
-">>> from datetime import date\n"
-">>> date(2002, 12, 4).ctime()\n"
+">>> import datetime as dt\n"
+">>> dt.date(2002, 12, 4).ctime()\n"
 "'Wed Dec  4 00:00:00 2002'"
 msgstr ""
 
-#: library/datetime.rst:1547
+#: library/datetime.rst:1669
 msgid "``d.ctime()`` is equivalent to::"
 msgstr ""
 
-#: library/datetime.rst:1549
+#: library/datetime.rst:1671
 msgid "time.ctime(time.mktime(d.timetuple()))"
 msgstr ""
 
-#: library/datetime.rst:748
+#: library/datetime.rst:825
 msgid ""
 "on platforms where the native C :c:func:`ctime` function "
 "(which :func:`time.ctime` invokes, but which :meth:`date.ctime` does not "
 "invoke) conforms to the C standard."
 msgstr ""
 
-#: library/datetime.rst:755
+#: library/datetime.rst:832
 msgid ""
 "Return a string representing the date, controlled by an explicit format "
 "string. Format codes referring to hours, minutes or seconds will see 0 "
@@ -1281,7 +1354,7 @@ msgid ""
 "and :meth:`date.isoformat`."
 msgstr ""
 
-#: library/datetime.rst:762
+#: library/datetime.rst:839
 msgid ""
 "Same as :meth:`.date.strftime`. This makes it possible to specify a format "
 "string for a :class:`.date` object in :ref:`formatted string literals <f-"
@@ -1289,24 +1362,24 @@ msgid ""
 "strptime-behavior` and :meth:`date.isoformat`."
 msgstr ""
 
-#: library/datetime.rst:768
-msgid "Examples of Usage: :class:`date`"
+#: library/datetime.rst:846
+msgid "Examples of usage: :class:`!date`"
 msgstr ""
 
-#: library/datetime.rst:770
+#: library/datetime.rst:848
 msgid "Example of counting days to an event::"
 msgstr ""
 
-#: library/datetime.rst:772
+#: library/datetime.rst:850
 msgid ""
 ">>> import time\n"
-">>> from datetime import date\n"
-">>> today = date.today()\n"
+">>> import datetime as dt\n"
+">>> today = dt.date.today()\n"
 ">>> today\n"
 "datetime.date(2007, 12, 5)\n"
-">>> today == date.fromtimestamp(time.time())\n"
+">>> today == dt.date.fromtimestamp(time.time())\n"
 "True\n"
-">>> my_birthday = date(today.year, 6, 24)\n"
+">>> my_birthday = dt.date(today.year, 6, 24)\n"
 ">>> if my_birthday < today:\n"
 "...     my_birthday = my_birthday.replace(year=today.year + 1)\n"
 "...\n"
@@ -1317,14 +1390,14 @@ msgid ""
 "202"
 msgstr ""
 
-#: library/datetime.rst:789
+#: library/datetime.rst:867
 msgid "More examples of working with :class:`date`:"
 msgstr ""
 
-#: library/datetime.rst:791
+#: library/datetime.rst:869
 msgid ""
-">>> from datetime import date\n"
-">>> d = date.fromordinal(730920) # 730920th day after 1. 1. 0001\n"
+">>> import datetime as dt\n"
+">>> d = dt.date.fromordinal(730920) # 730920th day after 1. 1. 0001\n"
 ">>> d\n"
 "datetime.date(2002, 3, 11)\n"
 "\n"
@@ -1340,7 +1413,7 @@ msgid ""
 ">>> 'The {1} is {0:%d}, the {2} is {0:%B}.'.format(d, \"day\", \"month\")\n"
 "'The day is 11, the month is March.'\n"
 "\n"
-">>> # Methods for to extracting 'components' under different calendars\n"
+">>> # Methods for extracting 'components' under different calendars\n"
 ">>> t = d.timetuple()\n"
 ">>> for i in t:\n"
 "...     print(i)\n"
@@ -1365,98 +1438,99 @@ msgid ""
 "datetime.date(2005, 3, 11)"
 msgstr ""
 
-#: library/datetime.rst:838
-msgid ":class:`.datetime` Objects"
-msgstr ""
+#: library/datetime.rst:916
+#, fuzzy
+msgid ":class:`!datetime` objects"
+msgstr ":class:`timedelta` Nesneleri"
 
-#: library/datetime.rst:840
+#: library/datetime.rst:918
 msgid ""
 "A :class:`.datetime` object is a single object containing all the "
 "information from a :class:`date` object and a :class:`.time` object."
 msgstr ""
 
-#: library/datetime.rst:843
+#: library/datetime.rst:921
 msgid ""
 "Like a :class:`date` object, :class:`.datetime` assumes the current "
 "Gregorian calendar extended in both directions; like a :class:`.time` "
-"object, :class:`.datetime` assumes there are exactly 3600\\*24 seconds in "
+"object, :class:`!datetime` assumes there are exactly 3600\\*24 seconds in "
 "every day."
 msgstr ""
 
-#: library/datetime.rst:847
+#: library/datetime.rst:925
 msgid "Constructor:"
 msgstr ""
 
-#: library/datetime.rst:851
+#: library/datetime.rst:929
 msgid ""
 "The *year*, *month* and *day* arguments are required. *tzinfo* may be "
 "``None``, or an instance of a :class:`tzinfo` subclass. The remaining "
 "arguments must be integers in the following ranges:"
 msgstr ""
 
-#: library/datetime.rst:855
+#: library/datetime.rst:933
 msgid "``MINYEAR <= year <= MAXYEAR``,"
 msgstr ""
 
-#: library/datetime.rst:856
+#: library/datetime.rst:934
 msgid "``1 <= month <= 12``,"
 msgstr ""
 
-#: library/datetime.rst:857
+#: library/datetime.rst:935
 msgid "``1 <= day <= number of days in the given month and year``,"
 msgstr ""
 
-#: library/datetime.rst:1711
+#: library/datetime.rst:1834
 msgid "``0 <= hour < 24``,"
 msgstr ""
 
-#: library/datetime.rst:1712
+#: library/datetime.rst:1835
 msgid "``0 <= minute < 60``,"
 msgstr ""
 
-#: library/datetime.rst:1713
+#: library/datetime.rst:1836
 msgid "``0 <= second < 60``,"
 msgstr ""
 
-#: library/datetime.rst:1714
+#: library/datetime.rst:1837
 msgid "``0 <= microsecond < 1000000``,"
 msgstr ""
 
-#: library/datetime.rst:1715
+#: library/datetime.rst:1838
 msgid "``fold in [0, 1]``."
 msgstr ""
 
-#: library/datetime.rst:1282 library/datetime.rst:1857
+#: library/datetime.rst:1397 library/datetime.rst:2002
 msgid "Added the *fold* parameter."
 msgstr ""
 
-#: library/datetime.rst:873
+#: library/datetime.rst:952
 msgid "Return the current local date and time, with :attr:`.tzinfo` ``None``."
 msgstr ""
 
-#: library/datetime.rst:875
+#: library/datetime.rst:954
 msgid "Equivalent to::"
 msgstr ""
 
-#: library/datetime.rst:877
+#: library/datetime.rst:956
 msgid "datetime.fromtimestamp(time.time())"
 msgstr ""
 
-#: library/datetime.rst:879
+#: library/datetime.rst:958
 msgid "See also :meth:`now`, :meth:`fromtimestamp`."
 msgstr ""
 
-#: library/datetime.rst:881
+#: library/datetime.rst:960
 msgid ""
 "This method is functionally equivalent to :meth:`now`, but without a ``tz`` "
 "parameter."
 msgstr ""
 
-#: library/datetime.rst:886
+#: library/datetime.rst:966
 msgid "Return the current local date and time."
 msgstr ""
 
-#: library/datetime.rst:888
+#: library/datetime.rst:968
 msgid ""
 "If optional argument *tz* is ``None`` or not specified, this is "
 "like :meth:`today`, but, if possible, supplies more precision than can be "
@@ -1465,34 +1539,34 @@ msgid ""
 "function)."
 msgstr ""
 
-#: library/datetime.rst:894
+#: library/datetime.rst:974
 msgid ""
 "If *tz* is not ``None``, it must be an instance of a :class:`tzinfo` "
 "subclass, and the current date and time are converted to *tz*’s time zone."
 msgstr ""
 
-#: library/datetime.rst:897
+#: library/datetime.rst:977
 msgid "This function is preferred over :meth:`today` and :meth:`utcnow`."
 msgstr ""
 
-#: library/datetime.rst:901
+#: library/datetime.rst:981
 msgid ""
 "Subsequent calls to :meth:`!datetime.now` may return the same instant "
 "depending on the precision of the underlying clock."
 msgstr ""
 
-#: library/datetime.rst:906
+#: library/datetime.rst:987
 msgid "Return the current UTC date and time, with :attr:`.tzinfo` ``None``."
 msgstr ""
 
-#: library/datetime.rst:908
+#: library/datetime.rst:989
 msgid ""
 "This is like :meth:`now`, but returns the current UTC date and time, as a "
 "naive :class:`.datetime` object. An aware current UTC datetime can be "
 "obtained by calling ``datetime.now(timezone.utc)``. See also :meth:`now`."
 msgstr ""
 
-#: library/datetime.rst:914
+#: library/datetime.rst:995
 msgid ""
 "Because naive ``datetime`` objects are treated by many ``datetime`` methods "
 "as local times, it is preferred to use aware datetimes to represent times in "
@@ -1500,11 +1574,11 @@ msgid ""
 "current time in UTC is by calling ``datetime.now(timezone.utc)``."
 msgstr ""
 
-#: library/datetime.rst:921
+#: library/datetime.rst:1002
 msgid "Use :meth:`datetime.now` with :const:`UTC` instead."
 msgstr ""
 
-#: library/datetime.rst:926
+#: library/datetime.rst:1007
 msgid ""
 "Return the local date and time corresponding to the POSIX timestamp, such as "
 "is returned by :func:`time.time`. If optional argument *tz* is ``None`` or "
@@ -1512,13 +1586,13 @@ msgid ""
 "time, and the returned :class:`.datetime` object is naive."
 msgstr ""
 
-#: library/datetime.rst:931
+#: library/datetime.rst:1012
 msgid ""
 "If *tz* is not ``None``, it must be an instance of a :class:`tzinfo` "
 "subclass, and the timestamp is converted to *tz*’s time zone."
 msgstr ""
 
-#: library/datetime.rst:934
+#: library/datetime.rst:1015
 msgid ""
 ":meth:`fromtimestamp` may raise :exc:`OverflowError`, if the timestamp is "
 "out of the range of values supported by the platform C :c:func:`localtime` "
@@ -1531,7 +1605,7 @@ msgid ""
 "method is preferred over :meth:`utcfromtimestamp`."
 msgstr ""
 
-#: library/datetime.rst:945
+#: library/datetime.rst:1026
 msgid ""
 "Raise :exc:`OverflowError` instead of :exc:`ValueError` if the timestamp is "
 "out of the range of values supported by the platform C :c:func:`localtime` "
@@ -1539,17 +1613,17 @@ msgid ""
 "of :exc:`ValueError` on :c:func:`localtime` or :c:func:`gmtime` failure."
 msgstr ""
 
-#: library/datetime.rst:952
+#: library/datetime.rst:1033
 msgid ":meth:`fromtimestamp` may return instances with :attr:`.fold` set to 1."
 msgstr ""
 
-#: library/datetime.rst:957
+#: library/datetime.rst:1042
 msgid ""
 "Return the UTC :class:`.datetime` corresponding to the POSIX timestamp, "
 "with :attr:`.tzinfo` ``None``.  (The resulting object is naive.)"
 msgstr ""
 
-#: library/datetime.rst:960
+#: library/datetime.rst:1045
 msgid ""
 "This may raise :exc:`OverflowError`, if the timestamp is out of the range of "
 "values supported by the platform C :c:func:`gmtime` function, "
@@ -1557,32 +1631,32 @@ msgid ""
 "restricted to years in 1970 through 2038."
 msgstr ""
 
-#: library/datetime.rst:965
+#: library/datetime.rst:1050
 msgid "To get an aware :class:`.datetime` object, call :meth:`fromtimestamp`::"
 msgstr ""
 
-#: library/datetime.rst:967
+#: library/datetime.rst:1052
 msgid "datetime.fromtimestamp(timestamp, timezone.utc)"
 msgstr ""
 
-#: library/datetime.rst:969
+#: library/datetime.rst:1054
 msgid ""
 "On the POSIX compliant platforms, it is equivalent to the following "
 "expression::"
 msgstr ""
 
-#: library/datetime.rst:972
+#: library/datetime.rst:1057
 msgid ""
 "datetime(1970, 1, 1, tzinfo=timezone.utc) + timedelta(seconds=timestamp)"
 msgstr ""
 
-#: library/datetime.rst:974
+#: library/datetime.rst:1059
 msgid ""
 "except the latter formula always supports the full years range: "
 "between :const:`MINYEAR` and :const:`MAXYEAR` inclusive."
 msgstr ""
 
-#: library/datetime.rst:979
+#: library/datetime.rst:1064
 msgid ""
 "Because naive ``datetime`` objects are treated by many ``datetime`` methods "
 "as local times, it is preferred to use aware datetimes to represent times in "
@@ -1591,7 +1665,7 @@ msgid ""
 "tz=timezone.utc)``."
 msgstr ""
 
-#: library/datetime.rst:985
+#: library/datetime.rst:1070
 msgid ""
 "Raise :exc:`OverflowError` instead of :exc:`ValueError` if the timestamp is "
 "out of the range of values supported by the platform C :c:func:`gmtime` "
@@ -1599,11 +1673,11 @@ msgid ""
 "on :c:func:`gmtime` failure."
 msgstr ""
 
-#: library/datetime.rst:993
+#: library/datetime.rst:1081
 msgid "Use :meth:`datetime.fromtimestamp` with :const:`UTC` instead."
 msgstr ""
 
-#: library/datetime.rst:998
+#: library/datetime.rst:1086
 msgid ""
 "Return the :class:`.datetime` corresponding to the proleptic Gregorian "
 "ordinal, where January 1 of year 1 has ordinal 1. :exc:`ValueError` is "
@@ -1612,101 +1686,101 @@ msgid ""
 "is ``None``."
 msgstr ""
 
-#: library/datetime.rst:1006
+#: library/datetime.rst:1094
 msgid ""
 "Return a new :class:`.datetime` object whose date components are equal to "
 "the given :class:`date` object's, and whose time components are equal to the "
 "given :class:`.time` object's. If the *tzinfo* argument is provided, its "
 "value is used to set the :attr:`.tzinfo` attribute of the result, otherwise "
 "the :attr:`~.time.tzinfo` attribute of the *time* argument is used.  If the "
-"*date* argument is a :class:`.datetime` object, its time components "
+"*date* argument is a :class:`!datetime` object, its time components "
 "and :attr:`.tzinfo` attributes are ignored."
 msgstr ""
 
-#: library/datetime.rst:1014
+#: library/datetime.rst:1102
 msgid ""
 "For any :class:`.datetime` object ``d``, ``d == datetime.combine(d.date(), "
 "d.time(), d.tzinfo)``."
 msgstr ""
 
-#: library/datetime.rst:1017
+#: library/datetime.rst:1105
 msgid "Added the *tzinfo* argument."
 msgstr ""
 
-#: library/datetime.rst:1023
+#: library/datetime.rst:1111
 msgid ""
 "Return a :class:`.datetime` corresponding to a *date_string* in any valid "
 "ISO 8601 format, with the following exceptions:"
 msgstr ""
 
-#: library/datetime.rst:1811
+#: library/datetime.rst:1936
 msgid "Time zone offsets may have fractional seconds."
 msgstr ""
 
-#: library/datetime.rst:1027
+#: library/datetime.rst:1115
 msgid "The ``T`` separator may be replaced by any single unicode character."
 msgstr ""
 
-#: library/datetime.rst:1816
+#: library/datetime.rst:1941
 msgid "Fractional hours and minutes are not supported."
 msgstr ""
 
-#: library/datetime.rst:1037
+#: library/datetime.rst:1125
 msgid ""
-">>> from datetime import datetime\n"
-">>> datetime.fromisoformat('2011-11-04')\n"
+">>> import datetime as dt\n"
+">>> dt.datetime.fromisoformat('2011-11-04')\n"
 "datetime.datetime(2011, 11, 4, 0, 0)\n"
-">>> datetime.fromisoformat('20111104')\n"
+">>> dt.datetime.fromisoformat('20111104')\n"
 "datetime.datetime(2011, 11, 4, 0, 0)\n"
-">>> datetime.fromisoformat('2011-11-04T00:05:23')\n"
+">>> dt.datetime.fromisoformat('2011-11-04T00:05:23')\n"
 "datetime.datetime(2011, 11, 4, 0, 5, 23)\n"
-">>> datetime.fromisoformat('2011-11-04T00:05:23Z')\n"
+">>> dt.datetime.fromisoformat('2011-11-04T00:05:23Z')\n"
 "datetime.datetime(2011, 11, 4, 0, 5, 23, tzinfo=datetime.timezone.utc)\n"
-">>> datetime.fromisoformat('20111104T000523')\n"
+">>> dt.datetime.fromisoformat('20111104T000523')\n"
 "datetime.datetime(2011, 11, 4, 0, 5, 23)\n"
-">>> datetime.fromisoformat('2011-W01-2T00:05:23.283')\n"
+">>> dt.datetime.fromisoformat('2011-W01-2T00:05:23.283')\n"
 "datetime.datetime(2011, 1, 4, 0, 5, 23, 283000)\n"
-">>> datetime.fromisoformat('2011-11-04 00:05:23.283')\n"
+">>> dt.datetime.fromisoformat('2011-11-04 00:05:23.283')\n"
 "datetime.datetime(2011, 11, 4, 0, 5, 23, 283000)\n"
-">>> datetime.fromisoformat('2011-11-04 00:05:23.283+00:00')\n"
+">>> dt.datetime.fromisoformat('2011-11-04 00:05:23.283+00:00')\n"
 "datetime.datetime(2011, 11, 4, 0, 5, 23, 283000, "
 "tzinfo=datetime.timezone.utc)\n"
-">>> datetime.fromisoformat('2011-11-04T00:05:23+04:00')\n"
+">>> dt.datetime.fromisoformat('2011-11-04T00:05:23+04:00')\n"
 "datetime.datetime(2011, 11, 4, 0, 5, 23,\n"
 "    tzinfo=datetime.timezone(datetime.timedelta(seconds=14400)))"
 msgstr ""
 
-#: library/datetime.rst:1059
+#: library/datetime.rst:1147
 msgid ""
 "Previously, this method only supported formats that could be emitted "
 "by :meth:`date.isoformat` or :meth:`datetime.isoformat`."
 msgstr ""
 
-#: library/datetime.rst:1066
+#: library/datetime.rst:1154
 msgid ""
 "Return a :class:`.datetime` corresponding to the ISO calendar date specified "
-"by year, week and day. The non-date components of the datetime are populated "
-"with their normal default values. This is the inverse of the "
+"by *year*, *week* and *day*. The non-date components of the datetime are "
+"populated with their normal default values. This is the inverse of the "
 "function :meth:`datetime.isocalendar`."
 msgstr ""
 
-#: library/datetime.rst:1075
+#: library/datetime.rst:1164
 msgid ""
 "Return a :class:`.datetime` corresponding to *date_string*, parsed according "
 "to *format*."
 msgstr ""
 
-#: library/datetime.rst:1078
+#: library/datetime.rst:1167
 msgid ""
 "If *format* does not contain microseconds or time zone information, this is "
 "equivalent to::"
 msgstr ""
 
-#: library/datetime.rst:2550
+#: library/datetime.rst:2777
 msgid "datetime(*(time.strptime(date_string, format)[0:6]))"
 msgstr ""
 
-#: library/datetime.rst:1082
+#: library/datetime.rst:1171
 msgid ""
 ":exc:`ValueError` is raised if the date_string and format can't be parsed "
 "by :func:`time.strptime` or if it returns a value which isn't a time tuple.  "
@@ -1714,43 +1788,53 @@ msgid ""
 "and :meth:`datetime.fromisoformat`."
 msgstr ""
 
-#: library/datetime.rst:1093
+#: library/datetime.rst:1186
+msgid ""
+">>> import datetime as dt\n"
+">>> date_string = \"02/29\"\n"
+">>> when = dt.datetime.strptime(f\"{date_string};1984\", \"%m/%d;%Y\")  # "
+"Avoids leap year bug.\n"
+">>> when.strftime(\"%B %d\")\n"
+"'February 29'"
+msgstr ""
+
+#: library/datetime.rst:1199
 msgid ""
 "The earliest representable :class:`.datetime`, ``datetime(MINYEAR, 1, 1, "
 "tzinfo=None)``."
 msgstr ""
 
-#: library/datetime.rst:1099
+#: library/datetime.rst:1205
 msgid ""
 "The latest representable :class:`.datetime`, ``datetime(MAXYEAR, 12, 31, 23, "
 "59, 59, 999999, tzinfo=None)``."
 msgstr ""
 
-#: library/datetime.rst:1105
+#: library/datetime.rst:1211
 msgid ""
 "The smallest possible difference between non-equal :class:`.datetime` "
 "objects, ``timedelta(microseconds=1)``."
 msgstr ""
 
-#: library/datetime.rst:1744
+#: library/datetime.rst:1868
 msgid "In ``range(24)``."
 msgstr ""
 
-#: library/datetime.rst:1138 library/datetime.rst:1754
+#: library/datetime.rst:1244 library/datetime.rst:1878
 msgid "In ``range(60)``."
 msgstr ""
 
-#: library/datetime.rst:1759
+#: library/datetime.rst:1883
 msgid "In ``range(1000000)``."
 msgstr ""
 
-#: library/datetime.rst:1148
+#: library/datetime.rst:1254
 msgid ""
 "The object passed as the *tzinfo* argument to the :class:`.datetime` "
 "constructor, or ``None`` if none was passed."
 msgstr ""
 
-#: library/datetime.rst:1770
+#: library/datetime.rst:1894
 msgid ""
 "In ``[0, 1]``. Used to disambiguate wall times during a repeated interval. "
 "(A repeated interval occurs when clocks are rolled back at the end of "
@@ -1760,52 +1844,52 @@ msgid ""
 "time representation."
 msgstr ""
 
-#: library/datetime.rst:1167
+#: library/datetime.rst:1274
 msgid "``datetime2 = datetime1 + timedelta``"
 msgstr ""
 
-#: library/datetime.rst:2380 library/datetime.rst:2397
-#: library/datetime.rst:2462 library/datetime.rst:2471
+#: library/datetime.rst:2538 library/datetime.rst:2548
+#: library/datetime.rst:2558 library/datetime.rst:2662
 msgid "\\(1)"
 msgstr ""
 
-#: library/datetime.rst:1169
+#: library/datetime.rst:1276
 msgid "``datetime2 = datetime1 - timedelta``"
 msgstr ""
 
-#: library/datetime.rst:2413
+#: library/datetime.rst:2668
 msgid "\\(2)"
 msgstr ""
 
-#: library/datetime.rst:1171
+#: library/datetime.rst:1278
 msgid "``timedelta = datetime1 - datetime2``"
 msgstr ""
 
-#: library/datetime.rst:0
+#: library/datetime.rst:1280
 msgid "``datetime1 == datetime2``"
 msgstr ""
 
-#: library/datetime.rst:0
+#: library/datetime.rst:1281
 msgid "``datetime1 != datetime2``"
 msgstr ""
 
-#: library/datetime.rst:0
+#: library/datetime.rst:1283
 msgid "``datetime1 < datetime2``"
 msgstr ""
 
-#: library/datetime.rst:0
+#: library/datetime.rst:1284
 msgid "``datetime1 > datetime2``"
 msgstr ""
 
-#: library/datetime.rst:0
+#: library/datetime.rst:1285
 msgid "``datetime1 <= datetime2``"
 msgstr ""
 
-#: library/datetime.rst:0
+#: library/datetime.rst:1286
 msgid "``datetime1 >= datetime2``"
 msgstr ""
 
-#: library/datetime.rst:1183
+#: library/datetime.rst:1290
 msgid ""
 "``datetime2`` is a duration of ``timedelta`` removed from ``datetime1``, "
 "moving forward in time if ``timedelta.days > 0``, or backward if "
@@ -1816,7 +1900,7 @@ msgid ""
 "zone adjustments are done even if the input is an aware object."
 msgstr ""
 
-#: library/datetime.rst:1192
+#: library/datetime.rst:1299
 msgid ""
 "Computes the ``datetime2`` such that ``datetime2 + timedelta == datetime1``. "
 "As for addition, the result has the same :attr:`~.datetime.tzinfo` attribute "
@@ -1824,14 +1908,14 @@ msgid ""
 "input is aware."
 msgstr ""
 
-#: library/datetime.rst:1197
+#: library/datetime.rst:1304
 msgid ""
-"Subtraction of a :class:`.datetime` from a :class:`.datetime` is defined "
+"Subtraction of a :class:`.datetime` from a :class:`!datetime` is defined "
 "only if both operands are naive, or if both are aware. If one is aware and "
 "the other is naive, :exc:`TypeError` is raised."
 msgstr ""
 
-#: library/datetime.rst:1201
+#: library/datetime.rst:1308
 msgid ""
 "If both are naive, or both are aware and have the "
 "same :attr:`~.datetime.tzinfo` attribute, the :attr:`~.datetime.tzinfo` "
@@ -1840,7 +1924,7 @@ msgid ""
 "in this case."
 msgstr ""
 
-#: library/datetime.rst:1206
+#: library/datetime.rst:1313
 msgid ""
 "If both are aware and have different :attr:`~.datetime.tzinfo` attributes, "
 "``a-b`` acts as if ``a`` and ``b`` were first converted to naive UTC "
@@ -1849,44 +1933,40 @@ msgid ""
 "never overflows."
 msgstr ""
 
-#: library/datetime.rst:1212
+#: library/datetime.rst:1319
 msgid ""
 ":class:`.datetime` objects are equal if they represent the same date and "
 "time, taking into account the time zone."
 msgstr ""
 
-#: library/datetime.rst:1215
-msgid ""
-"Naive and aware :class:`!datetime` objects are never equal. :class:`!"
-"datetime` objects are never equal to :class:`date` objects that are not "
-"also :class:`!datetime` instances, even if they represent the same date."
+#: library/datetime.rst:1322
+msgid "Naive and aware :class:`.datetime` objects are never equal."
 msgstr ""
 
-#: library/datetime.rst:1220
+#: library/datetime.rst:1324
 msgid ""
 "If both comparands are aware, and have the same :attr:`!tzinfo` attribute, "
 "the :attr:`!tzinfo` and :attr:`~.datetime.fold` attributes are ignored and "
 "the base datetimes are compared. If both comparands are aware and have "
 "different :attr:`~.datetime.tzinfo` attributes, the comparison acts as "
 "comparands were first converted to UTC datetimes except that the "
-"implementation never overflows. :class:`!datetime` instances in a repeated "
+"implementation never overflows. :class:`.datetime` instances in a repeated "
 "interval are never equal to :class:`!datetime` instances in other time zone."
 msgstr ""
 
-#: library/datetime.rst:1230
+#: library/datetime.rst:1334
 msgid ""
 "*datetime1* is considered less than *datetime2* when *datetime1* precedes "
 "*datetime2* in time, taking into account the time zone."
 msgstr ""
 
-#: library/datetime.rst:1233
+#: library/datetime.rst:1337
 msgid ""
-"Order comparison between naive and aware :class:`.datetime` objects, as well "
-"as a :class:`!datetime` object and a :class:`!date` object that is not also "
-"a :class:`!datetime` instance, raises :exc:`TypeError`."
+"Order comparison between naive and aware :class:`.datetime` objects "
+"raises :exc:`TypeError`."
 msgstr ""
 
-#: library/datetime.rst:1237
+#: library/datetime.rst:1340
 msgid ""
 "If both comparands are aware, and have the same :attr:`!tzinfo` attribute, "
 "the :attr:`!tzinfo` and :attr:`~.datetime.fold` attributes are ignored and "
@@ -1896,55 +1976,61 @@ msgid ""
 "implementation never overflows."
 msgstr ""
 
-#: library/datetime.rst:1244
+#: library/datetime.rst:1347
 msgid ""
 "Equality comparisons between aware and naive :class:`.datetime` instances "
 "don't raise :exc:`TypeError`."
 msgstr ""
 
-#: library/datetime.rst:1252
+#: library/datetime.rst:1364
 msgid "Return :class:`date` object with same year, month and day."
 msgstr ""
 
-#: library/datetime.rst:1257
+#: library/datetime.rst:1369
 msgid ""
 "Return :class:`.time` object with same hour, minute, second, microsecond and "
 "fold. :attr:`.tzinfo` is ``None``. See also method :meth:`timetz`."
 msgstr ""
 
-#: library/datetime.rst:1269
+#: library/datetime.rst:1381
 msgid "The fold value is copied to the returned :class:`.time` object."
 msgstr ""
 
-#: library/datetime.rst:1266
+#: library/datetime.rst:1378
 msgid ""
 "Return :class:`.time` object with same hour, minute, second, microsecond, "
 "fold, and tzinfo attributes. See also method :meth:`time`."
 msgstr ""
 
-#: library/datetime.rst:1277
+#: library/datetime.rst:1389
 msgid ""
-"Return a new :class:`datetime` object with the same attributes, but with "
-"specified parameters updated. Note that ``tzinfo=None`` can be specified to "
-"create a naive datetime from an aware datetime with no conversion of date "
-"and time data."
+"Return a new :class:`~datetime.datetime` object with the same attributes, "
+"but with specified parameters updated. Note that ``tzinfo=None`` can be "
+"specified to create a naive datetime from an aware datetime with no "
+"conversion of date and time data."
 msgstr ""
 
-#: library/datetime.rst:1288
+#: library/datetime.rst:1394
+msgid ""
+":class:`.datetime` objects are also supported by generic "
+"function :func:`copy.replace`."
+msgstr ""
+
+#: library/datetime.rst:1403
 msgid ""
 "Return a :class:`.datetime` object with new :attr:`.tzinfo` attribute *tz*, "
 "adjusting the date and time data so the result is the same UTC time as "
 "*self*, but in *tz*'s local time."
 msgstr ""
 
-#: library/datetime.rst:1292
+#: library/datetime.rst:1407
 msgid ""
 "If provided, *tz* must be an instance of a :class:`tzinfo` subclass, and "
 "its :meth:`utcoffset` and :meth:`dst` methods must not return ``None``. If "
 "*self* is naive, it is presumed to represent time in the system time zone."
 msgstr ""
 
-#: library/datetime.rst:1296
+#: library/datetime.rst:1411
 msgid ""
 "If called without arguments (or with ``tz=None``) the system local time zone "
 "is assumed for the target time zone. The ``.tzinfo`` attribute of the "
@@ -1952,7 +2038,7 @@ msgid ""
 "with the zone name and offset obtained from the OS."
 msgstr ""
 
-#: library/datetime.rst:1301
+#: library/datetime.rst:1416
 msgid ""
 "If ``self.tzinfo`` is *tz*, ``self.astimezone(tz)`` is equal to *self*:  no "
 "adjustment of date or time data is performed. Else the result is local time "
@@ -1961,7 +2047,7 @@ msgid ""
 "date and time data as ``dt - dt.utcoffset()``."
 msgstr ""
 
-#: library/datetime.rst:1307
+#: library/datetime.rst:1422
 msgid ""
 "If you merely want to attach a :class:`timezone` object *tz* to a datetime "
 "*dt* without adjustment of date and time data, use "
@@ -1970,14 +2056,14 @@ msgid ""
 "time data, use ``dt.replace(tzinfo=None)``."
 msgstr ""
 
-#: library/datetime.rst:1312
+#: library/datetime.rst:1427
 msgid ""
 "Note that the default :meth:`tzinfo.fromutc` method can be overridden in "
 "a :class:`tzinfo` subclass to affect the result returned "
 "by :meth:`astimezone`. Ignoring error cases, :meth:`astimezone` acts like::"
 msgstr ""
 
-#: library/datetime.rst:1316
+#: library/datetime.rst:1431
 msgid ""
 "def astimezone(self, tz):\n"
 "    if self.tzinfo is tz:\n"
@@ -1988,17 +2074,17 @@ msgid ""
 "    return tz.fromutc(utc)"
 msgstr ""
 
-#: library/datetime.rst:1324
+#: library/datetime.rst:1439
 msgid "*tz* now can be omitted."
 msgstr ""
 
-#: library/datetime.rst:1327
+#: library/datetime.rst:1442
 msgid ""
 "The :meth:`astimezone` method can now be called on naive instances that are "
 "presumed to represent system local time."
 msgstr ""
 
-#: library/datetime.rst:1334
+#: library/datetime.rst:1449
 msgid ""
 "If :attr:`.tzinfo` is ``None``, returns ``None``, else returns "
 "``self.tzinfo.utcoffset(self)``, and raises an exception if the latter "
@@ -2006,12 +2092,12 @@ msgid ""
 "than one day."
 msgstr ""
 
-#: library/datetime.rst:1930 library/datetime.rst:2282
-#: library/datetime.rst:2623
+#: library/datetime.rst:2075 library/datetime.rst:2437
+#: library/datetime.rst:2853
 msgid "The UTC offset is not restricted to a whole number of minutes."
 msgstr ""
 
-#: library/datetime.rst:1344
+#: library/datetime.rst:1459
 msgid ""
 "If :attr:`.tzinfo` is ``None``, returns ``None``, else returns "
 "``self.tzinfo.dst(self)``, and raises an exception if the latter doesn't "
@@ -2019,25 +2105,25 @@ msgid ""
 "day."
 msgstr ""
 
-#: library/datetime.rst:1940 library/datetime.rst:2091
+#: library/datetime.rst:2085 library/datetime.rst:2242
 msgid "The DST offset is not restricted to a whole number of minutes."
 msgstr ""
 
-#: library/datetime.rst:1354
+#: library/datetime.rst:1469
 msgid ""
 "If :attr:`.tzinfo` is ``None``, returns ``None``, else returns "
 "``self.tzinfo.tzname(self)``, raises an exception if the latter doesn't "
 "return ``None`` or a string object,"
 msgstr ""
 
-#: library/datetime.rst:1365
+#: library/datetime.rst:1480
 msgid ""
 "time.struct_time((d.year, d.month, d.day,\n"
 "                  d.hour, d.minute, d.second,\n"
 "                  d.weekday(), yday, dst))"
 msgstr ""
 
-#: library/datetime.rst:1369
+#: library/datetime.rst:1484
 msgid ""
 "where ``yday = d.toordinal() - date(d.year, 1, 1).toordinal() + 1`` is the "
 "day number within the current year starting with 1 for January 1st. "
@@ -2048,7 +2134,7 @@ msgid ""
 "tm_isdst` is set to 0."
 msgstr ""
 
-#: library/datetime.rst:1380
+#: library/datetime.rst:1495
 msgid ""
 "If :class:`.datetime` instance ``d`` is naive, this is the same as "
 "``d.timetuple()`` except that :attr:`~.time.struct_time.tm_isdst` is forced "
@@ -2056,7 +2142,7 @@ msgid ""
 "UTC time."
 msgstr ""
 
-#: library/datetime.rst:1384
+#: library/datetime.rst:1499
 msgid ""
 "If ``d`` is aware, ``d`` is normalized to UTC time, by subtracting "
 "``d.utcoffset()``, and a :class:`time.struct_time` for the normalized time "
@@ -2065,7 +2151,7 @@ msgid ""
 "``MAXYEAR`` and UTC adjustment spills over a year boundary."
 msgstr ""
 
-#: library/datetime.rst:1393
+#: library/datetime.rst:1508
 msgid ""
 "Because naive ``datetime`` objects are treated by many ``datetime`` methods "
 "as local times, it is preferred to use aware datetimes to represent times in "
@@ -2075,45 +2161,38 @@ msgid ""
 "you can use :meth:`.datetime.timetuple`."
 msgstr ""
 
-#: library/datetime.rst:1402
+#: library/datetime.rst:1518
 msgid ""
 "Return the proleptic Gregorian ordinal of the date. The same as "
 "``self.date().toordinal()``."
 msgstr ""
 
-#: library/datetime.rst:1407
+#: library/datetime.rst:1524
 msgid ""
 "Return POSIX timestamp corresponding to the :class:`.datetime` instance. The "
 "return value is a :class:`float` similar to that returned "
 "by :func:`time.time`."
 msgstr ""
 
-#: library/datetime.rst:1411
+#: library/datetime.rst:1528
 msgid ""
 "Naive :class:`.datetime` instances are assumed to represent local time and "
-"this method relies on the platform C :c:func:`mktime` function to perform "
-"the conversion. Since :class:`.datetime` supports wider range of values "
-"than :c:func:`mktime` on many platforms, this method may "
-"raise :exc:`OverflowError` or :exc:`OSError` for times far in the past or "
-"far in the future."
+"this method relies on platform C functions to perform the conversion. "
+"Since :class:`!datetime` supports a wider range of values than the platform "
+"C functions on many platforms, this method may raise :exc:`OverflowError` "
+"or :exc:`OSError` for times far in the past or far in the future."
 msgstr ""
 
-#: library/datetime.rst:1418
+#: library/datetime.rst:1535
 msgid ""
 "For aware :class:`.datetime` instances, the return value is computed as::"
 msgstr ""
 
-#: library/datetime.rst:1421
+#: library/datetime.rst:1538
 msgid "(dt - datetime(1970, 1, 1, tzinfo=timezone.utc)).total_seconds()"
 msgstr ""
 
-#: library/datetime.rst:1425
-msgid ""
-"The :meth:`timestamp` method uses the :attr:`.fold` attribute to "
-"disambiguate the times during a repeated interval."
-msgstr ""
-
-#: library/datetime.rst:1431
+#: library/datetime.rst:1542
 msgid ""
 "There is no method to obtain the POSIX timestamp directly from a "
 "naive :class:`.datetime` instance representing UTC time. If your application "
@@ -2121,193 +2200,205 @@ msgid ""
 "obtain the POSIX timestamp by supplying ``tzinfo=timezone.utc``::"
 msgstr ""
 
-#: library/datetime.rst:1437
+#: library/datetime.rst:1548
 msgid "timestamp = dt.replace(tzinfo=timezone.utc).timestamp()"
 msgstr ""
 
-#: library/datetime.rst:1439
+#: library/datetime.rst:1550
 msgid "or by calculating the timestamp directly::"
 msgstr ""
 
-#: library/datetime.rst:1441
+#: library/datetime.rst:1552
 msgid "timestamp = (dt - datetime(1970, 1, 1)) / timedelta(seconds=1)"
 msgstr ""
 
-#: library/datetime.rst:1445
+#: library/datetime.rst:1556
+msgid ""
+"The :meth:`timestamp` method uses the :attr:`.fold` attribute to "
+"disambiguate the times during a repeated interval."
+msgstr ""
+
+#: library/datetime.rst:1560
+msgid ""
+"This method no longer relies on the platform C :c:func:`mktime` function to "
+"perform conversions."
+msgstr ""
+
+#: library/datetime.rst:1567
 msgid ""
 "Return the day of the week as an integer, where Monday is 0 and Sunday is 6. "
 "The same as ``self.date().weekday()``. See also :meth:`isoweekday`."
 msgstr ""
 
-#: library/datetime.rst:1451
+#: library/datetime.rst:1573
 msgid ""
 "Return the day of the week as an integer, where Monday is 1 and Sunday is 7. "
 "The same as ``self.date().isoweekday()``. See "
 "also :meth:`weekday`, :meth:`isocalendar`."
 msgstr ""
 
-#: library/datetime.rst:1458
+#: library/datetime.rst:1580
 msgid ""
 "Return a :term:`named tuple` with three components: ``year``, ``week`` and "
 "``weekday``. The same as ``self.date().isocalendar()``."
 msgstr ""
 
-#: library/datetime.rst:1464
+#: library/datetime.rst:1586
 msgid "Return a string representing the date and time in ISO 8601 format:"
 msgstr ""
 
-#: library/datetime.rst:1466
+#: library/datetime.rst:1588
 msgid "``YYYY-MM-DDTHH:MM:SS.ffffff``, if :attr:`microsecond` is not 0"
 msgstr ""
 
-#: library/datetime.rst:1467
+#: library/datetime.rst:1589
 msgid "``YYYY-MM-DDTHH:MM:SS``, if :attr:`microsecond` is 0"
 msgstr ""
 
-#: library/datetime.rst:1469
+#: library/datetime.rst:1591
 msgid ""
 "If :meth:`utcoffset` does not return ``None``, a string is appended, giving "
 "the UTC offset:"
 msgstr ""
 
-#: library/datetime.rst:1472
+#: library/datetime.rst:1594
 msgid ""
 "``YYYY-MM-DDTHH:MM:SS.ffffff+HH:MM[:SS[.ffffff]]``, if :attr:`microsecond` "
 "is not 0"
 msgstr ""
 
-#: library/datetime.rst:1474
+#: library/datetime.rst:1596
 msgid ""
 "``YYYY-MM-DDTHH:MM:SS+HH:MM[:SS[.ffffff]]``,  if :attr:`microsecond` is 0"
 msgstr ""
 
-#: library/datetime.rst:1478
+#: library/datetime.rst:1600
 msgid ""
-">>> from datetime import datetime, timezone\n"
-">>> datetime(2019, 5, 18, 15, 17, 8, 132263).isoformat()\n"
+">>> import datetime as dt\n"
+">>> dt.datetime(2019, 5, 18, 15, 17, 8, 132263).isoformat()\n"
 "'2019-05-18T15:17:08.132263'\n"
-">>> datetime(2019, 5, 18, 15, 17, tzinfo=timezone.utc).isoformat()\n"
+">>> dt.datetime(2019, 5, 18, 15, 17, tzinfo=dt.timezone.utc).isoformat()\n"
 "'2019-05-18T15:17:00+00:00'"
 msgstr ""
 
-#: library/datetime.rst:1484
+#: library/datetime.rst:1606
 msgid ""
 "The optional argument *sep* (default ``'T'``) is a one-character separator, "
 "placed between the date and time portions of the result. For example::"
 msgstr ""
 
-#: library/datetime.rst:1487
+#: library/datetime.rst:1609
 msgid ""
-">>> from datetime import tzinfo, timedelta, datetime\n"
-">>> class TZ(tzinfo):\n"
+">>> import datetime as dt\n"
+">>> class TZ(dt.tzinfo):\n"
 "...     \"\"\"A time zone with an arbitrary, constant -06:39 offset.\"\"\"\n"
-"...     def utcoffset(self, dt):\n"
-"...         return timedelta(hours=-6, minutes=-39)\n"
+"...     def utcoffset(self, when):\n"
+"...         return dt.timedelta(hours=-6, minutes=-39)\n"
 "...\n"
-">>> datetime(2002, 12, 25, tzinfo=TZ()).isoformat(' ')\n"
+">>> dt.datetime(2002, 12, 25, tzinfo=TZ()).isoformat(' ')\n"
 "'2002-12-25 00:00:00-06:39'\n"
-">>> datetime(2009, 11, 27, microsecond=100, tzinfo=TZ()).isoformat()\n"
+">>> dt.datetime(2009, 11, 27, microsecond=100, tzinfo=TZ()).isoformat()\n"
 "'2009-11-27T00:00:00.000100-06:39'"
 msgstr ""
 
-#: library/datetime.rst:1870
+#: library/datetime.rst:2015
 msgid ""
 "The optional argument *timespec* specifies the number of additional "
 "components of the time to include (the default is ``'auto'``). It can be one "
 "of the following:"
 msgstr ""
 
-#: library/datetime.rst:1874
+#: library/datetime.rst:2019
 msgid ""
 "``'auto'``: Same as ``'seconds'`` if :attr:`microsecond` is 0, same as "
 "``'microseconds'`` otherwise."
 msgstr ""
 
-#: library/datetime.rst:1876
+#: library/datetime.rst:2021
 msgid "``'hours'``: Include the :attr:`hour` in the two-digit ``HH`` format."
 msgstr ""
 
-#: library/datetime.rst:1877
+#: library/datetime.rst:2022
 msgid ""
 "``'minutes'``: Include :attr:`hour` and :attr:`minute` in ``HH:MM`` format."
 msgstr ""
 
-#: library/datetime.rst:1878
+#: library/datetime.rst:2023
 msgid ""
 "``'seconds'``: Include :attr:`hour`, :attr:`minute`, and :attr:`second` in "
 "``HH:MM:SS`` format."
 msgstr ""
 
-#: library/datetime.rst:1880
+#: library/datetime.rst:2025
 msgid ""
 "``'milliseconds'``: Include full time, but truncate fractional second part "
 "to milliseconds. ``HH:MM:SS.sss`` format."
 msgstr ""
 
-#: library/datetime.rst:1882
+#: library/datetime.rst:2027
 msgid "``'microseconds'``: Include full time in ``HH:MM:SS.ffffff`` format."
 msgstr ""
 
-#: library/datetime.rst:1886
+#: library/datetime.rst:2031
 msgid "Excluded time components are truncated, not rounded."
 msgstr ""
 
-#: library/datetime.rst:1516
+#: library/datetime.rst:1638
 msgid ":exc:`ValueError` will be raised on an invalid *timespec* argument::"
 msgstr ""
 
-#: library/datetime.rst:1519
+#: library/datetime.rst:1641
 msgid ""
-">>> from datetime import datetime\n"
-">>> datetime.now().isoformat(timespec='minutes')\n"
+">>> import datetime as dt\n"
+">>> dt.datetime.now().isoformat(timespec='minutes')\n"
 "'2002-12-25T00:00'\n"
-">>> dt = datetime(2015, 1, 1, 12, 30, 59, 0)\n"
-">>> dt.isoformat(timespec='microseconds')\n"
+">>> my_datetime = dt.datetime(2015, 1, 1, 12, 30, 59, 0)\n"
+">>> my_datetime.isoformat(timespec='microseconds')\n"
 "'2015-01-01T12:30:59.000000'"
 msgstr ""
 
-#: library/datetime.rst:1901
+#: library/datetime.rst:2046
 msgid "Added the *timespec* parameter."
 msgstr ""
 
-#: library/datetime.rst:1532
+#: library/datetime.rst:1654
 msgid ""
 "For a :class:`.datetime` instance ``d``, ``str(d)`` is equivalent to "
 "``d.isoformat(' ')``."
 msgstr ""
 
-#: library/datetime.rst:1538
+#: library/datetime.rst:1660
 msgid "Return a string representing the date and time::"
 msgstr ""
 
-#: library/datetime.rst:1540
+#: library/datetime.rst:1662
 msgid ""
-">>> from datetime import datetime\n"
-">>> datetime(2002, 12, 4, 20, 30, 40).ctime()\n"
+">>> import datetime as dt\n"
+">>> dt.datetime(2002, 12, 4, 20, 30, 40).ctime()\n"
 "'Wed Dec  4 20:30:40 2002'"
 msgstr ""
 
-#: library/datetime.rst:1544
+#: library/datetime.rst:1666
 msgid ""
 "The output string will *not* include time zone information, regardless of "
 "whether the input is aware or naive."
 msgstr ""
 
-#: library/datetime.rst:1551
+#: library/datetime.rst:1673
 msgid ""
 "on platforms where the native C :c:func:`ctime` function "
 "(which :func:`time.ctime` invokes, but which :meth:`datetime.ctime` does not "
 "invoke) conforms to the C standard."
 msgstr ""
 
-#: library/datetime.rst:1558
+#: library/datetime.rst:1680
 msgid ""
 "Return a string representing the date and time, controlled by an explicit "
 "format string. See also :ref:`strftime-strptime-behavior` "
 "and :meth:`datetime.isoformat`."
 msgstr ""
 
-#: library/datetime.rst:1565
+#: library/datetime.rst:1687
 msgid ""
 "Same as :meth:`.datetime.strftime`. This makes it possible to specify a "
 "format string for a :class:`.datetime` object in :ref:`formatted string "
@@ -2315,38 +2406,39 @@ msgid ""
 "also :ref:`strftime-strptime-behavior` and :meth:`datetime.isoformat`."
 msgstr ""
 
-#: library/datetime.rst:1572
-msgid "Examples of Usage: :class:`.datetime`"
+#: library/datetime.rst:1694
+msgid "Examples of usage: :class:`!datetime`"
 msgstr ""
 
-#: library/datetime.rst:1574
+#: library/datetime.rst:1696
 msgid "Examples of working with :class:`.datetime` objects:"
 msgstr ""
 
-#: library/datetime.rst:1576
+#: library/datetime.rst:1698
 msgid ""
-">>> from datetime import datetime, date, time, timezone\n"
+">>> import datetime as dt\n"
 "\n"
 ">>> # Using datetime.combine()\n"
-">>> d = date(2005, 7, 14)\n"
-">>> t = time(12, 30)\n"
-">>> datetime.combine(d, t)\n"
+">>> d = dt.date(2005, 7, 14)\n"
+">>> t = dt.time(12, 30)\n"
+">>> dt.datetime.combine(d, t)\n"
 "datetime.datetime(2005, 7, 14, 12, 30)\n"
 "\n"
 ">>> # Using datetime.now()\n"
-">>> datetime.now()\n"
+">>> dt.datetime.now()\n"
 "datetime.datetime(2007, 12, 6, 16, 29, 43, 79043)   # GMT +1\n"
-">>> datetime.now(timezone.utc)\n"
+">>> dt.datetime.now(dt.timezone.utc)\n"
 "datetime.datetime(2007, 12, 6, 15, 29, 43, 79060, "
 "tzinfo=datetime.timezone.utc)\n"
 "\n"
 ">>> # Using datetime.strptime()\n"
-">>> dt = datetime.strptime(\"21/11/06 16:30\", \"%d/%m/%y %H:%M\")\n"
-">>> dt\n"
+">>> my_datetime = dt.datetime.strptime(\"21/11/06 16:30\", \"%d/%m/%y %H:"
+"%M\")\n"
+">>> my_datetime\n"
 "datetime.datetime(2006, 11, 21, 16, 30)\n"
 "\n"
 ">>> # Using datetime.timetuple() to get tuple of all attributes\n"
-">>> tt = dt.timetuple()\n"
+">>> tt = my_datetime.timetuple()\n"
 ">>> for it in tt:\n"
 "...     print(it)\n"
 "...\n"
@@ -2361,7 +2453,7 @@ msgid ""
 "-1      # dst - method tzinfo.dst() returned None\n"
 "\n"
 ">>> # Date in ISO format\n"
-">>> ic = dt.isocalendar()\n"
+">>> ic = my_datetime.isocalendar()\n"
 ">>> for it in ic:\n"
 "...     print(it)\n"
 "...\n"
@@ -2370,87 +2462,87 @@ msgid ""
 "2       # ISO weekday\n"
 "\n"
 ">>> # Formatting a datetime\n"
-">>> dt.strftime(\"%A, %d. %B %Y %I:%M%p\")\n"
+">>> my_datetime.strftime(\"%A, %d. %B %Y %I:%M%p\")\n"
 "'Tuesday, 21. November 2006 04:30PM'\n"
 ">>> 'The {1} is {0:%d}, the {2} is {0:%B}, the {3} is {0:%I:"
-"%M%p}.'.format(dt, \"day\", \"month\", \"time\")\n"
+"%M%p}.'.format(my_datetime, \"day\", \"month\", \"time\")\n"
 "'The day is 21, the month is November, the time is 04:30PM.'"
 msgstr ""
 
-#: library/datetime.rst:1627
+#: library/datetime.rst:1749
 msgid ""
 "The example below defines a :class:`tzinfo` subclass capturing time zone "
 "information for Kabul, Afghanistan, which used +4 UTC until 1945 and then "
 "+4:30 UTC thereafter::"
 msgstr ""
 
-#: library/datetime.rst:1631
+#: library/datetime.rst:1753
 msgid ""
-"from datetime import timedelta, datetime, tzinfo, timezone\n"
+"import datetime as dt\n"
 "\n"
-"class KabulTz(tzinfo):\n"
+"class KabulTz(dt.tzinfo):\n"
 "    # Kabul used +4 until 1945, when they moved to +4:30\n"
-"    UTC_MOVE_DATE = datetime(1944, 12, 31, 20, tzinfo=timezone.utc)\n"
+"    UTC_MOVE_DATE = dt.datetime(1944, 12, 31, 20, tzinfo=dt.timezone.utc)\n"
 "\n"
-"    def utcoffset(self, dt):\n"
-"        if dt.year < 1945:\n"
-"            return timedelta(hours=4)\n"
-"        elif (1945, 1, 1, 0, 0) <= dt.timetuple()[:5] < (1945, 1, 1, 0, "
+"    def utcoffset(self, when):\n"
+"        if when.year < 1945:\n"
+"            return dt.timedelta(hours=4)\n"
+"        elif (1945, 1, 1, 0, 0) <= when.timetuple()[:5] < (1945, 1, 1, 0, "
 "30):\n"
 "            # An ambiguous (\"imaginary\") half-hour range representing\n"
 "            # a 'fold' in time due to the shift from +4 to +4:30.\n"
-"            # If dt falls in the imaginary range, use fold to decide how\n"
-"            # to resolve. See PEP495.\n"
-"            return timedelta(hours=4, minutes=(30 if dt.fold else 0))\n"
+"            # If when falls in the imaginary range, use fold to decide how\n"
+"            # to resolve. See PEP 495.\n"
+"            return dt.timedelta(hours=4, minutes=(30 if when.fold else 0))\n"
 "        else:\n"
-"            return timedelta(hours=4, minutes=30)\n"
+"            return dt.timedelta(hours=4, minutes=30)\n"
 "\n"
-"    def fromutc(self, dt):\n"
+"    def fromutc(self, when):\n"
 "        # Follow same validations as in datetime.tzinfo\n"
-"        if not isinstance(dt, datetime):\n"
+"        if not isinstance(when, dt.datetime):\n"
 "            raise TypeError(\"fromutc() requires a datetime argument\")\n"
-"        if dt.tzinfo is not self:\n"
-"            raise ValueError(\"dt.tzinfo is not self\")\n"
+"        if when.tzinfo is not self:\n"
+"            raise ValueError(\"when.tzinfo is not self\")\n"
 "\n"
 "        # A custom implementation is required for fromutc as\n"
 "        # the input to this function is a datetime with utc values\n"
 "        # but with a tzinfo set to self.\n"
 "        # See datetime.astimezone or fromtimestamp.\n"
-"        if dt.replace(tzinfo=timezone.utc) >= self.UTC_MOVE_DATE:\n"
-"            return dt + timedelta(hours=4, minutes=30)\n"
+"        if when.replace(tzinfo=dt.timezone.utc) >= self.UTC_MOVE_DATE:\n"
+"            return when + dt.timedelta(hours=4, minutes=30)\n"
 "        else:\n"
-"            return dt + timedelta(hours=4)\n"
+"            return when + dt.timedelta(hours=4)\n"
 "\n"
-"    def dst(self, dt):\n"
+"    def dst(self, when):\n"
 "        # Kabul does not observe daylight saving time.\n"
-"        return timedelta(0)\n"
+"        return dt.timedelta(0)\n"
 "\n"
-"    def tzname(self, dt):\n"
-"        if dt >= self.UTC_MOVE_DATE:\n"
+"    def tzname(self, when):\n"
+"        if when >= self.UTC_MOVE_DATE:\n"
 "            return \"+04:30\"\n"
 "        return \"+04\""
 msgstr ""
 
-#: library/datetime.rst:1674
+#: library/datetime.rst:1796
 msgid "Usage of ``KabulTz`` from above::"
 msgstr ""
 
-#: library/datetime.rst:1676
+#: library/datetime.rst:1798
 msgid ""
 ">>> tz1 = KabulTz()\n"
 "\n"
 ">>> # Datetime before the change\n"
-">>> dt1 = datetime(1900, 11, 21, 16, 30, tzinfo=tz1)\n"
+">>> dt1 = dt.datetime(1900, 11, 21, 16, 30, tzinfo=tz1)\n"
 ">>> print(dt1.utcoffset())\n"
 "4:00:00\n"
 "\n"
 ">>> # Datetime after the change\n"
-">>> dt2 = datetime(2006, 6, 14, 13, 0, tzinfo=tz1)\n"
+">>> dt2 = dt.datetime(2006, 6, 14, 13, 0, tzinfo=tz1)\n"
 ">>> print(dt2.utcoffset())\n"
 "4:30:00\n"
 "\n"
 ">>> # Convert datetime to another time zone\n"
-">>> dt3 = dt2.astimezone(timezone.utc)\n"
+">>> dt3 = dt2.astimezone(dt.timezone.utc)\n"
 ">>> dt3\n"
 "datetime.datetime(2006, 6, 14, 8, 30, tzinfo=datetime.timezone.utc)\n"
 ">>> dt2\n"
@@ -2459,63 +2551,64 @@ msgid ""
 "True"
 msgstr ""
 
-#: library/datetime.rst:1700
-msgid ":class:`.time` Objects"
-msgstr ""
+#: library/datetime.rst:1823
+#, fuzzy
+msgid ":class:`!time` objects"
+msgstr ":class:`timedelta` Nesneleri"
 
-#: library/datetime.rst:1702
+#: library/datetime.rst:1825
 msgid ""
 "A :class:`.time` object represents a (local) time of day, independent of any "
 "particular day, and subject to adjustment via a :class:`tzinfo` object."
 msgstr ""
 
-#: library/datetime.rst:1707
+#: library/datetime.rst:1830
 msgid ""
 "All arguments are optional. *tzinfo* may be ``None``, or an instance of "
 "a :class:`tzinfo` subclass. The remaining arguments must be integers in the "
 "following ranges:"
 msgstr ""
 
-#: library/datetime.rst:1717
+#: library/datetime.rst:1840
 msgid ""
 "If an argument outside those ranges is given, :exc:`ValueError` is raised. "
 "All default to 0 except *tzinfo*, which defaults to ``None``."
 msgstr ""
 
-#: library/datetime.rst:1725
+#: library/datetime.rst:1849
 msgid "The earliest representable :class:`.time`, ``time(0, 0, 0, 0)``."
 msgstr ""
 
-#: library/datetime.rst:1730
+#: library/datetime.rst:1854
 msgid "The latest representable :class:`.time`, ``time(23, 59, 59, 999999)``."
 msgstr ""
 
-#: library/datetime.rst:1735
+#: library/datetime.rst:1859
 msgid ""
 "The smallest possible difference between non-equal :class:`.time` objects, "
 "``timedelta(microseconds=1)``, although note that arithmetic "
 "on :class:`.time` objects is not supported."
 msgstr ""
 
-#: library/datetime.rst:1764
+#: library/datetime.rst:1888
 msgid ""
 "The object passed as the tzinfo argument to the :class:`.time` constructor, "
 "or ``None`` if none was passed."
 msgstr ""
 
-#: library/datetime.rst:1778
+#: library/datetime.rst:1903
 msgid ""
 ":class:`.time` objects support equality and order comparisons, where ``a`` "
 "is considered less than ``b`` when ``a`` precedes ``b`` in time."
 msgstr ""
 
-#: library/datetime.rst:1781
+#: library/datetime.rst:1906
 msgid ""
 "Naive and aware :class:`!time` objects are never equal. Order comparison "
 "between naive and aware :class:`!time` objects raises :exc:`TypeError`."
 msgstr ""
 
-#: library/datetime.rst:1785
+#: library/datetime.rst:1910
 msgid ""
 "If both comparands are aware, and have the same :attr:`~.time.tzinfo` "
 "attribute, the :attr:`!tzinfo` and :attr:`!fold` attributes are ignored and "
@@ -2524,140 +2617,170 @@ msgid ""
 "subtracting their UTC offsets (obtained from ``self.utcoffset()``)."
 msgstr ""
 
-#: library/datetime.rst:1791
+#: library/datetime.rst:1916
 msgid ""
 "Equality comparisons between aware and naive :class:`.time` instances don't "
 "raise :exc:`TypeError`."
 msgstr ""
 
-#: library/datetime.rst:1795
+#: library/datetime.rst:1920
 msgid ""
 "In Boolean contexts, a :class:`.time` object is always considered to be true."
 msgstr ""
 
-#: library/datetime.rst:1797
+#: library/datetime.rst:1922
 msgid ""
 "Before Python 3.5, a :class:`.time` object was considered to be false if it "
 "represented midnight in UTC. This behavior was considered obscure and error-"
-"prone and has been removed in Python 3.5. See :issue:`13936` for full "
-"details."
+"prone and has been removed in Python 3.5. See :issue:`13936` for more "
+"information."
 msgstr ""
 
-#: library/datetime.rst:1804
-msgid "Other constructor:"
+#: library/datetime.rst:1929
+msgid "Other constructors:"
 msgstr ""
 
-#: library/datetime.rst:1808
+#: library/datetime.rst:1933
 msgid ""
 "Return a :class:`.time` corresponding to a *time_string* in any valid ISO "
 "8601 format, with the following exceptions:"
 msgstr ""
 
-#: library/datetime.rst:1812
+#: library/datetime.rst:1937
 msgid ""
 "The leading ``T``, normally required in cases where there may be ambiguity "
 "between a date and a time, is not required."
 msgstr ""
 
-#: library/datetime.rst:1814
+#: library/datetime.rst:1939
 msgid ""
 "Fractional seconds may have any number of digits (anything beyond 6 will be "
 "truncated)."
 msgstr ""
 
-#: library/datetime.rst:1818
+#: library/datetime.rst:1943
 msgid "Examples:"
 msgstr ""
 
-#: library/datetime.rst:1820
+#: library/datetime.rst:1945
 msgid ""
-">>> from datetime import time\n"
-">>> time.fromisoformat('04:23:01')\n"
+">>> import datetime as dt\n"
+">>> dt.time.fromisoformat('04:23:01')\n"
 "datetime.time(4, 23, 1)\n"
-">>> time.fromisoformat('T04:23:01')\n"
+">>> dt.time.fromisoformat('T04:23:01')\n"
 "datetime.time(4, 23, 1)\n"
-">>> time.fromisoformat('T042301')\n"
+">>> dt.time.fromisoformat('T042301')\n"
 "datetime.time(4, 23, 1)\n"
-">>> time.fromisoformat('04:23:01.000384')\n"
+">>> dt.time.fromisoformat('04:23:01.000384')\n"
 "datetime.time(4, 23, 1, 384)\n"
-">>> time.fromisoformat('04:23:01,000384')\n"
+">>> dt.time.fromisoformat('04:23:01,000384')\n"
 "datetime.time(4, 23, 1, 384)\n"
-">>> time.fromisoformat('04:23:01+04:00')\n"
+">>> dt.time.fromisoformat('04:23:01+04:00')\n"
 "datetime.time(4, 23, 1, "
 "tzinfo=datetime.timezone(datetime.timedelta(seconds=14400)))\n"
-">>> time.fromisoformat('04:23:01Z')\n"
+">>> dt.time.fromisoformat('04:23:01Z')\n"
 "datetime.time(4, 23, 1, tzinfo=datetime.timezone.utc)\n"
-">>> time.fromisoformat('04:23:01+00:00')\n"
+">>> dt.time.fromisoformat('04:23:01+00:00')\n"
 "datetime.time(4, 23, 1, tzinfo=datetime.timezone.utc)"
 msgstr ""
 
-#: library/datetime.rst:1842
+#: library/datetime.rst:1967
 msgid ""
 "Previously, this method only supported formats that could be emitted "
 "by :meth:`time.isoformat`."
 msgstr ""
 
-#: library/datetime.rst:1852
+#: library/datetime.rst:1974
+msgid ""
+"Return a :class:`.time` corresponding to *date_string*, parsed according to "
+"*format*."
+msgstr ""
+
+#: library/datetime.rst:1977
+msgid ""
+"If *format* does not contain microseconds or timezone information, this is "
+"equivalent to::"
+msgstr ""
+
+#: library/datetime.rst:1979
+msgid "time(*(time.strptime(date_string, format)[3:6]))"
+msgstr ""
+
+#: library/datetime.rst:1981
+msgid ""
+":exc:`ValueError` is raised if the *date_string* and *format* cannot be "
+"parsed by :func:`time.strptime` or if it returns a value which is not a time "
+"tuple.  See also :ref:`strftime-strptime-behavior` "
+"and :meth:`time.fromisoformat`."
+msgstr ""
+
+#: library/datetime.rst:1994
 msgid ""
 "Return a new :class:`.time` with the same values, but with specified "
 "parameters updated. Note that ``tzinfo=None`` can be specified to create a "
-"naive :class:`.time` from an aware :class:`.time`, without conversion of the "
+"naive :class:`!time` from an aware :class:`!time`, without conversion of the "
 "time data."
 msgstr ""
 
-#: library/datetime.rst:1863
+#: library/datetime.rst:1999
+msgid ""
+":class:`.time` objects are also supported by generic "
+"function :func:`copy.replace`."
+msgstr ""
+
+#: library/datetime.rst:2008
 msgid "Return a string representing the time in ISO 8601 format, one of:"
 msgstr ""
 
-#: library/datetime.rst:1865
+#: library/datetime.rst:2010
 msgid "``HH:MM:SS.ffffff``, if :attr:`microsecond` is not 0"
 msgstr ""
 
-#: library/datetime.rst:1866
+#: library/datetime.rst:2011
 msgid "``HH:MM:SS``, if :attr:`microsecond` is 0"
 msgstr ""
 
-#: library/datetime.rst:1867
+#: library/datetime.rst:2012
 msgid ""
 "``HH:MM:SS.ffffff+HH:MM[:SS[.ffffff]]``, if :meth:`utcoffset` does not "
 "return ``None``"
 msgstr ""
 
-#: library/datetime.rst:1868
+#: library/datetime.rst:2013
 msgid ""
 "``HH:MM:SS+HH:MM[:SS[.ffffff]]``, if :attr:`microsecond` is 0 "
 "and :meth:`utcoffset` does not return ``None``"
 msgstr ""
 
-#: library/datetime.rst:1888
+#: library/datetime.rst:2033
 msgid ":exc:`ValueError` will be raised on an invalid *timespec* argument."
 msgstr ""
 
-#: library/datetime.rst:1892
+#: library/datetime.rst:2037
 msgid ""
-">>> from datetime import time\n"
-">>> time(hour=12, minute=34, second=56, "
+">>> import datetime as dt\n"
+">>> dt.time(hour=12, minute=34, second=56, "
 "microsecond=123456).isoformat(timespec='minutes')\n"
 "'12:34'\n"
-">>> dt = time(hour=12, minute=34, second=56, microsecond=0)\n"
-">>> dt.isoformat(timespec='microseconds')\n"
+">>> my_time = dt.time(hour=12, minute=34, second=56, microsecond=0)\n"
+">>> my_time.isoformat(timespec='microseconds')\n"
 "'12:34:56.000000'\n"
-">>> dt.isoformat(timespec='auto')\n"
+">>> my_time.isoformat(timespec='auto')\n"
 "'12:34:56'"
 msgstr ""
 
-#: library/datetime.rst:1907
+#: library/datetime.rst:2052
 msgid "For a time ``t``, ``str(t)`` is equivalent to ``t.isoformat()``."
 msgstr ""
 
-#: library/datetime.rst:1912
+#: library/datetime.rst:2057
 msgid ""
 "Return a string representing the time, controlled by an explicit format "
 "string.  See also :ref:`strftime-strptime-behavior` "
 "and :meth:`time.isoformat`."
 msgstr ""
 
-#: library/datetime.rst:1918
+#: library/datetime.rst:2063
 msgid ""
 "Same as :meth:`.time.strftime`. This makes it possible to specify a format "
 "string for a :class:`.time` object in :ref:`formatted string literals <f-"
@@ -2665,7 +2788,7 @@ msgid ""
 "strptime-behavior` and :meth:`time.isoformat`."
 msgstr ""
 
-#: library/datetime.rst:1926
+#: library/datetime.rst:2071
 msgid ""
 "If :attr:`.tzinfo` is ``None``, returns ``None``, else returns "
 "``self.tzinfo.utcoffset(None)``, and raises an exception if the latter "
@@ -2673,7 +2796,7 @@ msgid ""
 "than one day."
 msgstr ""
 
-#: library/datetime.rst:1936
+#: library/datetime.rst:2081
 msgid ""
 "If :attr:`.tzinfo` is ``None``, returns ``None``, else returns "
 "``self.tzinfo.dst(None)``, and raises an exception if the latter doesn't "
@@ -2681,35 +2804,35 @@ msgid ""
 "day."
 msgstr ""
 
-#: library/datetime.rst:1945
+#: library/datetime.rst:2091
 msgid ""
 "If :attr:`.tzinfo` is ``None``, returns ``None``, else returns "
 "``self.tzinfo.tzname(None)``, or raises an exception if the latter doesn't "
 "return ``None`` or a string object."
 msgstr ""
 
-#: library/datetime.rst:1950
-msgid "Examples of Usage: :class:`.time`"
+#: library/datetime.rst:2097
+msgid "Examples of usage: :class:`!time`"
 msgstr ""
 
-#: library/datetime.rst:1952
+#: library/datetime.rst:2099
 msgid "Examples of working with a :class:`.time` object::"
 msgstr ""
 
-#: library/datetime.rst:1954
+#: library/datetime.rst:2101
 msgid ""
-">>> from datetime import time, tzinfo, timedelta\n"
-">>> class TZ1(tzinfo):\n"
-"...     def utcoffset(self, dt):\n"
-"...         return timedelta(hours=1)\n"
-"...     def dst(self, dt):\n"
-"...         return timedelta(0)\n"
-"...     def tzname(self,dt):\n"
+">>> import datetime as dt\n"
+">>> class TZ1(dt.tzinfo):\n"
+"...     def utcoffset(self, when):\n"
+"...         return dt.timedelta(hours=1)\n"
+"...     def dst(self, when):\n"
+"...         return dt.timedelta(0)\n"
+"...     def tzname(self, when):\n"
 "...         return \"+01:00\"\n"
 "...     def  __repr__(self):\n"
 "...         return f\"{self.__class__.__name__}()\"\n"
 "...\n"
-">>> t = time(12, 10, 30, tzinfo=TZ1())\n"
+">>> t = dt.time(12, 10, 30, tzinfo=TZ1())\n"
 ">>> t\n"
 "datetime.time(12, 10, 30, tzinfo=TZ1())\n"
 ">>> t.isoformat()\n"
@@ -2724,38 +2847,39 @@ msgid ""
 "'The time is 12:10.'"
 msgstr ""
 
-#: library/datetime.rst:1983
-msgid ":class:`tzinfo` Objects"
-msgstr ""
+#: library/datetime.rst:2130
+#, fuzzy
+msgid ":class:`!tzinfo` objects"
+msgstr ":class:`timedelta` Nesneleri"
 
-#: library/datetime.rst:1987
+#: library/datetime.rst:2134
 msgid ""
-"This is an abstract base class, meaning that this class should not be "
-"instantiated directly.  Define a subclass of :class:`tzinfo` to capture "
+"This is an :term:`abstract base class`, meaning that this class should not "
+"be instantiated directly.  Define a subclass of :class:`tzinfo` to capture "
 "information about a particular time zone."
 msgstr ""
 
-#: library/datetime.rst:1991
+#: library/datetime.rst:2138
 msgid ""
 "An instance of (a concrete subclass of) :class:`tzinfo` can be passed to the "
 "constructors for :class:`.datetime` and :class:`.time` objects. The latter "
-"objects view their attributes as being in local time, and "
-"the :class:`tzinfo` object supports methods revealing offset of local time "
-"from UTC, the name of the time zone, and DST offset, all relative to a date "
-"or time object passed to them."
+"objects view their attributes as being in local time, and the :class:`!"
+"tzinfo` object supports methods revealing offset of local time from UTC, the "
+"name of the time zone, and DST offset, all relative to a date or time object "
+"passed to them."
 msgstr ""
 
-#: library/datetime.rst:1997
+#: library/datetime.rst:2144
 msgid ""
 "You need to derive a concrete subclass, and (at least) supply "
 "implementations of the standard :class:`tzinfo` methods needed by "
 "the :class:`.datetime` methods you use. The :mod:`!datetime` module "
-"provides :class:`timezone`, a simple concrete subclass of :class:`tzinfo` "
+"provides :class:`timezone`, a simple concrete subclass of :class:`!tzinfo` "
 "which can represent time zones with fixed offset from UTC such as UTC itself "
 "or North American EST and EDT."
 msgstr ""
 
-#: library/datetime.rst:2004
+#: library/datetime.rst:2151
 msgid ""
 "Special requirement for pickling:  A :class:`tzinfo` subclass must have "
 "an :meth:`~object.__init__` method that can be called with no arguments, "
@@ -2763,20 +2887,20 @@ msgid ""
 "technical requirement that may be relaxed in the future."
 msgstr ""
 
-#: library/datetime.rst:2010
+#: library/datetime.rst:2157
 msgid ""
 "A concrete subclass of :class:`tzinfo` may need to implement the following "
 "methods. Exactly which methods are needed depends on the uses made of "
 "aware :mod:`!datetime` objects. If in doubt, simply implement all of them."
 msgstr ""
 
-#: library/datetime.rst:2017
+#: library/datetime.rst:2164
 msgid ""
 "Return offset of local time from UTC, as a :class:`timedelta` object that is "
 "positive east of UTC. If local time is west of UTC, this should be negative."
 msgstr ""
 
-#: library/datetime.rst:2020
+#: library/datetime.rst:2167
 msgid ""
 "This represents the *total* offset from UTC; for example, if "
 "a :class:`tzinfo` object represents both time zone and DST "
@@ -2788,31 +2912,31 @@ msgid ""
 "of these two::"
 msgstr ""
 
-#: library/datetime.rst:2028
+#: library/datetime.rst:2175
 msgid ""
 "return CONSTANT                 # fixed-offset class\n"
 "return CONSTANT + self.dst(dt)  # daylight-aware class"
 msgstr ""
 
-#: library/datetime.rst:2031
+#: library/datetime.rst:2178
 msgid ""
 "If :meth:`utcoffset` does not return ``None``, :meth:`dst` should not return "
 "``None`` either."
 msgstr ""
 
-#: library/datetime.rst:2034
+#: library/datetime.rst:2181
 msgid ""
 "The default implementation of :meth:`utcoffset` "
 "raises :exc:`NotImplementedError`."
 msgstr ""
 
-#: library/datetime.rst:2043
+#: library/datetime.rst:2190
 msgid ""
 "Return the daylight saving time (DST) adjustment, as a :class:`timedelta` "
 "object or ``None`` if DST information isn't known."
 msgstr ""
 
-#: library/datetime.rst:2047
+#: library/datetime.rst:2194
 msgid ""
 "Return ``timedelta(0)`` if DST is not in effect. If DST is in effect, return "
 "the offset as a :class:`timedelta` object (see :meth:`utcoffset` for "
@@ -2826,65 +2950,69 @@ msgid ""
 "crossing time zones."
 msgstr ""
 
-#: library/datetime.rst:2057
+#: library/datetime.rst:2204
 msgid ""
 "An instance *tz* of a :class:`tzinfo` subclass that models both standard and "
 "daylight times must be consistent in this sense:"
 msgstr ""
 
-#: library/datetime.rst:2060
+#: library/datetime.rst:2207
 msgid "``tz.utcoffset(dt) - tz.dst(dt)``"
 msgstr ""
 
-#: library/datetime.rst:2062
+#: library/datetime.rst:2209
 msgid ""
 "must return the same result for every :class:`.datetime` *dt* with "
-"``dt.tzinfo == tz``. For sane :class:`tzinfo` subclasses, this expression "
+"``dt.tzinfo == tz``. For sane :class:`!tzinfo` subclasses, this expression "
 "yields the time zone's \"standard offset\", which should not depend on the "
 "date or the time, but only on geographic location. The implementation "
 "of :meth:`datetime.astimezone` relies on this, but cannot detect violations; "
-"it's the programmer's responsibility to ensure it. If a :class:`tzinfo` "
+"it's the programmer's responsibility to ensure it. If a :class:`!tzinfo` "
 "subclass cannot guarantee this, it may be able to override the default "
 "implementation of :meth:`tzinfo.fromutc` to work correctly "
 "with :meth:`~.datetime.astimezone` regardless."
 msgstr ""
 
-#: library/datetime.rst:2071
+#: library/datetime.rst:2218
 msgid ""
 "Most implementations of :meth:`dst` will probably look like one of these "
 "two::"
 msgstr ""
 
-#: library/datetime.rst:2073
+#: library/datetime.rst:2220
 msgid ""
-"def dst(self, dt):\n"
+"import datetime as dt\n"
+"\n"
+"def dst(self, when):\n"
 "    # a fixed-offset class:  doesn't account for DST\n"
-"    return timedelta(0)"
+"    return dt.timedelta(0)"
 msgstr ""
 
-#: library/datetime.rst:2077
+#: library/datetime.rst:2226
 msgid "or::"
 msgstr ""
 
-#: library/datetime.rst:2079
+#: library/datetime.rst:2228
 msgid ""
-"def dst(self, dt):\n"
+"import datetime as dt\n"
+"\n"
+"def dst(self, when):\n"
 "    # Code to set dston and dstoff to the time zone's DST\n"
-"    # transition times based on the input dt.year, and expressed\n"
+"    # transition times based on the input when.year, and expressed\n"
 "    # in standard local time.\n"
 "\n"
-"    if dston <= dt.replace(tzinfo=None) < dstoff:\n"
-"        return timedelta(hours=1)\n"
+"    if dston <= when.replace(tzinfo=None) < dstoff:\n"
+"        return dt.timedelta(hours=1)\n"
 "    else:\n"
-"        return timedelta(0)"
+"        return dt.timedelta(0)"
 msgstr ""
 
-#: library/datetime.rst:2089
+#: library/datetime.rst:2240
 msgid ""
 "The default implementation of :meth:`dst` raises :exc:`NotImplementedError`."
 msgstr ""
 
-#: library/datetime.rst:2097
+#: library/datetime.rst:2248
 msgid ""
 "Return the time zone name corresponding to the :class:`.datetime` object "
 "*dt*, as a string. Nothing about string names is defined by the :mod:`!"
@@ -2894,27 +3022,27 @@ msgid ""
 "all valid replies. Return ``None`` if a string name isn't known. Note that "
 "this is a method rather than a fixed string primarily because "
 "some :class:`tzinfo` subclasses will wish to return different names "
-"depending on the specific value of *dt* passed, especially if "
-"the :class:`tzinfo` class is accounting for daylight time."
+"depending on the specific value of *dt* passed, especially if the :class:`!"
+"tzinfo` class is accounting for daylight time."
 msgstr ""
 
-#: library/datetime.rst:2107
+#: library/datetime.rst:2258
 msgid ""
 "The default implementation of :meth:`tzname` "
 "raises :exc:`NotImplementedError`."
 msgstr ""
 
-#: library/datetime.rst:2110
+#: library/datetime.rst:2261
 msgid ""
 "These methods are called by a :class:`.datetime` or :class:`.time` object, "
-"in response to their methods of the same names. A :class:`.datetime` object "
-"passes itself as the argument, and a :class:`.time` object passes ``None`` "
+"in response to their methods of the same names. A :class:`!datetime` object "
+"passes itself as the argument, and a :class:`!time` object passes ``None`` "
 "as the argument. A :class:`tzinfo` subclass's methods should therefore be "
-"prepared to accept a *dt* argument of ``None``, or of "
-"class :class:`.datetime`."
+"prepared to accept a *dt* argument of ``None``, or of class :class:`!"
+"datetime`."
 msgstr ""
 
-#: library/datetime.rst:2116
+#: library/datetime.rst:2267
 msgid ""
 "When ``None`` is passed, it's up to the class designer to decide the best "
 "response. For example, returning ``None`` is appropriate if the class wishes "
@@ -2923,23 +3051,23 @@ msgid ""
 "offset, as there is no other convention for discovering the standard offset."
 msgstr ""
 
-#: library/datetime.rst:2122
+#: library/datetime.rst:2273
 msgid ""
-"When a :class:`.datetime` object is passed in response to "
-"a :class:`.datetime` method, ``dt.tzinfo`` is the same object as "
+"When a :class:`.datetime` object is passed in response to a :class:`!"
+"datetime` method, ``dt.tzinfo`` is the same object as "
 "*self*. :class:`tzinfo` methods can rely on this, unless user code "
-"calls :class:`tzinfo` methods directly. The intent is that "
-"the :class:`tzinfo` methods interpret *dt* as being in local time, and not "
-"need worry about objects in other time zones."
+"calls :class:`!tzinfo` methods directly. The intent is that the :class:`!"
+"tzinfo` methods interpret *dt* as being in local time, and not need worry "
+"about objects in other time zones."
 msgstr ""
 
-#: library/datetime.rst:2128
+#: library/datetime.rst:2279
 msgid ""
 "There is one more :class:`tzinfo` method that a subclass may wish to "
 "override:"
 msgstr ""
 
-#: library/datetime.rst:2133
+#: library/datetime.rst:2284
 msgid ""
 "This is called from the default :meth:`datetime.astimezone` implementation. "
 "When called from that, ``dt.tzinfo`` is *self*, and *dt*'s date and time "
@@ -2948,7 +3076,7 @@ msgid ""
 "equivalent datetime in *self*'s local time."
 msgstr ""
 
-#: library/datetime.rst:2139
+#: library/datetime.rst:2290
 msgid ""
 "Most :class:`tzinfo` subclasses should be able to inherit the "
 "default :meth:`fromutc` implementation without problems. It's strong enough "
@@ -2963,103 +3091,107 @@ msgid ""
 "moment the standard offset changes."
 msgstr ""
 
-#: library/datetime.rst:2150
+#: library/datetime.rst:2301
 msgid ""
 "Skipping code for error cases, the default :meth:`fromutc` implementation "
 "acts like::"
 msgstr ""
 
-#: library/datetime.rst:2153
+#: library/datetime.rst:2304
 msgid ""
-"def fromutc(self, dt):\n"
-"    # raise ValueError error if dt.tzinfo is not self\n"
-"    dtoff = dt.utcoffset()\n"
-"    dtdst = dt.dst()\n"
+"import datetime as dt\n"
+"\n"
+"def fromutc(self, when):\n"
+"    # raise ValueError error if when.tzinfo is not self\n"
+"    dtoff = when.utcoffset()\n"
+"    dtdst = when.dst()\n"
 "    # raise ValueError if dtoff is None or dtdst is None\n"
 "    delta = dtoff - dtdst  # this is self's standard offset\n"
 "    if delta:\n"
-"        dt += delta   # convert to standard local time\n"
-"        dtdst = dt.dst()\n"
+"        when += delta   # convert to standard local time\n"
+"        dtdst = when.dst()\n"
 "        # raise ValueError if dtdst is None\n"
 "    if dtdst:\n"
-"        return dt + dtdst\n"
+"        return when + dtdst\n"
 "    else:\n"
-"        return dt"
+"        return when"
 msgstr ""
 
-#: library/datetime.rst:2168
+#: library/datetime.rst:2321
 msgid ""
 "In the following :download:`tzinfo_examples.py <../includes/"
 "tzinfo_examples.py>` file there are some examples of :class:`tzinfo` classes:"
 msgstr ""
 
-#: library/datetime.rst:2172
+#: library/datetime.rst:2325
 msgid ""
-"from datetime import tzinfo, timedelta, datetime\n"
-"\n"
-"ZERO = timedelta(0)\n"
-"HOUR = timedelta(hours=1)\n"
-"SECOND = timedelta(seconds=1)\n"
+"import datetime as dt\n"
 "\n"
 "# A class capturing the platform's idea of local time.\n"
 "# (May result in wrong values on historical times in\n"
 "#  timezones where UTC offset and/or the DST rules had\n"
 "#  changed in the past.)\n"
-"import time as _time\n"
+"import time\n"
 "\n"
-"STDOFFSET = timedelta(seconds = -_time.timezone)\n"
-"if _time.daylight:\n"
-"    DSTOFFSET = timedelta(seconds = -_time.altzone)\n"
+"ZERO = dt.timedelta(0)\n"
+"HOUR = dt.timedelta(hours=1)\n"
+"SECOND = dt.timedelta(seconds=1)\n"
+"\n"
+"STDOFFSET = dt.timedelta(seconds=-time.timezone)\n"
+"if time.daylight:\n"
+"    DSTOFFSET = dt.timedelta(seconds=-time.altzone)\n"
 "else:\n"
 "    DSTOFFSET = STDOFFSET\n"
 "\n"
 "DSTDIFF = DSTOFFSET - STDOFFSET\n"
 "\n"
-"class LocalTimezone(tzinfo):\n"
 "\n"
-"    def fromutc(self, dt):\n"
-"        assert dt.tzinfo is self\n"
-"        stamp = (dt - datetime(1970, 1, 1, tzinfo=self)) // SECOND\n"
-"        args = _time.localtime(stamp)[:6]\n"
+"class LocalTimezone(dt.tzinfo):\n"
+"\n"
+"    def fromutc(self, when):\n"
+"        assert when.tzinfo is self\n"
+"        stamp = (when - dt.datetime(1970, 1, 1, tzinfo=self)) // SECOND\n"
+"        args = time.localtime(stamp)[:6]\n"
 "        dst_diff = DSTDIFF // SECOND\n"
 "        # Detect fold\n"
-"        fold = (args == _time.localtime(stamp - dst_diff))\n"
-"        return datetime(*args, microsecond=dt.microsecond,\n"
-"                        tzinfo=self, fold=fold)\n"
+"        fold = (args == time.localtime(stamp - dst_diff))\n"
+"        return dt.datetime(*args, microsecond=when.microsecond,\n"
+"                           tzinfo=self, fold=fold)\n"
 "\n"
-"    def utcoffset(self, dt):\n"
-"        if self._isdst(dt):\n"
+"    def utcoffset(self, when):\n"
+"        if self._isdst(when):\n"
 "            return DSTOFFSET\n"
 "        else:\n"
 "            return STDOFFSET\n"
 "\n"
-"    def dst(self, dt):\n"
-"        if self._isdst(dt):\n"
+"    def dst(self, when):\n"
+"        if self._isdst(when):\n"
 "            return DSTDIFF\n"
 "        else:\n"
 "            return ZERO\n"
 "\n"
-"    def tzname(self, dt):\n"
-"        return _time.tzname[self._isdst(dt)]\n"
+"    def tzname(self, when):\n"
+"        return time.tzname[self._isdst(when)]\n"
 "\n"
-"    def _isdst(self, dt):\n"
-"        tt = (dt.year, dt.month, dt.day,\n"
-"              dt.hour, dt.minute, dt.second,\n"
-"              dt.weekday(), 0, 0)\n"
-"        stamp = _time.mktime(tt)\n"
-"        tt = _time.localtime(stamp)\n"
+"    def _isdst(self, when):\n"
+"        tt = (when.year, when.month, when.day,\n"
+"              when.hour, when.minute, when.second,\n"
+"              when.weekday(), 0, 0)\n"
+"        stamp = time.mktime(tt)\n"
+"        tt = time.localtime(stamp)\n"
 "        return tt.tm_isdst > 0\n"
+"\n"
 "\n"
 "Local = LocalTimezone()\n"
 "\n"
 "\n"
 "# A complete implementation of current DST rules for major US time zones.\n"
 "\n"
-"def first_sunday_on_or_after(dt):\n"
-"    days_to_go = 6 - dt.weekday()\n"
+"def first_sunday_on_or_after(when):\n"
+"    days_to_go = 6 - when.weekday()\n"
 "    if days_to_go:\n"
-"        dt += timedelta(days_to_go)\n"
-"    return dt\n"
+"        when += dt.timedelta(days_to_go)\n"
+"    return when\n"
 "\n"
 "\n"
 "# US DST Rules\n"
@@ -3072,21 +3204,22 @@ msgid ""
 "#\n"
 "# In the US, since 2007, DST starts at 2am (standard time) on the second\n"
 "# Sunday in March, which is the first Sunday on or after Mar 8.\n"
-"DSTSTART_2007 = datetime(1, 3, 8, 2)\n"
+"DSTSTART_2007 = dt.datetime(1, 3, 8, 2)\n"
 "# and ends at 2am (DST time) on the first Sunday of Nov.\n"
-"DSTEND_2007 = datetime(1, 11, 1, 2)\n"
+"DSTEND_2007 = dt.datetime(1, 11, 1, 2)\n"
 "# From 1987 to 2006, DST used to start at 2am (standard time) on the first\n"
 "# Sunday in April and to end at 2am (DST time) on the last\n"
 "# Sunday of October, which is the first Sunday on or after Oct 25.\n"
-"DSTSTART_1987_2006 = datetime(1, 4, 1, 2)\n"
-"DSTEND_1987_2006 = datetime(1, 10, 25, 2)\n"
+"DSTSTART_1987_2006 = dt.datetime(1, 4, 1, 2)\n"
+"DSTEND_1987_2006 = dt.datetime(1, 10, 25, 2)\n"
 "# From 1967 to 1986, DST used to start at 2am (standard time) on the last\n"
 "# Sunday in April (the one on or after April 24) and to end at 2am (DST "
 "time)\n"
 "# on the last Sunday of October, which is the first Sunday\n"
 "# on or after Oct 25.\n"
-"DSTSTART_1967_1986 = datetime(1, 4, 24, 2)\n"
+"DSTSTART_1967_1986 = dt.datetime(1, 4, 24, 2)\n"
 "DSTEND_1967_1986 = DSTEND_1987_2006\n"
+"\n"
 "\n"
 "def us_dst_range(year):\n"
 "    # Find start and end times for US DST. For years before 1967, return\n"
@@ -3098,17 +3231,17 @@ msgid ""
 "    elif 1966 < year < 1987:\n"
 "        dststart, dstend = DSTSTART_1967_1986, DSTEND_1967_1986\n"
 "    else:\n"
-"        return (datetime(year, 1, 1), ) * 2\n"
+"        return (dt.datetime(year, 1, 1), ) * 2\n"
 "\n"
 "    start = first_sunday_on_or_after(dststart.replace(year=year))\n"
 "    end = first_sunday_on_or_after(dstend.replace(year=year))\n"
 "    return start, end\n"
 "\n"
 "\n"
-"class USTimeZone(tzinfo):\n"
+"class USTimeZone(dt.tzinfo):\n"
 "\n"
 "    def __init__(self, hours, reprname, stdname, dstname):\n"
-"        self.stdoffset = timedelta(hours=hours)\n"
+"        self.stdoffset = dt.timedelta(hours=hours)\n"
 "        self.reprname = reprname\n"
 "        self.stdname = stdname\n"
 "        self.dstname = dstname\n"
@@ -3116,45 +3249,45 @@ msgid ""
 "    def __repr__(self):\n"
 "        return self.reprname\n"
 "\n"
-"    def tzname(self, dt):\n"
-"        if self.dst(dt):\n"
+"    def tzname(self, when):\n"
+"        if self.dst(when):\n"
 "            return self.dstname\n"
 "        else:\n"
 "            return self.stdname\n"
 "\n"
-"    def utcoffset(self, dt):\n"
-"        return self.stdoffset + self.dst(dt)\n"
+"    def utcoffset(self, when):\n"
+"        return self.stdoffset + self.dst(when)\n"
 "\n"
-"    def dst(self, dt):\n"
-"        if dt is None or dt.tzinfo is None:\n"
+"    def dst(self, when):\n"
+"        if when is None or when.tzinfo is None:\n"
 "            # An exception may be sensible here, in one or both cases.\n"
 "            # It depends on how you want to treat them.  The default\n"
 "            # fromutc() implementation (called by the default astimezone()\n"
-"            # implementation) passes a datetime with dt.tzinfo is self.\n"
+"            # implementation) passes a datetime with when.tzinfo is self.\n"
 "            return ZERO\n"
-"        assert dt.tzinfo is self\n"
-"        start, end = us_dst_range(dt.year)\n"
+"        assert when.tzinfo is self\n"
+"        start, end = us_dst_range(when.year)\n"
 "        # Can't compare naive to aware objects, so strip the timezone from\n"
-"        # dt first.\n"
-"        dt = dt.replace(tzinfo=None)\n"
-"        if start + HOUR <= dt < end - HOUR:\n"
+"        # when first.\n"
+"        when = when.replace(tzinfo=None)\n"
+"        if start + HOUR <= when < end - HOUR:\n"
 "            # DST is in effect.\n"
 "            return HOUR\n"
-"        if end - HOUR <= dt < end:\n"
-"            # Fold (an ambiguous hour): use dt.fold to disambiguate.\n"
-"            return ZERO if dt.fold else HOUR\n"
-"        if start <= dt < start + HOUR:\n"
+"        if end - HOUR <= when < end:\n"
+"            # Fold (an ambiguous hour): use when.fold to disambiguate.\n"
+"            return ZERO if when.fold else HOUR\n"
+"        if start <= when < start + HOUR:\n"
 "            # Gap (a non-existent hour): reverse the fold rule.\n"
-"            return HOUR if dt.fold else ZERO\n"
+"            return HOUR if when.fold else ZERO\n"
 "        # DST is off.\n"
 "        return ZERO\n"
 "\n"
-"    def fromutc(self, dt):\n"
-"        assert dt.tzinfo is self\n"
-"        start, end = us_dst_range(dt.year)\n"
+"    def fromutc(self, when):\n"
+"        assert when.tzinfo is self\n"
+"        start, end = us_dst_range(when.year)\n"
 "        start = start.replace(tzinfo=self)\n"
 "        end = end.replace(tzinfo=self)\n"
-"        std_time = dt + self.stdoffset\n"
+"        std_time = when + self.stdoffset\n"
 "        dst_time = std_time + HOUR\n"
 "        if end <= dst_time < end + HOUR:\n"
 "            # Repeated hour\n"
@@ -3173,7 +3306,7 @@ msgid ""
 "Pacific  = USTimeZone(-8, \"Pacific\",  \"PST\", \"PDT\")\n"
 msgstr ""
 
-#: library/datetime.rst:2174
+#: library/datetime.rst:2327
 msgid ""
 "Note that there are unavoidable subtleties twice per year in "
 "a :class:`tzinfo` subclass accounting for both standard and daylight time, "
@@ -3182,7 +3315,7 @@ msgid ""
 "March, and ends the minute after 1:59 (EDT) on the first Sunday in November::"
 msgstr ""
 
-#: library/datetime.rst:2180
+#: library/datetime.rst:2333
 msgid ""
 "  UTC   3:MM  4:MM  5:MM  6:MM  7:MM  8:MM\n"
 "  EST  22:MM 23:MM  0:MM  1:MM  2:MM  3:MM\n"
@@ -3193,7 +3326,7 @@ msgid ""
 "  end  23:MM  0:MM  1:MM  1:MM  2:MM  3:MM"
 msgstr ""
 
-#: library/datetime.rst:2188
+#: library/datetime.rst:2341
 msgid ""
 "When DST starts (the \"start\" line), the local wall clock leaps from 1:59 "
 "to 3:00. A wall time of the form 2:MM doesn't really make sense on that day, "
@@ -3202,11 +3335,11 @@ msgid ""
 "get::"
 msgstr ""
 
-#: library/datetime.rst:2193
+#: library/datetime.rst:2346
 msgid ""
-">>> from datetime import datetime, timezone\n"
+">>> import datetime as dt\n"
 ">>> from tzinfo_examples import HOUR, Eastern\n"
-">>> u0 = datetime(2016, 3, 13, 5, tzinfo=timezone.utc)\n"
+">>> u0 = dt.datetime(2016, 3, 13, 5, tzinfo=dt.timezone.utc)\n"
 ">>> for i in range(4):\n"
 "...     u = u0 + i*HOUR\n"
 "...     t = u.astimezone(Eastern)\n"
@@ -3218,7 +3351,7 @@ msgid ""
 "08:00:00 UTC = 04:00:00 EDT"
 msgstr ""
 
-#: library/datetime.rst:2207
+#: library/datetime.rst:2360
 msgid ""
 "When DST ends (the \"end\" line), there's a potentially worse problem: "
 "there's an hour that can't be spelled unambiguously in local wall time: the "
@@ -3233,9 +3366,11 @@ msgid ""
 "Fall back transition of 2016, we get::"
 msgstr ""
 
-#: library/datetime.rst:2218
+#: library/datetime.rst:2371
 msgid ""
-">>> u0 = datetime(2016, 11, 6, 4, tzinfo=timezone.utc)\n"
+">>> import datetime as dt\n"
+">>> from tzinfo_examples import HOUR, Eastern\n"
+">>> u0 = dt.datetime(2016, 11, 6, 4, tzinfo=dt.timezone.utc)\n"
 ">>> for i in range(4):\n"
 "...     u = u0 + i*HOUR\n"
 "...     t = u.astimezone(Eastern)\n"
@@ -3247,44 +3382,44 @@ msgid ""
 "07:00:00 UTC = 02:00:00 EST 0"
 msgstr ""
 
-#: library/datetime.rst:2229
+#: library/datetime.rst:2384
 msgid ""
 "Note that the :class:`.datetime` instances that differ only by the value of "
 "the :attr:`~.datetime.fold` attribute are considered equal in comparisons."
 msgstr ""
 
-#: library/datetime.rst:2232
+#: library/datetime.rst:2387
 msgid ""
 "Applications that can't bear wall-time ambiguities should explicitly check "
 "the value of the :attr:`~.datetime.fold` attribute or avoid using "
 "hybrid :class:`tzinfo` subclasses; there are no ambiguities when "
-"using :class:`timezone`, or any other fixed-offset :class:`tzinfo` subclass "
+"using :class:`timezone`, or any other fixed-offset :class:`!tzinfo` subclass "
 "(such as a class representing only EST (fixed offset -5 hours), or only EDT "
 "(fixed offset -4 hours))."
 msgstr ""
 
-#: library/datetime.rst:2240
+#: library/datetime.rst:2395
 msgid ":mod:`zoneinfo`"
 msgstr ""
 
-#: library/datetime.rst:2241
+#: library/datetime.rst:2396
 msgid ""
 "The :mod:`!datetime` module has a basic :class:`timezone` class (for "
 "handling arbitrary fixed offsets from UTC) and its :attr:`timezone.utc` "
 "attribute (a UTC :class:`!timezone` instance)."
 msgstr ""
 
-#: library/datetime.rst:2245
+#: library/datetime.rst:2400
 msgid ""
 "``zoneinfo`` brings the *IANA time zone database* (also known as the Olson "
 "database) to Python, and its usage is recommended."
 msgstr ""
 
-#: library/datetime.rst:2248
+#: library/datetime.rst:2403
 msgid "`IANA time zone database <https://www.iana.org/time-zones>`_"
 msgstr ""
 
-#: library/datetime.rst:2249
+#: library/datetime.rst:2404
 msgid ""
 "The Time Zone Database (often called tz, tzdata or zoneinfo) contains code "
 "and data that represent the history of local time for many representative "
@@ -3293,24 +3428,25 @@ msgid ""
 "saving rules."
 msgstr ""
 
-#: library/datetime.rst:2259
-msgid ":class:`timezone` Objects"
-msgstr ""
+#: library/datetime.rst:2414
+#, fuzzy
+msgid ":class:`!timezone` objects"
+msgstr ":class:`timedelta` Nesneleri"
 
-#: library/datetime.rst:2261
+#: library/datetime.rst:2416
 msgid ""
 "The :class:`timezone` class is a subclass of :class:`tzinfo`, each instance "
 "of which represents a time zone defined by a fixed offset from UTC."
 msgstr ""
 
-#: library/datetime.rst:2265
+#: library/datetime.rst:2420
 msgid ""
 "Objects of this class cannot be used to represent time zone information in "
 "the locations where different offsets are used in different days of the year "
 "or where historical changes have been made to civil time."
 msgstr ""
 
-#: library/datetime.rst:2272
+#: library/datetime.rst:2427
 msgid ""
 "The *offset* argument must be specified as a :class:`timedelta` object "
 "representing the difference between the local time and UTC. It must be "
@@ -3318,25 +3454,25 @@ msgid ""
 "otherwise :exc:`ValueError` is raised."
 msgstr ""
 
-#: library/datetime.rst:2277
+#: library/datetime.rst:2432
 msgid ""
 "The *name* argument is optional. If specified it must be a string that will "
 "be used as the value returned by the :meth:`datetime.tzname` method."
 msgstr ""
 
-#: library/datetime.rst:2299
+#: library/datetime.rst:2455
 msgid ""
 "Return the fixed value specified when the :class:`timezone` instance is "
 "constructed."
 msgstr ""
 
-#: library/datetime.rst:2291
+#: library/datetime.rst:2446
 msgid ""
 "The *dt* argument is ignored. The return value is a :class:`timedelta` "
 "instance equal to the difference between the local time and UTC."
 msgstr ""
 
-#: library/datetime.rst:2302
+#: library/datetime.rst:2458
 msgid ""
 "If *name* is not provided in the constructor, the name returned by "
 "``tzname(dt)`` is generated from the value of the ``offset`` as follows. If "
@@ -3345,568 +3481,706 @@ msgid ""
 "are two digits of ``offset.hours`` and ``offset.minutes`` respectively."
 msgstr ""
 
-#: library/datetime.rst:2308
+#: library/datetime.rst:2464
 msgid ""
 "Name generated from ``offset=timedelta(0)`` is now plain ``'UTC'``, not "
 "``'UTC+00:00'``."
 msgstr ""
 
-#: library/datetime.rst:2315
+#: library/datetime.rst:2471
 msgid "Always returns ``None``."
 msgstr ""
 
-#: library/datetime.rst:2319
+#: library/datetime.rst:2476
 msgid ""
 "Return ``dt + offset``. The *dt* argument must be an "
 "aware :class:`.datetime` instance, with ``tzinfo`` set to ``self``."
 msgstr ""
 
-#: library/datetime.rst:2326
+#: library/datetime.rst:2484
 msgid "The UTC time zone, ``timezone(timedelta(0))``."
 msgstr ""
 
-#: library/datetime.rst:2335
-msgid ":meth:`~.datetime.strftime` and :meth:`~.datetime.strptime` Behavior"
+#: library/datetime.rst:2493
+msgid ":meth:`!strftime` and :meth:`!strptime` behavior"
 msgstr ""
 
-#: library/datetime.rst:2337
+#: library/datetime.rst:2495
 msgid ""
 ":class:`date`, :class:`.datetime`, and :class:`.time` objects all support a "
 "``strftime(format)`` method, to create a string representing the time under "
 "the control of an explicit format string."
 msgstr ""
 
-#: library/datetime.rst:2341
+#: library/datetime.rst:2499
 msgid ""
-"Conversely, the :meth:`datetime.strptime` class method creates "
-"a :class:`.datetime` object from a string representing a date and time and a "
-"corresponding format string."
+"Conversely, the :meth:`date.strptime`, :meth:`datetime.strptime` "
+"and :meth:`time.strptime` class methods create an object from a string "
+"representing the time and a corresponding format string."
 msgstr ""
 
-#: library/datetime.rst:2345
+#: library/datetime.rst:2503
 msgid ""
 "The table below provides a high-level comparison "
 "of :meth:`~.datetime.strftime` versus :meth:`~.datetime.strptime`:"
 msgstr ""
 
-#: library/datetime.rst:2349
+#: library/datetime.rst:2507
 msgid "``strftime``"
 msgstr ""
 
-#: library/datetime.rst:2349
+#: library/datetime.rst:2507
 msgid "``strptime``"
 msgstr ""
 
-#: library/datetime.rst:2351
+#: library/datetime.rst:2509
 msgid "Usage"
 msgstr ""
 
-#: library/datetime.rst:2351
+#: library/datetime.rst:2509
 msgid "Convert object to a string according to a given format"
 msgstr ""
 
-#: library/datetime.rst:2351
-msgid ""
-"Parse a string into a :class:`.datetime` object given a corresponding format"
+#: library/datetime.rst:2509
+msgid "Parse a string into an object given a corresponding format"
 msgstr ""
 
-#: library/datetime.rst:2353
+#: library/datetime.rst:2511
 msgid "Type of method"
 msgstr ""
 
-#: library/datetime.rst:2353
+#: library/datetime.rst:2511
 msgid "Instance method"
 msgstr ""
 
-#: library/datetime.rst:2353
+#: library/datetime.rst:2511
 msgid "Class method"
 msgstr ""
 
-#: library/datetime.rst:2355
-msgid "Method of"
-msgstr ""
-
-#: library/datetime.rst:2355
-msgid ":class:`date`; :class:`.datetime`; :class:`.time`"
-msgstr ""
-
-#: library/datetime.rst:2355
-msgid ":class:`.datetime`"
-msgstr ""
-
-#: library/datetime.rst:2357
+#: library/datetime.rst:2513
 msgid "Signature"
 msgstr ""
 
-#: library/datetime.rst:2357
+#: library/datetime.rst:2513
 msgid "``strftime(format)``"
 msgstr ""
 
-#: library/datetime.rst:2357
+#: library/datetime.rst:2513
 msgid "``strptime(date_string, format)``"
 msgstr ""
 
-#: library/datetime.rst:2364
-msgid ""
-":meth:`~.datetime.strftime` and :meth:`~.datetime.strptime` Format Codes"
+#: library/datetime.rst:2520
+msgid ":meth:`!strftime` and :meth:`!strptime` format codes"
 msgstr ""
 
-#: library/datetime.rst:2366
+#: library/datetime.rst:2522
 msgid ""
 "These methods accept format codes that can be used to parse and format "
 "dates::"
 msgstr ""
 
-#: library/datetime.rst:2368
+#: library/datetime.rst:2524
 msgid ""
-">>> datetime.strptime('31/01/22 23:59:59.999999',\n"
-"...                   '%d/%m/%y %H:%M:%S.%f')\n"
+">>> import datetime as dt\n"
+">>> dt.datetime.strptime('31/01/22 23:59:59.999999',\n"
+"...                      '%d/%m/%y %H:%M:%S.%f')\n"
 "datetime.datetime(2022, 1, 31, 23, 59, 59, 999999)\n"
 ">>> _.strftime('%a %d %b %Y, %I:%M%p')\n"
 "'Mon 31 Jan 2022, 11:59PM'"
 msgstr ""
 
-#: library/datetime.rst:2374
+#: library/datetime.rst:2531
 msgid ""
-"The following is a list of all the format codes that the 1989 C standard "
-"requires, and these work on all platforms with a standard C implementation."
+"The following is a list of all the format codes that the 2011 C standard "
+"requires, and these work on all supported platforms."
 msgstr ""
 
-#: library/datetime.rst:2481
+#: library/datetime.rst:2690
 msgid "Directive"
 msgstr ""
 
-#: library/datetime.rst:2481
+#: library/datetime.rst:2690
 msgid "Meaning"
 msgstr ""
 
-#: library/datetime.rst:2481
+#: library/datetime.rst:2690
 msgid "Example"
 msgstr ""
 
-#: library/datetime.rst:2481
+#: library/datetime.rst:2690
 msgid "Notes"
 msgstr ""
 
-#: library/datetime.rst:2380
+#: library/datetime.rst:2538
 msgid "``%a``"
 msgstr ""
 
-#: library/datetime.rst:2380
+#: library/datetime.rst:2538
 msgid "Weekday as locale's abbreviated name."
 msgstr ""
 
-#: library/datetime.rst:0
+#: library/datetime.rst:2538
 msgid "Sun, Mon, ..., Sat (en_US);"
 msgstr ""
 
-#: library/datetime.rst:0
+#: library/datetime.rst:2540
 msgid "So, Mo, ..., Sa (de_DE)"
 msgstr ""
 
-#: library/datetime.rst:2385
+#: library/datetime.rst:2543
 msgid "``%A``"
 msgstr ""
 
-#: library/datetime.rst:2385
+#: library/datetime.rst:2543
 msgid "Weekday as locale's full name."
 msgstr ""
 
-#: library/datetime.rst:0
+#: library/datetime.rst:2543
 msgid "Sunday, Monday, ..., Saturday (en_US);"
 msgstr ""
 
-#: library/datetime.rst:0
+#: library/datetime.rst:2545
 msgid "Sonntag, Montag, ..., Samstag (de_DE)"
 msgstr ""
 
-#: library/datetime.rst:2390
-msgid "``%w``"
-msgstr ""
-
-#: library/datetime.rst:2390
-msgid "Weekday as a decimal number, where 0 is Sunday and 6 is Saturday."
-msgstr ""
-
-#: library/datetime.rst:2390
-msgid "0, 1, ..., 6"
-msgstr ""
-
-#: library/datetime.rst:2394
-msgid "``%d``"
-msgstr ""
-
-#: library/datetime.rst:2394
-msgid "Day of the month as a zero-padded decimal number."
-msgstr ""
-
-#: library/datetime.rst:2394
-msgid "01, 02, ..., 31"
-msgstr ""
-
-#: library/datetime.rst:2407 library/datetime.rst:2416
-#: library/datetime.rst:2425 library/datetime.rst:2443
-msgid "\\(9)"
-msgstr ""
-
-#: library/datetime.rst:2397
+#: library/datetime.rst:2548
 msgid "``%b``"
 msgstr ""
 
-#: library/datetime.rst:2397
+#: library/datetime.rst:2548
 msgid "Month as locale's abbreviated name."
 msgstr ""
 
-#: library/datetime.rst:0
+#: library/datetime.rst:2548
 msgid "Jan, Feb, ..., Dec (en_US);"
 msgstr ""
 
-#: library/datetime.rst:0
+#: library/datetime.rst:2550
 msgid "Jan, Feb, ..., Dez (de_DE)"
 msgstr ""
 
-#: library/datetime.rst:2402
+#: library/datetime.rst:2553
 msgid "``%B``"
 msgstr ""
 
-#: library/datetime.rst:2402
+#: library/datetime.rst:2553
 msgid "Month as locale's full name."
 msgstr ""
 
-#: library/datetime.rst:0
+#: library/datetime.rst:2553
 msgid "January, February, ..., December (en_US);"
 msgstr ""
 
-#: library/datetime.rst:0
+#: library/datetime.rst:2555
 msgid "Januar, Februar, ..., Dezember (de_DE)"
 msgstr ""
 
-#: library/datetime.rst:2407
-msgid "``%m``"
+#: library/datetime.rst:2558
+msgid "``%c``"
 msgstr ""
 
-#: library/datetime.rst:2407
-msgid "Month as a zero-padded decimal number."
+#: library/datetime.rst:2558
+msgid "Locale's appropriate date and time representation."
 msgstr ""
 
-#: library/datetime.rst:2419
-msgid "01, 02, ..., 12"
+#: library/datetime.rst:2558
+msgid "Tue Aug 16 21:30:00 1988 (en_US);"
 msgstr ""
 
-#: library/datetime.rst:2410
-msgid "``%y``"
+#: library/datetime.rst:2560
+msgid "Di 16 Aug 21:30:00 1988 (de_DE)"
 msgstr ""
 
-#: library/datetime.rst:2410
-msgid "Year without century as a zero-padded decimal number."
+#: library/datetime.rst:2563
+msgid "``%C``"
 msgstr ""
 
-#: library/datetime.rst:2410
+#: library/datetime.rst:2563
+msgid ""
+"The year divided by 100 and truncated to an integer as a zero-padded decimal "
+"number."
+msgstr ""
+
+#: library/datetime.rst:2563
+msgid "01, 02, ..., 99"
+msgstr ""
+
+#: library/datetime.rst:2579 library/datetime.rst:2589
+msgid "\\(0)"
+msgstr ""
+
+#: library/datetime.rst:2567
+msgid "``%d``"
+msgstr ""
+
+#: library/datetime.rst:2567
+msgid "Day of the month as a zero-padded decimal number."
+msgstr ""
+
+#: library/datetime.rst:2567
+msgid "01, 02, ..., 31"
+msgstr ""
+
+#: library/datetime.rst:2567
+msgid "\\(9), \\(10)"
+msgstr ""
+
+#: library/datetime.rst:2570
+msgid "``%D``"
+msgstr ""
+
+#: library/datetime.rst:2570
+msgid "Equivalent to ``%m/%d/%y``."
+msgstr ""
+
+#: library/datetime.rst:2570
+msgid "11/28/25"
+msgstr ""
+
+#: library/datetime.rst:2591 library/datetime.rst:2597
+#: library/datetime.rst:2603 library/datetime.rst:2665
+msgid "\\(9)"
+msgstr ""
+
+#: library/datetime.rst:2573
+msgid "``%e``"
+msgstr ""
+
+#: library/datetime.rst:2573
+msgid "The day of the month as a space-padded decimal number."
+msgstr ""
+
+#: library/datetime.rst:2573
+msgid "␣1, ␣2, ..., 31"
+msgstr ""
+
+#: library/datetime.rst:2573
+msgid "\\(10)"
+msgstr ""
+
+#: library/datetime.rst:2576
+msgid "``%F``"
+msgstr ""
+
+#: library/datetime.rst:2576
+msgid "Equivalent to ``%Y-%m-%d``, the ISO 8601 format."
+msgstr ""
+
+#: library/datetime.rst:2576
+msgid "2025-10-11, 1001-12-30"
+msgstr ""
+
+#: library/datetime.rst:2579
+msgid "``%g``"
+msgstr ""
+
+#: library/datetime.rst:2579
+msgid ""
+"Last 2 digits of ISO 8601 year representing the year that contains the "
+"greater part of the ISO week (``%V``)."
+msgstr ""
+
+#: library/datetime.rst:2665
 msgid "00, 01, ..., 99"
 msgstr ""
 
-#: library/datetime.rst:2413
-msgid "``%Y``"
+#: library/datetime.rst:2584
+msgid "``%G``"
 msgstr ""
 
-#: library/datetime.rst:2413
-msgid "Year with century as a decimal number."
+#: library/datetime.rst:2584
+msgid ""
+"ISO 8601 year with century representing the year that contains the greater "
+"part of the ISO week (``%V``)."
 msgstr ""
 
-#: library/datetime.rst:2483
+#: library/datetime.rst:2668
 msgid "0001, 0002, ..., 2013, 2014, ..., 9998, 9999"
 msgstr ""
 
-#: library/datetime.rst:2416
+#: library/datetime.rst:2584
+msgid "\\(8)"
+msgstr ""
+
+#: library/datetime.rst:2589
+msgid "``%h``"
+msgstr ""
+
+#: library/datetime.rst:2589
+msgid "Equivalent to ``%b``."
+msgstr ""
+
+#: library/datetime.rst:2589
+msgid "See ``%b``."
+msgstr ""
+
+#: library/datetime.rst:2591
 msgid "``%H``"
 msgstr ""
 
-#: library/datetime.rst:2416
+#: library/datetime.rst:2591
 msgid "Hour (24-hour clock) as a zero-padded decimal number."
 msgstr ""
 
-#: library/datetime.rst:2416
+#: library/datetime.rst:2591
 msgid "00, 01, ..., 23"
 msgstr ""
 
-#: library/datetime.rst:2419
+#: library/datetime.rst:2594
 msgid "``%I``"
 msgstr ""
 
-#: library/datetime.rst:2419
+#: library/datetime.rst:2594
 msgid "Hour (12-hour clock) as a zero-padded decimal number."
 msgstr ""
 
-#: library/datetime.rst:2422
-msgid "``%p``"
+#: library/datetime.rst:2600
+msgid "01, 02, ..., 12"
 msgstr ""
 
-#: library/datetime.rst:2422
-msgid "Locale's equivalent of either AM or PM."
-msgstr ""
-
-#: library/datetime.rst:0
-msgid "AM, PM (en_US);"
-msgstr ""
-
-#: library/datetime.rst:0
-msgid "am, pm (de_DE)"
-msgstr ""
-
-#: library/datetime.rst:2422
-msgid "\\(1), \\(3)"
-msgstr ""
-
-#: library/datetime.rst:2425
-msgid "``%M``"
-msgstr ""
-
-#: library/datetime.rst:2425
-msgid "Minute as a zero-padded decimal number."
-msgstr ""
-
-#: library/datetime.rst:2428
-msgid "00, 01, ..., 59"
-msgstr ""
-
-#: library/datetime.rst:2428
-msgid "``%S``"
-msgstr ""
-
-#: library/datetime.rst:2428
-msgid "Second as a zero-padded decimal number."
-msgstr ""
-
-#: library/datetime.rst:2428
-msgid "\\(4), \\(9)"
-msgstr ""
-
-#: library/datetime.rst:2431
-msgid "``%f``"
-msgstr ""
-
-#: library/datetime.rst:2431
-msgid "Microsecond as a decimal number, zero-padded to 6 digits."
-msgstr ""
-
-#: library/datetime.rst:2431
-msgid "000000, 000001, ..., 999999"
-msgstr ""
-
-#: library/datetime.rst:2431
-msgid "\\(5)"
-msgstr ""
-
-#: library/datetime.rst:2611
-msgid "``%z``"
-msgstr ""
-
-#: library/datetime.rst:2435
-msgid ""
-"UTC offset in the form ``±HHMM[SS[.ffffff]]`` (empty string if the object is "
-"naive)."
-msgstr ""
-
-#: library/datetime.rst:2435
-msgid "(empty), +0000, -0400, +1030, +063415, -030712.345216"
-msgstr ""
-
-#: library/datetime.rst:2440 library/datetime.rst:2497
-msgid "\\(6)"
-msgstr ""
-
-#: library/datetime.rst:2637
-msgid "``%Z``"
-msgstr ""
-
-#: library/datetime.rst:2440
-msgid "Time zone name (empty string if the object is naive)."
-msgstr ""
-
-#: library/datetime.rst:2440
-msgid "(empty), UTC, GMT"
-msgstr ""
-
-#: library/datetime.rst:2443
+#: library/datetime.rst:2597
 msgid "``%j``"
 msgstr ""
 
-#: library/datetime.rst:2443
+#: library/datetime.rst:2597
 msgid "Day of the year as a zero-padded decimal number."
 msgstr ""
 
-#: library/datetime.rst:2443
+#: library/datetime.rst:2597
 msgid "001, 002, ..., 366"
 msgstr ""
 
-#: library/datetime.rst:2446
+#: library/datetime.rst:2600
+msgid "``%m``"
+msgstr ""
+
+#: library/datetime.rst:2600
+msgid "Month as a zero-padded decimal number."
+msgstr ""
+
+#: library/datetime.rst:2603
+msgid "``%M``"
+msgstr ""
+
+#: library/datetime.rst:2603
+msgid "Minute as a zero-padded decimal number."
+msgstr ""
+
+#: library/datetime.rst:2619
+msgid "00, 01, ..., 59"
+msgstr ""
+
+#: library/datetime.rst:2606
+msgid "``%n``"
+msgstr ""
+
+#: library/datetime.rst:2606
+msgid ""
+"The newline character (``'\\n'``). For :meth:`!strptime`, zero or more "
+"whitespace."
+msgstr ""
+
+#: library/datetime.rst:2606
+msgid "``\\n``"
+msgstr ""
+
+#: library/datetime.rst:2611
+msgid "``%p``"
+msgstr ""
+
+#: library/datetime.rst:2611
+msgid "Locale's equivalent of either AM or PM."
+msgstr ""
+
+#: library/datetime.rst:2611
+msgid "AM, PM (en_US);"
+msgstr ""
+
+#: library/datetime.rst:2612
+msgid "am, pm (de_DE)"
+msgstr ""
+
+#: library/datetime.rst:2611
+msgid "\\(1), \\(3)"
+msgstr ""
+
+#: library/datetime.rst:2614
+msgid "``%r``"
+msgstr ""
+
+#: library/datetime.rst:2614
+msgid "Locale's 12-hour clock time."
+msgstr ""
+
+#: library/datetime.rst:2614
+msgid "12:00:00 AM"
+msgstr ""
+
+#: library/datetime.rst:2614
+msgid "\\(1), \\(0)"
+msgstr ""
+
+#: library/datetime.rst:2617
+msgid "``%R``"
+msgstr ""
+
+#: library/datetime.rst:2617
+msgid "Equivalent to ``%H:%M``."
+msgstr ""
+
+#: library/datetime.rst:2617
+msgid "10:01"
+msgstr ""
+
+#: library/datetime.rst:2619
+msgid "``%S``"
+msgstr ""
+
+#: library/datetime.rst:2619
+msgid "Second as a zero-padded decimal number."
+msgstr ""
+
+#: library/datetime.rst:2619
+msgid "\\(4), \\(9)"
+msgstr ""
+
+#: library/datetime.rst:2622
+msgid "``%t``"
+msgstr ""
+
+#: library/datetime.rst:2622
+msgid ""
+"The tab character (``'\\t'``). For :meth:`!strptime`, zero or more "
+"whitespace."
+msgstr ""
+
+#: library/datetime.rst:2622
+msgid "``\\t``"
+msgstr ""
+
+#: library/datetime.rst:2626
+msgid "``%T``"
+msgstr ""
+
+#: library/datetime.rst:2626
+msgid "ISO 8601 time format, equivalent to ``%H:%M:%S``."
+msgstr ""
+
+#: library/datetime.rst:2626
+msgid "10:01:59"
+msgstr ""
+
+#: library/datetime.rst:2629
+msgid "``%u``"
+msgstr ""
+
+#: library/datetime.rst:2629
+msgid "ISO 8601 weekday as a decimal number where 1 is Monday."
+msgstr ""
+
+#: library/datetime.rst:2629
+msgid "1, 2, ..., 7"
+msgstr ""
+
+#: library/datetime.rst:2632
 msgid "``%U``"
 msgstr ""
 
-#: library/datetime.rst:2446
+#: library/datetime.rst:2632
 msgid ""
 "Week number of the year (Sunday as the first day of the week) as a zero-"
 "padded decimal number. All days in a new year preceding the first Sunday are "
 "considered to be in week 0."
 msgstr ""
 
-#: library/datetime.rst:2454
+#: library/datetime.rst:2650
 msgid "00, 01, ..., 53"
 msgstr ""
 
-#: library/datetime.rst:2454
+#: library/datetime.rst:2650
 msgid "\\(7), \\(9)"
 msgstr ""
 
-#: library/datetime.rst:2454
+#: library/datetime.rst:2640
+msgid "``%V``"
+msgstr ""
+
+#: library/datetime.rst:2640
+msgid ""
+"ISO 8601 week as a decimal number with Monday as the first day of the week. "
+"Week 01 is the week containing Jan 4."
+msgstr ""
+
+#: library/datetime.rst:2640
+msgid "01, 02, ..., 53"
+msgstr ""
+
+#: library/datetime.rst:2640
+msgid "\\(8), \\(9)"
+msgstr ""
+
+#: library/datetime.rst:2646
+msgid "``%w``"
+msgstr ""
+
+#: library/datetime.rst:2646
+msgid "Weekday as a decimal number, where 0 is Sunday and 6 is Saturday."
+msgstr ""
+
+#: library/datetime.rst:2646
+msgid "0, 1, ..., 6"
+msgstr ""
+
+#: library/datetime.rst:2650
 msgid "``%W``"
 msgstr ""
 
-#: library/datetime.rst:2454
+#: library/datetime.rst:2650
 msgid ""
 "Week number of the year (Monday as the first day of the week) as a zero-"
 "padded decimal number. All days in a new year preceding the first Monday are "
 "considered to be in week 0."
 msgstr ""
 
-#: library/datetime.rst:2462
-msgid "``%c``"
-msgstr ""
-
-#: library/datetime.rst:2462
-msgid "Locale's appropriate date and time representation."
-msgstr ""
-
-#: library/datetime.rst:0
-msgid "Tue Aug 16 21:30:00 1988 (en_US);"
-msgstr ""
-
-#: library/datetime.rst:0
-msgid "Di 16 Aug 21:30:00 1988 (de_DE)"
-msgstr ""
-
-#: library/datetime.rst:2467
+#: library/datetime.rst:2658
 msgid "``%x``"
 msgstr ""
 
-#: library/datetime.rst:2467
+#: library/datetime.rst:2658
 msgid "Locale's appropriate date representation."
 msgstr ""
 
-#: library/datetime.rst:0
+#: library/datetime.rst:2658
 msgid "08/16/88 (None);"
 msgstr ""
 
-#: library/datetime.rst:0
+#: library/datetime.rst:2659
 msgid "08/16/1988 (en_US);"
 msgstr ""
 
-#: library/datetime.rst:0
+#: library/datetime.rst:2660
 msgid "16.08.1988 (de_DE)"
 msgstr ""
 
-#: library/datetime.rst:2471
+#: library/datetime.rst:2662
 msgid "``%X``"
 msgstr ""
 
-#: library/datetime.rst:2471
+#: library/datetime.rst:2662
 msgid "Locale's appropriate time representation."
 msgstr ""
 
-#: library/datetime.rst:0
+#: library/datetime.rst:2662
 msgid "21:30:00 (en_US);"
 msgstr ""
 
-#: library/datetime.rst:0
+#: library/datetime.rst:2663
 msgid "21:30:00 (de_DE)"
 msgstr ""
 
-#: library/datetime.rst:2474
+#: library/datetime.rst:2665
+msgid "``%y``"
+msgstr ""
+
+#: library/datetime.rst:2665
+msgid "Year without century as a zero-padded decimal number."
+msgstr ""
+
+#: library/datetime.rst:2668
+msgid "``%Y``"
+msgstr ""
+
+#: library/datetime.rst:2668
+msgid "Year with century as a decimal number."
+msgstr ""
+
+#: library/datetime.rst:2841
+msgid "``%z``"
+msgstr ""
+
+#: library/datetime.rst:2671
+msgid ""
+"UTC offset in the form ``±HHMM[SS[.ffffff]]`` (empty string if the object is "
+"naive)."
+msgstr ""
+
+#: library/datetime.rst:2671
+msgid "(empty), +0000, -0400, +1030, +063415, -030712.345216"
+msgstr ""
+
+#: library/datetime.rst:2676 library/datetime.rst:2696
+msgid "\\(6)"
+msgstr ""
+
+#: library/datetime.rst:2873
+msgid "``%Z``"
+msgstr ""
+
+#: library/datetime.rst:2676
+msgid "Time zone name (empty string if the object is naive)."
+msgstr ""
+
+#: library/datetime.rst:2676
+msgid "(empty), UTC, GMT"
+msgstr ""
+
+#: library/datetime.rst:2679
 msgid "``%%``"
 msgstr ""
 
-#: library/datetime.rst:2474
+#: library/datetime.rst:2679
 msgid "A literal ``'%'`` character."
 msgstr ""
 
-#: library/datetime.rst:2474
+#: library/datetime.rst:2679
 msgid "%"
 msgstr ""
 
-#: library/datetime.rst:2477
+#: library/datetime.rst:2682
 msgid ""
-"Several additional directives not required by the C89 standard are included "
-"for convenience. These parameters all correspond to ISO 8601 date values."
+"The ISO 8601 year and ISO 8601 week directives are not interchangeable with "
+"the year and week number directives above. "
+"Calling :meth:`~.datetime.strptime` with incomplete or ambiguous ISO 8601 "
+"directives will raise a :exc:`ValueError`."
 msgstr ""
 
-#: library/datetime.rst:2483
-msgid "``%G``"
-msgstr ""
-
-#: library/datetime.rst:2483
+#: library/datetime.rst:2686
 msgid ""
-"ISO 8601 year with century representing the year that contains the greater "
-"part of the ISO week (``%V``)."
+"Several additional directives not required by the C11 standard are included "
+"for convenience."
 msgstr ""
 
-#: library/datetime.rst:2483
-msgid "\\(8)"
+#: library/datetime.rst:2692
+msgid "``%f``"
 msgstr ""
 
-#: library/datetime.rst:2488
-msgid "``%u``"
+#: library/datetime.rst:2692
+msgid "Microsecond as a decimal number, zero-padded to 6 digits."
 msgstr ""
 
-#: library/datetime.rst:2488
-msgid "ISO 8601 weekday as a decimal number where 1 is Monday."
+#: library/datetime.rst:2692
+msgid "000000, 000001, ..., 999999"
 msgstr ""
 
-#: library/datetime.rst:2488
-msgid "1, 2, ..., 7"
+#: library/datetime.rst:2692
+msgid "\\(5)"
 msgstr ""
 
-#: library/datetime.rst:2491
-msgid "``%V``"
-msgstr ""
-
-#: library/datetime.rst:2491
-msgid ""
-"ISO 8601 week as a decimal number with Monday as the first day of the week. "
-"Week 01 is the week containing Jan 4."
-msgstr ""
-
-#: library/datetime.rst:2491
-msgid "01, 02, ..., 53"
-msgstr ""
-
-#: library/datetime.rst:2491
-msgid "\\(8), \\(9)"
-msgstr ""
-
-#: library/datetime.rst:2633
+#: library/datetime.rst:2863
 msgid "``%:z``"
 msgstr ""
 
-#: library/datetime.rst:2497
+#: library/datetime.rst:2696
 msgid ""
 "UTC offset in the form ``±HH:MM[:SS[.ffffff]]`` (empty string if the object "
 "is naive)."
 msgstr ""
 
-#: library/datetime.rst:2497
+#: library/datetime.rst:2696
 msgid "(empty), +00:00, -04:00, +10:30, +06:34:15, -03:07:12.345216"
 msgstr ""
 
-#: library/datetime.rst:2503
-msgid ""
-"These may not be available on all platforms when used with "
-"the :meth:`~.datetime.strftime` method. The ISO 8601 year and ISO 8601 week "
-"directives are not interchangeable with the year and week number directives "
-"above. Calling :meth:`~.datetime.strptime` with incomplete or ambiguous ISO "
-"8601 directives will raise a :exc:`ValueError`."
-msgstr ""
-
-#: library/datetime.rst:2508
+#: library/datetime.rst:2702
 msgid ""
 "The full set of format codes supported varies across platforms, because "
 "Python calls the platform C library's :c:func:`strftime` function, and "
@@ -3916,78 +4190,101 @@ msgid ""
 "unsupported format specifiers."
 msgstr ""
 
-#: library/datetime.rst:2514
+#: library/datetime.rst:2708
 msgid "``%G``, ``%u`` and ``%V`` were added."
 msgstr ""
 
-#: library/datetime.rst:2517
-msgid "``%:z`` was added."
+#: library/datetime.rst:2711
+msgid "``%:z`` was added for :meth:`~.datetime.strftime`."
 msgstr ""
 
-#: library/datetime.rst:2521
-msgid "Technical Detail"
+#: library/datetime.rst:2714
+msgid ""
+"``%D``, ``%F``, ``%n``, ``%t``, and ``%:z`` were added "
+"for :meth:`~.datetime.strptime`."
 msgstr ""
 
-#: library/datetime.rst:2523
+#: library/datetime.rst:2720
+msgid "Technical detail"
+msgstr ""
+
+#: library/datetime.rst:2722
 msgid ""
 "Broadly speaking, ``d.strftime(fmt)`` acts like the :mod:`time` module's "
 "``time.strftime(fmt, d.timetuple())`` although not all objects support "
 "a :meth:`~date.timetuple` method."
 msgstr ""
 
-#: library/datetime.rst:2527
+#: library/datetime.rst:2726
 msgid ""
-"For the :meth:`.datetime.strptime` class method, the default value is "
-"``1900-01-01T00:00:00.000``: any components not specified in the format "
-"string will be pulled from the default value."
+"For the :meth:`.datetime.strptime` and :meth:`.date.strptime` class methods, "
+"the default value is ``1900-01-01T00:00:00.000``: any components not "
+"specified in the format string will be pulled from the default value."
 msgstr ""
 
-#: library/datetime.rst:2532
+#: library/datetime.rst:2731
 msgid ""
-"When used to parse partial dates lacking a year, :meth:`~.datetime.strptime` "
-"will raise when encountering February 29 because its default year of 1900 is "
-"*not* a leap year.  Always add a default leap year to partial date strings "
-"before parsing."
+"Format strings without separators can be ambiguous for parsing. For example, "
+"with ``%Y%m%d``, the string ``2026111`` may be parsed either as "
+"``2026-11-01`` or as ``2026-01-11``. Use separators to ensure the input is "
+"parsed as intended."
 msgstr ""
 
-#: library/datetime.rst:2537
+#: library/datetime.rst:2737
 msgid ""
-">>> from datetime import datetime\n"
+"When used to parse partial dates lacking a year, :meth:`.datetime.strptime` "
+"and :meth:`.date.strptime` will raise when encountering February 29 because "
+"the default year of 1900 is *not* a leap year.  Always add a default leap "
+"year to partial date strings before parsing."
+msgstr ""
+
+#: library/datetime.rst:2743
+msgid ""
+"If a :meth:`~.datetime.strptime` format string contains more than one "
+"directive for the same field, for example both ``%Y`` and ``%y``, every "
+"directive must still match the input, but only the value of the last one is "
+"used. For example, parsing ``200099`` with ``%Y%y`` gives the year 1999. "
+"Repeating the same directive, like ``%Y%Y``, raises an error."
+msgstr ""
+
+#: library/datetime.rst:2764
+msgid ""
+">>> import datetime as dt\n"
 ">>> value = \"2/29\"\n"
-">>> datetime.strptime(value, \"%m/%d\")\n"
+">>> dt.datetime.strptime(value, \"%m/%d\")\n"
 "Traceback (most recent call last):\n"
 "...\n"
-"ValueError: day is out of range for month\n"
-">>> datetime.strptime(f\"1904 {value}\", \"%Y %m/%d\")\n"
+"ValueError: day 29 must be in range 1..28 for month 2 in year 1900\n"
+">>> dt.datetime.strptime(f\"1904 {value}\", \"%Y %m/%d\")\n"
 "datetime.datetime(1904, 2, 29, 0, 0)"
 msgstr ""
 
-#: library/datetime.rst:2548
+#: library/datetime.rst:2775
 msgid "Using ``datetime.strptime(date_string, format)`` is equivalent to::"
 msgstr ""
 
-#: library/datetime.rst:2552
+#: library/datetime.rst:2779
 msgid ""
 "except when the format includes sub-second components or time zone offset "
 "information, which are supported in ``datetime.strptime`` but are discarded "
 "by ``time.strptime``."
 msgstr ""
 
-#: library/datetime.rst:2556
+#: library/datetime.rst:2783
 msgid ""
 "For :class:`.time` objects, the format codes for year, month, and day should "
 "not be used, as :class:`!time` objects have no such values. If they're used "
 "anyway, 1900 is substituted for the year, and 1 for the month and day."
 msgstr ""
 
-#: library/datetime.rst:2560
+#: library/datetime.rst:2787
 msgid ""
 "For :class:`date` objects, the format codes for hours, minutes, seconds, and "
 "microseconds should not be used, as :class:`date` objects have no such "
 "values. If they're used anyway, 0 is substituted for them."
 msgstr ""
 
-#: library/datetime.rst:2564
+#: library/datetime.rst:2791
 msgid ""
 "For the same reason, handling of format strings containing Unicode code "
 "points that can't be represented in the charset of the current locale is "
@@ -3996,7 +4293,12 @@ msgid ""
 "raise :exc:`UnicodeError` or return an empty string instead."
 msgstr ""
 
-#: library/datetime.rst:2573
+#: library/datetime.rst:2800
+msgid ""
+"This format code is currently unsupported by :meth:`~.datetime.strptime`."
+msgstr ""
+
+#: library/datetime.rst:2803
 msgid ""
 "Because the format depends on the current locale, care should be taken when "
 "making assumptions about the output value. Field orderings will vary (for "
@@ -4004,38 +4306,38 @@ msgid ""
 "contain non-ASCII characters."
 msgstr ""
 
-#: library/datetime.rst:2579
+#: library/datetime.rst:2809
 msgid ""
 "The :meth:`~.datetime.strptime` method can parse years in the full [1, 9999] "
 "range, but years < 1000 must be zero-filled to 4-digit width."
 msgstr ""
 
-#: library/datetime.rst:2582
+#: library/datetime.rst:2812
 msgid ""
 "In previous versions, :meth:`~.datetime.strftime` method was restricted to "
 "years >= 1900."
 msgstr ""
 
-#: library/datetime.rst:2586
+#: library/datetime.rst:2816
 msgid ""
 "In version 3.2, :meth:`~.datetime.strftime` method was restricted to years "
 ">= 1000."
 msgstr ""
 
-#: library/datetime.rst:2591
+#: library/datetime.rst:2821
 msgid ""
 "When used with the :meth:`~.datetime.strptime` method, the ``%p`` directive "
 "only affects the output hour field if the ``%I`` directive is used to parse "
 "the hour."
 msgstr ""
 
-#: library/datetime.rst:2595
+#: library/datetime.rst:2825
 msgid ""
 "Unlike the :mod:`time` module, the :mod:`!datetime` module does not support "
 "leap seconds."
 msgstr ""
 
-#: library/datetime.rst:2599
+#: library/datetime.rst:2829
 msgid ""
 "When used with the :meth:`~.datetime.strptime` method, the ``%f`` directive "
 "accepts from one to six digits and zero pads on the right. ``%f`` is an "
@@ -4043,17 +4345,17 @@ msgid ""
 "separately in datetime objects, and therefore always available)."
 msgstr ""
 
-#: library/datetime.rst:2606
+#: library/datetime.rst:2836
 msgid ""
 "For a naive object, the ``%z``, ``%:z`` and ``%Z`` format codes are replaced "
 "by empty strings."
 msgstr ""
 
-#: library/datetime.rst:2609
+#: library/datetime.rst:2839
 msgid "For an aware object:"
 msgstr ""
 
-#: library/datetime.rst:2612
+#: library/datetime.rst:2842
 msgid ""
 ":meth:`~.datetime.utcoffset` is transformed into a string of the form "
 "``±HHMM[SS[.ffffff]]``, where ``HH`` is a 2-digit string giving the number "
@@ -4067,62 +4369,70 @@ msgid ""
 "minutes=-30)``, ``%z`` is replaced with the string ``'-0330'``."
 msgstr ""
 
-#: library/datetime.rst:2626
+#: library/datetime.rst:2856
 msgid ""
 "When the ``%z`` directive is provided to the  :meth:`~.datetime.strptime` "
 "method, the UTC offsets can have a colon as a separator between hours, "
-"minutes and seconds. For example, ``'+01:00:00'`` will be parsed as an "
-"offset of one hour. In addition, providing ``'Z'`` is identical to "
-"``'+00:00'``."
+"minutes and seconds. For example, both ``'+010000'`` and ``'+01:00:00'`` "
+"will be parsed as an offset of one hour. In addition, providing ``'Z'`` is "
+"identical to ``'+00:00'``."
 msgstr ""
 
-#: library/datetime.rst:2634
+#: library/datetime.rst:2864
 msgid ""
-"Behaves exactly as ``%z``, but has a colon separator added between hours, "
-"minutes and seconds."
+"When used with :meth:`~.datetime.strftime`, behaves exactly as ``%z``, "
+"except that a colon separator is added between hours, minutes and seconds."
 msgstr ""
 
-#: library/datetime.rst:2638
+#: library/datetime.rst:2867
+msgid ""
+"When used with :meth:`~.datetime.strptime`, the UTC offset is *required* to "
+"have a colon as a separator between hours, minutes and seconds. For example, "
+"``'+01:00:00'`` (but *not* ``'+010000'``) will be parsed as an offset of one "
+"hour. In addition, providing ``'Z'`` is identical to ``'+00:00'``."
+msgstr ""
+
+#: library/datetime.rst:2874
 msgid ""
 "In :meth:`~.datetime.strftime`, ``%Z`` is replaced by an empty string "
 "if :meth:`~.datetime.tzname` returns ``None``; otherwise ``%Z`` is replaced "
 "by the returned value, which must be a string."
 msgstr ""
 
-#: library/datetime.rst:2642
+#: library/datetime.rst:2878
 msgid ":meth:`~.datetime.strptime` only accepts certain values for ``%Z``:"
 msgstr ""
 
-#: library/datetime.rst:2644
+#: library/datetime.rst:2880
 msgid "any value in ``time.tzname`` for your machine's locale"
 msgstr ""
 
-#: library/datetime.rst:2645
+#: library/datetime.rst:2881
 msgid "the hard-coded values ``UTC`` and ``GMT``"
 msgstr ""
 
-#: library/datetime.rst:2647
+#: library/datetime.rst:2883
 msgid ""
 "So someone living in Japan may have ``JST``, ``UTC``, and ``GMT`` as valid "
 "values, but probably not ``EST``. It will raise ``ValueError`` for invalid "
 "values."
 msgstr ""
 
-#: library/datetime.rst:2651
+#: library/datetime.rst:2887
 msgid ""
 "When the ``%z`` directive is provided to the :meth:`~.datetime.strptime` "
 "method, an aware :class:`.datetime` object will be produced. The ``tzinfo`` "
 "of the result will be set to a :class:`timezone` instance."
 msgstr ""
 
-#: library/datetime.rst:2657
+#: library/datetime.rst:2893
 msgid ""
 "When used with the :meth:`~.datetime.strptime` method, ``%U`` and ``%W`` are "
 "only used in calculations when the day of the week and the calendar year "
 "(``%Y``) are specified."
 msgstr ""
 
-#: library/datetime.rst:2662
+#: library/datetime.rst:2898
 msgid ""
 "Similar to ``%U`` and ``%W``, ``%V`` is only used in calculations when the "
 "day of the week and the ISO year (``%G``) are specified in "
@@ -4130,7 +4440,7 @@ msgid ""
 "``%Y`` are not interchangeable."
 msgstr ""
 
-#: library/datetime.rst:2668
+#: library/datetime.rst:2904
 msgid ""
 "When used with the :meth:`~.datetime.strptime` method, the leading zero is "
 "optional for  formats ``%d``, ``%m``, ``%H``, ``%I``, ``%M``, ``%S``, "
@@ -4138,22 +4448,42 @@ msgid ""
 "zero."
 msgstr ""
 
-#: library/datetime.rst:2673
+#: library/datetime.rst:2909
 msgid ""
-"Parsing dates without a year using :meth:`~.datetime.strptime` will fail on "
-"representations of February 29 as that date does not exist in the default "
-"year of 1900."
+"When parsing a month and day using :meth:`~.datetime.strptime`, always "
+"include a year in the format.  If the value you need to parse lacks a year, "
+"append an explicit dummy leap year.  Otherwise your code will raise an "
+"exception when it encounters leap day because the default year used by the "
+"parser (1900) is not a leap year.  Users run into that bug every leap year."
 msgstr ""
 
-#: library/datetime.rst:2678
+#: library/datetime.rst:2915
+msgid ""
+">>> month_day = \"02/29\"\n"
+">>> dt.datetime.strptime(f\"{month_day};1984\", \"%m/%d;%Y\")  # No leap "
+"year bug.\n"
+"datetime.datetime(1984, 2, 29, 0, 0)"
+msgstr ""
+
+#: library/datetime.rst:2921
+msgid "Using ``%d`` without a year now raises :exc:`ValueError`."
+msgstr ""
+
+#: library/datetime.rst:2924
+msgid ""
+":meth:`~.datetime.strptime` calls using a format string containing ``%e`` "
+"without a year now emit a :exc:`DeprecationWarning`."
+msgstr ""
+
+#: library/datetime.rst:2929
 msgid "Footnotes"
 msgstr ""
 
-#: library/datetime.rst:2679
-msgid "If, that is, we ignore the effects of Relativity"
+#: library/datetime.rst:2930
+msgid "If, that is, we ignore the effects of relativity."
 msgstr ""
 
-#: library/datetime.rst:2681
+#: library/datetime.rst:2932
 msgid ""
 "This matches the definition of the \"proleptic Gregorian\" calendar in "
 "Dershowitz and Reingold's book *Calendrical Calculations*, where it's the "
@@ -4162,20 +4492,54 @@ msgid ""
 "systems."
 msgstr ""
 
-#: library/datetime.rst:2687
+#: library/datetime.rst:2938
 msgid ""
 "See R. H. van Gent's `guide to the mathematics of the ISO 8601 calendar "
 "<https://web.archive.org/web/20220531051136/https://webspace.science.uu.nl/"
 "~gent0113/calendar/isocalendar.htm>`_ for a good explanation."
 msgstr ""
 
-#: library/datetime.rst:2329
+#: library/datetime.rst:2487
 msgid "% (percent)"
 msgstr ""
 
-#: library/datetime.rst:2329
+#: library/datetime.rst:2487
 msgid "datetime format"
 msgstr ""
+
+#, fuzzy
+#~ msgid ""
+#~ "A :class:`.datetime` object ``d`` is aware if both of the following hold:"
+#~ msgstr ""
+#~ "Bir :class:`.datetime` nesnesi *d* aşağıdakilerin her ikisi de geçerliyse "
+#~ "bilinçlidir:"
+
+#~ msgid "``d.tzinfo`` is not ``None``"
+#~ msgstr "``d.tzinfo``, ``None`` değildir"
+
+#~ msgid "``d.tzinfo.utcoffset(d)`` does not return ``None``"
+#~ msgstr "``d.tzinfo.utcoffset(d)``, ``None`` döndürmez"
+
+#, fuzzy
+#~ msgid "Otherwise, ``d`` is naive."
+#~ msgstr "Aksi halde, *d* bilinçsizdir."
+
+#, fuzzy
+#~ msgid ""
+#~ "A :class:`.time` object ``t`` is aware if both of the following hold:"
+#~ msgstr ""
+#~ "Bir :class:`.time` nesnesi *t* aşağıdakilerin her ikisi de geçerliyse "
+#~ "bilinçlidir:"
+
+#~ msgid "``t.tzinfo`` is not ``None``"
+#~ msgstr "``t.tzinfo``, ``None`` değildir"
+
+#~ msgid "``t.tzinfo.utcoffset(None)`` does not return ``None``."
+#~ msgstr "``t.tzinfo.utcoffset(None)``, ``None`` döndürmez."
+
+#, fuzzy
+#~ msgid "Otherwise, ``t`` is naive."
+#~ msgstr "Aksi takdirde, *t* bilinçsizdir."
 
 #~ msgid "Attribute"
 #~ msgstr "Özellik"

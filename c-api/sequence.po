@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -78,8 +78,8 @@ msgstr ""
 msgid ""
 "Assign object *v* to the *i*\\ th element of *o*.  Raise an exception and "
 "return ``-1`` on failure; return ``0`` on success.  This is the equivalent "
-"of the Python statement ``o[i] = v``.  This function *does not* steal a "
-"reference to *v*."
+"of the Python statement ``o[i] = v``.  This function *does not* "
+"\":term:`steal`\" a reference to *v*."
 msgstr ""
 
 #: c-api/sequence.rst:72
@@ -121,19 +121,27 @@ msgid ""
 msgstr ""
 
 #: c-api/sequence.rst:110
+msgid "Alias for :c:func:`PySequence_Contains`."
+msgstr ""
+
+#: c-api/sequence.rst:112
+msgid "The function should no longer be used to write new code."
+msgstr ""
+
+#: c-api/sequence.rst:118
 msgid ""
 "Return the first index *i* for which ``o[i] == value``.  On error, return "
 "``-1``.    This is equivalent to the Python expression ``o.index(value)``."
 msgstr ""
 
-#: c-api/sequence.rst:116
+#: c-api/sequence.rst:124
 msgid ""
 "Return a list object with the same contents as the sequence or iterable *o*, "
 "or ``NULL`` on failure.  The returned list is guaranteed to be new.  This is "
 "equivalent to the Python expression ``list(o)``."
 msgstr ""
 
-#: c-api/sequence.rst:125
+#: c-api/sequence.rst:133
 msgid ""
 "Return a tuple object with the same contents as the sequence or iterable "
 "*o*, or ``NULL`` on failure.  If *o* is a tuple, a new reference will be "
@@ -141,7 +149,7 @@ msgid ""
 "contents.  This is equivalent to the Python expression ``tuple(o)``."
 msgstr ""
 
-#: c-api/sequence.rst:133
+#: c-api/sequence.rst:141
 msgid ""
 "Return the sequence or iterable *o* as an object usable by the other "
 "``PySequence_Fast*`` family of functions. If the object is not a sequence or "
@@ -149,20 +157,20 @@ msgid ""
 "``NULL`` on failure."
 msgstr ""
 
-#: c-api/sequence.rst:138
+#: c-api/sequence.rst:146
 msgid ""
 "The ``PySequence_Fast*`` functions are thus named because they assume *o* is "
 "a :c:type:`PyTupleObject` or a :c:type:`PyListObject` and access the data "
 "fields of *o* directly."
 msgstr ""
 
-#: c-api/sequence.rst:142
+#: c-api/sequence.rst:150
 msgid ""
 "As a CPython implementation detail, if *o* is already a sequence or list, it "
 "will be returned."
 msgstr ""
 
-#: c-api/sequence.rst:148
+#: c-api/sequence.rst:156
 msgid ""
 "Returns the length of *o*, assuming that *o* was returned "
 "by :c:func:`PySequence_Fast` and that *o* is not ``NULL``.  The size can "
@@ -171,27 +179,27 @@ msgid ""
 "is a list or tuple."
 msgstr ""
 
-#: c-api/sequence.rst:157
+#: c-api/sequence.rst:165
 msgid ""
 "Return the *i*\\ th element of *o*, assuming that *o* was returned "
 "by :c:func:`PySequence_Fast`, *o* is not ``NULL``, and that *i* is within "
 "bounds."
 msgstr ""
 
-#: c-api/sequence.rst:163
+#: c-api/sequence.rst:171
 msgid ""
 "Return the underlying array of PyObject pointers.  Assumes that *o* was "
 "returned by :c:func:`PySequence_Fast` and *o* is not ``NULL``."
 msgstr ""
 
-#: c-api/sequence.rst:166
+#: c-api/sequence.rst:174
 msgid ""
 "Note, if a list gets resized, the reallocation may relocate the items array. "
 "So, only use the underlying array pointer in contexts where the sequence "
 "cannot change."
 msgstr ""
 
-#: c-api/sequence.rst:173
+#: c-api/sequence.rst:181
 msgid ""
 "Return the *i*\\ th element of *o* or ``NULL`` on failure. Faster form "
 "of :c:func:`PySequence_GetItem` but without checking "
@@ -199,7 +207,7 @@ msgid ""
 "negative indices."
 msgstr ""
 
-#: c-api/sequence.rst:123
+#: c-api/sequence.rst:131
 msgid "built-in function"
 msgstr ""
 
@@ -207,6 +215,6 @@ msgstr ""
 msgid "len"
 msgstr ""
 
-#: c-api/sequence.rst:123
+#: c-api/sequence.rst:131
 msgid "tuple"
 msgstr ""

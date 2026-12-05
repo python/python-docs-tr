@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: 2024-04-27 11:26+0300\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -22,51 +22,20 @@ msgid "Introduction"
 msgstr "Giriş"
 
 #: library/intro.rst:7
-msgid "The \"Python library\" contains several different kinds of components."
-msgstr "\"Python kütüphanesi\" birkaç farklı türde bileşen içerir."
-
-#: library/intro.rst:9
+#, fuzzy
 msgid ""
-"It contains data types that would normally be considered part of the "
-"\"core\" of a language, such as numbers and lists.  For these types, the "
-"Python language core defines the form of literals and places some "
-"constraints on their semantics, but does not fully define the semantics.  "
-"(On the other hand, the language core does define syntactic properties like "
-"the spelling and priorities of operators.)"
-msgstr ""
-"Sayılar ve listeler gibi normalde bir dilin \"çekirdeğinin\" parçası olarak "
-"kabul edilecek veri türlerini içerir.  Bu türler için, Python dil çekirdeği "
-"değişmezlerin biçimini tanımlar ve anlamları üzerine bazı kısıtlamalar "
-"koyar, ancak anlamları tam olarak tanımlamaz.  (Öte yandan, dil çekirdeği "
-"operatörlerin yazımı ve öncelikleri gibi sözdizimsel özellikleri tanımlar)."
-
-#: library/intro.rst:15
-msgid ""
-"The library also contains built-in functions and exceptions --- objects that "
-"can be used by all Python code without the need of an :keyword:`import` "
-"statement. Some of these are defined by the core language, but many are not "
-"essential for the core semantics and are only described here."
-msgstr ""
-"Kütüphane ayrıca yerleşik fonksiyonlar ve istisnalar da içerir --- "
-"bir :keyword:`import` deyimine ihtiyaç duymadan tüm Python kodları "
-"tarafından kullanılabilen nesneler. Bunlardan bazıları çekirdek dil "
-"tarafından tanımlanmıştır, ancak çoğu çekirdek semantiği için gerekli "
-"değildir ve burada sadece açıklanmıştır."
-
-#: library/intro.rst:20
-msgid ""
-"The bulk of the library, however, consists of a collection of modules. There "
-"are many ways to dissect this collection.  Some modules are written in C and "
-"built in to the Python interpreter; others are written in Python and "
-"imported in source form.  Some modules provide interfaces that are highly "
-"specific to Python, like printing a stack trace; some provide interfaces "
-"that are specific to particular operating systems, such as access to "
-"specific hardware; others provide interfaces that are specific to a "
-"particular application domain, like the World Wide Web. Some modules are "
-"available in all versions and ports of Python; others are only available "
-"when the underlying system supports or requires them; yet others are "
-"available only when a particular configuration option was chosen at the time "
-"when Python was compiled and installed."
+"The Python standard library consists of a collection of modules. There are "
+"many ways to dissect this collection.  Most modules are written in Python, "
+"but some are written in C. All can be imported into your program to add "
+"functionality.  Some modules provide interfaces that are highly specific to "
+"Python, like printing a stack trace; some provide interfaces that are "
+"specific to particular operating systems, such as access to specific "
+"hardware; others provide interfaces that are specific to a particular "
+"application domain, like web development. Some modules are available in all "
+"versions and ports of Python; others are only available when the underlying "
+"system supports or requires them; yet others are available only when a "
+"particular configuration option was chosen at the time when Python was "
+"compiled and installed."
 msgstr ""
 "Bununla birlikte, kütüphanenin büyük kısmı bir modül koleksiyonundan oluşur. "
 "Bu koleksiyonu incelemenin birçok yolu vardır.  Bazı modüller C dilinde "
@@ -81,29 +50,19 @@ msgstr ""
 "derlendiğinde ve yüklendiğinde belirli bir yapılandırma seçeneği "
 "seçildiğinde kullanılabilir."
 
-#: library/intro.rst:32
+#: library/intro.rst:19
+#, fuzzy
 msgid ""
-"This manual is organized \"from the inside out:\" it first describes the "
-"built-in functions, data types and exceptions, and finally the modules, "
-"grouped in chapters of related modules."
-msgstr ""
-"Bu kılavuz \"içten dışa doğru\" düzenlenmiştir: ilk olarak yerleşik "
-"fonksiyonlar, veri türleri ve istisnalar ve son olarak ilgili modüllerin "
-"bölümlerinde gruplandırılmış modüller açıklanmaktadır."
-
-#: library/intro.rst:36
-msgid ""
-"This means that if you start reading this manual from the start, and skip to "
-"the next chapter when you get bored, you will get a reasonable overview of "
-"the available modules and application areas that are supported by the Python "
+"If you start reading this manual from the start, and skip to the next "
+"chapter when you get bored, you will get a reasonable overview of the "
+"available modules and application areas that are supported by the Python "
 "library.  Of course, you don't *have* to read it like a novel --- you can "
 "also browse the table of contents (in front of the manual), or look for a "
 "specific function, module or term in the index (in the back).  And finally, "
-"if you enjoy learning about random subjects, you choose a random page number "
-"(see module :mod:`random`) and read a section or two.  Regardless of the "
-"order in which you read the sections of this manual, it helps to start with "
-"chapter :ref:`built-in-funcs`, as the remainder of the manual assumes "
-"familiarity with this material."
+"if you enjoy learning about random subjects, you choose a random page and "
+"read a section or two.  Regardless of the order in which you read the "
+"sections of this manual, it helps to first read :ref:`built-in-funcs`, as "
+"the remainder of this section assumes familiarity with this material."
 msgstr ""
 "Bu, bu kılavuzu en baştan okumaya başlarsanız ve sıkıldığınızda bir sonraki "
 "bölüme atlarsanız, Python kütüphanesi tarafından desteklenen mevcut modüller "
@@ -117,15 +76,17 @@ msgstr ""
 "kılavuzun geri kalanı bu materyale aşina olduğunuzu varsaydığından, "
 "bölüm :ref:`built-in-funcs` ile başlamanıza yardımcı olur."
 
-#: library/intro.rst:48
-msgid "Let the show begin!"
-msgstr "Gösteri başlasın!"
+#: library/intro.rst:33
+msgid ""
+"The built-in functions and classes (which can be used without "
+"an :keyword:`import` statement) are described in :ref:`builtins-index`."
+msgstr ""
 
-#: library/intro.rst:54
+#: library/intro.rst:40
 msgid "Notes on availability"
 msgstr "Kullanılabilirlik hakkında notlar"
 
-#: library/intro.rst:56
+#: library/intro.rst:42
 msgid ""
 "An \"Availability: Unix\" note means that this function is commonly found on "
 "Unix systems.  It does not make any claims about its existence on a specific "
@@ -135,16 +96,17 @@ msgstr ""
 "olarak bulunduğu anlamına gelir.  Belirli bir işletim sistemindeki varlığı "
 "hakkında herhangi bir iddiada bulunmaz."
 
-#: library/intro.rst:60
+#: library/intro.rst:46
+#, fuzzy
 msgid ""
 "If not separately noted, all functions that claim \"Availability: Unix\" are "
-"supported on macOS, which builds on a Unix core."
+"supported on macOS, iOS and Android, all of which build on a Unix core."
 msgstr ""
 "Ayrı olarak belirtilmediği takdirde, \"Kullanılabilirlik: Unix\" yazan tüm "
 "fonksiyonlar, Unix çekirdeği üzerine inşa edilen macOS üzerinde "
 "desteklenmektedir."
 
-#: library/intro.rst:63
+#: library/intro.rst:49
 msgid ""
 "If an availability note contains both a minimum Kernel version and a minimum "
 "libc version, then both conditions must hold. For example a feature with "
@@ -157,11 +119,11 @@ msgstr ""
 "için hem Linux 3.17 veya daha yeni hem de glibc 2.27 veya daha yeni olması "
 "gerekir."
 
-#: library/intro.rst:71
+#: library/intro.rst:57
 msgid "WebAssembly platforms"
 msgstr "WebAssembly platformları"
 
-#: library/intro.rst:73
+#: library/intro.rst:59
 msgid ""
 "The `WebAssembly`_ platforms ``wasm32-emscripten`` (`Emscripten`_) and "
 "``wasm32-wasi`` (`WASI`_) provide a subset of POSIX APIs. WebAssembly "
@@ -185,7 +147,7 @@ msgstr ""
 "bloklama I/O'ye izin vermez. :func:`~time.sleep` gibi diğer engelleme "
 "işlemleri tarayıcı olay döngüsünü engeller."
 
-#: library/intro.rst:83
+#: library/intro.rst:69
 msgid ""
 "The properties and behavior of Python on WebAssembly platforms depend on the "
 "`Emscripten`_-SDK or `WASI`_-SDK version, WASM runtimes (browser, NodeJS, "
@@ -199,7 +161,7 @@ msgstr ""
 "time flags) bağlıdır. WebAssembly, Emscripten ve WASI gelişmekte olan "
 "standartlardır; ağ oluşturma gibi bazı özellikler gelecekte desteklenebilir."
 
-#: library/intro.rst:89
+#: library/intro.rst:75
 msgid ""
 "For Python in the browser, users should consider `Pyodide`_ or `PyScript`_. "
 "PyScript is built on top of Pyodide, which itself is built on top of CPython "
@@ -213,7 +175,7 @@ msgstr ""
 "ve DOM API'lerine erişimin yanı sıra JavaScript'in ``XMLHttpRequest`` ve "
 "``Fetch`` API'leri ile sınırlı ağ yetenekleri sağlar."
 
-#: library/intro.rst:95
+#: library/intro.rst:81
 msgid ""
 "Process-related APIs are not available or always fail with an error. That "
 "includes APIs that spawn new processes "
@@ -228,7 +190,7 @@ msgstr ""
 "veya süreçlerle başka şekilde etkileşime giren API'leri "
 "içerir. :mod:`subprocess` içe aktarılabilir ancak çalışmaz."
 
-#: library/intro.rst:101
+#: library/intro.rst:87
 msgid ""
 "The :mod:`socket` module is available, but is limited and behaves "
 "differently from other platforms. On Emscripten, sockets are always non-"
@@ -244,7 +206,7 @@ msgstr ""
 "bölümüne bakın. WASI anlık görüntü önizleme 1, yalnızca mevcut bir dosya "
 "tanımlayıcısından soketlere izin verir."
 
-#: library/intro.rst:108
+#: library/intro.rst:94
 msgid ""
 "Some functions are stubs that either don't do anything and always return "
 "hardcoded values."
@@ -252,7 +214,7 @@ msgstr ""
 "Bazı fonksiyonlar hiçbir şey yapmayan ve her zaman sabit kodlanmış değerler "
 "döndüren taslaklardır."
 
-#: library/intro.rst:111
+#: library/intro.rst:97
 msgid ""
 "Functions related to file descriptors, file permissions, file ownership, and "
 "links are limited and don't support some operations. For example, WASI does "
@@ -261,3 +223,132 @@ msgstr ""
 "Dosya tanımlayıcıları, dosya izinleri, dosya sahipliği ve bağlantılarla "
 "ilgili işlevler sınırlıdır ve bazı işlemleri desteklemez. Örneğin, WASI "
 "mutlak dosya adlarıyla ortak bağlantılara izin vermez."
+
+#: library/intro.rst:113
+#, fuzzy
+msgid "Mobile platforms"
+msgstr "WebAssembly platformları"
+
+#: library/intro.rst:115
+msgid ""
+"Android and iOS are, in most respects, POSIX operating systems. File I/O, "
+"socket handling, and threading all behave as they would on any POSIX "
+"operating system. However, there are several major differences:"
+msgstr ""
+
+#: library/intro.rst:119
+msgid ""
+"Mobile platforms can only use Python in \"embedded\" mode. There is no "
+"Python REPL, and no ability to use separate executables such "
+"as :program:`python` or :program:`pip`. To add Python code to your mobile "
+"app, you must use the :ref:`Python embedding API <embedding>`. For more "
+"details, see :ref:`using-android` and :ref:`using-ios`."
+msgstr ""
+
+#: library/intro.rst:125
+msgid "Subprocesses:"
+msgstr ""
+
+#: library/intro.rst:127
+msgid ""
+"On Android, creating subprocesses is possible but `officially unsupported "
+"<https://issuetracker.google.com/issues/128554619#comment4>`__. In "
+"particular, Android does not support any part of the System V IPC API, "
+"so :mod:`multiprocessing` is not available."
+msgstr ""
+
+#: library/intro.rst:132
+msgid ""
+"An iOS app cannot use any form of subprocessing, multiprocessing, or inter-"
+"process communication. If an iOS app attempts to create a subprocess, the "
+"process creating the subprocess will either lock up, or crash. An iOS app "
+"has no visibility of other applications that are running, nor any ability to "
+"communicate with other running applications, outside of the iOS-specific "
+"APIs that exist for this purpose."
+msgstr ""
+
+#: library/intro.rst:139
+msgid ""
+"Mobile apps have limited access to modify system resources (such as the "
+"system clock). These resources will often be *readable*, but attempts to "
+"modify those resources will usually fail."
+msgstr ""
+
+#: library/intro.rst:143
+msgid "Console input and output:"
+msgstr ""
+
+#: library/intro.rst:145
+msgid ""
+"On Android, the native ``stdout`` and ``stderr`` are not connected to "
+"anything, so Python installs its own streams which redirect messages to the "
+"system log. These can be seen under the tags ``python.stdout`` and "
+"``python.stderr`` respectively."
+msgstr ""
+
+#: library/intro.rst:150
+msgid ""
+"iOS apps have a limited concept of console output. ``stdout`` and ``stderr`` "
+"*exist*, and content written to ``stdout`` and ``stderr`` will be visible in "
+"logs when running in Xcode, but this content *won't* be recorded in the "
+"system log. If a user who has installed your app provides their app logs as "
+"a diagnostic aid, they will not include any detail written to ``stdout`` or "
+"``stderr``."
+msgstr ""
+
+#: library/intro.rst:157
+msgid ""
+"Mobile apps have no usable ``stdin`` at all. While apps can display an on-"
+"screen keyboard, this is a software feature, not something that is attached "
+"to ``stdin``."
+msgstr ""
+
+#: library/intro.rst:161
+msgid ""
+"As a result, Python modules that involve console manipulation (such "
+"as :mod:`curses` and :mod:`readline`) are not available on mobile platforms."
+msgstr ""
+
+#~ msgid ""
+#~ "The \"Python library\" contains several different kinds of components."
+#~ msgstr "\"Python kütüphanesi\" birkaç farklı türde bileşen içerir."
+
+#~ msgid ""
+#~ "It contains data types that would normally be considered part of the "
+#~ "\"core\" of a language, such as numbers and lists.  For these types, the "
+#~ "Python language core defines the form of literals and places some "
+#~ "constraints on their semantics, but does not fully define the semantics.  "
+#~ "(On the other hand, the language core does define syntactic properties "
+#~ "like the spelling and priorities of operators.)"
+#~ msgstr ""
+#~ "Sayılar ve listeler gibi normalde bir dilin \"çekirdeğinin\" parçası "
+#~ "olarak kabul edilecek veri türlerini içerir.  Bu türler için, Python dil "
+#~ "çekirdeği değişmezlerin biçimini tanımlar ve anlamları üzerine bazı "
+#~ "kısıtlamalar koyar, ancak anlamları tam olarak tanımlamaz.  (Öte yandan, "
+#~ "dil çekirdeği operatörlerin yazımı ve öncelikleri gibi sözdizimsel "
+#~ "özellikleri tanımlar)."
+
+#~ msgid ""
+#~ "The library also contains built-in functions and exceptions --- objects "
+#~ "that can be used by all Python code without the need of "
+#~ "an :keyword:`import` statement. Some of these are defined by the core "
+#~ "language, but many are not essential for the core semantics and are only "
+#~ "described here."
+#~ msgstr ""
+#~ "Kütüphane ayrıca yerleşik fonksiyonlar ve istisnalar da içerir --- "
+#~ "bir :keyword:`import` deyimine ihtiyaç duymadan tüm Python kodları "
+#~ "tarafından kullanılabilen nesneler. Bunlardan bazıları çekirdek dil "
+#~ "tarafından tanımlanmıştır, ancak çoğu çekirdek semantiği için gerekli "
+#~ "değildir ve burada sadece açıklanmıştır."
+
+#~ msgid ""
+#~ "This manual is organized \"from the inside out:\" it first describes the "
+#~ "built-in functions, data types and exceptions, and finally the modules, "
+#~ "grouped in chapters of related modules."
+#~ msgstr ""
+#~ "Bu kılavuz \"içten dışa doğru\" düzenlenmiştir: ilk olarak yerleşik "
+#~ "fonksiyonlar, veri türleri ve istisnalar ve son olarak ilgili modüllerin "
+#~ "bölümlerinde gruplandırılmış modüller açıklanmaktadır."
+
+#~ msgid "Let the show begin!"
+#~ msgstr "Gösteri başlasın!"

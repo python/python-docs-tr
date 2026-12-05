@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: 2022-12-29 00:43-0500\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -21,15 +21,11 @@ msgstr ""
 msgid "Extending/Embedding FAQ"
 msgstr "Genişletme/Ekleme SSS"
 
-#: faq/extending.rst:6
-msgid "Contents"
-msgstr "İçerikler"
-
-#: faq/extending.rst:16
+#: faq/extending.rst:17
 msgid "Can I create my own functions in C?"
 msgstr "C'de kendi fonksiyonlarımı oluşturabilir miyim?"
 
-#: faq/extending.rst:18
+#: faq/extending.rst:19
 msgid ""
 "Yes, you can create built-in modules containing functions, variables, "
 "exceptions and even new types in C.  This is explained in the "
@@ -39,15 +35,15 @@ msgstr ""
 "yerleşik modüller oluşturabilirsiniz. Bu konu :ref:`extending-index` "
 "dosyasında açıklanmıştır."
 
-#: faq/extending.rst:22
+#: faq/extending.rst:23
 msgid "Most intermediate or advanced Python books will also cover this topic."
 msgstr "Çoğu orta veya ileri seviye Python kitabı da bu konuyu ele alacaktır."
 
-#: faq/extending.rst:26
+#: faq/extending.rst:27
 msgid "Can I create my own functions in C++?"
 msgstr "C++'da kendi fonksiyonlarımı oluşturabilir miyim?"
 
-#: faq/extending.rst:28
+#: faq/extending.rst:29
 msgid ""
 "Yes, using the C compatibility features found in C++.  Place ``extern \"C\" "
 "{ ... }`` around the Python include files and put ``extern \"C\"`` before "
@@ -60,57 +56,23 @@ msgstr ""
 "\"C\"`` koyun. Yapıcıları olan global veya statik C++ nesneleri muhtemelen "
 "iyi bir fikir değildir."
 
-#: faq/extending.rst:37
+#: faq/extending.rst:38
 msgid "Writing C is hard; are there any alternatives?"
 msgstr "C yazmak zor; başka alternatifler var mı?"
 
-#: faq/extending.rst:39
+#: faq/extending.rst:40
 msgid ""
 "There are a number of alternatives to writing your own C extensions, "
-"depending on what you're trying to do."
+"depending on what you're trying to do. :ref:`Recommended third party tools "
+"<c-api-tools>` offer both simpler and more sophisticated approaches to "
+"creating C and C++ extensions for Python."
 msgstr ""
-"Ne yapmaya çalıştığınıza bağlı olarak, kendi C uzantılarınızı yazmanın bir "
-"dizi alternatifi vardır."
 
-#: faq/extending.rst:44
-#, fuzzy
-msgid ""
-"`Cython <https://cython.org>`_ and its relative `Pyrex <https://"
-"www.csse.canterbury.ac.nz/greg.ewing/python/Pyrex/>`_ are compilers that "
-"accept a slightly modified form of Python and generate the corresponding C "
-"code.  Cython and Pyrex make it possible to write an extension without "
-"having to learn Python's C API."
-msgstr ""
-"`Cython <http://cython.org>`_ ve akrabası `Pyrex <https://"
-"www.cosc.canterbury.ac.nz/greg.ewing/python/Pyrex/>`_ Python'un biraz "
-"değiştirilmiş bir formunu kabul eden ve karşılık gelen C kodunu üreten "
-"derleyicilerdir.  Cython ve Pyrex, Python'un C API'ını öğrenmek zorunda "
-"kalmadan bir uzantı yazmayı mümkün kılar."
-
-#: faq/extending.rst:50
-#, fuzzy
-msgid ""
-"If you need to interface to some C or C++ library for which no Python "
-"extension currently exists, you can try wrapping the library's data types "
-"and functions with a tool such as `SWIG <https://www.swig.org>`_.  `SIP "
-"<https://github.com/Python-SIP/sip>`__, `CXX <https://cxx.sourceforge.net/"
-">`_ `Boost <https://www.boost.org/libs/python/doc/index.html>`_, or `Weave "
-"<https://github.com/scipy/weave>`_ are also alternatives for wrapping C++ "
-"libraries."
-msgstr ""
-"Şu anda Python uzantısı bulunmayan bir C veya C++ kütüphanesine arayüz "
-"oluşturmanız gerekiyorsa, kütüphanenin veri türlerini ve işlevlerini `SWIG "
-"<http://www.swig.org>`_ gibi bir araçla sarmalamayı deneyebilirsiniz. `SIP "
-"<https://riverbankcomputing.com/software/sip/intro>`__, `CXX <http://"
-"cxx.sourceforge.net/>`_ `Boost <http://www.boost.org/libs/python/doc/"
-"index.html>`_, veya `Weave <https://github.com/scipy/weave>`_ de C++ "
-"kütüphanelerini sarmalamak için alternatiflerdir."
-
-#: faq/extending.rst:61
+#: faq/extending.rst:47
 msgid "How can I execute arbitrary Python statements from C?"
 msgstr "C'den rastgele Python komutlarını nasıl çalıştırabilirim?"
 
-#: faq/extending.rst:63
+#: faq/extending.rst:49
 msgid ""
 "The highest-level function to do this is :c:func:`PyRun_SimpleString` which "
 "takes a single string argument to be executed in the context of the module "
@@ -126,11 +88,11 @@ msgstr ""
 "istiyorsanız, :c:func:`PyRun_String` kullanın; :c:func:`PyRun_SimpleString` "
 "için ``Python/pythonrun.c`` içindeki kaynağa bakın."
 
-#: faq/extending.rst:72
+#: faq/extending.rst:58
 msgid "How can I evaluate an arbitrary Python expression from C?"
 msgstr "C'den rastgele Python komutlarını nasıl değerlendirebilirim?"
 
-#: faq/extending.rst:74
+#: faq/extending.rst:60
 msgid ""
 "Call the function :c:func:`PyRun_String` from the previous question with the "
 "start symbol :c:data:`Py_eval_input`; it parses an expression, evaluates it "
@@ -140,11 +102,11 @@ msgstr ""
 "başlangıç sembolü ile çağırın; bu fonksiyon bir ifadeyi ayrıştırır, "
 "değerlendirir ve değerini döndürür."
 
-#: faq/extending.rst:80
+#: faq/extending.rst:66
 msgid "How do I extract C values from a Python object?"
 msgstr "Bir Python nesnesinden C değerlerini nasıl çıkarabilirim?"
 
-#: faq/extending.rst:82
+#: faq/extending.rst:68
 #, fuzzy
 msgid ""
 "That depends on the object's type.  If it's a tuple, :c:func:`PyTuple_Size` "
@@ -157,7 +119,7 @@ msgstr ""
 "döndürür.  Listelerin de benzer fonksiyonları vardır, :c:func:`PyListSize` "
 "ve :c:func:`PyList_GetItem`."
 
-#: faq/extending.rst:87
+#: faq/extending.rst:73
 #, fuzzy
 msgid ""
 "For bytes, :c:func:`PyBytes_Size` returns its length "
@@ -170,7 +132,7 @@ msgstr ""
 "sağlar.  Python bayt nesnelerinin null bayt içerebileceğini unutmayın, bu "
 "nedenle C'nin :c:func:`strlen` özelliği kullanılmamalıdır."
 
-#: faq/extending.rst:92
+#: faq/extending.rst:78
 msgid ""
 "To test the type of an object, first make sure it isn't ``NULL``, and then "
 "use :c:func:`PyBytes_Check`, :c:func:`PyTuple_Check`, :c:func:`PyList_Check`, "
@@ -180,7 +142,7 @@ msgstr ""
 "ardından :c:func:`PyBytes_Check`, :c:func:`PyTuple_Check`, :c:func:`PyList_Check` "
 "vb. kullanın."
 
-#: faq/extending.rst:95
+#: faq/extending.rst:81
 msgid ""
 "There is also a high-level API to Python objects which is provided by the so-"
 "called 'abstract' interface -- read ``Include/abstract.h`` for further "
@@ -197,21 +159,21 @@ msgstr ""
 "sıra sayılar (:c:func:`PyNumber_Index` ve diğerleri) ve PyMapping "
 "API'lerindeki eşlemeler gibi diğer birçok yararlı protokolü de sağlar."
 
-#: faq/extending.rst:104
+#: faq/extending.rst:90
 msgid "How do I use Py_BuildValue() to create a tuple of arbitrary length?"
 msgstr ""
 "İsteğe bağlı uzunlukta bir tuple oluşturmak için Py_BuildValue() işlevini "
 "nasıl kullanabilirim?"
 
-#: faq/extending.rst:106
+#: faq/extending.rst:92
 msgid "You can't.  Use :c:func:`PyTuple_Pack` instead."
 msgstr "Bunu yapamazsınız.  Bunun yerine :c:func:`PyTuple_Pack` kullanın."
 
-#: faq/extending.rst:110
+#: faq/extending.rst:96
 msgid "How do I call an object's method from C?"
 msgstr "C'de bir nesnenin metodunu nasıl çağırabilirim?"
 
-#: faq/extending.rst:112
+#: faq/extending.rst:98
 msgid ""
 "The :c:func:`PyObject_CallMethod` function can be used to call an arbitrary "
 "method of an object.  The parameters are the object, the name of the method "
@@ -223,14 +185,14 @@ msgstr ""
 "adı, :c:func:`Py_BuildValue` ile kullanılan gibi bir string ve değişken "
 "değerleridir::"
 
-#: faq/extending.rst:117
+#: faq/extending.rst:103
 msgid ""
 "PyObject *\n"
 "PyObject_CallMethod(PyObject *object, const char *method_name,\n"
 "                    const char *arg_format, ...);"
 msgstr ""
 
-#: faq/extending.rst:121
+#: faq/extending.rst:107
 msgid ""
 "This works for any object that has methods -- whether built-in or user-"
 "defined. You are responsible for eventually :c:func:`Py_DECREF`\\ 'ing the "
@@ -240,7 +202,7 @@ msgstr ""
 "bir nesne için geçerlidir. Sonunda dönüş değerini ::c:func:`Py_DECREF`\\ "
 "'lemekten siz sorumlusunuz."
 
-#: faq/extending.rst:124
+#: faq/extending.rst:110
 msgid ""
 "To call, e.g., a file object's \"seek\" method with arguments 10, 0 "
 "(assuming the file object pointer is \"f\")::"
@@ -248,7 +210,7 @@ msgstr ""
 "Örneğin, bir dosya nesnesinin \"seek\" yöntemini 10, 0 argümanlarıyla "
 "çağırmak için (dosya nesnesi işaretçisinin \"f\" olduğunu varsayarak)::"
 
-#: faq/extending.rst:127
+#: faq/extending.rst:113
 msgid ""
 "res = PyObject_CallMethod(f, \"seek\", \"(ii)\", 10, 0);\n"
 "if (res == NULL) {\n"
@@ -259,7 +221,7 @@ msgid ""
 "}"
 msgstr ""
 
-#: faq/extending.rst:135
+#: faq/extending.rst:121
 msgid ""
 "Note that since :c:func:`PyObject_CallObject` *always* wants a tuple for the "
 "argument list, to call a function without arguments, pass \"()\" for the "
@@ -271,7 +233,7 @@ msgstr ""
 "tek argümanlı bir fonksiyon çağırmak için argümanı parantez içine alın, "
 "örneğin \"(i)\"."
 
-#: faq/extending.rst:142
+#: faq/extending.rst:128
 msgid ""
 "How do I catch the output from PyErr_Print() (or anything that prints to "
 "stdout/stderr)?"
@@ -279,7 +241,7 @@ msgstr ""
 "PyErr_Print() işlevinden (veya stdout/stderr'e yazdıran herhangi bir şeyden) "
 "gelen çıktıyı nasıl yakalayabilirim?"
 
-#: faq/extending.rst:144
+#: faq/extending.rst:130
 msgid ""
 "In Python code, define an object that supports the ``write()`` method.  "
 "Assign this object to :data:`sys.stdout` and :data:`sys.stderr`.  Call "
@@ -292,12 +254,12 @@ msgstr ""
 "çalışmasına izin verin. Ardından, çıktı ``write()`` yönteminizin gönderdiği "
 "yere gidecektir."
 
-#: faq/extending.rst:149
+#: faq/extending.rst:135
 msgid "The easiest way to do this is to use the :class:`io.StringIO` class:"
 msgstr ""
 "Bunu yapmanın en kolay yolu :class:`io.StringIO` sınıfını kullanmaktır:"
 
-#: faq/extending.rst:151
+#: faq/extending.rst:137
 msgid ""
 ">>> import io, sys\n"
 ">>> sys.stdout = io.StringIO()\n"
@@ -308,11 +270,11 @@ msgid ""
 "hello world!"
 msgstr ""
 
-#: faq/extending.rst:161
+#: faq/extending.rst:147
 msgid "A custom object to do the same would look like this:"
 msgstr "Aynı şeyi yapan özel bir nesne şöyle görünecektir:"
 
-#: faq/extending.rst:163
+#: faq/extending.rst:149
 msgid ""
 ">>> import io, sys\n"
 ">>> class StdoutCatcher(io.TextIOBase):\n"
@@ -330,19 +292,19 @@ msgid ""
 "hello world!"
 msgstr ""
 
-#: faq/extending.rst:182
+#: faq/extending.rst:168
 msgid "How do I access a module written in Python from C?"
 msgstr "Python'da yazılmış bir modüle C'den nasıl erişebilirim?"
 
-#: faq/extending.rst:184
+#: faq/extending.rst:170
 msgid "You can get a pointer to the module object as follows::"
 msgstr "Modül nesnesine aşağıdaki gibi bir işaretçi alabilirsiniz::"
 
-#: faq/extending.rst:186
+#: faq/extending.rst:172
 msgid "module = PyImport_ImportModule(\"<modulename>\");"
 msgstr ""
 
-#: faq/extending.rst:188
+#: faq/extending.rst:174
 msgid ""
 "If the module hasn't been imported yet (i.e. it is not yet present "
 "in :data:`sys.modules`), this initializes the module; otherwise it simply "
@@ -356,7 +318,7 @@ msgstr ""
 "isim alanına girmediğine dikkat edin -- sadece başlatıldığından "
 "ve :data:`sys.modules` içinde saklandığından emin olur."
 
-#: faq/extending.rst:194
+#: faq/extending.rst:180
 msgid ""
 "You can then access the module's attributes (i.e. any name defined in the "
 "module) as follows::"
@@ -364,11 +326,11 @@ msgstr ""
 "Daha sonra modülün özniteliklerine (yani modülde tanımlanan herhangi bir "
 "isme) aşağıdaki şekilde erişebilirsiniz::"
 
-#: faq/extending.rst:197
+#: faq/extending.rst:183
 msgid "attr = PyObject_GetAttrString(module, \"<attrname>\");"
 msgstr ""
 
-#: faq/extending.rst:199
+#: faq/extending.rst:185
 msgid ""
 "Calling :c:func:`PyObject_SetAttrString` to assign to variables in the "
 "module also works."
@@ -376,11 +338,11 @@ msgstr ""
 "Modüldeki değişkenlere atamak için :c:func:`PyObject_SetAttrString` çağrısı "
 "da çalışır."
 
-#: faq/extending.rst:204
+#: faq/extending.rst:190
 msgid "How do I interface to C++ objects from Python?"
 msgstr "Python'dan C++ nesnelerine nasıl arayüz oluşturabilirim?"
 
-#: faq/extending.rst:206
+#: faq/extending.rst:192
 msgid ""
 "Depending on your requirements, there are many approaches.  To do this "
 "manually, begin by reading :ref:`the \"Extending and Embedding\" document "
@@ -396,17 +358,17 @@ msgstr ""
 "(işaretçi) türü etrafında yeni bir Python türü oluşturma stratejisi C++ "
 "nesneleri için de işe yarayacaktır."
 
-#: faq/extending.rst:212
+#: faq/extending.rst:198
 msgid "For C++ libraries, see :ref:`c-wrapper-software`."
 msgstr "C++ kütüphaneleri için bakınız :ref:`c-wrapper-software`."
 
-#: faq/extending.rst:216
+#: faq/extending.rst:202
 msgid "I added a module using the Setup file and the make fails; why?"
 msgstr ""
 "Kurulum dosyasını kullanarak bir modül ekledim ve derleme başarısız oldu; "
 "neden?"
 
-#: faq/extending.rst:218
+#: faq/extending.rst:204
 msgid ""
 "Setup must end in a newline, if there is no newline there, the build process "
 "fails.  (Fixing this requires some ugly shell script hackery, and this bug "
@@ -416,41 +378,36 @@ msgstr ""
 "başarısız olur.  (Bunu düzeltmek için biraz biçimsiz shell script "
 "düzenlemesi gerekir ve bu hata o kadar küçük ki çabaya değmez gibi görünüyor)"
 
-#: faq/extending.rst:224
+#: faq/extending.rst:210
 msgid "How do I debug an extension?"
 msgstr "Bir uzantıda nasıl hata ayıklayabilirim?"
 
-#: faq/extending.rst:226
+#: faq/extending.rst:212
+#, fuzzy
 msgid ""
-"When using GDB with dynamically loaded extensions, you can't set a "
-"breakpoint in your extension until your extension is loaded."
+"When using GDB with dynamically loaded extensions, enable pending "
+"breakpoints to set a breakpoint before the extension is loaded.  For "
+"example, to stop in a function named ``myfunction``:"
 msgstr ""
 "Dinamik olarak yüklenen uzantılarla GDB kullanırken, uzantınız yüklenene "
 "kadar uzantınızda bir kesme noktası ayarlayamazsınız."
 
-#: faq/extending.rst:229
-msgid "In your ``.gdbinit`` file (or interactively), add the command:"
-msgstr "``.gdbinit`` dosyanıza (veya etkileşimli olarak) şu komutu ekleyin:"
-
-#: faq/extending.rst:231
-msgid "br _PyImport_LoadDynamicModule"
-msgstr ""
-
-#: faq/extending.rst:235
-msgid "Then, when you run GDB:"
-msgstr "Sonra, GDB'yi çalıştırdığınızda:"
-
-#: faq/extending.rst:237
+#: faq/extending.rst:216
 msgid ""
 "$ gdb /local/bin/python\n"
-"gdb) run myscript.py\n"
-"gdb) continue # repeat until your extension is loaded\n"
-"gdb) finish   # so that your extension is loaded\n"
-"gdb) br myfunction.c:50\n"
-"gdb) continue"
+"(gdb) set breakpoint pending on\n"
+"(gdb) break myfunction\n"
+"(gdb) run myscript.py"
 msgstr ""
 
-#: faq/extending.rst:247
+#: faq/extending.rst:223
+msgid ""
+"GDB resolves the breakpoint when the extension is loaded and stops when the "
+"function is called.  You can also set a pending breakpoint directly in your "
+"extension's source code, for example with ``break myfunction.c:50``."
+msgstr ""
+
+#: faq/extending.rst:228
 msgid ""
 "I want to compile a Python module on my Linux system, but some files are "
 "missing. Why?"
@@ -458,7 +415,7 @@ msgstr ""
 "Linux sistemimde bir Python modülü derlemek istiyorum, ancak bazı dosyalar "
 "eksik. Neden?"
 
-#: faq/extending.rst:249
+#: faq/extending.rst:230
 #, fuzzy
 msgid ""
 "Most packaged versions of Python omit some files required for compiling "
@@ -468,21 +425,21 @@ msgstr ""
 "gerekli çeşitli dosyaları içeren :file:`/usr/lib/python2.{x}/config/` "
 "dizinini içermez."
 
-#: faq/extending.rst:252
+#: faq/extending.rst:233
 #, fuzzy
 msgid "For Red Hat, install the python3-devel RPM to get the necessary files."
 msgstr "Red Hat için, gerekli dosyaları almak için python-devel RPM yükleyin."
 
-#: faq/extending.rst:254
+#: faq/extending.rst:235
 #, fuzzy
 msgid "For Debian, run ``apt-get install python3-dev``."
 msgstr "Debian için ``apt-get install python-dev`` komutunu çalıştırın."
 
-#: faq/extending.rst:257
+#: faq/extending.rst:238
 msgid "How do I tell \"incomplete input\" from \"invalid input\"?"
 msgstr "\"Eksik girdi\" ile \"geçersiz girdi'yi nasıl ayırt edebilirim?"
 
-#: faq/extending.rst:259
+#: faq/extending.rst:240
 msgid ""
 "Sometimes you want to emulate the Python interactive interpreter's behavior, "
 "where it gives you a continuation prompt when the input is incomplete (e.g. "
@@ -496,7 +453,7 @@ msgstr ""
 "tırnaklarınızı kapatmadınız), ancak girdi geçersiz olduğunda size hemen bir "
 "sözdizimi hata mesajı verir."
 
-#: faq/extending.rst:265
+#: faq/extending.rst:246
 msgid ""
 "In Python you can use the :mod:`codeop` module, which approximates the "
 "parser's behavior sufficiently.  IDLE uses this, for example."
@@ -504,7 +461,7 @@ msgstr ""
 "Python'da, ayrıştırıcının davranışına yeterince yaklaşan :mod:`codeop` "
 "modülünü kullanabilirsiniz.  Örneğin IDLE bunu kullanır."
 
-#: faq/extending.rst:268
+#: faq/extending.rst:249
 msgid ""
 "The easiest way to do it in C is to call :c:func:`PyRun_InteractiveLoop` "
 "(perhaps in a separate thread) and let the Python interpreter handle the "
@@ -519,13 +476,13 @@ msgstr ""
 "işaret edecek şekilde ayarlayabilirsiniz. Daha fazla ipucu için ``Modules/"
 "readline.c`` ve ``Parser/myreadline.c`` dosyalarına bakın."
 
-#: faq/extending.rst:275
+#: faq/extending.rst:256
 msgid "How do I find undefined g++ symbols __builtin_new or __pure_virtual?"
 msgstr ""
 "Tanımlanmamış g++ sembolleri __builtin_new veya __pure_virtual'ı nasıl "
 "bulabilirim?"
 
-#: faq/extending.rst:277
+#: faq/extending.rst:258
 msgid ""
 "To dynamically load g++ extension modules, you must recompile Python, relink "
 "it using g++ (change LINKCC in the Python Modules Makefile), and link your "
@@ -536,7 +493,7 @@ msgstr ""
 "LINKCC'yi değiştirin) ve uzantı modülünüzü g++ kullanarak bağlamalısınız "
 "(örneğin, ``g++ -shared -o mymodule.so mymodule.o``)."
 
-#: faq/extending.rst:283
+#: faq/extending.rst:264
 msgid ""
 "Can I create an object class with some methods implemented in C and others "
 "in Python (e.g. through inheritance)?"
@@ -544,7 +501,7 @@ msgstr ""
 "Bazı yöntemleri C'de, bazı yöntemleri Python'da (örneğin miras yoluyla) "
 "uygulanan bir nesne sınıfı oluşturabilir miyim?"
 
-#: faq/extending.rst:285
+#: faq/extending.rst:266
 msgid ""
 "Yes, you can inherit from built-in classes such "
 "as :class:`int`, :class:`list`, :class:`dict`, etc."
@@ -552,7 +509,7 @@ msgstr ""
 "Evet, :class:`int`, :class:`list`, :class:`dict`, vb. gibi yerleşik "
 "sınıflardan miras alabilirsiniz."
 
-#: faq/extending.rst:288
+#: faq/extending.rst:269
 msgid ""
 "The Boost Python Library (BPL, https://www.boost.org/libs/python/doc/"
 "index.html) provides a way of doing this from C++ (i.e. you can inherit from "
@@ -561,6 +518,55 @@ msgstr ""
 "Boost Python Kütüphanesi (BPL, http://www.boost.org/libs/python/doc/"
 "index.html) bunu C++'dan yapmanın bir yolunu sağlar (yani BPL'yi kullanarak "
 "C++'da yazılmış bir uzantı sınıfından miras alabilirsiniz)."
+
+#~ msgid "Contents"
+#~ msgstr "İçerikler"
+
+#~ msgid ""
+#~ "There are a number of alternatives to writing your own C extensions, "
+#~ "depending on what you're trying to do."
+#~ msgstr ""
+#~ "Ne yapmaya çalıştığınıza bağlı olarak, kendi C uzantılarınızı yazmanın "
+#~ "bir dizi alternatifi vardır."
+
+#, fuzzy
+#~ msgid ""
+#~ "`Cython <https://cython.org>`_ and its relative `Pyrex <https://"
+#~ "www.csse.canterbury.ac.nz/greg.ewing/python/Pyrex/>`_ are compilers that "
+#~ "accept a slightly modified form of Python and generate the corresponding "
+#~ "C code.  Cython and Pyrex make it possible to write an extension without "
+#~ "having to learn Python's C API."
+#~ msgstr ""
+#~ "`Cython <http://cython.org>`_ ve akrabası `Pyrex <https://"
+#~ "www.cosc.canterbury.ac.nz/greg.ewing/python/Pyrex/>`_ Python'un biraz "
+#~ "değiştirilmiş bir formunu kabul eden ve karşılık gelen C kodunu üreten "
+#~ "derleyicilerdir.  Cython ve Pyrex, Python'un C API'ını öğrenmek zorunda "
+#~ "kalmadan bir uzantı yazmayı mümkün kılar."
+
+#, fuzzy
+#~ msgid ""
+#~ "If you need to interface to some C or C++ library for which no Python "
+#~ "extension currently exists, you can try wrapping the library's data types "
+#~ "and functions with a tool such as `SWIG <https://www.swig.org>`_.  `SIP "
+#~ "<https://github.com/Python-SIP/sip>`__, `CXX <https://cxx.sourceforge.net/"
+#~ ">`_ `Boost <https://www.boost.org/libs/python/doc/index.html>`_, or "
+#~ "`Weave <https://github.com/scipy/weave>`_ are also alternatives for "
+#~ "wrapping C++ libraries."
+#~ msgstr ""
+#~ "Şu anda Python uzantısı bulunmayan bir C veya C++ kütüphanesine arayüz "
+#~ "oluşturmanız gerekiyorsa, kütüphanenin veri türlerini ve işlevlerini "
+#~ "`SWIG <http://www.swig.org>`_ gibi bir araçla sarmalamayı "
+#~ "deneyebilirsiniz. `SIP <https://riverbankcomputing.com/software/sip/"
+#~ "intro>`__, `CXX <http://cxx.sourceforge.net/>`_ `Boost <http://"
+#~ "www.boost.org/libs/python/doc/index.html>`_, veya `Weave <https://"
+#~ "github.com/scipy/weave>`_ de C++ kütüphanelerini sarmalamak için "
+#~ "alternatiflerdir."
+
+#~ msgid "In your ``.gdbinit`` file (or interactively), add the command:"
+#~ msgstr "``.gdbinit`` dosyanıza (veya etkileşimli olarak) şu komutu ekleyin:"
+
+#~ msgid "Then, when you run GDB:"
+#~ msgstr "Sonra, GDB'yi çalıştırdığınızda:"
 
 #~ msgid ""
 #~ "However sometimes you have to run the embedded Python interpreter in the "

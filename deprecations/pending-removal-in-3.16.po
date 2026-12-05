@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #: deprecations/pending-removal-in-3.16.rst:2
-msgid "Pending Removal in Python 3.16"
+msgid "Pending removal in Python 3.16"
 msgstr ""
 
 #: deprecations/pending-removal-in-3.16.rst:4
@@ -34,17 +34,177 @@ msgid ""
 msgstr ""
 
 #: deprecations/pending-removal-in-3.16.rst:11
-msgid ""
-":mod:`array`: :class:`array.array` ``'u'`` type (:c:type:`wchar_t`): use the "
-"``'w'`` type instead (``Py_UCS4``)."
+msgid ":mod:`array`:"
 msgstr ""
 
-#: deprecations/pending-removal-in-3.16.rst:15
-msgid ":mod:`builtins`: ``~bool``, bitwise inversion on bool."
+#: deprecations/pending-removal-in-3.16.rst:13
+msgid ""
+"The ``'u'`` format code (:c:type:`wchar_t`) has been deprecated in "
+"documentation since Python 3.3 and at runtime since Python 3.13. Use the "
+"``'w'`` format code (:c:type:`Py_UCS4`) for Unicode characters instead."
 msgstr ""
 
-#: deprecations/pending-removal-in-3.16.rst:18
+#: deprecations/pending-removal-in-3.16.rst:19
+msgid ":mod:`asyncio`:"
+msgstr ""
+
+#: deprecations/pending-removal-in-3.16.rst:21
 msgid ""
-":mod:`symtable`: Deprecate :meth:`symtable.Class.get_methods` due to the "
-"lack of interest. (Contributed by Bénédikt Tran in :gh:`119698`.)"
+":func:`!asyncio.iscoroutinefunction` is deprecated and will be removed in "
+"Python 3.16; use :func:`inspect.iscoroutinefunction` instead. (Contributed "
+"by Jiahao Li and Kumar Aditya in :gh:`122875`.)"
+msgstr ""
+
+#: deprecations/pending-removal-in-3.16.rst:26
+msgid ""
+":mod:`asyncio` policy system is deprecated and will be removed in Python "
+"3.16. In particular, the following classes and functions are deprecated:"
+msgstr ""
+
+#: deprecations/pending-removal-in-3.16.rst:29
+msgid ":class:`asyncio.AbstractEventLoopPolicy`"
+msgstr ""
+
+#: deprecations/pending-removal-in-3.16.rst:30
+msgid ":class:`asyncio.DefaultEventLoopPolicy`"
+msgstr ""
+
+#: deprecations/pending-removal-in-3.16.rst:31
+msgid ":class:`asyncio.WindowsSelectorEventLoopPolicy`"
+msgstr ""
+
+#: deprecations/pending-removal-in-3.16.rst:32
+msgid ":class:`asyncio.WindowsProactorEventLoopPolicy`"
+msgstr ""
+
+#: deprecations/pending-removal-in-3.16.rst:33
+msgid ":func:`asyncio.get_event_loop_policy`"
+msgstr ""
+
+#: deprecations/pending-removal-in-3.16.rst:34
+msgid ":func:`asyncio.set_event_loop_policy`"
+msgstr ""
+
+#: deprecations/pending-removal-in-3.16.rst:36
+msgid ""
+"Users should use :func:`asyncio.run` or :class:`asyncio.Runner` with "
+"*loop_factory* to use the desired event loop implementation."
+msgstr ""
+
+#: deprecations/pending-removal-in-3.16.rst:39
+msgid "For example, to use :class:`asyncio.SelectorEventLoop` on Windows::"
+msgstr ""
+
+#: deprecations/pending-removal-in-3.16.rst:41
+msgid ""
+"import asyncio\n"
+"\n"
+"async def main():\n"
+"    ...\n"
+"\n"
+"asyncio.run(main(), loop_factory=asyncio.SelectorEventLoop)"
+msgstr ""
+
+#: deprecations/pending-removal-in-3.16.rst:48
+msgid "(Contributed by Kumar Aditya in :gh:`127949`.)"
+msgstr ""
+
+#: deprecations/pending-removal-in-3.16.rst:50
+msgid ":mod:`builtins`:"
+msgstr ""
+
+#: deprecations/pending-removal-in-3.16.rst:52
+msgid ""
+"Bitwise inversion on boolean types, ``~True`` or ``~False`` has been "
+"deprecated since Python 3.12, as it produces surprising and unintuitive "
+"results (``-2`` and ``-1``). Use ``not x`` instead for the logical negation "
+"of a Boolean. In the rare case that you need the bitwise inversion of the "
+"underlying integer, convert to ``int`` explicitly (``~int(x)``)."
+msgstr ""
+
+#: deprecations/pending-removal-in-3.16.rst:59
+msgid ":mod:`functools`:"
+msgstr ""
+
+#: deprecations/pending-removal-in-3.16.rst:61
+msgid ""
+"Calling the Python implementation of :func:`functools.reduce` with "
+"*function* or *sequence* as keyword arguments has been deprecated since "
+"Python 3.14."
+msgstr ""
+
+#: deprecations/pending-removal-in-3.16.rst:64
+msgid ":mod:`logging`:"
+msgstr ""
+
+#: deprecations/pending-removal-in-3.16.rst:66
+msgid ""
+"Support for custom logging handlers with the *strm* argument is deprecated "
+"and scheduled for removal in Python 3.16. Define handlers with the *stream* "
+"argument instead. (Contributed by Mariusz Felisiak in :gh:`115032`.)"
+msgstr ""
+
+#: deprecations/pending-removal-in-3.16.rst:70
+msgid ":mod:`mimetypes`:"
+msgstr ""
+
+#: deprecations/pending-removal-in-3.16.rst:72
+msgid ""
+"Valid extensions start with a '.' or are empty "
+"for :meth:`mimetypes.MimeTypes.add_type`. Undotted extensions are deprecated "
+"and will raise a :exc:`ValueError` in Python 3.16. (Contributed by Hugo van "
+"Kemenade in :gh:`75223`.)"
+msgstr ""
+
+#: deprecations/pending-removal-in-3.16.rst:78
+msgid ":mod:`shutil`:"
+msgstr ""
+
+#: deprecations/pending-removal-in-3.16.rst:80
+msgid ""
+"The :class:`!ExecError` exception has been deprecated since Python 3.14. It "
+"has not been used by any function in :mod:`!shutil` since Python 3.4, and is "
+"now an alias of :exc:`RuntimeError`."
+msgstr ""
+
+#: deprecations/pending-removal-in-3.16.rst:85
+msgid ":mod:`symtable`:"
+msgstr ""
+
+#: deprecations/pending-removal-in-3.16.rst:87
+msgid ""
+"The :meth:`Class.get_methods <symtable.Class.get_methods>` method has been "
+"deprecated since Python 3.14."
+msgstr ""
+
+#: deprecations/pending-removal-in-3.16.rst:90
+msgid ":mod:`sys`:"
+msgstr ""
+
+#: deprecations/pending-removal-in-3.16.rst:92
+msgid ""
+"The :func:`~sys._enablelegacywindowsfsencoding` function has been deprecated "
+"since Python 3.13. Use the :envvar:`PYTHONLEGACYWINDOWSFSENCODING` "
+"environment variable instead."
+msgstr ""
+
+#: deprecations/pending-removal-in-3.16.rst:96
+msgid ":mod:`sysconfig`:"
+msgstr ""
+
+#: deprecations/pending-removal-in-3.16.rst:98
+msgid ""
+"The :func:`!sysconfig.expand_makefile_vars` function has been deprecated "
+"since Python 3.14. Use the ``vars`` argument of :func:`sysconfig.get_paths` "
+"instead."
+msgstr ""
+
+#: deprecations/pending-removal-in-3.16.rst:102
+msgid ":mod:`tarfile`:"
+msgstr ""
+
+#: deprecations/pending-removal-in-3.16.rst:104
+msgid ""
+"The undocumented and unused :attr:`!TarFile.tarfile` attribute has been "
+"deprecated since Python 3.13."
 msgstr ""

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: 2023-02-02 02:32+0300\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -22,12 +22,13 @@ msgid "Classes"
 msgstr "Sınıflar"
 
 #: tutorial/classes.rst:7
+#, fuzzy
 msgid ""
 "Classes provide a means of bundling data and functionality together.  "
 "Creating a new class creates a new *type* of object, allowing new "
 "*instances* of that type to be made.  Each class instance can have "
 "attributes attached to it for maintaining its state.  Class instances can "
-"also have methods (defined by its class) for modifying its state."
+"also have methods (defined by their class) for modifying its state."
 msgstr ""
 "Sınıflar, verileri ve işlevleri bir arada tutan bir araçtır. Yeni bir sınıf "
 "oluşturulurken, objeye ait yeni örnekler (instances) oluşturulur. Sınıf "
@@ -153,6 +154,7 @@ msgid "Let's begin with some definitions."
 msgstr "Haydi birkaç tanımlama ile başlayalım."
 
 #: tutorial/classes.rst:71
+#, fuzzy
 msgid ""
 "A *namespace* is a mapping from names to objects.  Most namespaces are "
 "currently implemented as Python dictionaries, but that's normally not "
@@ -160,7 +162,7 @@ msgid ""
 "future.  Examples of namespaces are: the set of built-in names (containing "
 "functions such as :func:`abs`, and built-in exception names); the global "
 "names in a module; and the local names in a function invocation.  In a sense "
-"the set of attributes of an object also form a namespace.  The important "
+"the set of attributes of an object also forms a namespace.  The important "
 "thing to know about namespaces is that there is absolutely no relation "
 "between names in different namespaces; for instance, two different modules "
 "may both define a function ``maximize`` without confusion --- users of the "
@@ -473,8 +475,9 @@ msgid ""
 msgstr ""
 
 #: tutorial/classes.rst:232
+#, fuzzy
 msgid ""
-"Class definitions, like function definitions (:keyword:`def` statements) "
+"Class definitions, like function definitions (:keyword:`def` statements), "
 "must be executed before they have any effect.  (You could conceivably place "
 "a class definition in a branch of an :keyword:`if` statement, or inside a "
 "function.)"
@@ -671,7 +674,7 @@ msgstr ""
 #: tutorial/classes.rst:328
 #, fuzzy
 msgid ""
-"*data attributes* correspond to \"instance variables\" in Smalltalk, and to "
+"*Data attributes* correspond to \"instance variables\" in Smalltalk, and to "
 "\"data members\" in C++.  Data attributes need not be declared; like local "
 "variables, they spring into existence when they are first assigned to.  For "
 "example, if ``x`` is the instance of :class:`!MyClass` created above, the "
@@ -731,7 +734,7 @@ msgstr ""
 #: tutorial/classes.rst:362
 #, fuzzy
 msgid ""
-"In the :class:`!MyClass` example, this will return the string ``'hello "
+"If ``x = MyClass()``, as above, this will return the string ``'hello "
 "world'``. However, it is not necessary to call a method right away: ``x.f`` "
 "is a method object, and can be stored away and called at a later time.  For "
 "example::"
@@ -841,12 +844,13 @@ msgid ""
 msgstr ""
 
 #: tutorial/classes.rst:422
+#, fuzzy
 msgid ""
 "As discussed in :ref:`tut-object`, shared data can have possibly surprising "
-"effects with involving :term:`mutable` objects such as lists and "
-"dictionaries. For example, the *tricks* list in the following code should "
-"not be used as a class variable because just a single list would be shared "
-"by all *Dog* instances::"
+"effects involving :term:`mutable` objects such as lists and dictionaries. "
+"For example, the *tricks* list in the following code should not be used as a "
+"class variable because just a single list would be shared by all *Dog* "
+"instances::"
 msgstr ""
 ":ref:`tut-object` 'te anlatıldığı gibi, paylaşılan veriler listeler ve "
 "sözlükler gibi :term:`mutable` nesnelerini içeren şaşırtıcı etkilere sahip "
@@ -1238,8 +1242,8 @@ msgid ""
 "searching twice in the same class where there is an overlap in the "
 "hierarchy. Thus, if an attribute is not found in :class:`!DerivedClassName`, "
 "it is searched for in :class:`!Base1`, then (recursively) in the base "
-"classes of :class:`!Base1`, and if it was not found there, it was searched "
-"for in :class:`!Base2`, and so on."
+"classes of :class:`!Base1`, and if it is not found there, it is searched for "
+"in :class:`!Base2`, and so on."
 msgstr ""
 "Basitçe, bir üst sınıftan devralınan nitelikleri aramayı, hiyerarşide "
 "çakışmanın olduğu aynı sınıfta iki kez arama yapmadan, derinlik öncelikli, "
@@ -1291,11 +1295,17 @@ msgstr ""
 "ile güvenilir ve genişletilebilir sınıflar tasarlamayı mümkün kılar.  Daha "
 "fazla ayrıntı için bkz. https://www.python.org/download/releases/2.3/mro/."
 
-#: tutorial/classes.rst:670
+#: tutorial/classes.rst:666
+msgid ""
+"In some cases multiple inheritance is not allowed; see :ref:`multiple-"
+"inheritance` for details."
+msgstr ""
+
+#: tutorial/classes.rst:673
 msgid "Private Variables"
 msgstr "Özel Değişkenler"
 
-#: tutorial/classes.rst:672
+#: tutorial/classes.rst:675
 msgid ""
 "\"Private\" instance variables that cannot be accessed except from inside an "
 "object don't exist in Python.  However, there is a convention that is "
@@ -1311,7 +1321,7 @@ msgstr ""
 "veya veri üyesi olsun).  Bir uygulama detayıdır ve önceden haber "
 "verilmeksizin değiştirilebilir."
 
-#: tutorial/classes.rst:682
+#: tutorial/classes.rst:685
 msgid ""
 "Since there is a valid use-case for class-private members (namely to avoid "
 "name clashes of names with names defined by subclasses), there is limited "
@@ -1330,13 +1340,13 @@ msgstr ""
 "değiştirilir;  Bu mangling, bir sınıfın tanımı içinde gerçekleştiği sürece "
 "tanımlayıcının söz dizimsel konumuna bakılmaksızın yapılır."
 
-#: tutorial/classes.rst:693
+#: tutorial/classes.rst:696
 msgid ""
 "The :ref:`private name mangling specifications <private-name-mangling>` for "
 "details and special cases."
 msgstr ""
 
-#: tutorial/classes.rst:696
+#: tutorial/classes.rst:699
 msgid ""
 "Name mangling is helpful for letting subclasses override methods without "
 "breaking intraclass method calls.  For example::"
@@ -1344,7 +1354,7 @@ msgstr ""
 "Ad mangling, alt sınıfların sınıf içi metot çağrılarını kesmeden metotları "
 "geçersiz kılmasına izin vermek için yararlıdır.  Mesela::"
 
-#: tutorial/classes.rst:699
+#: tutorial/classes.rst:702
 msgid ""
 "class Mapping:\n"
 "    def __init__(self, iterable):\n"
@@ -1366,7 +1376,7 @@ msgid ""
 "            self.items_list.append(item)"
 msgstr ""
 
-#: tutorial/classes.rst:718
+#: tutorial/classes.rst:721
 msgid ""
 "The above example would work even if ``MappingSubclass`` were to introduce a "
 "``__update`` identifier since it is replaced with ``_Mapping__update`` in "
@@ -1378,7 +1388,7 @@ msgstr ""
 "``_MappingSubclass__update`` ile değiştirildiği için ``__update`` "
 "tanımlayıcısı tanıtsa bile çalışır."
 
-#: tutorial/classes.rst:723
+#: tutorial/classes.rst:726
 msgid ""
 "Note that the mangling rules are designed mostly to avoid accidents; it "
 "still is possible to access or modify a variable that is considered "
@@ -1390,7 +1400,7 @@ msgstr ""
 "hala mümkündür.  Bu, hata ayıklayıcı gibi özel durumlarda bile yararlı "
 "olabilir."
 
-#: tutorial/classes.rst:727
+#: tutorial/classes.rst:730
 msgid ""
 "Notice that code passed to ``exec()`` or ``eval()`` does not consider the "
 "classname of the invoking class to be the current class; this is similar to "
@@ -1405,11 +1415,11 @@ msgstr ""
 "benzer.  Aynı kısıtlama ``getattr()``, ``setattr()`` ve ``delattr()`` ve "
 "doğrudan ``__dict__`` atıfta bulunurken de geçerlidir."
 
-#: tutorial/classes.rst:738
+#: tutorial/classes.rst:741
 msgid "Odds and Ends"
 msgstr "Oranlar ve Bitişler"
 
-#: tutorial/classes.rst:740
+#: tutorial/classes.rst:743
 msgid ""
 "Sometimes it is useful to have a data type similar to the Pascal \"record\" "
 "or C \"struct\", bundling together a few named data items. The idiomatic "
@@ -1419,7 +1429,7 @@ msgstr ""
 "'u veya C *struct* 'ına benzer bir veri türüne sahip olmak yararlıdır. "
 "Deyimsel yaklaşım, bu amaç için :mod:`dataclasses` kullanmaktır::"
 
-#: tutorial/classes.rst:744
+#: tutorial/classes.rst:747
 msgid ""
 "from dataclasses import dataclass\n"
 "\n"
@@ -1430,7 +1440,7 @@ msgid ""
 "    salary: int"
 msgstr ""
 
-#: tutorial/classes.rst:754
+#: tutorial/classes.rst:757
 msgid ""
 ">>> john = Employee('john', 'computer lab', 1000)\n"
 ">>> john.dept\n"
@@ -1439,7 +1449,7 @@ msgid ""
 "1000"
 msgstr ""
 
-#: tutorial/classes.rst:760
+#: tutorial/classes.rst:763
 #, fuzzy
 msgid ""
 "A piece of Python code that expects a particular abstract data type can "
@@ -1456,7 +1466,7 @@ msgstr ""
 "değişken olarak geçiren :meth:`read` ve :meth:`!readline` yöntemlerine sahip "
 "bir sınıf tanımlayabilirsiniz."
 
-#: tutorial/classes.rst:772
+#: tutorial/classes.rst:775
 #, fuzzy
 msgid ""
 ":ref:`Instance method objects <instance-methods>` have attributes, "
@@ -1468,11 +1478,11 @@ msgstr ""
 "örnek nesnedir :meth:`m`, ve ``m.__func__`` yönteme karşılık gelen fonksiyon "
 "nesnesidir."
 
-#: tutorial/classes.rst:782
+#: tutorial/classes.rst:785
 msgid "Iterators"
 msgstr "Yineleyiciler"
 
-#: tutorial/classes.rst:784
+#: tutorial/classes.rst:787
 msgid ""
 "By now you have probably noticed that most container objects can be looped "
 "over using a :keyword:`for` statement::"
@@ -1480,7 +1490,7 @@ msgstr ""
 "Şimdiye kadar büyük olasılıkla çoğu kapsayıcı nesnenin bir :keyword:`for` "
 "deyimi kullanılarak döngüye alınabileceğini fark etmişsinizdir::"
 
-#: tutorial/classes.rst:787
+#: tutorial/classes.rst:790
 msgid ""
 "for element in [1, 2, 3]:\n"
 "    print(element)\n"
@@ -1494,7 +1504,7 @@ msgid ""
 "    print(line, end='')"
 msgstr ""
 
-#: tutorial/classes.rst:798
+#: tutorial/classes.rst:801
 msgid ""
 "This style of access is clear, concise, and convenient.  The use of "
 "iterators pervades and unifies Python.  Behind the scenes, "
@@ -1517,7 +1527,7 @@ msgstr ""
 "kullanarak :meth:`~iterator.__next__` yöntemini çağırabilirsiniz; Bu örnek, "
 "her şeyin nasıl çalıştığını gösterir::"
 
-#: tutorial/classes.rst:807
+#: tutorial/classes.rst:810
 msgid ""
 ">>> s = 'abc'\n"
 ">>> it = iter(s)\n"
@@ -1536,7 +1546,7 @@ msgid ""
 "StopIteration"
 msgstr ""
 
-#: tutorial/classes.rst:823
+#: tutorial/classes.rst:826
 #, fuzzy
 msgid ""
 "Having seen the mechanics behind the iterator protocol, it is easy to add "
@@ -1551,7 +1561,7 @@ msgstr ""
 "Sınıf  :meth:`__next__` tanımlarsa, :meth:`__iter__`  sadece  ``self`` "
 "döndürebilir::"
 
-#: tutorial/classes.rst:828
+#: tutorial/classes.rst:831
 msgid ""
 "class Reverse:\n"
 "    \"\"\"Iterator for looping over a sequence backwards.\"\"\"\n"
@@ -1569,7 +1579,7 @@ msgid ""
 "        return self.data[self.index]"
 msgstr ""
 
-#: tutorial/classes.rst:845
+#: tutorial/classes.rst:848
 msgid ""
 ">>> rev = Reverse('spam')\n"
 ">>> iter(rev)\n"
@@ -1583,11 +1593,11 @@ msgid ""
 "s"
 msgstr ""
 
-#: tutorial/classes.rst:860
+#: tutorial/classes.rst:863
 msgid "Generators"
 msgstr "Üreteçler"
 
-#: tutorial/classes.rst:862
+#: tutorial/classes.rst:865
 msgid ""
 ":term:`Generators <generator>` are a simple and powerful tool for creating "
 "iterators.  They are written like regular functions but use "
@@ -1603,14 +1613,14 @@ msgstr ""
 "veri değerlerini ve hangi deyimin en son yürütüldüğını hatırlar).  Bu örnek, "
 "üreteçlerin oluşturulmasının ne kadar da kolay olabileceğini gösterir::"
 
-#: tutorial/classes.rst:869
+#: tutorial/classes.rst:872
 msgid ""
 "def reverse(data):\n"
 "    for index in range(len(data)-1, -1, -1):\n"
 "        yield data[index]"
 msgstr ""
 
-#: tutorial/classes.rst:875
+#: tutorial/classes.rst:878
 msgid ""
 ">>> for char in reverse('golf'):\n"
 "...     print(char)\n"
@@ -1621,7 +1631,7 @@ msgid ""
 "g"
 msgstr ""
 
-#: tutorial/classes.rst:883
+#: tutorial/classes.rst:886
 #, fuzzy
 msgid ""
 "Anything that can be done with generators can also be done with class-based "
@@ -1634,11 +1644,12 @@ msgstr ""
 "şey: :meth:`__iter__` ve :meth:`~generator.__next__` yöntemlerinin otomatik "
 "olarak oluşturulmasıdır."
 
-#: tutorial/classes.rst:888
+#: tutorial/classes.rst:891
+#, fuzzy
 msgid ""
 "Another key feature is that the local variables and execution state are "
-"automatically saved between calls.  This made the function easier to write "
-"and much more clear than an approach using instance variables like "
+"automatically saved between calls.  This makes the function easier to write "
+"and much clearer than an approach using instance variables like "
 "``self.index`` and ``self.data``."
 msgstr ""
 "Başka bir önemli özellik, yerel değişkenlerin ve yürütme durumunun çağrılar "
@@ -1646,7 +1657,7 @@ msgstr ""
 "kolaylaştırdı ve ``self.index`` ve ``self.data`` gibi değişkenleri "
 "kullanmaya kıyasla çok daha net hale getirdi."
 
-#: tutorial/classes.rst:893
+#: tutorial/classes.rst:896
 msgid ""
 "In addition to automatic method creation and saving program state, when "
 "generators terminate, they automatically raise :exc:`StopIteration`. In "
@@ -1658,11 +1669,11 @@ msgstr ""
 "Birlikte, bu özellikler normal bir işlev yazmaktan daha fazla çaba "
 "harcamadan yinelemeler oluşturmayı kolaylaştırır."
 
-#: tutorial/classes.rst:902
+#: tutorial/classes.rst:905
 msgid "Generator Expressions"
 msgstr "Üreteç İfadeleri"
 
-#: tutorial/classes.rst:904
+#: tutorial/classes.rst:907
 msgid ""
 "Some simple generators can be coded succinctly as expressions using a syntax "
 "similar to list comprehensions but with parentheses instead of square "
@@ -1678,11 +1689,11 @@ msgstr ""
 "ancak daha az çok yönlüdür ve aynı özellikle liste anlamalarından daha "
 "bellek dostu olma eğilimindedir."
 
-#: tutorial/classes.rst:911
+#: tutorial/classes.rst:914
 msgid "Examples::"
 msgstr "Örnekler::"
 
-#: tutorial/classes.rst:913
+#: tutorial/classes.rst:916
 msgid ""
 ">>> sum(i*i for i in range(10))                 # sum of squares\n"
 "285\n"
@@ -1699,14 +1710,45 @@ msgid ""
 "\n"
 ">>> data = 'golf'\n"
 ">>> list(data[i] for i in range(len(data)-1, -1, -1))\n"
-"['f', 'l', 'o', 'g']"
+"['f', 'l', 'o', 'g']\n"
+"\n"
+">>> x = [[1,2,3], [], [4, 5]]\n"
+">>> g = (*i for i in x)\n"
+">>> list(g)\n"
+"[1, 2, 3, 4, 5]"
 msgstr ""
 
-#: tutorial/classes.rst:932
+#: tutorial/classes.rst:937
+msgid ""
+"In most cases, generator expressions must be wrapped in parentheses.  As a "
+"special case, however, when provided as the sole argument to a function (as "
+"in the examples involving ``sum``, ``set``, ``max``, and ``list`` above), "
+"the generator expression does not need to be wrapped in an additional set of "
+"parentheses.  That is to say, the following two pieces of code are "
+"semantically equivalent::"
+msgstr ""
+
+#: tutorial/classes.rst:944
+msgid ""
+">>> f(x for x in y)\n"
+">>> f((x for x in y))"
+msgstr ""
+
+#: tutorial/classes.rst:947
+msgid "as are the following::"
+msgstr ""
+
+#: tutorial/classes.rst:949
+msgid ""
+">>> f(*x for x in y)\n"
+">>> f((*x for x in y))"
+msgstr ""
+
+#: tutorial/classes.rst:954
 msgid "Footnotes"
 msgstr "Dipnotlar"
 
-#: tutorial/classes.rst:933
+#: tutorial/classes.rst:955
 #, fuzzy
 msgid ""
 "Except for one thing.  Module objects have a secret read-only attribute "
@@ -1732,11 +1774,11 @@ msgstr "Metot Nesneleri"
 msgid "method"
 msgstr ""
 
-#: tutorial/classes.rst:679
+#: tutorial/classes.rst:682
 msgid "name"
 msgstr ""
 
-#: tutorial/classes.rst:679
+#: tutorial/classes.rst:682
 msgid "mangling"
 msgstr ""
 

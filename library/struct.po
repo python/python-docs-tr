@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -20,11 +20,11 @@ msgstr ""
 msgid ":mod:`!struct` --- Interpret bytes as packed binary data"
 msgstr ""
 
-#: library/struct.rst:7
+#: library/struct.rst:11
 msgid "**Source code:** :source:`Lib/struct.py`"
 msgstr ""
 
-#: library/struct.rst:15
+#: library/struct.rst:19
 msgid ""
 "This module converts between Python values and C structs represented as "
 "Python :class:`bytes` objects.  Compact :ref:`format strings <struct-format-"
@@ -35,7 +35,7 @@ msgid ""
 "layer."
 msgstr ""
 
-#: library/struct.rst:25
+#: library/struct.rst:29
 msgid ""
 "When no prefix character is given, native mode is the default. It packs or "
 "unpacks data based on the platform and compiler on which the Python "
@@ -47,9 +47,9 @@ msgid ""
 "alignment` for details."
 msgstr ""
 
-#: library/struct.rst:35
+#: library/struct.rst:39
 msgid ""
-"Several :mod:`struct` functions (and methods of :class:`Struct`) take a "
+"Several :mod:`!struct` functions (and methods of :class:`Struct`) take a "
 "*buffer* argument.  This refers to objects that implement "
 "the :ref:`bufferobjects` and provide either a readable or read-writable "
 "buffer.  The most common types used for that purpose are :class:`bytes` "
@@ -58,35 +58,36 @@ msgid ""
 "without additional copying from a :class:`bytes` object."
 msgstr ""
 
-#: library/struct.rst:44
+#: library/struct.rst:48
 msgid "Functions and Exceptions"
 msgstr ""
 
-#: library/struct.rst:46
+#: library/struct.rst:50
 msgid "The module defines the following exception and functions:"
 msgstr ""
 
-#: library/struct.rst:51
+#: library/struct.rst:55
 msgid ""
 "Exception raised on various occasions; argument is a string describing what "
 "is wrong."
 msgstr ""
 
-#: library/struct.rst:57
+#: library/struct.rst:61
 msgid ""
 "Return a bytes object containing the values *v1*, *v2*, ... packed according "
 "to the format string *format*.  The arguments must match the values required "
 "by the format exactly."
 msgstr ""
 
-#: library/struct.rst:64
+#: library/struct.rst:68
 msgid ""
 "Pack the values *v1*, *v2*, ... according to the format string *format* and "
 "write the packed bytes into the writable buffer *buffer* starting at "
-"position *offset*.  Note that *offset* is a required argument."
+"position *offset*.  Note that *offset* is a required argument. A negative "
+"*offset* counts from the end of *buffer*."
 msgstr ""
 
-#: library/struct.rst:71
+#: library/struct.rst:76
 msgid ""
 "Unpack from the buffer *buffer* (presumably packed by ``pack(format, ...)``) "
 "according to the format string *format*.  The result is a tuple even if it "
@@ -94,15 +95,16 @@ msgid ""
 "required by the format, as reflected by :func:`calcsize`."
 msgstr ""
 
-#: library/struct.rst:79
+#: library/struct.rst:84
 msgid ""
 "Unpack from *buffer* starting at position *offset*, according to the format "
 "string *format*.  The result is a tuple even if it contains exactly one "
 "item.  The buffer's size in bytes, starting at position *offset*, must be at "
-"least the size required by the format, as reflected by :func:`calcsize`."
+"least the size required by the format, as reflected by :func:`calcsize`. A "
+"negative *offset* counts from the end of *buffer*."
 msgstr ""
 
-#: library/struct.rst:87
+#: library/struct.rst:93
 msgid ""
 "Iteratively unpack from the buffer *buffer* according to the format string "
 "*format*.  This function returns an iterator which will read equally sized "
@@ -111,36 +113,36 @@ msgid ""
 "format, as reflected by :func:`calcsize`."
 msgstr ""
 
-#: library/struct.rst:93
+#: library/struct.rst:99
 msgid "Each iteration yields a tuple as specified by the format string."
 msgstr ""
 
-#: library/struct.rst:100
+#: library/struct.rst:106
 msgid ""
 "Return the size of the struct (and hence of the bytes object produced by "
 "``pack(format, ...)``) corresponding to the format string *format*."
 msgstr ""
 
-#: library/struct.rst:107
+#: library/struct.rst:113
 msgid "Format Strings"
 msgstr ""
 
-#: library/struct.rst:109
+#: library/struct.rst:115
 msgid ""
 "Format strings describe the data layout when packing and unpacking data.  "
-"They are built up from :ref:`format characters<format-characters>`, which "
-"specify the type of data being packed/unpacked.  In addition, special "
-"characters control the :ref:`byte order, size and alignment<struct-"
-"alignment>`. Each format string consists of an optional prefix character "
-"which describes the overall properties of the data and one or more format "
-"characters which describe the actual data values and padding."
+"They are built up from :ref:`type codes <type-codes>`, which specify the "
+"type of data being packed/unpacked.  In addition, special characters control "
+"the :ref:`byte order, size and alignment<struct-alignment>`. Each format "
+"string consists of an optional prefix character which describes the overall "
+"properties of the data and one or more format characters which describe the "
+"actual data values and padding."
 msgstr ""
 
-#: library/struct.rst:121
+#: library/struct.rst:127
 msgid "Byte Order, Size, and Alignment"
 msgstr ""
 
-#: library/struct.rst:123
+#: library/struct.rst:129
 msgid ""
 "By default, C types are represented in the machine's native format and byte "
 "order, and properly aligned by skipping pad bytes if necessary (according to "
@@ -150,96 +152,96 @@ msgid ""
 "standard formats depends on the application."
 msgstr ""
 
-#: library/struct.rst:139
+#: library/struct.rst:145
 msgid ""
 "Alternatively, the first character of the format string can be used to "
 "indicate the byte order, size and alignment of the packed data, according to "
 "the following table:"
 msgstr ""
 
-#: library/struct.rst:144
+#: library/struct.rst:150
 msgid "Character"
 msgstr ""
 
-#: library/struct.rst:144
+#: library/struct.rst:150
 msgid "Byte order"
 msgstr ""
 
-#: library/struct.rst:144
+#: library/struct.rst:150
 msgid "Size"
 msgstr ""
 
-#: library/struct.rst:144
+#: library/struct.rst:150
 msgid "Alignment"
 msgstr ""
 
-#: library/struct.rst:146
+#: library/struct.rst:152
 msgid "``@``"
 msgstr ""
 
-#: library/struct.rst:148
+#: library/struct.rst:154
 msgid "native"
 msgstr ""
 
-#: library/struct.rst:148
+#: library/struct.rst:154
 msgid "``=``"
 msgstr ""
 
-#: library/struct.rst:150 library/struct.rst:154
+#: library/struct.rst:156 library/struct.rst:160
 msgid "standard"
 msgstr ""
 
-#: library/struct.rst:150 library/struct.rst:154
+#: library/struct.rst:156 library/struct.rst:160
 msgid "none"
 msgstr ""
 
-#: library/struct.rst:150
+#: library/struct.rst:156
 msgid "``<``"
 msgstr ""
 
-#: library/struct.rst:150
+#: library/struct.rst:156
 msgid "little-endian"
 msgstr ""
 
-#: library/struct.rst:152
+#: library/struct.rst:158
 msgid "``>``"
 msgstr ""
 
-#: library/struct.rst:152
+#: library/struct.rst:158
 msgid "big-endian"
 msgstr ""
 
-#: library/struct.rst:154
+#: library/struct.rst:160
 msgid "``!``"
 msgstr ""
 
-#: library/struct.rst:154
+#: library/struct.rst:160
 msgid "network (= big-endian)"
 msgstr ""
 
-#: library/struct.rst:157
+#: library/struct.rst:163
 msgid "If the first character is not one of these, ``'@'`` is assumed."
 msgstr ""
 
-#: library/struct.rst:161
+#: library/struct.rst:167
 msgid ""
 "The number 1023 (``0x3ff`` in hexadecimal) has the following byte "
 "representations:"
 msgstr ""
 
-#: library/struct.rst:163
+#: library/struct.rst:169
 msgid "``03 ff`` in big-endian (``>``)"
 msgstr ""
 
-#: library/struct.rst:164
+#: library/struct.rst:170
 msgid "``ff 03`` in little-endian (``<``)"
 msgstr ""
 
-#: library/struct.rst:166
+#: library/struct.rst:172
 msgid "Python example:"
 msgstr ""
 
-#: library/struct.rst:174
+#: library/struct.rst:180
 msgid ""
 "Native byte order is big-endian or little-endian, depending on the host "
 "system. For example, Intel x86, AMD64 (x86-64), and Apple M1 are little-"
@@ -247,362 +249,408 @@ msgid ""
 "Use :data:`sys.byteorder` to check the endianness of your system."
 msgstr ""
 
-#: library/struct.rst:179
+#: library/struct.rst:185
 msgid ""
 "Native size and alignment are determined using the C compiler's ``sizeof`` "
 "expression.  This is always combined with native byte order."
 msgstr ""
 
-#: library/struct.rst:182
+#: library/struct.rst:188
 msgid ""
-"Standard size depends only on the format character;  see the table in "
-"the :ref:`format-characters` section."
+"Standard size depends only on the type code;  see the table in "
+"the :ref:`type-codes` section."
 msgstr ""
 
-#: library/struct.rst:185
+#: library/struct.rst:191
 msgid ""
 "Note the difference between ``'@'`` and ``'='``: both use native byte order, "
 "but the size and alignment of the latter is standardized."
 msgstr ""
 
-#: library/struct.rst:188
+#: library/struct.rst:194
 msgid ""
 "The form ``'!'`` represents the network byte order which is always big-"
 "endian as defined in `IETF RFC 1700 <IETF RFC 1700_>`_."
 msgstr ""
 
-#: library/struct.rst:191
+#: library/struct.rst:197
 msgid ""
 "There is no way to indicate non-native byte order (force byte-swapping); use "
 "the appropriate choice of ``'<'`` or ``'>'``."
 msgstr ""
 
-#: library/struct.rst:273
+#: library/struct.rst:297
 msgid "Notes:"
 msgstr ""
 
-#: library/struct.rst:196
+#: library/struct.rst:202
 msgid ""
 "Padding is only automatically added between successive structure members. No "
 "padding is added at the beginning or the end of the encoded struct."
 msgstr ""
 
-#: library/struct.rst:199
+#: library/struct.rst:205
 msgid ""
 "No padding is added when using non-native size and alignment, e.g. with '<', "
 "'>', '=', and '!'."
 msgstr ""
 
-#: library/struct.rst:202
+#: library/struct.rst:208
 msgid ""
 "To align the end of a structure to the alignment requirement of a particular "
 "type, end the format with the code for that type with a repeat count of "
 "zero.  See :ref:`struct-examples`."
 msgstr ""
 
-#: library/struct.rst:210
-msgid "Format Characters"
+#: library/struct.rst:217
+msgid "Type Codes"
 msgstr ""
 
-#: library/struct.rst:212
+#: library/struct.rst:219
 msgid ""
-"Format characters have the following meaning; the conversion between C and "
-"Python values should be obvious given their types.  The 'Standard size' "
-"column refers to the size of the packed value in bytes when using standard "
-"size; that is, when the format string starts with one of ``'<'``, ``'>'``, "
-"``'!'`` or ``'='``.  When using native size, the size of the packed value is "
-"platform-dependent."
+"Type codes (or format codes) have the following meaning; the conversion "
+"between C and Python values should be obvious given their types.  The "
+"'Standard size' column refers to the size of the packed value in bytes when "
+"using standard size; that is, when the format string starts with one of "
+"``'<'``, ``'>'``, ``'!'`` or ``'='``.  When using native size, the size of "
+"the packed value is platform-dependent."
 msgstr ""
 
-#: library/struct.rst:220
+#: library/struct.rst:227
 msgid "Format"
 msgstr ""
 
-#: library/struct.rst:220
+#: library/struct.rst:227
 msgid "C Type"
 msgstr ""
 
-#: library/struct.rst:220
+#: library/struct.rst:227
 msgid "Python type"
 msgstr ""
 
-#: library/struct.rst:220
+#: library/struct.rst:227
 msgid "Standard size"
 msgstr ""
 
-#: library/struct.rst:220
+#: library/struct.rst:227
 msgid "Notes"
 msgstr ""
 
-#: library/struct.rst:222
+#: library/struct.rst:229
 msgid "``x``"
 msgstr ""
 
-#: library/struct.rst:222
+#: library/struct.rst:229
 msgid "pad byte"
 msgstr ""
 
-#: library/struct.rst:222
+#: library/struct.rst:229
 msgid "no value"
 msgstr ""
 
-#: library/struct.rst:222
+#: library/struct.rst:229
 msgid "\\(7)"
 msgstr ""
 
-#: library/struct.rst:224
+#: library/struct.rst:231
 msgid "``c``"
 msgstr ""
 
-#: library/struct.rst:224
+#: library/struct.rst:231
 msgid ":c:expr:`char`"
 msgstr ""
 
-#: library/struct.rst:224
+#: library/struct.rst:231
 msgid "bytes of length 1"
 msgstr ""
 
-#: library/struct.rst:226 library/struct.rst:230
+#: library/struct.rst:233 library/struct.rst:237
 msgid "1"
 msgstr ""
 
-#: library/struct.rst:226
+#: library/struct.rst:233
 msgid "``b``"
 msgstr ""
 
-#: library/struct.rst:226
+#: library/struct.rst:233
 msgid ":c:expr:`signed char`"
 msgstr ""
 
-#: library/struct.rst:228 library/struct.rst:234 library/struct.rst:238
-#: library/struct.rst:242 library/struct.rst:246 library/struct.rst:251
-#: library/struct.rst:263
-msgid "integer"
+#: library/struct.rst:235 library/struct.rst:241 library/struct.rst:245
+#: library/struct.rst:249 library/struct.rst:253 library/struct.rst:258
+#: library/struct.rst:274
+msgid "int"
 msgstr ""
 
-#: library/struct.rst:226
-msgid "\\(1), \\(2)"
-msgstr ""
-
-#: library/struct.rst:228
-msgid "``B``"
-msgstr ""
-
-#: library/struct.rst:228
-msgid ":c:expr:`unsigned char`"
-msgstr ""
-
-#: library/struct.rst:232 library/struct.rst:236 library/struct.rst:240
-#: library/struct.rst:244 library/struct.rst:246
+#: library/struct.rst:235 library/struct.rst:241 library/struct.rst:245
+#: library/struct.rst:249 library/struct.rst:253
 msgid "\\(2)"
 msgstr ""
 
-#: library/struct.rst:230
+#: library/struct.rst:235
+msgid "``B``"
+msgstr ""
+
+#: library/struct.rst:235
+msgid ":c:expr:`unsigned char`"
+msgstr ""
+
+#: library/struct.rst:237
 msgid "``?``"
 msgstr ""
 
-#: library/struct.rst:230
+#: library/struct.rst:237
 msgid ":c:expr:`_Bool`"
 msgstr ""
 
-#: library/struct.rst:230
+#: library/struct.rst:237
 msgid "bool"
 msgstr ""
 
-#: library/struct.rst:230
+#: library/struct.rst:237
 msgid "\\(1)"
 msgstr ""
 
-#: library/struct.rst:232
+#: library/struct.rst:239
 msgid "``h``"
 msgstr ""
 
-#: library/struct.rst:232
+#: library/struct.rst:239
 msgid ":c:expr:`short`"
 msgstr ""
 
-#: library/struct.rst:234 library/struct.rst:253
+#: library/struct.rst:241 library/struct.rst:260
 msgid "2"
 msgstr ""
 
-#: library/struct.rst:234
+#: library/struct.rst:241
 msgid "``H``"
 msgstr ""
 
-#: library/struct.rst:234
+#: library/struct.rst:241
 msgid ":c:expr:`unsigned short`"
 msgstr ""
 
-#: library/struct.rst:236
+#: library/struct.rst:243
 msgid "``i``"
 msgstr ""
 
-#: library/struct.rst:236
+#: library/struct.rst:243
 msgid ":c:expr:`int`"
 msgstr ""
 
-#: library/struct.rst:238 library/struct.rst:242 library/struct.rst:255
+#: library/struct.rst:245 library/struct.rst:249 library/struct.rst:262
 msgid "4"
 msgstr ""
 
-#: library/struct.rst:238
+#: library/struct.rst:245
 msgid "``I``"
 msgstr ""
 
-#: library/struct.rst:238
+#: library/struct.rst:245
 msgid ":c:expr:`unsigned int`"
 msgstr ""
 
-#: library/struct.rst:240
+#: library/struct.rst:247
 msgid "``l``"
 msgstr ""
 
-#: library/struct.rst:240
+#: library/struct.rst:247
 msgid ":c:expr:`long`"
 msgstr ""
 
-#: library/struct.rst:242
+#: library/struct.rst:249
 msgid "``L``"
 msgstr ""
 
-#: library/struct.rst:242
+#: library/struct.rst:249
 msgid ":c:expr:`unsigned long`"
 msgstr ""
 
-#: library/struct.rst:244
+#: library/struct.rst:251
 msgid "``q``"
 msgstr ""
 
-#: library/struct.rst:244
+#: library/struct.rst:251
 msgid ":c:expr:`long long`"
 msgstr ""
 
-#: library/struct.rst:246 library/struct.rst:257
+#: library/struct.rst:253 library/struct.rst:266
 msgid "8"
 msgstr ""
 
-#: library/struct.rst:246
+#: library/struct.rst:253
 msgid "``Q``"
 msgstr ""
 
-#: library/struct.rst:246
+#: library/struct.rst:253
 msgid ":c:expr:`unsigned long long`"
 msgstr ""
 
-#: library/struct.rst:249
+#: library/struct.rst:256
 msgid "``n``"
 msgstr ""
 
-#: library/struct.rst:249
+#: library/struct.rst:256
 msgid ":c:type:`ssize_t`"
 msgstr ""
 
-#: library/struct.rst:251
-msgid "\\(3)"
+#: library/struct.rst:258
+msgid "\\(2), \\(3)"
 msgstr ""
 
-#: library/struct.rst:251
+#: library/struct.rst:258
 msgid "``N``"
 msgstr ""
 
-#: library/struct.rst:251
+#: library/struct.rst:258
 msgid ":c:type:`size_t`"
 msgstr ""
 
-#: library/struct.rst:253
+#: library/struct.rst:260
 msgid "``e``"
 msgstr ""
 
-#: library/struct.rst:253
-msgid "\\(6)"
+#: library/struct.rst:260
+msgid ":c:expr:`_Float16`"
 msgstr ""
 
-#: library/struct.rst:255 library/struct.rst:257
+#: library/struct.rst:262 library/struct.rst:264
 msgid "float"
 msgstr ""
 
-#: library/struct.rst:255 library/struct.rst:257
-msgid "\\(4)"
+#: library/struct.rst:260
+msgid "\\(4), \\(6)"
 msgstr ""
 
-#: library/struct.rst:255
+#: library/struct.rst:262
 msgid "``f``"
 msgstr ""
 
-#: library/struct.rst:255
+#: library/struct.rst:262
 msgid ":c:expr:`float`"
 msgstr ""
 
-#: library/struct.rst:257
+#: library/struct.rst:264
+msgid "\\(4)"
+msgstr ""
+
+#: library/struct.rst:264
 msgid "``d``"
 msgstr ""
 
-#: library/struct.rst:257
+#: library/struct.rst:264
 msgid ":c:expr:`double`"
 msgstr ""
 
-#: library/struct.rst:259
-msgid "``s``"
-msgstr ""
-
-#: library/struct.rst:261
-msgid ":c:expr:`char[]`"
-msgstr ""
-
-#: library/struct.rst:261
-msgid "bytes"
-msgstr ""
-
-#: library/struct.rst:259
-msgid "\\(9)"
-msgstr ""
-
-#: library/struct.rst:261
-msgid "``p``"
-msgstr ""
-
-#: library/struct.rst:261
-msgid "\\(8)"
-msgstr ""
-
-#: library/struct.rst:263
-msgid "``P``"
-msgstr ""
-
-#: library/struct.rst:263
-msgid ":c:expr:`void \\*`"
-msgstr ""
-
-#: library/struct.rst:263
-msgid "\\(5)"
+#: library/struct.rst:266
+msgid "``Zf``"
 msgstr ""
 
 #: library/struct.rst:266
+msgid ":c:expr:`float complex`"
+msgstr ""
+
+#: library/struct.rst:268
+msgid "complex"
+msgstr ""
+
+#: library/struct.rst:268
+msgid "\\(10)"
+msgstr ""
+
+#: library/struct.rst:268
+msgid "``Zd``"
+msgstr ""
+
+#: library/struct.rst:268
+msgid ":c:expr:`double complex`"
+msgstr ""
+
+#: library/struct.rst:268
+msgid "16"
+msgstr ""
+
+#: library/struct.rst:270
+msgid "``s``"
+msgstr ""
+
+#: library/struct.rst:272
+msgid ":c:expr:`char[]`"
+msgstr ""
+
+#: library/struct.rst:272
+msgid "bytes"
+msgstr ""
+
+#: library/struct.rst:270
+msgid "\\(9)"
+msgstr ""
+
+#: library/struct.rst:272
+msgid "``p``"
+msgstr ""
+
+#: library/struct.rst:272
+msgid "\\(8)"
+msgstr ""
+
+#: library/struct.rst:274
+msgid "``P``"
+msgstr ""
+
+#: library/struct.rst:274
+msgid ":c:expr:`void \\*`"
+msgstr ""
+
+#: library/struct.rst:274
+msgid "\\(2), \\(5)"
+msgstr ""
+
+#: library/struct.rst:277
 msgid "Added support for the ``'n'`` and ``'N'`` formats."
 msgstr ""
 
-#: library/struct.rst:269
+#: library/struct.rst:280
 msgid "Added support for the ``'e'`` format."
 msgstr ""
 
-#: library/struct.rst:278
+#: library/struct.rst:283
+msgid "Added support for the ``'F'`` and ``'D'`` formats."
+msgstr ""
+
+#: library/struct.rst:286
+msgid ""
+"Added support for the ``'Zf'`` and ``'Zd'`` formats. ``'F'`` and ``'D'`` "
+"formats are :term:`soft deprecated`."
+msgstr ""
+
+#: library/struct.rst:292
+msgid ""
+"The :mod:`array` and :ref:`ctypes <ctypes-fundamental-data-types>` modules, "
+"as well as third-party modules like `numpy <https://numpy.org/doc/stable/"
+"reference/arrays.interface.html#object.__array_interface__>`__, use similar "
+"-- but slightly different -- type codes."
+msgstr ""
+
+#: library/struct.rst:302
 msgid ""
 "The ``'?'`` conversion code corresponds to the :c:expr:`_Bool` type defined "
 "by C standards since C99.  In standard mode, it is represented by one byte."
 msgstr ""
 
-#: library/struct.rst:283
+#: library/struct.rst:307
 msgid ""
 "When attempting to pack a non-integer using any of the integer conversion "
 "codes, if the non-integer has a :meth:`~object.__index__` method then that "
 "method is called to convert the argument to an integer before packing."
 msgstr ""
 
-#: library/struct.rst:287
+#: library/struct.rst:311
 msgid "Added use of the :meth:`~object.__index__` method for non-integers."
 msgstr ""
 
-#: library/struct.rst:291
+#: library/struct.rst:315
 msgid ""
 "The ``'n'`` and ``'N'`` conversion codes are only available for the native "
 "size (selected as the default or with the ``'@'`` byte order character). For "
@@ -610,7 +658,7 @@ msgid ""
 "your application."
 msgstr ""
 
-#: library/struct.rst:297
+#: library/struct.rst:321
 msgid ""
 "For the ``'f'``, ``'d'`` and ``'e'`` conversion codes, the packed "
 "representation uses the IEEE 754 binary32, binary64 or binary16 format (for "
@@ -618,73 +666,89 @@ msgid ""
 "format used by the platform."
 msgstr ""
 
-#: library/struct.rst:303
+#: library/struct.rst:327
 msgid ""
-"The ``'P'`` format character is only available for the native byte ordering "
+"The ``'P'`` type code is only available for the native byte ordering "
 "(selected as the default or with the ``'@'`` byte order character). The byte "
 "order character ``'='`` chooses to use little- or big-endian ordering based "
 "on the host system. The struct module does not interpret this as native "
 "ordering, so the ``'P'`` format is not available."
 msgstr ""
 
-#: library/struct.rst:310
+#: library/struct.rst:334
 msgid ""
 "The IEEE 754 binary16 \"half precision\" type was introduced in the 2008 "
 "revision of the `IEEE 754 standard <ieee 754 standard_>`_. It has a sign "
 "bit, a 5-bit exponent and 11-bit precision (with 10 bits explicitly stored), "
 "and can represent numbers between approximately ``6.1e-05`` and ``6.5e+04`` "
-"at full precision. This type is not widely supported by C compilers: on a "
-"typical machine, an unsigned short can be used for storage, but not for math "
-"operations. See the Wikipedia page on the `half-precision floating-point "
-"format <half precision format_>`_ for more information."
+"at full precision. This type is not widely supported by C compilers: it's "
+"available as :c:expr:`_Float16` type, if the compiler supports the Annex H "
+"of the C23 standard.  On a typical machine, an unsigned short can be used "
+"for storage, but not for math operations. See the Wikipedia page on the "
+"`half-precision floating-point format <half precision format_>`_ for more "
+"information."
 msgstr ""
 
-#: library/struct.rst:320
+#: library/struct.rst:346
 msgid "When packing, ``'x'`` inserts one NUL byte."
 msgstr ""
 
-#: library/struct.rst:323
+#: library/struct.rst:349
 msgid ""
-"The ``'p'`` format character encodes a \"Pascal string\", meaning a short "
-"variable-length string stored in a *fixed number of bytes*, given by the "
-"count. The first byte stored is the length of the string, or 255, whichever "
-"is smaller.  The bytes of the string follow.  If the string passed in "
+"The ``'p'`` type code encodes a \"Pascal string\", meaning a short variable-"
+"length string stored in a *fixed number of bytes*, given by the count. The "
+"first byte stored is the length of the string, or 255, whichever is "
+"smaller.  The bytes of the string follow.  If the byte string passed in "
 "to :func:`pack` is too long (longer than the count minus 1), only the "
-"leading ``count-1`` bytes of the string are stored.  If the string is "
+"leading ``count-1`` bytes of the string are stored.  If the byte string is "
 "shorter than ``count-1``, it is padded with null bytes so that exactly count "
-"bytes in all are used.  Note that for :func:`unpack`, the ``'p'`` format "
-"character consumes ``count`` bytes, but that the string returned can never "
-"contain more than 255 bytes."
+"bytes in all are used.  Note that for :func:`unpack`, the ``'p'`` type code "
+"consumes ``count`` bytes, but that the :class:`!bytes` object returned can "
+"never contain more than 255 bytes. When packing, arguments of "
+"types :class:`bytes` and :class:`bytearray` are accepted."
 msgstr ""
 
-#: library/struct.rst:335
+#: library/struct.rst:363
 msgid ""
-"For the ``'s'`` format character, the count is interpreted as the length of "
-"the bytes, not a repeat count like for the other format characters; for "
-"example, ``'10s'`` means a single 10-byte string mapping to or from a single "
-"Python byte string, while ``'10c'`` means 10 separate one byte character "
-"elements (e.g., ``cccccccccc``) mapping to or from ten different Python byte "
-"objects. (See :ref:`struct-examples` for a concrete demonstration of the "
-"difference.) If a count is not given, it defaults to 1.  For packing, the "
-"string is truncated or padded with null bytes as appropriate to make it fit. "
-"For unpacking, the resulting bytes object always has exactly the specified "
-"number of bytes.  As a special case, ``'0s'`` means a single, empty string "
-"(while ``'0c'`` means 0 characters)."
+"For the ``'s'`` type code, the count is interpreted as the length of the "
+"byte string, not a repeat count like for the other type codes; for example, "
+"``'10s'`` means a single 10-byte string mapping to or from a single Python "
+"byte string, while ``'10c'`` means 10 separate one byte character elements "
+"(e.g., ``cccccccccc``) mapping to or from ten different Python byte objects. "
+"(See :ref:`struct-examples` for a concrete demonstration of the difference.) "
+"If a count is not given, it defaults to 1.  For packing, the byte string is "
+"truncated or padded with null bytes as appropriate to make it fit. For "
+"unpacking, the resulting :class:`!bytes` object always has exactly the "
+"specified number of bytes.  As a special case, ``'0s'`` means a single, "
+"empty byte string (while ``'0c'`` means 0 characters). When packing, "
+"arguments of types :class:`bytes` and :class:`bytearray` are accepted."
 msgstr ""
 
-#: library/struct.rst:348
+#: library/struct.rst:379
 msgid ""
-"A format character may be preceded by an integral repeat count.  For "
-"example, the format string ``'4h'`` means exactly the same as ``'hhhh'``."
+"For the ``'Zf'`` and ``'Zd'`` type codes, the packed representation uses the "
+"IEEE 754 binary32 and binary64 format for components of the complex number, "
+"regardless of the floating-point format used by the platform. Note that "
+"complex types are available unconditionally, despite complex types being an "
+"optional feature in C. As specified in the C11 standard, each complex type "
+"is represented by a two-element C array containing, respectively, the real "
+"and imaginary parts. The ``'F'`` and ``'D'`` (for ``'Zf'`` and ``'Zd'``, "
+"respectively) format characters are supported for compatibility."
 msgstr ""
 
-#: library/struct.rst:351
+#: library/struct.rst:390
+msgid ""
+"A type code may be preceded by an integral repeat count.  For example, the "
+"format string ``'4h'`` means exactly the same as ``'hhhh'``."
+msgstr ""
+
+#: library/struct.rst:393
 msgid ""
 "Whitespace characters between formats are ignored; a count and its format "
 "must not contain whitespace though."
 msgstr ""
 
-#: library/struct.rst:354
+#: library/struct.rst:396
 msgid ""
 "When packing a value ``x`` using one of the integer formats (``'b'``, "
 "``'B'``, ``'h'``, ``'H'``, ``'i'``, ``'I'``, ``'l'``, ``'L'``, ``'q'``, "
@@ -692,38 +756,38 @@ msgid ""
 "then :exc:`struct.error` is raised."
 msgstr ""
 
-#: library/struct.rst:359
+#: library/struct.rst:401
 msgid ""
 "Previously, some of the integer formats wrapped out-of-range values and "
 "raised :exc:`DeprecationWarning` instead of :exc:`struct.error`."
 msgstr ""
 
-#: library/struct.rst:365
+#: library/struct.rst:407
 msgid ""
-"For the ``'?'`` format character, the return value is either :const:`True` "
+"For the ``'?'`` type code, the return value is either :const:`True` "
 "or :const:`False`. When packing, the truth value of the argument object is "
 "used. Either 0 or 1 in the native or standard bool representation will be "
 "packed, and any non-zero value will be ``True`` when unpacking."
 msgstr ""
 
-#: library/struct.rst:375
+#: library/struct.rst:417
 msgid "Examples"
 msgstr ""
 
-#: library/struct.rst:378
+#: library/struct.rst:420
 msgid ""
 "Native byte order examples (designated by the ``'@'`` format prefix or lack "
 "of any prefix character) may not match what the reader's machine produces as "
 "that depends on the platform and compiler."
 msgstr ""
 
-#: library/struct.rst:383
+#: library/struct.rst:425
 msgid ""
 "Pack and unpack integers of three different sizes, using big endian "
 "ordering::"
 msgstr ""
 
-#: library/struct.rst:386
+#: library/struct.rst:428
 msgid ""
 ">>> from struct import *\n"
 ">>> pack(\">bhl\", 1, 2, 3)\n"
@@ -734,11 +798,11 @@ msgid ""
 "7"
 msgstr ""
 
-#: library/struct.rst:394
+#: library/struct.rst:436
 msgid "Attempt to pack an integer which is too large for the defined field::"
 msgstr ""
 
-#: library/struct.rst:396
+#: library/struct.rst:438
 msgid ""
 ">>> pack(\">h\", 99999)\n"
 "Traceback (most recent call last):\n"
@@ -746,12 +810,12 @@ msgid ""
 "struct.error: 'h' format requires -32768 <= number <= 32767"
 msgstr ""
 
-#: library/struct.rst:401
+#: library/struct.rst:443
 msgid ""
 "Demonstrate the difference between ``'s'`` and ``'c'`` format characters::"
 msgstr ""
 
-#: library/struct.rst:404
+#: library/struct.rst:446
 msgid ""
 ">>> pack(\"@ccc\", b'1', b'2', b'3')\n"
 "b'123'\n"
@@ -759,13 +823,13 @@ msgid ""
 "b'123'"
 msgstr ""
 
-#: library/struct.rst:409
+#: library/struct.rst:451
 msgid ""
 "Unpacked fields can be named by assigning them to variables or by wrapping "
 "the result in a named tuple::"
 msgstr ""
 
-#: library/struct.rst:412
+#: library/struct.rst:454
 msgid ""
 ">>> record = b'raymond   \\x32\\x12\\x08\\x01\\x08'\n"
 ">>> name, serialnum, school, gradelevel = unpack('<10sHHb', record)\n"
@@ -776,17 +840,17 @@ msgid ""
 "Student(name=b'raymond   ', serialnum=4658, school=264, gradelevel=8)"
 msgstr ""
 
-#: library/struct.rst:420
+#: library/struct.rst:462
 msgid ""
-"The ordering of format characters may have an impact on size in native mode "
-"since padding is implicit. In standard mode, the user is responsible for "
-"inserting any desired padding. Note in the first ``pack`` call below that "
-"three NUL bytes were added after the packed ``'#'`` to align the following "
-"integer on a four-byte boundary. In this example, the output was produced on "
-"a little endian machine::"
+"The ordering of type codes may have an impact on size in native mode since "
+"padding is implicit. In standard mode, the user is responsible for inserting "
+"any desired padding. Note in the first ``pack`` call below that three NUL "
+"bytes were added after the packed ``'#'`` to align the following integer on "
+"a four-byte boundary. In this example, the output was produced on a little "
+"endian machine::"
 msgstr ""
 
-#: library/struct.rst:428
+#: library/struct.rst:470
 msgid ""
 ">>> pack('@ci', b'#', 0x12131415)\n"
 "b'#\\x00\\x00\\x00\\x15\\x14\\x13\\x12'\n"
@@ -798,49 +862,49 @@ msgid ""
 "5"
 msgstr ""
 
-#: library/struct.rst:437
+#: library/struct.rst:479
 msgid ""
 "The following format ``'llh0l'`` results in two pad bytes being added at the "
 "end, assuming the platform's longs are aligned on 4-byte boundaries::"
 msgstr ""
 
-#: library/struct.rst:440
+#: library/struct.rst:482
 msgid ""
 ">>> pack('@llh0l', 1, 2, 3)\n"
 "b'\\x00\\x00\\x00\\x01\\x00\\x00\\x00\\x02\\x00\\x03\\x00\\x00'"
 msgstr ""
 
-#: library/struct.rst:446
+#: library/struct.rst:488
 msgid "Module :mod:`array`"
 msgstr ""
 
-#: library/struct.rst:447
+#: library/struct.rst:489
 msgid "Packed binary storage of homogeneous data."
 msgstr ""
 
-#: library/struct.rst:449
+#: library/struct.rst:491
 msgid "Module :mod:`json`"
 msgstr ""
 
-#: library/struct.rst:450
+#: library/struct.rst:492
 msgid "JSON encoder and decoder."
 msgstr ""
 
-#: library/struct.rst:452
+#: library/struct.rst:494
 msgid "Module :mod:`pickle`"
 msgstr ""
 
-#: library/struct.rst:453
+#: library/struct.rst:495
 msgid "Python object serialization."
 msgstr ""
 
-#: library/struct.rst:459
+#: library/struct.rst:501
 msgid "Applications"
 msgstr ""
 
-#: library/struct.rst:461
+#: library/struct.rst:503
 msgid ""
-"Two main applications for the :mod:`struct` module exist, data interchange "
+"Two main applications for the :mod:`!struct` module exist, data interchange "
 "between Python and C code within an application or another application "
 "compiled using the same compiler (:ref:`native formats<struct-native-"
 "formats>`), and data interchange between applications using agreed upon data "
@@ -848,27 +912,27 @@ msgid ""
 "speaking, the format strings constructed for these two domains are distinct."
 msgstr ""
 
-#: library/struct.rst:472
+#: library/struct.rst:514
 msgid "Native Formats"
 msgstr ""
 
-#: library/struct.rst:474
+#: library/struct.rst:516
 msgid ""
 "When constructing format strings which mimic native layouts, the compiler "
 "and machine architecture determine byte ordering and padding. In such cases, "
 "the ``@`` format character should be used to specify native byte ordering "
 "and data sizes.  Internal pad bytes are normally inserted automatically.  It "
-"is possible that a zero-repeat format code will be needed at the end of a "
+"is possible that a zero-repeat type code will be needed at the end of a "
 "format string to round up to the correct byte boundary for proper alignment "
 "of consecutive chunks of data."
 msgstr ""
 
-#: library/struct.rst:482
+#: library/struct.rst:524
 msgid ""
 "Consider these two simple examples (on a 64-bit, little-endian machine)::"
 msgstr ""
 
-#: library/struct.rst:485
+#: library/struct.rst:527
 msgid ""
 ">>> calcsize('@lhl')\n"
 "24\n"
@@ -876,36 +940,36 @@ msgid ""
 "18"
 msgstr ""
 
-#: library/struct.rst:490
+#: library/struct.rst:532
 msgid ""
 "Data is not padded to an 8-byte boundary at the end of the second format "
 "string without the use of extra padding.  A zero-repeat format code solves "
 "that problem::"
 msgstr ""
 
-#: library/struct.rst:494
+#: library/struct.rst:536
 msgid ""
 ">>> calcsize('@llh0l')\n"
 "24"
 msgstr ""
 
-#: library/struct.rst:497
+#: library/struct.rst:539
 msgid ""
-"The ``'x'`` format code can be used to specify the repeat, but for native "
+"The ``'x'`` type code can be used to specify the repeat, but for native "
 "formats it is better to use a zero-repeat format like ``'0l'``."
 msgstr ""
 
-#: library/struct.rst:500
+#: library/struct.rst:542
 msgid ""
 "By default, native byte ordering and alignment is used, but it is better to "
 "be explicit and use the ``'@'`` prefix character."
 msgstr ""
 
-#: library/struct.rst:507
+#: library/struct.rst:549
 msgid "Standard Formats"
 msgstr ""
 
-#: library/struct.rst:509
+#: library/struct.rst:551
 msgid ""
 "When exchanging data beyond your process such as networking or storage, be "
 "precise.  Specify the exact byte order, size, and alignment.  Do not assume "
@@ -919,7 +983,7 @@ msgid ""
 "from the previous section, we have::"
 msgstr ""
 
-#: library/struct.rst:521
+#: library/struct.rst:563
 msgid ""
 ">>> calcsize('<qh6xq')\n"
 "24\n"
@@ -937,14 +1001,14 @@ msgid ""
 "True"
 msgstr ""
 
-#: library/struct.rst:536
+#: library/struct.rst:578
 msgid ""
 "The above results (executed on a 64-bit machine) aren't guaranteed to match "
 "when executed on different machines.  For example, the examples below were "
 "executed on a 32-bit machine::"
 msgstr ""
 
-#: library/struct.rst:540
+#: library/struct.rst:582
 msgid ""
 ">>> calcsize('<qqh6x')\n"
 "24\n"
@@ -954,15 +1018,15 @@ msgid ""
 "False"
 msgstr ""
 
-#: library/struct.rst:551
+#: library/struct.rst:593
 msgid "Classes"
 msgstr ""
 
-#: library/struct.rst:553
-msgid "The :mod:`struct` module also defines the following type:"
+#: library/struct.rst:595
+msgid "The :mod:`!struct` module also defines the following type:"
 msgstr ""
 
-#: library/struct.rst:558
+#: library/struct.rst:600
 msgid ""
 "Return a new Struct object which writes and reads binary data according to "
 "the format string *format*.  Creating a ``Struct`` object once and calling "
@@ -970,104 +1034,108 @@ msgid ""
 "same format since the format string is only compiled once."
 msgstr ""
 
-#: library/struct.rst:565
+#: library/struct.rst:607
 msgid ""
 "The compiled versions of the most recent format strings passed to the module-"
 "level functions are cached, so programs that use only a few format strings "
 "needn't worry about reusing a single :class:`Struct` instance."
 msgstr ""
 
-#: library/struct.rst:570
+#: library/struct.rst:612
 msgid "Compiled Struct objects support the following methods and attributes:"
 msgstr ""
 
-#: library/struct.rst:574
+#: library/struct.rst:616
 msgid ""
 "Identical to the :func:`pack` function, using the compiled format. "
 "(``len(result)`` will equal :attr:`size`.)"
 msgstr ""
 
-#: library/struct.rst:580
+#: library/struct.rst:622
 msgid "Identical to the :func:`pack_into` function, using the compiled format."
 msgstr ""
 
-#: library/struct.rst:585
+#: library/struct.rst:627
 msgid ""
 "Identical to the :func:`unpack` function, using the compiled format. The "
 "buffer's size in bytes must equal :attr:`size`."
 msgstr ""
 
-#: library/struct.rst:591
+#: library/struct.rst:633
 msgid ""
 "Identical to the :func:`unpack_from` function, using the compiled format. "
 "The buffer's size in bytes, starting at position *offset*, must be at "
 "least :attr:`size`."
 msgstr ""
 
-#: library/struct.rst:598
+#: library/struct.rst:640
 msgid ""
 "Identical to the :func:`iter_unpack` function, using the compiled format. "
 "The buffer's size in bytes must be a multiple of :attr:`size`."
 msgstr ""
 
-#: library/struct.rst:605
+#: library/struct.rst:647
 msgid "The format string used to construct this Struct object."
 msgstr ""
 
-#: library/struct.rst:607
+#: library/struct.rst:649
 msgid "The format string type is now :class:`str` instead of :class:`bytes`."
 msgstr ""
 
-#: library/struct.rst:612
+#: library/struct.rst:654
 msgid ""
 "The calculated size of the struct (and hence of the bytes object produced by "
 "the :meth:`pack` method) corresponding to :attr:`format`."
 msgstr ""
 
-#: library/struct.rst:9
+#: library/struct.rst:657
+msgid "The *repr()* of structs has changed.  It is now:"
+msgstr ""
+
+#: library/struct.rst:13
 msgid "C"
 msgstr ""
 
-#: library/struct.rst:9
+#: library/struct.rst:13
 msgid "structures"
 msgstr ""
 
-#: library/struct.rst:9
+#: library/struct.rst:13
 msgid "packing"
 msgstr ""
 
-#: library/struct.rst:9
+#: library/struct.rst:13
 msgid "binary"
 msgstr ""
 
-#: library/struct.rst:9
+#: library/struct.rst:13
 msgid "data"
 msgstr ""
 
-#: library/struct.rst:132
+#: library/struct.rst:138
 msgid "@ (at)"
 msgstr ""
 
-#: library/struct.rst:276 library/struct.rst:363
+#: library/struct.rst:300 library/struct.rst:405
 msgid "in struct format strings"
 msgstr ""
 
-#: library/struct.rst:132
+#: library/struct.rst:138
 msgid "= (equals)"
 msgstr ""
 
-#: library/struct.rst:132
+#: library/struct.rst:138
 msgid "< (less)"
 msgstr ""
 
-#: library/struct.rst:132
+#: library/struct.rst:138
 msgid "> (greater)"
 msgstr ""
 
-#: library/struct.rst:132
+#: library/struct.rst:138
 msgid "! (exclamation)"
 msgstr ""
 
-#: library/struct.rst:363
+#: library/struct.rst:405
 msgid "? (question mark)"
 msgstr ""

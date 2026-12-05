@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -20,7 +20,7 @@ msgstr ""
 msgid ":mod:`!fcntl` --- The ``fcntl`` and ``ioctl`` system calls"
 msgstr ""
 
-#: library/fcntl.rst:16
+#: library/fcntl.rst:13
 msgid ""
 "This module performs file and I/O control on file descriptors. It is an "
 "interface to the :c:func:`fcntl` and :c:func:`ioctl` Unix routines. See "
@@ -28,11 +28,11 @@ msgid ""
 "details."
 msgstr ""
 
-#: library/fcntl.rst:21
+#: library/fcntl.rst:18
 msgid "Availability"
 msgstr ""
 
-#: library/fcntl.rst:23
+#: library/fcntl.rst:20
 msgid ""
 "All functions in this module take a file descriptor *fd* as their first "
 "argument.  This can be an integer file descriptor, such as returned by "
@@ -41,145 +41,188 @@ msgid ""
 "returns a genuine file descriptor."
 msgstr ""
 
-#: library/fcntl.rst:29
+#: library/fcntl.rst:26
 msgid ""
 "Operations in this module used to raise an :exc:`IOError` where they now "
 "raise an :exc:`OSError`."
 msgstr ""
 
-#: library/fcntl.rst:33
+#: library/fcntl.rst:30
 msgid ""
-"The fcntl module now contains ``F_ADD_SEALS``, ``F_GET_SEALS``, and "
+"The :mod:`!fcntl` module now contains ``F_ADD_SEALS``, ``F_GET_SEALS``, and "
 "``F_SEAL_*`` constants for sealing of :func:`os.memfd_create` file "
 "descriptors."
 msgstr ""
 
-#: library/fcntl.rst:38
+#: library/fcntl.rst:35
 msgid ""
-"On macOS, the fcntl module exposes the ``F_GETPATH`` constant, which obtains "
-"the path of a file from a file descriptor. On Linux(>=3.15), the fcntl "
-"module exposes the ``F_OFD_GETLK``, ``F_OFD_SETLK`` and ``F_OFD_SETLKW`` "
-"constants, which are used when working with open file description locks."
+"On macOS, the :mod:`!fcntl` module exposes the ``F_GETPATH`` constant, which "
+"obtains the path of a file from a file descriptor. On Linux(>=3.15), "
+"the :mod:`!fcntl` module exposes the ``F_OFD_GETLK``, ``F_OFD_SETLK`` and "
+"``F_OFD_SETLKW`` constants, which are used when working with open file "
+"description locks."
 msgstr ""
 
-#: library/fcntl.rst:45
+#: library/fcntl.rst:42
 msgid ""
-"On Linux >= 2.6.11, the fcntl module exposes the ``F_GETPIPE_SZ`` and "
-"``F_SETPIPE_SZ`` constants, which allow to check and modify a pipe's size "
-"respectively."
+"On Linux >= 2.6.11, the :mod:`!fcntl` module exposes the ``F_GETPIPE_SZ`` "
+"and ``F_SETPIPE_SZ`` constants, which allow to check and modify a pipe's "
+"size respectively."
 msgstr ""
 
-#: library/fcntl.rst:50
+#: library/fcntl.rst:47
 msgid ""
-"On FreeBSD, the fcntl module exposes the ``F_DUP2FD`` and "
+"On FreeBSD, the :mod:`!fcntl` module exposes the ``F_DUP2FD`` and "
 "``F_DUP2FD_CLOEXEC`` constants, which allow to duplicate a file descriptor, "
 "the latter setting ``FD_CLOEXEC`` flag in addition."
 msgstr ""
 
-#: library/fcntl.rst:55
+#: library/fcntl.rst:52
 msgid ""
-"On Linux >= 4.5, the :mod:`fcntl` module exposes the ``FICLONE`` and "
+"On Linux >= 4.5, the :mod:`!fcntl` module exposes the ``FICLONE`` and "
 "``FICLONERANGE`` constants, which allow to share some data of one file with "
 "another file by reflinking on some filesystems (e.g., btrfs, OCFS2, and "
 "XFS). This behavior is commonly referred to as \"copy-on-write\"."
 msgstr ""
 
-#: library/fcntl.rst:61
+#: library/fcntl.rst:58
+msgid ""
+"On Linux >= 2.6.32, the :mod:`!fcntl` module exposes the ``F_GETOWN_EX``, "
+"``F_SETOWN_EX``, ``F_OWNER_TID``, ``F_OWNER_PID``, ``F_OWNER_PGRP`` "
+"constants, which allow to direct I/O availability signals to a specific "
+"thread, process, or process group. On Linux >= 4.13, the :mod:`!fcntl` "
+"module exposes the ``F_GET_RW_HINT``, ``F_SET_RW_HINT``, "
+"``F_GET_FILE_RW_HINT``, ``F_SET_FILE_RW_HINT``, and ``RWH_WRITE_LIFE_*`` "
+"constants, which allow to inform the kernel about the relative expected "
+"lifetime of writes on a given inode or via a particular open file "
+"description. On Linux >= 5.1 and NetBSD, the :mod:`!fcntl` module exposes "
+"the ``F_SEAL_FUTURE_WRITE`` constant for use with ``F_ADD_SEALS`` and "
+"``F_GET_SEALS`` operations. On FreeBSD, the :mod:`!fcntl` module exposes the "
+"``F_READAHEAD``, ``F_ISUNIONSTACK``, and ``F_KINFO`` constants. On macOS and "
+"FreeBSD, the :mod:`!fcntl` module exposes the ``F_RDAHEAD`` constant. On "
+"NetBSD and AIX, the :mod:`!fcntl` module exposes the ``F_CLOSEM`` constant. "
+"On NetBSD, the :mod:`!fcntl` module exposes the ``F_MAXFD`` constant. On "
+"macOS and NetBSD, the :mod:`!fcntl` module exposes the ``F_GETNOSIGPIPE`` "
+"and ``F_SETNOSIGPIPE`` constant."
+msgstr ""
+
+#: library/fcntl.rst:79
+msgid ""
+"On Linux >= 6.1, the :mod:`!fcntl` module exposes the ``F_DUPFD_QUERY`` to "
+"query a file descriptor pointing to the same file."
+msgstr ""
+
+#: library/fcntl.rst:83
 msgid "The module defines the following functions:"
 msgstr ""
 
-#: library/fcntl.rst:66
+#: library/fcntl.rst:88
 msgid ""
 "Perform the operation *cmd* on file descriptor *fd* (file objects providing "
 "a :meth:`~io.IOBase.fileno` method are accepted as well).  The values used "
 "for *cmd* are operating system dependent, and are available as constants in "
-"the :mod:`fcntl` module, using the same names as used in the relevant C "
-"header files. The argument *arg* can either be an integer value, or "
-"a :class:`bytes` object. With an integer value, the return value of this "
-"function is the integer return value of the C :c:func:`fcntl` call.  When "
-"the argument is bytes it represents a binary structure, e.g. created "
-"by :func:`struct.pack`. The binary data is copied to a buffer whose address "
-"is passed to the C :c:func:`fcntl` call.  The return value after a "
-"successful call is the contents of the buffer, converted to a :class:`bytes` "
-"object. The length of the returned object will be the same as the length of "
-"the *arg* argument. This is limited to 1024 bytes. If the information "
-"returned in the buffer by the operating system is larger than 1024 bytes, "
-"this is most likely to result in a segmentation violation or a more subtle "
-"data corruption."
+"the :mod:`!fcntl` module, using the same names as used in the relevant C "
+"header files. The argument *arg* can either be an integer value, "
+"a :term:`bytes-like object`, or a string. The type and size of *arg* must "
+"match the type and size of the argument of the operation as specified in the "
+"relevant C documentation."
 msgstr ""
 
-#: library/fcntl.rst:83
+#: library/fcntl.rst:97
+msgid ""
+"When *arg* is an integer, the function returns the integer return value of "
+"the C :c:func:`fcntl` call."
+msgstr ""
+
+#: library/fcntl.rst:100
+msgid ""
+"When the argument is bytes-like object, it represents a binary structure, "
+"for example, created by :func:`struct.pack`. A string value is encoded to "
+"binary using the UTF-8 encoding. The binary data is copied to a buffer whose "
+"address is passed to the C :c:func:`fcntl` call.  The return value after a "
+"successful call is the contents of the buffer, converted to a :class:`bytes` "
+"object. The length of the returned object will be the same as the length of "
+"the *arg* argument."
+msgstr ""
+
+#: library/fcntl.rst:109
 msgid "If the :c:func:`fcntl` call fails, an :exc:`OSError` is raised."
 msgstr ""
 
-#: library/fcntl.rst:85
+#: library/fcntl.rst:161
+msgid ""
+"If the type or size of *arg* does not match the type or size of the "
+"operation's argument (for example, if an integer is passed when a pointer is "
+"expected, or the information returned in the buffer by the operating system "
+"is larger than the size of *arg*), this is most likely to result in a "
+"segmentation violation or a more subtle data corruption."
+msgstr ""
+
+#: library/fcntl.rst:119
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``fcntl.fcntl`` with arguments "
 "``fd``, ``cmd``, ``arg``."
 msgstr ""
 
-#: library/fcntl.rst:90
+#: library/fcntl.rst:121
+msgid ""
+"Add support of arbitrary :term:`bytes-like objects <bytes-like object>`, not "
+"only :class:`bytes`."
+msgstr ""
+
+#: library/fcntl.rst:125
+msgid "The size of bytes-like objects is no longer limited to 1024 bytes."
+msgstr ""
+
+#: library/fcntl.rst:131
 msgid ""
 "This function is identical to the :func:`~fcntl.fcntl` function, except that "
 "the argument handling is even more complicated."
 msgstr ""
 
-#: library/fcntl.rst:93
+#: library/fcntl.rst:134
 msgid ""
-"The *request* parameter is limited to values that can fit in 32-bits. "
-"Additional constants of interest for use as the *request* argument can be "
-"found in the :mod:`termios` module, under the same names as used in the "
-"relevant C header files."
+"The *request* parameter is limited to values that can fit in 32-bits or 64-"
+"bits, depending on the platform. Additional constants of interest for use as "
+"the *request* argument can be found in the :mod:`termios` module, under the "
+"same names as used in the relevant C header files."
 msgstr ""
 
-#: library/fcntl.rst:98
+#: library/fcntl.rst:140
 msgid ""
-"The parameter *arg* can be one of an integer, an object supporting the read-"
-"only buffer interface (like :class:`bytes`) or an object supporting the read-"
-"write buffer interface (like :class:`bytearray`)."
+"The parameter *arg* can be an integer, a :term:`bytes-like object`, or a "
+"string. The type and size of *arg* must match the type and size of the "
+"argument of the operation as specified in the relevant C documentation."
 msgstr ""
 
-#: library/fcntl.rst:102
+#: library/fcntl.rst:145
 msgid ""
-"In all but the last case, behaviour is as for the :func:`~fcntl.fcntl` "
-"function."
+"If *arg* does not support the read-write buffer interface or the "
+"*mutate_flag* is false, behavior is as for the :func:`~fcntl.fcntl` function."
 msgstr ""
 
-#: library/fcntl.rst:105
+#: library/fcntl.rst:149
 msgid ""
-"If a mutable buffer is passed, then the behaviour is determined by the value "
-"of the *mutate_flag* parameter."
+"If *arg* supports the read-write buffer interface (like :class:`bytearray`) "
+"and *mutate_flag* is true (the default), then the buffer is (in effect) "
+"passed to the underlying :c:func:`!ioctl` system call, the latter's return "
+"code is passed back to the calling Python, and the buffer's new contents "
+"reflect the action of the :c:func:`ioctl`.  This is a slight simplification, "
+"because if the supplied buffer is less than 1024 bytes long it is first "
+"copied into a static buffer 1024 bytes long which is then passed "
+"to :func:`ioctl` and copied back into the supplied buffer."
 msgstr ""
 
-#: library/fcntl.rst:108
-msgid ""
-"If it is false, the buffer's mutability is ignored and behaviour is as for a "
-"read-only buffer, except that the 1024 byte limit mentioned above is avoided "
-"-- so long as the buffer you pass is at least as long as what the operating "
-"system wants to put there, things should work."
-msgstr ""
-
-#: library/fcntl.rst:113
-msgid ""
-"If *mutate_flag* is true (the default), then the buffer is (in effect) "
-"passed to the underlying :func:`ioctl` system call, the latter's return code "
-"is passed back to the calling Python, and the buffer's new contents reflect "
-"the action of the :func:`ioctl`.  This is a slight simplification, because "
-"if the supplied buffer is less than 1024 bytes long it is first copied into "
-"a static buffer 1024 bytes long which is then passed to :func:`ioctl` and "
-"copied back into the supplied buffer."
-msgstr ""
-
-#: library/fcntl.rst:121
+#: library/fcntl.rst:158
 msgid ""
 "If the :c:func:`ioctl` call fails, an :exc:`OSError` exception is raised."
 msgstr ""
 
-#: library/fcntl.rst:123
+#: library/fcntl.rst:168
 msgid "An example::"
 msgstr ""
 
-#: library/fcntl.rst:125
+#: library/fcntl.rst:170
 msgid ""
 ">>> import array, fcntl, struct, termios, os\n"
 ">>> os.getpgrp()\n"
@@ -193,13 +236,25 @@ msgid ""
 "array('h', [13341])"
 msgstr ""
 
-#: library/fcntl.rst:136
+#: library/fcntl.rst:181
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``fcntl.ioctl`` with arguments "
 "``fd``, ``request``, ``arg``."
 msgstr ""
 
-#: library/fcntl.rst:141
+#: library/fcntl.rst:183
+msgid ""
+"The GIL is always released during a system call. System calls failing with "
+"EINTR are automatically retried."
+msgstr ""
+
+#: library/fcntl.rst:187
+msgid ""
+"The size of not mutated bytes-like objects is no longer limited to 1024 "
+"bytes."
+msgstr ""
+
+#: library/fcntl.rst:193
 msgid ""
 "Perform the lock operation *operation* on file descriptor *fd* (file objects "
 "providing a :meth:`~io.IOBase.fileno` method are accepted as well). See the "
@@ -207,18 +262,18 @@ msgid ""
 "function is emulated using :c:func:`fcntl`.)"
 msgstr ""
 
-#: library/fcntl.rst:146
+#: library/fcntl.rst:198
 msgid ""
 "If the :c:func:`flock` call fails, an :exc:`OSError` exception is raised."
 msgstr ""
 
-#: library/fcntl.rst:148
+#: library/fcntl.rst:200
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``fcntl.flock`` with arguments "
 "``fd``, ``operation``."
 msgstr ""
 
-#: library/fcntl.rst:153
+#: library/fcntl.rst:205
 msgid ""
 "This is essentially a wrapper around the :func:`~fcntl.fcntl` locking calls. "
 "*fd* is the file descriptor (file objects providing "
@@ -226,25 +281,25 @@ msgid ""
 "or unlock, and *cmd* is one of the following values:"
 msgstr ""
 
-#: library/fcntl.rst:160
+#: library/fcntl.rst:212
 msgid "Release an existing lock."
 msgstr ""
 
-#: library/fcntl.rst:164
+#: library/fcntl.rst:216
 msgid "Acquire a shared lock."
 msgstr ""
 
-#: library/fcntl.rst:168
+#: library/fcntl.rst:220
 msgid "Acquire an exclusive lock."
 msgstr ""
 
-#: library/fcntl.rst:172
+#: library/fcntl.rst:224
 msgid ""
 "Bitwise OR with any of the other three ``LOCK_*`` constants to make the "
 "request non-blocking."
 msgstr ""
 
-#: library/fcntl.rst:175
+#: library/fcntl.rst:227
 msgid ""
 "If :const:`!LOCK_NB` is used and the lock cannot be acquired, "
 "an :exc:`OSError` will be raised and the exception will have an *errno* "
@@ -254,43 +309,43 @@ msgid ""
 "descriptor refers to a file opened for writing."
 msgstr ""
 
-#: library/fcntl.rst:182
+#: library/fcntl.rst:234
 msgid ""
 "*len* is the number of bytes to lock, *start* is the byte offset at which "
 "the lock starts, relative to *whence*, and *whence* is as "
 "with :func:`io.IOBase.seek`, specifically:"
 msgstr ""
 
-#: library/fcntl.rst:186
+#: library/fcntl.rst:238
 msgid "``0`` -- relative to the start of the file (:const:`os.SEEK_SET`)"
 msgstr ""
 
-#: library/fcntl.rst:187
+#: library/fcntl.rst:239
 msgid "``1`` -- relative to the current buffer position (:const:`os.SEEK_CUR`)"
 msgstr ""
 
-#: library/fcntl.rst:188
+#: library/fcntl.rst:240
 msgid "``2`` -- relative to the end of the file (:const:`os.SEEK_END`)"
 msgstr ""
 
-#: library/fcntl.rst:190
+#: library/fcntl.rst:242
 msgid ""
 "The default for *start* is 0, which means to start at the beginning of the "
 "file. The default for *len* is 0 which means to lock to the end of the "
 "file.  The default for *whence* is also 0."
 msgstr ""
 
-#: library/fcntl.rst:194
+#: library/fcntl.rst:246
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``fcntl.lockf`` with arguments "
 "``fd``, ``cmd``, ``len``, ``start``, ``whence``."
 msgstr ""
 
-#: library/fcntl.rst:196
+#: library/fcntl.rst:248
 msgid "Examples (all on a SVR4 compliant system)::"
 msgstr ""
 
-#: library/fcntl.rst:198
+#: library/fcntl.rst:250
 msgid ""
 "import struct, fcntl, os\n"
 "\n"
@@ -301,7 +356,7 @@ msgid ""
 "rv = fcntl.fcntl(f, fcntl.F_SETLKW, lockdata)"
 msgstr ""
 
-#: library/fcntl.rst:206
+#: library/fcntl.rst:258
 msgid ""
 "Note that in the first example the return value variable *rv* will hold an "
 "integer value; in the second example it will hold a :class:`bytes` object.  "
@@ -309,25 +364,25 @@ msgid ""
 "therefore using the :func:`flock` call may be better."
 msgstr ""
 
-#: library/fcntl.rst:214
+#: library/fcntl.rst:266
 msgid "Module :mod:`os`"
 msgstr ""
 
-#: library/fcntl.rst:215
+#: library/fcntl.rst:267
 msgid ""
 "If the locking flags :const:`~os.O_SHLOCK` and :const:`~os.O_EXLOCK` are "
 "present in the :mod:`os` module (on BSD only), the :func:`os.open` function "
 "provides an alternative to the :func:`lockf` and :func:`flock` functions."
 msgstr ""
 
-#: library/fcntl.rst:10
+#: library/fcntl.rst:7
 msgid "UNIX"
 msgstr ""
 
-#: library/fcntl.rst:10
+#: library/fcntl.rst:7
 msgid "file control"
 msgstr ""
 
-#: library/fcntl.rst:10
+#: library/fcntl.rst:7
 msgid "I/O control"
 msgstr ""

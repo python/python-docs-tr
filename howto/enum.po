@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -180,8 +180,8 @@ msgstr ""
 
 #: howto/enum.rst:108
 msgid ""
-">>> from datetime import date\n"
-">>> Weekday.from_date(date.today())\n"
+">>> import datetime as dt\n"
+">>> Weekday.from_date(dt.date.today())\n"
 "<Weekday.TUESDAY: 2>"
 msgstr ""
 
@@ -408,7 +408,7 @@ msgstr ""
 #: howto/enum.rst:258
 msgid ""
 "By default, enumerations allow multiple names as aliases for the same value. "
-"When this behavior isn't desired, you can use the :func:`unique` decorator::"
+"When this behavior isn't desired, you can use the :deco:`unique` decorator::"
 msgstr ""
 
 #: howto/enum.rst:261
@@ -584,9 +584,9 @@ msgstr ""
 
 #: howto/enum.rst:374
 msgid ""
-"Comparisons against non-enumeration values will always compare not equal "
-"(again, :class:`IntEnum` was explicitly designed to behave differently, see "
-"below)::"
+"Equality comparisons against non-enumeration values will always return "
+"``False`` (again, :class:`IntEnum` was explicitly designed to behave "
+"differently, see below)::"
 msgstr ""
 
 #: howto/enum.rst:378
@@ -767,7 +767,7 @@ msgstr ""
 
 #: howto/enum.rst:503
 msgid ""
-"Use the :func:`!dataclass` argument ``repr=False`` to use the "
+"Use the :func:`~dataclasses.dataclass` argument ``repr=False`` to use the "
 "standard :func:`repr`."
 msgstr ""
 
@@ -778,14 +778,35 @@ msgid ""
 msgstr ""
 
 #: howto/enum.rst:512
+msgid ""
+"Adding :deco:`~dataclasses.dataclass` decorator to :class:`Enum` and its "
+"subclasses is not supported. It will not raise any errors, but it will "
+"produce very strange results at runtime, such as members being equal to each "
+"other::"
+msgstr ""
+
+#: howto/enum.rst:517
+msgid ""
+">>> @dataclass               # don't do this: it does not make any sense\n"
+"... class Color(Enum):\n"
+"...    RED = 1\n"
+"...    BLUE = 2\n"
+"...\n"
+">>> Color.RED is Color.BLUE\n"
+"False\n"
+">>> Color.RED == Color.BLUE  # problem is here: they should not be equal\n"
+"True"
+msgstr ""
+
+#: howto/enum.rst:529
 msgid "Pickling"
 msgstr ""
 
-#: howto/enum.rst:514
+#: howto/enum.rst:531
 msgid "Enumerations can be pickled and unpickled::"
 msgstr ""
 
-#: howto/enum.rst:516
+#: howto/enum.rst:533
 msgid ""
 ">>> from test.test_enum import Fruit\n"
 ">>> from pickle import dumps, loads\n"
@@ -793,20 +814,20 @@ msgid ""
 "True"
 msgstr ""
 
-#: howto/enum.rst:521
+#: howto/enum.rst:538
 msgid ""
 "The usual restrictions for pickling apply: picklable enums must be defined "
 "in the top level of a module, since unpickling requires them to be "
 "importable from that module."
 msgstr ""
 
-#: howto/enum.rst:527
+#: howto/enum.rst:544
 msgid ""
 "With pickle protocol version 4 it is possible to easily pickle enums nested "
 "in other classes."
 msgstr ""
 
-#: howto/enum.rst:530
+#: howto/enum.rst:547
 msgid ""
 "It is possible to modify how enum members are pickled/unpickled by "
 "defining :meth:`~object.__reduce_ex__` in the enumeration class.  The "
@@ -814,29 +835,29 @@ msgid ""
 "use by-name::"
 msgstr ""
 
-#: howto/enum.rst:534
+#: howto/enum.rst:551
 msgid ""
 ">>> import enum\n"
 ">>> class MyEnum(enum.Enum):\n"
 "...     __reduce_ex__ = enum.pickle_by_enum_name"
 msgstr ""
 
-#: howto/enum.rst:540
+#: howto/enum.rst:557
 msgid ""
 "Using by-name for flags is not recommended, as unnamed aliases will not "
 "unpickle."
 msgstr ""
 
-#: howto/enum.rst:545
+#: howto/enum.rst:562
 msgid "Functional API"
 msgstr ""
 
-#: howto/enum.rst:547
+#: howto/enum.rst:564
 msgid ""
 "The :class:`Enum` class is callable, providing the following functional API::"
 msgstr ""
 
-#: howto/enum.rst:549
+#: howto/enum.rst:566
 msgid ""
 ">>> Animal = Enum('Animal', 'ANT BEE CAT DOG')\n"
 ">>> Animal\n"
@@ -847,13 +868,13 @@ msgid ""
 "[<Animal.ANT: 1>, <Animal.BEE: 2>, <Animal.CAT: 3>, <Animal.DOG: 4>]"
 msgstr ""
 
-#: howto/enum.rst:557
+#: howto/enum.rst:574
 msgid ""
 "The semantics of this API resemble :class:`~collections.namedtuple`. The "
 "first argument of the call to :class:`Enum` is the name of the enumeration."
 msgstr ""
 
-#: howto/enum.rst:560
+#: howto/enum.rst:577
 msgid ""
 "The second argument is the *source* of enumeration member names.  It can be "
 "a whitespace-separated string of names, a sequence of names, a sequence of 2-"
@@ -865,7 +886,7 @@ msgid ""
 "assignment to :class:`!Animal` is equivalent to::"
 msgstr ""
 
-#: howto/enum.rst:569
+#: howto/enum.rst:586
 msgid ""
 ">>> class Animal(Enum):\n"
 "...     ANT = 1\n"
@@ -875,14 +896,14 @@ msgid ""
 "..."
 msgstr ""
 
-#: howto/enum.rst:576
+#: howto/enum.rst:593
 msgid ""
 "The reason for defaulting to ``1`` as the starting number and not ``0`` is "
 "that ``0`` is ``False`` in a boolean sense, but by default enum members all "
 "evaluate to ``True``."
 msgstr ""
 
-#: howto/enum.rst:580
+#: howto/enum.rst:597
 msgid ""
 "Pickling enums created with the functional API can be tricky as frame stack "
 "implementation details are used to try and figure out which module the "
@@ -891,18 +912,18 @@ msgid ""
 "Jython). The solution is to specify the module name explicitly as follows::"
 msgstr ""
 
-#: howto/enum.rst:586
+#: howto/enum.rst:603
 msgid ">>> Animal = Enum('Animal', 'ANT BEE CAT DOG', module=__name__)"
 msgstr ""
 
-#: howto/enum.rst:590
+#: howto/enum.rst:607
 msgid ""
 "If ``module`` is not supplied, and Enum cannot determine what it is, the new "
 "Enum members will not be unpicklable; to keep errors closer to the source, "
 "pickling will be disabled."
 msgstr ""
 
-#: howto/enum.rst:594
+#: howto/enum.rst:611
 msgid ""
 "The new pickle protocol 4 also, in some circumstances, relies "
 "on :attr:`~type.__qualname__` being set to the location where pickle will be "
@@ -910,16 +931,16 @@ msgid ""
 "class SomeData in the global scope::"
 msgstr ""
 
-#: howto/enum.rst:599
+#: howto/enum.rst:616
 msgid ""
 ">>> Animal = Enum('Animal', 'ANT BEE CAT DOG', qualname='SomeData.Animal')"
 msgstr ""
 
-#: howto/enum.rst:601
+#: howto/enum.rst:618
 msgid "The complete signature is::"
 msgstr ""
 
-#: howto/enum.rst:603
+#: howto/enum.rst:620
 msgid ""
 "Enum(\n"
 "    value='NewEnumName',\n"
@@ -932,73 +953,73 @@ msgid ""
 "    )"
 msgstr ""
 
-#: howto/enum.rst:613
+#: howto/enum.rst:630
 msgid "*value*: What the new enum class will record as its name."
 msgstr ""
 
-#: howto/enum.rst:615
+#: howto/enum.rst:632
 msgid ""
 "*names*: The enum members.  This can be a whitespace- or comma-separated "
 "string (values will start at 1 unless otherwise specified)::"
 msgstr ""
 
-#: howto/enum.rst:618
+#: howto/enum.rst:635
 msgid "'RED GREEN BLUE' | 'RED,GREEN,BLUE' | 'RED, GREEN, BLUE'"
 msgstr ""
 
-#: howto/enum.rst:620
+#: howto/enum.rst:637
 msgid "or an iterator of names::"
 msgstr ""
 
-#: howto/enum.rst:622
+#: howto/enum.rst:639
 msgid "['RED', 'GREEN', 'BLUE']"
 msgstr ""
 
-#: howto/enum.rst:624
+#: howto/enum.rst:641
 msgid "or an iterator of (name, value) pairs::"
 msgstr ""
 
-#: howto/enum.rst:626
+#: howto/enum.rst:643
 msgid "[('CYAN', 4), ('MAGENTA', 5), ('YELLOW', 6)]"
 msgstr ""
 
-#: howto/enum.rst:628
+#: howto/enum.rst:645
 msgid "or a mapping::"
 msgstr ""
 
-#: howto/enum.rst:630
+#: howto/enum.rst:647
 msgid "{'CHARTREUSE': 7, 'SEA_GREEN': 11, 'ROSEMARY': 42}"
 msgstr ""
 
-#: howto/enum.rst:632
+#: howto/enum.rst:649
 msgid "*module*: name of module where new enum class can be found."
 msgstr ""
 
-#: howto/enum.rst:634
+#: howto/enum.rst:651
 msgid "*qualname*: where in module new enum class can be found."
 msgstr ""
 
-#: howto/enum.rst:636
+#: howto/enum.rst:653
 msgid "*type*: type to mix in to new enum class."
 msgstr ""
 
-#: howto/enum.rst:638
+#: howto/enum.rst:655
 msgid "*start*: number to start counting at if only names are passed in."
 msgstr ""
 
-#: howto/enum.rst:640
+#: howto/enum.rst:657
 msgid "The *start* parameter was added."
 msgstr ""
 
-#: howto/enum.rst:645
+#: howto/enum.rst:662
 msgid "Derived Enumerations"
 msgstr ""
 
-#: howto/enum.rst:648
+#: howto/enum.rst:665
 msgid "IntEnum"
 msgstr ""
 
-#: howto/enum.rst:650
+#: howto/enum.rst:667
 msgid ""
 "The first variation of :class:`Enum` that is provided is also a subclass "
 "of :class:`int`.  Members of an :class:`IntEnum` can be compared to "
@@ -1006,7 +1027,7 @@ msgid ""
 "compared to each other::"
 msgstr ""
 
-#: howto/enum.rst:655
+#: howto/enum.rst:672
 msgid ""
 ">>> from enum import IntEnum\n"
 ">>> class Shape(IntEnum):\n"
@@ -1025,13 +1046,13 @@ msgid ""
 "True"
 msgstr ""
 
-#: howto/enum.rst:671
+#: howto/enum.rst:688
 msgid ""
 "However, they still can't be compared to standard :class:`Enum` "
 "enumerations::"
 msgstr ""
 
-#: howto/enum.rst:673
+#: howto/enum.rst:690
 msgid ""
 ">>> class Shape(IntEnum):\n"
 "...     CIRCLE = 1\n"
@@ -1045,12 +1066,12 @@ msgid ""
 "False"
 msgstr ""
 
-#: howto/enum.rst:684
+#: howto/enum.rst:701
 msgid ""
 ":class:`IntEnum` values behave like integers in other ways you'd expect::"
 msgstr ""
 
-#: howto/enum.rst:686
+#: howto/enum.rst:703
 msgid ""
 ">>> int(Shape.CIRCLE)\n"
 "1\n"
@@ -1060,11 +1081,11 @@ msgid ""
 "[0, 1]"
 msgstr ""
 
-#: howto/enum.rst:695
+#: howto/enum.rst:712
 msgid "StrEnum"
 msgstr ""
 
-#: howto/enum.rst:697
+#: howto/enum.rst:714
 msgid ""
 "The second variation of :class:`Enum` that is provided is also a subclass "
 "of :class:`str`.  Members of a :class:`StrEnum` can be compared to strings; "
@@ -1072,11 +1093,11 @@ msgid ""
 "each other."
 msgstr ""
 
-#: howto/enum.rst:706
+#: howto/enum.rst:723
 msgid "IntFlag"
 msgstr ""
 
-#: howto/enum.rst:708
+#: howto/enum.rst:725
 msgid ""
 "The next variation of :class:`Enum` provided, :class:`IntFlag`, is also "
 "based on :class:`int`.  The difference being :class:`IntFlag` members can be "
@@ -1086,23 +1107,23 @@ msgid ""
 "used wherever an :class:`int` is used."
 msgstr ""
 
-#: howto/enum.rst:716
+#: howto/enum.rst:733
 msgid ""
 "Any operation on an :class:`IntFlag` member besides the bit-wise operations "
 "will lose the :class:`IntFlag` membership."
 msgstr ""
 
-#: howto/enum.rst:719
+#: howto/enum.rst:736
 msgid ""
 "Bit-wise operations that result in invalid :class:`IntFlag` values will lose "
 "the :class:`IntFlag` membership.  See :class:`FlagBoundary` for details."
 msgstr ""
 
-#: howto/enum.rst:726
+#: howto/enum.rst:743
 msgid "Sample :class:`IntFlag` class::"
 msgstr ""
 
-#: howto/enum.rst:728
+#: howto/enum.rst:745
 msgid ""
 ">>> from enum import IntFlag\n"
 ">>> class Perm(IntFlag):\n"
@@ -1119,11 +1140,11 @@ msgid ""
 "True"
 msgstr ""
 
-#: howto/enum.rst:742
+#: howto/enum.rst:759
 msgid "It is also possible to name the combinations::"
 msgstr ""
 
-#: howto/enum.rst:744
+#: howto/enum.rst:761
 msgid ""
 ">>> class Perm(IntFlag):\n"
 "...     R = 4\n"
@@ -1139,20 +1160,20 @@ msgid ""
 "<Perm.RWX: 7>"
 msgstr ""
 
-#: howto/enum.rst:759
+#: howto/enum.rst:776
 msgid ""
 "Named combinations are considered aliases.  Aliases do not show up during "
 "iteration, but can be returned from by-value lookups."
 msgstr ""
 
-#: howto/enum.rst:764
+#: howto/enum.rst:781
 msgid ""
 "Another important difference between :class:`IntFlag` and :class:`Enum` is "
 "that if no flags are set (the value is 0), its boolean evaluation "
 "is :data:`False`::"
 msgstr ""
 
-#: howto/enum.rst:767
+#: howto/enum.rst:784
 msgid ""
 ">>> Perm.R & Perm.X\n"
 "<Perm: 0>\n"
@@ -1160,13 +1181,13 @@ msgid ""
 "False"
 msgstr ""
 
-#: howto/enum.rst:772
+#: howto/enum.rst:789
 msgid ""
 "Because :class:`IntFlag` members are also subclasses of :class:`int` they "
 "can be combined with them (but may lose :class:`IntFlag` membership::"
 msgstr ""
 
-#: howto/enum.rst:775
+#: howto/enum.rst:792
 msgid ""
 ">>> Perm.X | 4\n"
 "<Perm.R|X: 5>\n"
@@ -1175,33 +1196,33 @@ msgid ""
 "9"
 msgstr ""
 
-#: howto/enum.rst:783
+#: howto/enum.rst:800
 msgid ""
 "The negation operator, ``~``, always returns an :class:`IntFlag` member with "
 "a positive value::"
 msgstr ""
 
-#: howto/enum.rst:786
+#: howto/enum.rst:803
 msgid ""
 ">>> (~Perm.X).value == (Perm.R|Perm.W).value == 6\n"
 "True"
 msgstr ""
 
-#: howto/enum.rst:789
+#: howto/enum.rst:806
 msgid ":class:`IntFlag` members can also be iterated over::"
 msgstr ""
 
-#: howto/enum.rst:791
+#: howto/enum.rst:808
 msgid ""
 ">>> list(RW)\n"
 "[<Perm.R: 4>, <Perm.W: 2>]"
 msgstr ""
 
-#: howto/enum.rst:798
+#: howto/enum.rst:815
 msgid "Flag"
 msgstr ""
 
-#: howto/enum.rst:800
+#: howto/enum.rst:817
 msgid ""
 "The last variation is :class:`Flag`.  Like :class:`IntFlag`, :class:`Flag` "
 "members can be combined using the bitwise operators (&, \\|, ^, ~).  "
@@ -1211,13 +1232,13 @@ msgid ""
 "value and let :class:`Flag` select an appropriate value."
 msgstr ""
 
-#: howto/enum.rst:809
+#: howto/enum.rst:826
 msgid ""
 "Like :class:`IntFlag`, if a combination of :class:`Flag` members results in "
 "no flags being set, the boolean evaluation is :data:`False`::"
 msgstr ""
 
-#: howto/enum.rst:812
+#: howto/enum.rst:829
 msgid ""
 ">>> from enum import Flag, auto\n"
 ">>> class Color(Flag):\n"
@@ -1231,13 +1252,13 @@ msgid ""
 "False"
 msgstr ""
 
-#: howto/enum.rst:823
+#: howto/enum.rst:840
 msgid ""
 "Individual flags should have values that are powers of two (1, 2, 4, "
 "8, ...), while combinations of flags will not::"
 msgstr ""
 
-#: howto/enum.rst:826
+#: howto/enum.rst:843
 msgid ""
 ">>> class Color(Flag):\n"
 "...     RED = auto()\n"
@@ -1249,13 +1270,13 @@ msgid ""
 "<Color.WHITE: 7>"
 msgstr ""
 
-#: howto/enum.rst:835
+#: howto/enum.rst:852
 msgid ""
 "Giving a name to the \"no flags set\" condition does not change its boolean "
 "value::"
 msgstr ""
 
-#: howto/enum.rst:838
+#: howto/enum.rst:855
 msgid ""
 ">>> class Color(Flag):\n"
 "...     BLACK = 0\n"
@@ -1269,18 +1290,18 @@ msgid ""
 "False"
 msgstr ""
 
-#: howto/enum.rst:849
+#: howto/enum.rst:866
 msgid ":class:`Flag` members can also be iterated over::"
 msgstr ""
 
-#: howto/enum.rst:851
+#: howto/enum.rst:868
 msgid ""
 ">>> purple = Color.RED | Color.BLUE\n"
 ">>> list(purple)\n"
 "[<Color.RED: 1>, <Color.BLUE: 2>]"
 msgstr ""
 
-#: howto/enum.rst:859
+#: howto/enum.rst:876
 msgid ""
 "For the majority of new code, :class:`Enum` and :class:`Flag` are strongly "
 "recommended, since :class:`IntEnum` and :class:`IntFlag` break some semantic "
@@ -1291,48 +1312,48 @@ msgid ""
 "replaced with enumerations, or for interoperability with other systems."
 msgstr ""
 
-#: howto/enum.rst:869
+#: howto/enum.rst:886
 msgid "Others"
 msgstr ""
 
-#: howto/enum.rst:871
+#: howto/enum.rst:888
 msgid ""
 "While :class:`IntEnum` is part of the :mod:`enum` module, it would be very "
 "simple to implement independently::"
 msgstr ""
 
-#: howto/enum.rst:874
+#: howto/enum.rst:891
 msgid ""
-"class IntEnum(int, Enum):\n"
+"class IntEnum(int, ReprEnum):   # or Enum instead of ReprEnum\n"
 "    pass"
 msgstr ""
 
-#: howto/enum.rst:877
+#: howto/enum.rst:894
 msgid ""
 "This demonstrates how similar derived enumerations can be defined; for "
 "example a :class:`!FloatEnum` that mixes in :class:`float` instead "
 "of :class:`int`."
 msgstr ""
 
-#: howto/enum.rst:880
+#: howto/enum.rst:897
 msgid "Some rules:"
 msgstr ""
 
-#: howto/enum.rst:882
+#: howto/enum.rst:899
 msgid ""
-"When subclassing :class:`Enum`, mix-in types must appear "
-"before :class:`Enum` itself in the sequence of bases, as in "
+"When subclassing :class:`Enum`, mix-in types must appear before "
+"the :class:`Enum` class itself in the sequence of bases, as in "
 "the :class:`IntEnum` example above."
 msgstr ""
 
-#: howto/enum.rst:885
+#: howto/enum.rst:902
 msgid ""
 "Mix-in types must be subclassable. For example, :class:`bool` "
 "and :class:`range` are not subclassable and will throw an error during Enum "
 "creation if used as the mix-in type."
 msgstr ""
 
-#: howto/enum.rst:888
+#: howto/enum.rst:905
 msgid ""
 "While :class:`Enum` can have members of any type, once you mix in an "
 "additional type, all the members must have values of that type, "
@@ -1340,34 +1361,34 @@ msgid ""
 "only add methods and don't specify another type."
 msgstr ""
 
-#: howto/enum.rst:892
+#: howto/enum.rst:909
 msgid ""
 "When another data type is mixed in, the :attr:`~Enum.value` attribute is "
 "*not the same* as the enum member itself, although it is equivalent and will "
 "compare equal."
 msgstr ""
 
-#: howto/enum.rst:895
+#: howto/enum.rst:912
 msgid ""
 "A ``data type`` is a mixin that defines :meth:`~object.__new__`, or "
 "a :class:`~dataclasses.dataclass`"
 msgstr ""
 
-#: howto/enum.rst:897
+#: howto/enum.rst:914
 msgid ""
 "%-style formatting:  ``%s`` and ``%r`` call the :class:`Enum` "
 "class's :meth:`~object.__str__` and :meth:`~object.__repr__` respectively; "
-"other codes (such as ``%i`` or ``%h`` for IntEnum) treat the enum member as "
+"other codes (such as ``%i`` or ``%x`` for IntEnum) treat the enum member as "
 "its mixed-in type."
 msgstr ""
 
-#: howto/enum.rst:900
+#: howto/enum.rst:917
 msgid ""
 ":ref:`Formatted string literals <f-strings>`, :meth:`str.format`, "
 "and :func:`format` will use the enum's :meth:`~object.__str__` method."
 msgstr ""
 
-#: howto/enum.rst:905
+#: howto/enum.rst:922
 msgid ""
 "Because :class:`IntEnum`, :class:`IntFlag`, and :class:`StrEnum` are "
 "designed to be drop-in replacements for existing constants, "
@@ -1375,11 +1396,11 @@ msgid ""
 "types' :meth:`~object.__str__` method."
 msgstr ""
 
-#: howto/enum.rst:913
+#: howto/enum.rst:930
 msgid "When to use :meth:`~object.__new__` vs. :meth:`~object.__init__`"
 msgstr ""
 
-#: howto/enum.rst:915
+#: howto/enum.rst:932
 msgid ""
 ":meth:`~object.__new__` must be used whenever you want to customize the "
 "actual value of the :class:`Enum` member.  Any other modifications may go in "
@@ -1387,13 +1408,13 @@ msgid ""
 "with :meth:`~object.__init__` being preferred."
 msgstr ""
 
-#: howto/enum.rst:919
+#: howto/enum.rst:936
 msgid ""
 "For example, if you want to pass several items to the constructor, but only "
 "want one of them to be the value::"
 msgstr ""
 
-#: howto/enum.rst:922
+#: howto/enum.rst:939
 msgid ""
 ">>> class Coordinate(bytes, Enum):\n"
 "...     \"\"\"\n"
@@ -1418,137 +1439,41 @@ msgid ""
 "Coordinate.VY"
 msgstr ""
 
-#: howto/enum.rst:946
+#: howto/enum.rst:963
 msgid ""
 "*Do not* call ``super().__new__()``, as the lookup-only ``__new__`` is the "
 "one that is found; instead, use the data type directly."
 msgstr ""
 
-#: howto/enum.rst:951
+#: howto/enum.rst:968
 msgid "Finer Points"
 msgstr ""
 
-#: howto/enum.rst:954
-msgid "Supported ``__dunder__`` names"
+#: howto/enum.rst:971
+msgid "Supported ``__dunder__`` and ``_sunder_`` names"
 msgstr ""
 
-#: howto/enum.rst:956
+#: howto/enum.rst:973
 msgid ""
-":attr:`~enum.EnumType.__members__` is a read-only ordered mapping of "
-"``member_name``:``member`` items.  It is only available on the class."
-msgstr ""
-
-#: howto/enum.rst:959
-msgid ""
-":meth:`~object.__new__`, if specified, must create and return the enum "
-"members; it is also a very good idea to set the "
-"member's :attr:`~Enum._value_` appropriately.  Once all the members are "
-"created it is no longer used."
-msgstr ""
-
-#: howto/enum.rst:965
-msgid "Supported ``_sunder_`` names"
-msgstr ""
-
-#: howto/enum.rst:967
-msgid ":attr:`~Enum._name_` -- name of the member"
-msgstr ""
-
-#: howto/enum.rst:968
-msgid ""
-":attr:`~Enum._value_` -- value of the member; can be set / modified in "
-"``__new__``"
-msgstr ""
-
-#: howto/enum.rst:970
-msgid ""
-":meth:`~Enum._missing_` -- a lookup function used when a value is not found; "
-"may be overridden"
-msgstr ""
-
-#: howto/enum.rst:972
-msgid ""
-":attr:`~Enum._ignore_` -- a list of names, either as a :class:`list` or "
-"a :class:`str`, that will not be transformed into members, and will be "
-"removed from the final class"
-msgstr ""
-
-#: howto/enum.rst:975
-msgid ""
-":attr:`~Enum._order_` -- used in Python 2/3 code to ensure member order is "
-"consistent (class attribute, removed during class creation)"
+"The supported ``__dunder__`` and ``_sunder_`` names can be found in "
+"the :ref:`Enum API documentation <enum-dunder-sunder>`."
 msgstr ""
 
 #: howto/enum.rst:977
-msgid ""
-":meth:`~Enum._generate_next_value_` -- used by the `Functional API`_ and "
-"by :class:`auto` to get an appropriate value for an enum member; may be "
-"overridden"
-msgstr ""
-
-#: howto/enum.rst:983
-msgid ""
-"For standard :class:`Enum` classes the next value chosen is the last value "
-"seen incremented by one."
-msgstr ""
-
-#: howto/enum.rst:986
-msgid ""
-"For :class:`Flag` classes the next value chosen will be the next highest "
-"power-of-two, regardless of the last value seen."
-msgstr ""
-
-#: howto/enum.rst:989
-msgid "``_missing_``, ``_order_``, ``_generate_next_value_``"
-msgstr ""
-
-#: howto/enum.rst:990
-msgid "``_ignore_``"
-msgstr ""
-
-#: howto/enum.rst:992
-msgid ""
-"To help keep Python 2 / Python 3 code in sync an :attr:`~Enum._order_` "
-"attribute can be provided.  It will be checked against the actual order of "
-"the enumeration and raise an error if the two do not match::"
-msgstr ""
-
-#: howto/enum.rst:996
-msgid ""
-">>> class Color(Enum):\n"
-"...     _order_ = 'RED GREEN BLUE'\n"
-"...     RED = 1\n"
-"...     BLUE = 3\n"
-"...     GREEN = 2\n"
-"...\n"
-"Traceback (most recent call last):\n"
-"...\n"
-"TypeError: member order does not match _order_:\n"
-"  ['RED', 'BLUE', 'GREEN']\n"
-"  ['RED', 'GREEN', 'BLUE']"
-msgstr ""
-
-#: howto/enum.rst:1010
-msgid ""
-"In Python 2 code the :attr:`~Enum._order_` attribute is necessary as "
-"definition order is lost before it can be recorded."
-msgstr ""
-
-#: howto/enum.rst:1015
 msgid "_Private__names"
 msgstr ""
 
-#: howto/enum.rst:1017
+#: howto/enum.rst:979
 msgid ""
 ":ref:`Private names <private-name-mangling>` are not converted to enum "
 "members, but remain normal attributes."
 msgstr ""
 
-#: howto/enum.rst:1024
+#: howto/enum.rst:986
 msgid "``Enum`` member type"
 msgstr ""
 
-#: howto/enum.rst:1026
+#: howto/enum.rst:988
 msgid ""
 "Enum members are instances of their enum class, and are normally accessed as "
 "``EnumClass.member``.  In certain situations, such as writing custom enum "
@@ -1558,18 +1483,18 @@ msgid ""
 "strongly recommended."
 msgstr ""
 
-#: howto/enum.rst:1037
+#: howto/enum.rst:999
 msgid "Creating members that are mixed with other data types"
 msgstr ""
 
-#: howto/enum.rst:1039
+#: howto/enum.rst:1001
 msgid ""
 "When subclassing other data types, such as :class:`int` or :class:`str`, "
 "with an :class:`Enum`, all values after the ``=`` are passed to that data "
 "type's constructor.  For example::"
 msgstr ""
 
-#: howto/enum.rst:1043
+#: howto/enum.rst:1005
 msgid ""
 ">>> class MyEnum(IntEnum):      # help(int) -> int(x, base=10) -> integer\n"
 "...     example = '11', 16      # so x='11' and base=16\n"
@@ -1578,11 +1503,11 @@ msgid ""
 "17"
 msgstr ""
 
-#: howto/enum.rst:1051
+#: howto/enum.rst:1013
 msgid "Boolean value of ``Enum`` classes and members"
 msgstr ""
 
-#: howto/enum.rst:1053
+#: howto/enum.rst:1015
 msgid ""
 "Enum classes that are mixed with non-:class:`Enum` types (such "
 "as :class:`int`, :class:`str`, etc.) are evaluated according to the mixed-in "
@@ -1591,28 +1516,28 @@ msgid ""
 "to your class::"
 msgstr ""
 
-#: howto/enum.rst:1059
+#: howto/enum.rst:1021
 msgid ""
 "def __bool__(self):\n"
 "    return bool(self.value)"
 msgstr ""
 
-#: howto/enum.rst:1062
+#: howto/enum.rst:1024
 msgid "Plain :class:`Enum` classes always evaluate as :data:`True`."
 msgstr ""
 
-#: howto/enum.rst:1066
+#: howto/enum.rst:1028
 msgid "``Enum`` classes with methods"
 msgstr ""
 
-#: howto/enum.rst:1068
+#: howto/enum.rst:1030
 msgid ""
 "If you give your enum subclass extra methods, like the `Planet`_ class "
 "below, those methods will show up in a :func:`dir` of the member, but not of "
 "the class::"
 msgstr ""
 
-#: howto/enum.rst:1072
+#: howto/enum.rst:1034
 msgid ""
 ">>> dir(Planet)\n"
 "['EARTH', 'JUPITER', 'MARS', 'MERCURY', 'NEPTUNE', 'SATURN', 'URANUS', "
@@ -1622,17 +1547,17 @@ msgid ""
 "'surface_gravity', 'value']"
 msgstr ""
 
-#: howto/enum.rst:1079
+#: howto/enum.rst:1041
 msgid "Combining members of ``Flag``"
 msgstr ""
 
-#: howto/enum.rst:1081
+#: howto/enum.rst:1043
 msgid ""
 "Iterating over a combination of :class:`Flag` members will only return the "
 "members that are comprised of a single bit::"
 msgstr ""
 
-#: howto/enum.rst:1084
+#: howto/enum.rst:1046
 msgid ""
 ">>> class Color(Flag):\n"
 "...     RED = auto()\n"
@@ -1648,15 +1573,15 @@ msgid ""
 "<Color.RED|GREEN|BLUE: 7>"
 msgstr ""
 
-#: howto/enum.rst:1099
+#: howto/enum.rst:1061
 msgid "``Flag`` and ``IntFlag`` minutia"
 msgstr ""
 
-#: howto/enum.rst:1101
+#: howto/enum.rst:1063
 msgid "Using the following snippet for our examples::"
 msgstr ""
 
-#: howto/enum.rst:1103
+#: howto/enum.rst:1065
 msgid ""
 ">>> class Color(IntFlag):\n"
 "...     BLACK = 0\n"
@@ -1668,35 +1593,35 @@ msgid ""
 "..."
 msgstr ""
 
-#: howto/enum.rst:1112
+#: howto/enum.rst:1074
 msgid "the following are true:"
 msgstr ""
 
-#: howto/enum.rst:1114
+#: howto/enum.rst:1076
 msgid "single-bit flags are canonical"
 msgstr ""
 
-#: howto/enum.rst:1115
+#: howto/enum.rst:1077
 msgid "multi-bit and zero-bit flags are aliases"
 msgstr ""
 
-#: howto/enum.rst:1116
+#: howto/enum.rst:1078
 msgid "only canonical flags are returned during iteration::"
 msgstr ""
 
-#: howto/enum.rst:1118
+#: howto/enum.rst:1080
 msgid ""
 ">>> list(Color.WHITE)\n"
 "[<Color.RED: 1>, <Color.GREEN: 2>, <Color.BLUE: 4>]"
 msgstr ""
 
-#: howto/enum.rst:1121
+#: howto/enum.rst:1083
 msgid ""
 "negating a flag or flag set returns a new flag/flag set with the "
 "corresponding positive integer value::"
 msgstr ""
 
-#: howto/enum.rst:1124
+#: howto/enum.rst:1086
 msgid ""
 ">>> Color.BLUE\n"
 "<Color.BLUE: 4>\n"
@@ -1705,11 +1630,11 @@ msgid ""
 "<Color.RED|GREEN: 3>"
 msgstr ""
 
-#: howto/enum.rst:1130
+#: howto/enum.rst:1092
 msgid "names of pseudo-flags are constructed from their members' names::"
 msgstr ""
 
-#: howto/enum.rst:1132
+#: howto/enum.rst:1094
 msgid ""
 ">>> (Color.RED | Color.GREEN).name\n"
 "'RED|GREEN'\n"
@@ -1723,11 +1648,11 @@ msgid ""
 "True"
 msgstr ""
 
-#: howto/enum.rst:1143
+#: howto/enum.rst:1105
 msgid "multi-bit flags, aka aliases, can be returned from operations::"
 msgstr ""
 
-#: howto/enum.rst:1145
+#: howto/enum.rst:1107
 msgid ""
 ">>> Color.RED | Color.BLUE\n"
 "<Color.PURPLE: 5>\n"
@@ -1739,25 +1664,25 @@ msgid ""
 "<Color.BLACK: 0>"
 msgstr ""
 
-#: howto/enum.rst:1154
+#: howto/enum.rst:1116
 msgid ""
 "membership / containment checking: zero-valued flags are always considered "
 "to be contained::"
 msgstr ""
 
-#: howto/enum.rst:1157
+#: howto/enum.rst:1119
 msgid ""
 ">>> Color.BLACK in Color.WHITE\n"
 "True"
 msgstr ""
 
-#: howto/enum.rst:1160
+#: howto/enum.rst:1122
 msgid ""
 "otherwise, only if all bits of one flag are in the other flag will True be "
 "returned::"
 msgstr ""
 
-#: howto/enum.rst:1163
+#: howto/enum.rst:1125
 msgid ""
 ">>> Color.PURPLE in Color.WHITE\n"
 "True\n"
@@ -1766,62 +1691,62 @@ msgid ""
 "False"
 msgstr ""
 
-#: howto/enum.rst:1169
+#: howto/enum.rst:1131
 msgid ""
 "There is a new boundary mechanism that controls how out-of-range / invalid "
 "bits are handled: ``STRICT``, ``CONFORM``, ``EJECT``, and ``KEEP``:"
 msgstr ""
 
-#: howto/enum.rst:1172
+#: howto/enum.rst:1134
 msgid "STRICT --> raises an exception when presented with invalid values"
 msgstr ""
 
-#: howto/enum.rst:1173
+#: howto/enum.rst:1135
 msgid "CONFORM --> discards any invalid bits"
 msgstr ""
 
-#: howto/enum.rst:1174
+#: howto/enum.rst:1136
 msgid "EJECT --> lose Flag status and become a normal int with the given value"
 msgstr ""
 
-#: howto/enum.rst:1175
+#: howto/enum.rst:1137
 msgid "KEEP --> keep the extra bits"
 msgstr ""
 
-#: howto/enum.rst:1177
+#: howto/enum.rst:1139
 msgid "keeps Flag status and extra bits"
 msgstr ""
 
-#: howto/enum.rst:1178
+#: howto/enum.rst:1140
 msgid "extra bits do not show up in iteration"
 msgstr ""
 
-#: howto/enum.rst:1179
+#: howto/enum.rst:1141
 msgid "extra bits do show up in repr() and str()"
 msgstr ""
 
-#: howto/enum.rst:1181
+#: howto/enum.rst:1143
 msgid ""
 "The default for Flag is ``STRICT``, the default for ``IntFlag`` is "
 "``EJECT``, and the default for ``_convert_`` is ``KEEP`` (see "
 "``ssl.Options`` for an example of when ``KEEP`` is needed)."
 msgstr ""
 
-#: howto/enum.rst:1189
+#: howto/enum.rst:1151
 msgid "How are Enums and Flags different?"
 msgstr ""
 
-#: howto/enum.rst:1191
+#: howto/enum.rst:1153
 msgid ""
 "Enums have a custom metaclass that affects many aspects of both "
 "derived :class:`Enum` classes and their instances (members)."
 msgstr ""
 
-#: howto/enum.rst:1196
+#: howto/enum.rst:1158
 msgid "Enum Classes"
 msgstr ""
 
-#: howto/enum.rst:1198
+#: howto/enum.rst:1160
 msgid ""
 "The :class:`EnumType` metaclass is responsible for providing "
 "the :meth:`~object.__contains__`, :meth:`~object.__dir__`, :meth:`~object.__iter__` "
@@ -1833,11 +1758,11 @@ msgid ""
 "and :meth:`~object.__repr__`)."
 msgstr ""
 
-#: howto/enum.rst:1207
+#: howto/enum.rst:1169
 msgid "Flag Classes"
 msgstr ""
 
-#: howto/enum.rst:1209
+#: howto/enum.rst:1171
 msgid ""
 "Flags have an expanded view of aliasing: to be canonical, the value of a "
 "flag needs to be a power-of-two value, and not a duplicate name.  So, in "
@@ -1846,11 +1771,11 @@ msgid ""
 "considered an alias."
 msgstr ""
 
-#: howto/enum.rst:1215
+#: howto/enum.rst:1177
 msgid "Enum Members (aka instances)"
 msgstr ""
 
-#: howto/enum.rst:1217
+#: howto/enum.rst:1179
 msgid ""
 "The most interesting thing about enum members is that they are "
 "singletons. :class:`EnumType` creates them all while it is creating the enum "
@@ -1859,55 +1784,55 @@ msgid ""
 "member instances."
 msgstr ""
 
-#: howto/enum.rst:1223
+#: howto/enum.rst:1185
 msgid "Flag Members"
 msgstr ""
 
-#: howto/enum.rst:1225
+#: howto/enum.rst:1187
 msgid ""
 "Flag members can be iterated over just like the :class:`Flag` class, and "
 "only the canonical members will be returned.  For example::"
 msgstr ""
 
-#: howto/enum.rst:1228
+#: howto/enum.rst:1190
 msgid ""
 ">>> list(Color)\n"
 "[<Color.RED: 1>, <Color.GREEN: 2>, <Color.BLUE: 4>]"
 msgstr ""
 
-#: howto/enum.rst:1231
+#: howto/enum.rst:1193
 msgid "(Note that ``BLACK``, ``PURPLE``, and ``WHITE`` do not show up.)"
 msgstr ""
 
-#: howto/enum.rst:1233
+#: howto/enum.rst:1195
 msgid ""
 "Inverting a flag member returns the corresponding positive value, rather "
 "than a negative value --- for example::"
 msgstr ""
 
-#: howto/enum.rst:1236
+#: howto/enum.rst:1198
 msgid ""
 ">>> ~Color.RED\n"
 "<Color.GREEN|BLUE: 6>"
 msgstr ""
 
-#: howto/enum.rst:1239
+#: howto/enum.rst:1201
 msgid ""
 "Flag members have a length corresponding to the number of power-of-two "
 "values they contain.  For example::"
 msgstr ""
 
-#: howto/enum.rst:1242
+#: howto/enum.rst:1204
 msgid ""
 ">>> len(Color.PURPLE)\n"
 "2"
 msgstr ""
 
-#: howto/enum.rst:1249
+#: howto/enum.rst:1211
 msgid "Enum Cookbook"
 msgstr ""
 
-#: howto/enum.rst:1252
+#: howto/enum.rst:1214
 msgid ""
 "While :class:`Enum`, :class:`IntEnum`, :class:`StrEnum`, :class:`Flag`, "
 "and :class:`IntFlag` are expected to cover the majority of use-cases, they "
@@ -1916,50 +1841,50 @@ msgid ""
 "own."
 msgstr ""
 
-#: howto/enum.rst:1259
+#: howto/enum.rst:1221
 msgid "Omitting values"
 msgstr ""
 
-#: howto/enum.rst:1261
+#: howto/enum.rst:1223
 msgid ""
 "In many use-cases, one doesn't care what the actual value of an enumeration "
 "is. There are several ways to define this type of simple enumeration:"
 msgstr ""
 
-#: howto/enum.rst:1264
+#: howto/enum.rst:1226
 msgid "use instances of :class:`auto` for the value"
 msgstr ""
 
-#: howto/enum.rst:1265
+#: howto/enum.rst:1227
 msgid "use instances of :class:`object` as the value"
 msgstr ""
 
-#: howto/enum.rst:1266
+#: howto/enum.rst:1228
 msgid "use a descriptive string as the value"
 msgstr ""
 
-#: howto/enum.rst:1267
+#: howto/enum.rst:1229
 msgid ""
 "use a tuple as the value and a custom :meth:`~object.__new__` to replace the "
 "tuple with an :class:`int` value"
 msgstr ""
 
-#: howto/enum.rst:1270
+#: howto/enum.rst:1232
 msgid ""
 "Using any of these methods signifies to the user that these values are not "
 "important, and also enables one to add, remove, or reorder members without "
 "having to renumber the remaining members."
 msgstr ""
 
-#: howto/enum.rst:1276
+#: howto/enum.rst:1238
 msgid "Using :class:`auto`"
 msgstr ""
 
-#: howto/enum.rst:1278
+#: howto/enum.rst:1240
 msgid "Using :class:`auto` would look like::"
 msgstr ""
 
-#: howto/enum.rst:1280
+#: howto/enum.rst:1242
 msgid ""
 ">>> class Color(Enum):\n"
 "...     RED = auto()\n"
@@ -1970,15 +1895,15 @@ msgid ""
 "<Color.GREEN: 3>"
 msgstr ""
 
-#: howto/enum.rst:1290
+#: howto/enum.rst:1252
 msgid "Using :class:`object`"
 msgstr ""
 
-#: howto/enum.rst:1292
+#: howto/enum.rst:1254
 msgid "Using :class:`object` would look like::"
 msgstr ""
 
-#: howto/enum.rst:1294
+#: howto/enum.rst:1256
 msgid ""
 ">>> class Color(Enum):\n"
 "...     RED = object()\n"
@@ -1989,13 +1914,13 @@ msgid ""
 "<Color.GREEN: <object object at 0x...>>"
 msgstr ""
 
-#: howto/enum.rst:1302
+#: howto/enum.rst:1264
 msgid ""
 "This is also a good example of why you might want to write your "
 "own :meth:`~object.__repr__`::"
 msgstr ""
 
-#: howto/enum.rst:1305
+#: howto/enum.rst:1267
 msgid ""
 ">>> class Color(Enum):\n"
 "...     RED = object()\n"
@@ -2008,15 +1933,15 @@ msgid ""
 "<Color.GREEN>"
 msgstr ""
 
-#: howto/enum.rst:1318
+#: howto/enum.rst:1280
 msgid "Using a descriptive string"
 msgstr ""
 
-#: howto/enum.rst:1320
+#: howto/enum.rst:1282
 msgid "Using a string as the value would look like::"
 msgstr ""
 
-#: howto/enum.rst:1322
+#: howto/enum.rst:1284
 msgid ""
 ">>> class Color(Enum):\n"
 "...     RED = 'stop'\n"
@@ -2027,15 +1952,15 @@ msgid ""
 "<Color.GREEN: 'go'>"
 msgstr ""
 
-#: howto/enum.rst:1332
+#: howto/enum.rst:1294
 msgid "Using a custom :meth:`~object.__new__`"
 msgstr ""
 
-#: howto/enum.rst:1334
+#: howto/enum.rst:1296
 msgid "Using an auto-numbering :meth:`~object.__new__` would look like::"
 msgstr ""
 
-#: howto/enum.rst:1336
+#: howto/enum.rst:1298
 msgid ""
 ">>> class AutoNumber(Enum):\n"
 "...     def __new__(cls):\n"
@@ -2053,13 +1978,13 @@ msgid ""
 "<Color.GREEN: 2>"
 msgstr ""
 
-#: howto/enum.rst:1351
+#: howto/enum.rst:1313
 msgid ""
 "To make a more general purpose ``AutoNumber``, add ``*args`` to the "
 "signature::"
 msgstr ""
 
-#: howto/enum.rst:1353
+#: howto/enum.rst:1315
 msgid ""
 ">>> class AutoNumber(Enum):\n"
 "...     def __new__(cls, *args):      # this is the only change from above\n"
@@ -2070,13 +1995,13 @@ msgid ""
 "..."
 msgstr ""
 
-#: howto/enum.rst:1361
+#: howto/enum.rst:1323
 msgid ""
 "Then when you inherit from ``AutoNumber`` you can write your own "
 "``__init__`` to handle any extra arguments::"
 msgstr ""
 
-#: howto/enum.rst:1364
+#: howto/enum.rst:1326
 msgid ""
 ">>> class Swatch(AutoNumber):\n"
 "...     def __init__(self, pantone='unknown'):\n"
@@ -2093,35 +2018,35 @@ msgid ""
 "'unknown'"
 msgstr ""
 
-#: howto/enum.rst:1380
+#: howto/enum.rst:1342
 msgid ""
 "The :meth:`~object.__new__` method, if defined, is used during creation of "
 "the Enum members; it is then replaced by Enum's :meth:`~object.__new__` "
 "which is used after class creation for lookup of existing members."
 msgstr ""
 
-#: howto/enum.rst:1386
+#: howto/enum.rst:1348
 msgid ""
 "*Do not* call ``super().__new__()``, as the lookup-only ``__new__`` is the "
 "one that is found; instead, use the data type directly -- e.g.::"
 msgstr ""
 
-#: howto/enum.rst:1389
+#: howto/enum.rst:1351
 msgid "obj = int.__new__(cls, value)"
 msgstr ""
 
-#: howto/enum.rst:1393
+#: howto/enum.rst:1355
 msgid "OrderedEnum"
 msgstr ""
 
-#: howto/enum.rst:1395
+#: howto/enum.rst:1357
 msgid ""
 "An ordered enumeration that is not based on :class:`IntEnum` and so "
 "maintains the normal :class:`Enum` invariants (such as not being comparable "
 "to other enumerations)::"
 msgstr ""
 
-#: howto/enum.rst:1399
+#: howto/enum.rst:1361
 msgid ""
 ">>> class OrderedEnum(Enum):\n"
 "...     def __ge__(self, other):\n"
@@ -2152,17 +2077,17 @@ msgid ""
 "True"
 msgstr ""
 
-#: howto/enum.rst:1429
+#: howto/enum.rst:1391
 msgid "DuplicateFreeEnum"
 msgstr ""
 
-#: howto/enum.rst:1431
+#: howto/enum.rst:1393
 msgid ""
 "Raises an error if a duplicate member value is found instead of creating an "
 "alias::"
 msgstr ""
 
-#: howto/enum.rst:1434
+#: howto/enum.rst:1396
 msgid ""
 ">>> class DuplicateFreeEnum(Enum):\n"
 "...     def __init__(self, *args):\n"
@@ -2186,24 +2111,52 @@ msgid ""
 "ValueError: aliases not allowed in DuplicateFreeEnum:  'GRENE' --> 'GREEN'"
 msgstr ""
 
-#: howto/enum.rst:1456
+#: howto/enum.rst:1418
 msgid ""
 "This is a useful example for subclassing Enum to add or change other "
 "behaviors as well as disallowing aliases.  If the only desired change is "
 "disallowing aliases, the :func:`unique` decorator can be used instead."
 msgstr ""
 
-#: howto/enum.rst:1462
+#: howto/enum.rst:1425
+msgid "MultiValueEnum"
+msgstr ""
+
+#: howto/enum.rst:1427
+msgid "Supports having more than one value per member::"
+msgstr ""
+
+#: howto/enum.rst:1429
+msgid ""
+">>> class MultiValueEnum(Enum):\n"
+"...     def __new__(cls, value, *values):\n"
+"...         self = object.__new__(cls)\n"
+"...         self._value_ = value\n"
+"...         for v in values:\n"
+"...             self._add_value_alias_(v)\n"
+"...         return self\n"
+"...\n"
+">>> class DType(MultiValueEnum):\n"
+"...     float32 = 'f', 8\n"
+"...     double64 = 'd', 9\n"
+"...\n"
+">>> DType('f')\n"
+"<DType.float32: 'f'>\n"
+">>> DType(9)\n"
+"<DType.double64: 'd'>"
+msgstr ""
+
+#: howto/enum.rst:1448
 msgid "Planet"
 msgstr ""
 
-#: howto/enum.rst:1464
+#: howto/enum.rst:1450
 msgid ""
 "If :meth:`~object.__new__` or :meth:`~object.__init__` is defined, the value "
 "of the enum member will be passed to those methods::"
 msgstr ""
 
-#: howto/enum.rst:1467
+#: howto/enum.rst:1453
 msgid ""
 ">>> class Planet(Enum):\n"
 "...     MERCURY = (3.303e+23, 2.4397e6)\n"
@@ -2229,18 +2182,18 @@ msgid ""
 "9.802652743337129"
 msgstr ""
 
-#: howto/enum.rst:1493
+#: howto/enum.rst:1479
 msgid "TimePeriod"
 msgstr ""
 
-#: howto/enum.rst:1495
+#: howto/enum.rst:1481
 msgid "An example to show the :attr:`~Enum._ignore_` attribute in use::"
 msgstr ""
 
-#: howto/enum.rst:1497
+#: howto/enum.rst:1483
 msgid ""
-">>> from datetime import timedelta\n"
-">>> class Period(timedelta, Enum):\n"
+">>> import datetime as dt\n"
+">>> class Period(dt.timedelta, Enum):\n"
 "...     \"different lengths of time\"\n"
 "...     _ignore_ = 'Period i'\n"
 "...     Period = vars()\n"
@@ -2255,11 +2208,11 @@ msgid ""
 "datetime.timedelta(days=366)>]"
 msgstr ""
 
-#: howto/enum.rst:1514
+#: howto/enum.rst:1500
 msgid "Subclassing EnumType"
 msgstr ""
 
-#: howto/enum.rst:1516
+#: howto/enum.rst:1502
 msgid ""
 "While most enum needs can be met by customizing :class:`Enum` subclasses, "
 "either with class decorators or custom functions, :class:`EnumType` can be "

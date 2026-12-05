@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -20,11 +20,11 @@ msgstr ""
 msgid ":mod:`!cmd` --- Support for line-oriented command interpreters"
 msgstr ""
 
-#: library/cmd.rst:9
+#: library/cmd.rst:7
 msgid "**Source code:** :source:`Lib/cmd.py`"
 msgstr ""
 
-#: library/cmd.rst:13
+#: library/cmd.rst:11
 msgid ""
 "The :class:`Cmd` class provides a simple framework for writing line-oriented "
 "command interpreters.  These are often useful for test harnesses, "
@@ -32,7 +32,17 @@ msgid ""
 "sophisticated interface."
 msgstr ""
 
-#: library/cmd.rst:20
+#: library/cmd.rst:16
+msgid ""
+"A command interpreter built with :class:`Cmd` typically presents the user "
+"with an interactive prompt, reads input one line at a time, and dispatches "
+"each command to a method named ``do_`` followed by the command name.  For "
+"example, the ``help`` command is handled by the :meth:`~Cmd.do_help` "
+"method.  Apart from the built-in ``help`` command, most of the interpreter's "
+"behavior is defined by the ``do_*`` methods you add in your own subclass."
+msgstr ""
+
+#: library/cmd.rst:25
 msgid ""
 "A :class:`Cmd` instance or subclass instance is a line-oriented interpreter "
 "framework.  There is no good reason to instantiate :class:`Cmd` itself; "
@@ -41,7 +51,7 @@ msgid ""
 "methods."
 msgstr ""
 
-#: library/cmd.rst:25
+#: library/cmd.rst:30
 msgid ""
 "The optional argument *completekey* is the :mod:`readline` name of a "
 "completion key; it defaults to :kbd:`Tab`. If *completekey* is "
@@ -49,7 +59,16 @@ msgid ""
 "done automatically."
 msgstr ""
 
-#: library/cmd.rst:29
+#: library/cmd.rst:34
+msgid ""
+"The default, ``'tab'``, is treated specially, so that it refers to "
+"the :kbd:`Tab` key on every :data:`readline.backend`. Specifically, "
+"if :data:`readline.backend` is ``editline``, ``Cmd`` will use ``'^I'`` "
+"instead of ``'tab'``. Note that other values are not treated this way, and "
+"might only work with a specific backend."
+msgstr ""
+
+#: library/cmd.rst:41
 msgid ""
 "The optional arguments *stdin* and *stdout* specify the  input and output "
 "file objects that the Cmd instance or subclass  instance will use for input "
@@ -57,35 +76,39 @@ msgid ""
 "and :data:`sys.stdout`."
 msgstr ""
 
-#: library/cmd.rst:34
+#: library/cmd.rst:46
 msgid ""
 "If you want a given *stdin* to be used, make sure to set the "
 "instance's :attr:`use_rawinput` attribute to ``False``, otherwise *stdin* "
 "will be ignored."
 msgstr ""
 
-#: library/cmd.rst:42
+#: library/cmd.rst:50
+msgid "``completekey='tab'`` is replaced by ``'^I'`` for ``editline``."
+msgstr ""
+
+#: library/cmd.rst:57
 msgid "Cmd Objects"
 msgstr ""
 
-#: library/cmd.rst:44
+#: library/cmd.rst:59
 msgid "A :class:`Cmd` instance has the following methods:"
 msgstr ""
 
-#: library/cmd.rst:49
+#: library/cmd.rst:64
 msgid ""
 "Repeatedly issue a prompt, accept input, parse an initial prefix off the "
 "received input, and dispatch to action methods, passing them the remainder "
 "of the line as argument."
 msgstr ""
 
-#: library/cmd.rst:53
+#: library/cmd.rst:68
 msgid ""
 "The optional argument is a banner or intro string to be issued before the "
 "first prompt (this overrides the :attr:`intro` class attribute)."
 msgstr ""
 
-#: library/cmd.rst:56
+#: library/cmd.rst:71
 msgid ""
 "If the :mod:`readline` module is loaded, input will automatically "
 "inherit :program:`bash`\\ -like history-list editing (e.g. :kbd:`Control-P` "
@@ -95,11 +118,11 @@ msgid ""
 "destructively, etc.)."
 msgstr ""
 
-#: library/cmd.rst:62
+#: library/cmd.rst:77
 msgid "An end-of-file on input is passed back as the string ``'EOF'``."
 msgstr ""
 
-#: library/cmd.rst:68
+#: library/cmd.rst:83
 msgid ""
 "An interpreter instance will recognize a command name ``foo`` if and only if "
 "it has a method :meth:`!do_foo`.  As a special case, a line beginning with "
@@ -108,14 +131,14 @@ msgid ""
 "dispatched to the method :meth:`!do_shell` (if such a method is defined)."
 msgstr ""
 
-#: library/cmd.rst:74
+#: library/cmd.rst:89
 msgid ""
 "This method will return when the :meth:`postcmd` method returns a true "
 "value. The *stop* argument to :meth:`postcmd` is the return value from the "
 "command's corresponding :meth:`!do_\\*` method."
 msgstr ""
 
-#: library/cmd.rst:78
+#: library/cmd.rst:93
 msgid ""
 "If completion is enabled, completing commands will be done automatically, "
 "and completing of commands args is done by calling :meth:`!complete_foo` "
@@ -127,7 +150,7 @@ msgid ""
 "the argument is in."
 msgstr ""
 
-#: library/cmd.rst:89
+#: library/cmd.rst:104
 msgid ""
 "All subclasses of :class:`Cmd` inherit a predefined :meth:`!do_help`.  This "
 "method, called with an argument ``'bar'``, invokes the corresponding "
@@ -138,43 +161,43 @@ msgid ""
 "undocumented commands."
 msgstr ""
 
-#: library/cmd.rst:100
+#: library/cmd.rst:115
 msgid ""
 "Interpret the argument as though it had been typed in response to the "
 "prompt. This may be overridden, but should not normally need to be; see "
 "the :meth:`precmd` and :meth:`postcmd` methods for useful execution hooks.  "
 "The return value is a flag indicating whether interpretation of commands by "
 "the interpreter should stop.  If there is a :meth:`!do_\\*` method for the "
-"command *str*, the return value of that method is returned, otherwise the "
+"command *line*, the return value of that method is returned, otherwise the "
 "return value from the :meth:`default` method is returned."
 msgstr ""
 
-#: library/cmd.rst:111
+#: library/cmd.rst:126
 msgid ""
 "Method called when an empty line is entered in response to the prompt. If "
 "this method is not overridden, it repeats the last nonempty command entered."
 msgstr ""
 
-#: library/cmd.rst:117
+#: library/cmd.rst:132
 msgid ""
 "Method called on an input line when the command prefix is not recognized. If "
 "this method is not overridden, it prints an error message and returns."
 msgstr ""
 
-#: library/cmd.rst:123
+#: library/cmd.rst:138
 msgid ""
 "Method called to complete an input line when no command-specific :meth:`!"
 "complete_\\*` method is available.  By default, it returns an empty list."
 msgstr ""
 
-#: library/cmd.rst:129
+#: library/cmd.rst:144
 msgid ""
 "Method called to display a list of strings as a compact set of columns. Each "
 "column is only as wide as necessary. Columns are separated by two spaces for "
 "readability."
 msgstr ""
 
-#: library/cmd.rst:136
+#: library/cmd.rst:151
 msgid ""
 "Hook method executed just before the command line *line* is interpreted, but "
 "after the input prompt is generated and issued.  This method is a stub "
@@ -184,7 +207,7 @@ msgid ""
 "*line* unchanged."
 msgstr ""
 
-#: library/cmd.rst:146
+#: library/cmd.rst:161
 msgid ""
 "Hook method executed just after a command dispatch is finished.  This method "
 "is a stub in :class:`Cmd`; it exists to be overridden by subclasses.  *line* "
@@ -195,74 +218,74 @@ msgid ""
 "corresponds to *stop*; returning false will cause interpretation to continue."
 msgstr ""
 
-#: library/cmd.rst:157
+#: library/cmd.rst:172
 msgid ""
 "Hook method executed once when :meth:`cmdloop` is called.  This method is a "
 "stub in :class:`Cmd`; it exists to be overridden by subclasses."
 msgstr ""
 
-#: library/cmd.rst:163
+#: library/cmd.rst:178
 msgid ""
 "Hook method executed once when :meth:`cmdloop` is about to return. This "
 "method is a stub in :class:`Cmd`; it exists to be overridden by subclasses."
 msgstr ""
 
-#: library/cmd.rst:167
+#: library/cmd.rst:182
 msgid ""
 "Instances of :class:`Cmd` subclasses have some public instance variables:"
 msgstr ""
 
-#: library/cmd.rst:171
+#: library/cmd.rst:186
 msgid "The prompt issued to solicit input."
 msgstr ""
 
-#: library/cmd.rst:176
+#: library/cmd.rst:191
 msgid "The string of characters accepted for the command prefix."
 msgstr ""
 
-#: library/cmd.rst:181
+#: library/cmd.rst:196
 msgid "The last nonempty command prefix seen."
 msgstr ""
 
-#: library/cmd.rst:186
+#: library/cmd.rst:201
 msgid ""
 "A list of queued input lines.  The cmdqueue list is checked "
 "in :meth:`cmdloop` when new input is needed; if it is nonempty, its elements "
 "will be processed in order, as if entered at the prompt."
 msgstr ""
 
-#: library/cmd.rst:193
+#: library/cmd.rst:208
 msgid ""
 "A string to issue as an intro or banner.  May be overridden by giving "
 "the :meth:`cmdloop` method an argument."
 msgstr ""
 
-#: library/cmd.rst:199
+#: library/cmd.rst:214
 msgid ""
 "The header to issue if the help output has a section for documented commands."
 msgstr ""
 
-#: library/cmd.rst:204
+#: library/cmd.rst:219
 msgid ""
 "The header to issue if the help output has a section for miscellaneous  help "
 "topics (that is, there are :meth:`!help_\\*` methods without "
 "corresponding :meth:`!do_\\*` methods)."
 msgstr ""
 
-#: library/cmd.rst:211
+#: library/cmd.rst:226
 msgid ""
 "The header to issue if the help output has a section for undocumented  "
 "commands (that is, there are :meth:`!do_\\*` methods without "
 "corresponding :meth:`!help_\\*` methods)."
 msgstr ""
 
-#: library/cmd.rst:218
+#: library/cmd.rst:233
 msgid ""
 "The character used to draw separator lines under the help-message headers.  "
 "If empty, no ruler line is drawn.  It defaults to ``'='``."
 msgstr ""
 
-#: library/cmd.rst:224
+#: library/cmd.rst:239
 msgid ""
 "A flag, defaulting to true.  If true, :meth:`cmdloop` uses :func:`input` to "
 "display a prompt and read the next command; if "
@@ -273,23 +296,23 @@ msgid ""
 "history keystrokes.)"
 msgstr ""
 
-#: library/cmd.rst:234
+#: library/cmd.rst:249
 msgid "Cmd Example"
 msgstr ""
 
-#: library/cmd.rst:238
+#: library/cmd.rst:251
 msgid ""
-"The :mod:`cmd` module is mainly useful for building custom shells that let a "
-"user work with a program interactively."
+"The :mod:`!cmd` module is mainly useful for building custom shells that let "
+"a user work with a program interactively."
 msgstr ""
 
-#: library/cmd.rst:241
+#: library/cmd.rst:254
 msgid ""
 "This section presents a simple example of how to build a shell around a few "
 "of the commands in the :mod:`turtle` module."
 msgstr ""
 
-#: library/cmd.rst:244
+#: library/cmd.rst:257
 msgid ""
 "Basic turtle commands such as :meth:`~turtle.forward` are added to "
 "a :class:`Cmd` subclass with method named :meth:`!do_forward`.  The argument "
@@ -297,7 +320,7 @@ msgid ""
 "is used in the help utility provided by the shell."
 msgstr ""
 
-#: library/cmd.rst:249
+#: library/cmd.rst:262
 msgid ""
 "The example also includes a basic record and playback facility implemented "
 "with the :meth:`~Cmd.precmd` method which is responsible for converting the "
@@ -306,7 +329,7 @@ msgid ""
 "the :attr:`~Cmd.cmdqueue` for immediate playback::"
 msgstr ""
 
-#: library/cmd.rst:255
+#: library/cmd.rst:268
 msgid ""
 "import cmd, sys\n"
 "from turtle import *\n"
@@ -386,14 +409,14 @@ msgid ""
 "    TurtleShell().cmdloop()"
 msgstr ""
 
-#: library/cmd.rst:330
+#: library/cmd.rst:343
 msgid ""
 "Here is a sample session with the turtle shell showing the help functions, "
 "using blank lines to repeat commands, and the simple record and playback "
 "facility:"
 msgstr ""
 
-#: library/cmd.rst:333
+#: library/cmd.rst:346
 msgid ""
 "Welcome to the turtle shell.   Type help or ? to list commands.\n"
 "\n"
@@ -454,14 +477,14 @@ msgid ""
 "Thank you for using Turtle"
 msgstr ""
 
-#: library/cmd.rst:64
+#: library/cmd.rst:79
 msgid "? (question mark)"
 msgstr ""
 
-#: library/cmd.rst:64
+#: library/cmd.rst:79
 msgid "in a command interpreter"
 msgstr ""
 
-#: library/cmd.rst:64
+#: library/cmd.rst:79
 msgid "! (exclamation)"
 msgstr ""

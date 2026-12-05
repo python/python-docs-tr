@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -94,16 +94,27 @@ msgid ""
 "item is available."
 msgstr ""
 
-#: library/asyncio-queue.rst:68
+#: library/asyncio-queue.rst:66
+msgid ""
+"Raises :exc:`QueueShutDown` if the queue has been shut down and is empty, or "
+"if the queue has been shut down immediately."
+msgstr ""
+
+#: library/asyncio-queue.rst:71
 msgid ""
 "Return an item if one is immediately available, else raise :exc:`QueueEmpty`."
 msgstr ""
 
 #: library/asyncio-queue.rst:74
+msgid ""
+"Raises :exc:`QueueShutDown` if the queue has been shut down and is empty."
+msgstr ""
+
+#: library/asyncio-queue.rst:79
 msgid "Block until all items in the queue have been received and processed."
 msgstr ""
 
-#: library/asyncio-queue.rst:76
+#: library/asyncio-queue.rst:81
 msgid ""
 "The count of unfinished tasks goes up whenever an item is added to the "
 "queue. The count goes down whenever a consumer coroutine "
@@ -112,98 +123,156 @@ msgid ""
 "zero, :meth:`join` unblocks."
 msgstr ""
 
-#: library/asyncio-queue.rst:85
+#: library/asyncio-queue.rst:90
 msgid ""
 "Put an item into the queue. If the queue is full, wait until a free slot is "
 "available before adding the item."
 msgstr ""
 
-#: library/asyncio-queue.rst:90
+#: library/asyncio-queue.rst:101
+msgid "Raises :exc:`QueueShutDown` if the queue has been shut down."
+msgstr ""
+
+#: library/asyncio-queue.rst:97
 msgid "Put an item into the queue without blocking."
 msgstr ""
 
-#: library/asyncio-queue.rst:92
+#: library/asyncio-queue.rst:99
 msgid "If no free slot is immediately available, raise :exc:`QueueFull`."
 msgstr ""
 
-#: library/asyncio-queue.rst:96
+#: library/asyncio-queue.rst:105
 msgid "Return the number of items in the queue."
 msgstr ""
 
-#: library/asyncio-queue.rst:100
+#: library/asyncio-queue.rst:109
+msgid "Put a :class:`Queue` instance into a shutdown mode."
+msgstr ""
+
+#: library/asyncio-queue.rst:111
+msgid ""
+"The queue can no longer grow. Future calls to :meth:`~Queue.put` "
+"raise :exc:`QueueShutDown`. Currently blocked callers of :meth:`~Queue.put` "
+"will be unblocked and will raise :exc:`QueueShutDown` in the formerly "
+"awaiting task."
+msgstr ""
+
+#: library/asyncio-queue.rst:116
+msgid ""
+"If *immediate* is false (the default), the queue can be wound down normally "
+"with :meth:`~Queue.get` calls to extract tasks that have already been loaded."
+msgstr ""
+
+#: library/asyncio-queue.rst:120
+msgid ""
+"And if :meth:`~Queue.task_done` is called for each remaining task, a "
+"pending :meth:`~Queue.join` will be unblocked normally."
+msgstr ""
+
+#: library/asyncio-queue.rst:123
+msgid ""
+"Once the queue is empty, future calls to :meth:`~Queue.get` will "
+"raise :exc:`QueueShutDown`."
+msgstr ""
+
+#: library/asyncio-queue.rst:126
+msgid ""
+"If *immediate* is true, the queue is terminated immediately. The queue is "
+"drained to be completely empty and the count of unfinished tasks is reduced "
+"by the number of tasks drained. If unfinished tasks is zero, callers "
+"of :meth:`~Queue.join` are unblocked.  Also, blocked callers "
+"of :meth:`~Queue.get` are unblocked and will raise :exc:`QueueShutDown` "
+"because the queue is empty."
+msgstr ""
+
+#: library/asyncio-queue.rst:134
+msgid ""
+"Use caution when using :meth:`~Queue.join` with *immediate* set to true. "
+"This unblocks the join even when no work has been done on the tasks, "
+"violating the usual invariant for joining a queue."
+msgstr ""
+
+#: library/asyncio-queue.rst:142
 msgid "Indicate that a formerly enqueued work item is complete."
 msgstr ""
 
-#: library/asyncio-queue.rst:102
+#: library/asyncio-queue.rst:144
 msgid ""
 "Used by queue consumers. For each :meth:`~Queue.get` used to fetch a work "
 "item, a subsequent call to :meth:`task_done` tells the queue that the "
 "processing on the work item is complete."
 msgstr ""
 
-#: library/asyncio-queue.rst:106
+#: library/asyncio-queue.rst:148
 msgid ""
 "If a :meth:`join` is currently blocking, it will resume when all items have "
 "been processed (meaning that a :meth:`task_done` call was received for every "
 "item that had been :meth:`~Queue.put` into the queue)."
 msgstr ""
 
-#: library/asyncio-queue.rst:111
+#: library/asyncio-queue.rst:153
 msgid ""
 "Raises :exc:`ValueError` if called more times than there were items placed "
 "in the queue."
 msgstr ""
 
-#: library/asyncio-queue.rst:116
+#: library/asyncio-queue.rst:158
 msgid "Priority Queue"
 msgstr ""
 
-#: library/asyncio-queue.rst:120
+#: library/asyncio-queue.rst:162
 msgid ""
 "A variant of :class:`Queue`; retrieves entries in priority order (lowest "
 "first)."
 msgstr ""
 
-#: library/asyncio-queue.rst:123
+#: library/asyncio-queue.rst:165
 msgid "Entries are typically tuples of the form ``(priority_number, data)``."
 msgstr ""
 
-#: library/asyncio-queue.rst:128
+#: library/asyncio-queue.rst:170
 msgid "LIFO Queue"
 msgstr ""
 
-#: library/asyncio-queue.rst:132
+#: library/asyncio-queue.rst:174
 msgid ""
 "A variant of :class:`Queue` that retrieves most recently added entries first "
 "(last in, first out)."
 msgstr ""
 
-#: library/asyncio-queue.rst:137
+#: library/asyncio-queue.rst:179
 msgid "Exceptions"
 msgstr ""
 
-#: library/asyncio-queue.rst:141
+#: library/asyncio-queue.rst:183
 msgid ""
 "This exception is raised when the :meth:`~Queue.get_nowait` method is called "
 "on an empty queue."
 msgstr ""
 
-#: library/asyncio-queue.rst:147
+#: library/asyncio-queue.rst:189
 msgid ""
 "Exception raised when the :meth:`~Queue.put_nowait` method is called on a "
 "queue that has reached its *maxsize*."
 msgstr ""
 
-#: library/asyncio-queue.rst:152
+#: library/asyncio-queue.rst:195
+msgid ""
+"Exception raised "
+"when :meth:`~Queue.put`, :meth:`~Queue.put_nowait`, :meth:`~Queue.get` "
+"or :meth:`~Queue.get_nowait` is called on a queue which has been shut down."
+msgstr ""
+
+#: library/asyncio-queue.rst:203
 msgid "Examples"
 msgstr ""
 
-#: library/asyncio-queue.rst:156
+#: library/asyncio-queue.rst:207
 msgid ""
 "Queues can be used to distribute workload between several concurrent tasks::"
 msgstr ""
 
-#: library/asyncio-queue.rst:159
+#: library/asyncio-queue.rst:210
 msgid ""
 "import asyncio\n"
 "import random\n"
