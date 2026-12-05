@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #: deprecations/pending-removal-in-future.rst:2
-msgid "Pending Removal in Future Versions"
+msgid "Pending removal in future versions"
 msgstr ""
 
 #: deprecations/pending-removal-in-future.rst:4
@@ -28,31 +28,36 @@ msgid ""
 msgstr ""
 
 #: deprecations/pending-removal-in-future.rst:7
+msgid ":mod:`argparse`:"
+msgstr ""
+
+#: deprecations/pending-removal-in-future.rst:9
 msgid ""
-":mod:`argparse`: Nesting argument groups and nesting mutually exclusive "
-"groups are deprecated."
+"Nesting argument groups and nesting mutually exclusive groups are deprecated."
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:10
-msgid ":mod:`array`'s ``'u'`` format code (:gh:`57281`)"
-msgstr ""
-
-#: deprecations/pending-removal-in-future.rst:12
-msgid ":mod:`builtins`:"
+#: deprecations/pending-removal-in-future.rst:11
+msgid ""
+"Passing the undocumented keyword argument *prefix_chars* "
+"to :meth:`~argparse.ArgumentParser.add_argument_group` is now deprecated."
 msgstr ""
 
 #: deprecations/pending-removal-in-future.rst:14
-msgid "``bool(NotImplemented)``."
+msgid "The :class:`argparse.FileType` type converter is deprecated."
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:15
+#: deprecations/pending-removal-in-future.rst:16
+msgid ":mod:`builtins`:"
+msgstr ""
+
+#: deprecations/pending-removal-in-future.rst:18
 msgid ""
 "Generators: ``throw(type, exc, tb)`` and ``athrow(type, exc, tb)`` signature "
 "is deprecated: use ``throw(exc)`` and ``athrow(exc)`` instead, the single "
 "argument signature."
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:18
+#: deprecations/pending-removal-in-future.rst:21
 msgid ""
 "Currently Python accepts numeric literals immediately followed by keywords, "
 "for example ``0in x``, ``1or x``, ``0if 1else 2``.  It allows confusing and "
@@ -64,32 +69,28 @@ msgid ""
 "error. (:gh:`87999`)"
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:26
+#: deprecations/pending-removal-in-future.rst:29
 msgid ""
 "Support for ``__index__()`` and ``__int__()`` method returning non-int type: "
 "these methods will be required to return an instance of a strict subclass "
 "of :class:`int`."
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:29
+#: deprecations/pending-removal-in-future.rst:32
 msgid ""
 "Support for ``__float__()`` method returning a strict subclass "
 "of :class:`float`: these methods will be required to return an instance "
 "of :class:`float`."
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:32
+#: deprecations/pending-removal-in-future.rst:35
 msgid ""
 "Support for ``__complex__()`` method returning a strict subclass "
 "of :class:`complex`: these methods will be required to return an instance "
 "of :class:`complex`."
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:35
-msgid "Delegation of ``int()`` to ``__trunc__()`` method."
-msgstr ""
-
-#: deprecations/pending-removal-in-future.rst:36
+#: deprecations/pending-removal-in-future.rst:38
 msgid ""
 "Passing a complex number as the *real* or *imag* argument in "
 "the :func:`complex` constructor is now deprecated; it should only be passed "
@@ -97,7 +98,7 @@ msgid ""
 "in :gh:`109218`.)"
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:41
+#: deprecations/pending-removal-in-future.rst:43
 msgid ""
 ":mod:`calendar`: ``calendar.January`` and ``calendar.February`` constants "
 "are deprecated and replaced by :data:`calendar.JANUARY` "
@@ -105,72 +106,95 @@ msgid ""
 "in :gh:`103636`.)"
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:46
+#: deprecations/pending-removal-in-future.rst:48
 msgid ""
-":attr:`codeobject.co_lnotab`: use the :meth:`codeobject.co_lines` method "
+":mod:`codecs`: use :func:`open` instead of :func:`codecs.open`. "
+"(:gh:`133038`)"
+msgstr ""
+
+#: deprecations/pending-removal-in-future.rst:50
+msgid ""
+":attr:`!codeobject.co_lnotab`: use the :meth:`codeobject.co_lines` method "
 "instead."
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:49
+#: deprecations/pending-removal-in-future.rst:53
 msgid ":mod:`datetime`:"
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:51
+#: deprecations/pending-removal-in-future.rst:55
 msgid ""
 ":meth:`~datetime.datetime.utcnow`: use "
 "``datetime.datetime.now(tz=datetime.UTC)``."
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:53
+#: deprecations/pending-removal-in-future.rst:57
 msgid ""
 ":meth:`~datetime.datetime.utcfromtimestamp`: use "
 "``datetime.datetime.fromtimestamp(timestamp, tz=datetime.UTC)``."
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:56
+#: deprecations/pending-removal-in-future.rst:60
 msgid ":mod:`gettext`: Plural value must be an integer."
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:58
+#: deprecations/pending-removal-in-future.rst:62
 msgid ":mod:`importlib`:"
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:60
+#: deprecations/pending-removal-in-future.rst:64
 msgid ""
 ":func:`~importlib.util.cache_from_source` *debug_override* parameter is "
 "deprecated: use the *optimization* parameter instead."
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:63
+#: deprecations/pending-removal-in-future.rst:67
 msgid ":mod:`importlib.metadata`:"
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:65
+#: deprecations/pending-removal-in-future.rst:69
 msgid "``EntryPoints`` tuple interface."
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:66
+#: deprecations/pending-removal-in-future.rst:70
 msgid "Implicit ``None`` on return values."
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:68
+#: deprecations/pending-removal-in-future.rst:72
+msgid ""
+":mod:`logging`: the ``warn()`` method has been deprecated since Python 3.3, "
+"use :meth:`~logging.warning` instead."
+msgstr ""
+
+#: deprecations/pending-removal-in-future.rst:75
 msgid ""
 ":mod:`mailbox`: Use of StringIO input and text mode is deprecated, use "
 "BytesIO and binary mode instead."
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:71
+#: deprecations/pending-removal-in-future.rst:78
 msgid ""
-":mod:`os`: Calling :func:`os.register_at_fork` in multi-threaded process."
+":mod:`os`: Calling :func:`os.register_at_fork` in a multi-threaded process."
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:73
+#: deprecations/pending-removal-in-future.rst:80
+msgid ""
+":mod:`os.path`: :func:`os.path.commonprefix` is deprecated, "
+"use :func:`os.path.commonpath` for path prefixes. "
+"The :func:`os.path.commonprefix` function is being deprecated due to having "
+"a misleading name and module. The function is not safe to use for path "
+"prefixes despite being included in a module about path manipulation, meaning "
+"it is easy to accidentally introduce path traversal vulnerabilities into "
+"Python programs by using this function."
+msgstr ""
+
+#: deprecations/pending-removal-in-future.rst:88
 msgid ""
 ":class:`!pydoc.ErrorDuringImport`: A tuple value for *exc_info* parameter is "
 "deprecated, use an exception instance."
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:76
+#: deprecations/pending-removal-in-future.rst:91
 msgid ""
 ":mod:`re`: More strict rules are now applied for numerical group references "
 "and group names in regular expressions.  Only sequence of ASCII digits is "
@@ -179,179 +203,175 @@ msgid ""
 "underscore. (Contributed by Serhiy Storchaka in :gh:`91760`.)"
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:83
-msgid ""
-":mod:`!sre_compile`, :mod:`!sre_constants` and :mod:`!sre_parse` modules."
-msgstr ""
-
-#: deprecations/pending-removal-in-future.rst:85
+#: deprecations/pending-removal-in-future.rst:98
 msgid ""
 ":mod:`shutil`: :func:`~shutil.rmtree`'s *onerror* parameter is deprecated in "
 "Python 3.12; use the *onexc* parameter instead."
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:88
+#: deprecations/pending-removal-in-future.rst:101
 msgid ":mod:`ssl` options and protocols:"
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:90
+#: deprecations/pending-removal-in-future.rst:103
 msgid ":class:`ssl.SSLContext` without protocol argument is deprecated."
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:91
+#: deprecations/pending-removal-in-future.rst:104
 msgid ""
 ":class:`ssl.SSLContext`: :meth:`~ssl.SSLContext.set_npn_protocols` "
 "and :meth:`!selected_npn_protocol` are deprecated: use ALPN instead."
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:94
+#: deprecations/pending-removal-in-future.rst:107
 msgid "``ssl.OP_NO_SSL*`` options"
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:95
+#: deprecations/pending-removal-in-future.rst:108
 msgid "``ssl.OP_NO_TLS*`` options"
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:96
+#: deprecations/pending-removal-in-future.rst:109
 msgid "``ssl.PROTOCOL_SSLv3``"
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:97
+#: deprecations/pending-removal-in-future.rst:110
 msgid "``ssl.PROTOCOL_TLS``"
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:98
+#: deprecations/pending-removal-in-future.rst:111
 msgid "``ssl.PROTOCOL_TLSv1``"
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:99
+#: deprecations/pending-removal-in-future.rst:112
 msgid "``ssl.PROTOCOL_TLSv1_1``"
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:100
+#: deprecations/pending-removal-in-future.rst:113
 msgid "``ssl.PROTOCOL_TLSv1_2``"
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:101
+#: deprecations/pending-removal-in-future.rst:114
 msgid "``ssl.TLSVersion.SSLv3``"
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:102
+#: deprecations/pending-removal-in-future.rst:115
 msgid "``ssl.TLSVersion.TLSv1``"
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:103
+#: deprecations/pending-removal-in-future.rst:116
 msgid "``ssl.TLSVersion.TLSv1_1``"
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:105
+#: deprecations/pending-removal-in-future.rst:118
 msgid ":mod:`threading` methods:"
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:107
+#: deprecations/pending-removal-in-future.rst:120
 msgid ""
 ":meth:`!threading.Condition.notifyAll`: "
 "use :meth:`~threading.Condition.notify_all`."
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:108
+#: deprecations/pending-removal-in-future.rst:121
 msgid ":meth:`!threading.Event.isSet`: use :meth:`~threading.Event.is_set`."
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:109
+#: deprecations/pending-removal-in-future.rst:122
 msgid ""
 ":meth:`!threading.Thread.isDaemon`, :meth:`threading.Thread.setDaemon`: "
 "use :attr:`threading.Thread.daemon` attribute."
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:111
+#: deprecations/pending-removal-in-future.rst:124
 msgid ""
 ":meth:`!threading.Thread.getName`, :meth:`threading.Thread.setName`: "
 "use :attr:`threading.Thread.name` attribute."
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:113
+#: deprecations/pending-removal-in-future.rst:126
 msgid ":meth:`!threading.currentThread`: use :meth:`threading.current_thread`."
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:114
+#: deprecations/pending-removal-in-future.rst:127
 msgid ":meth:`!threading.activeCount`: use :meth:`threading.active_count`."
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:116
+#: deprecations/pending-removal-in-future.rst:129
 msgid ":class:`typing.Text` (:gh:`92332`)."
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:118
+#: deprecations/pending-removal-in-future.rst:131
+msgid ""
+"The internal class ``typing._UnionGenericAlias`` is no longer used to "
+"implement :class:`typing.Union`. To preserve compatibility with users using "
+"this private class, a compatibility shim will be provided until at least "
+"Python 3.17. (Contributed by Jelle Zijlstra in :gh:`105499`.)"
+msgstr ""
+
+#: deprecations/pending-removal-in-future.rst:136
 msgid ""
 ":class:`unittest.IsolatedAsyncioTestCase`: it is deprecated to return a "
 "value that is not ``None`` from a test case."
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:121
+#: deprecations/pending-removal-in-future.rst:139
 msgid ""
 ":mod:`urllib.parse` deprecated functions: :func:`~urllib.parse.urlparse` "
 "instead"
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:123
+#: deprecations/pending-removal-in-future.rst:141
 msgid "``splitattr()``"
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:124
+#: deprecations/pending-removal-in-future.rst:142
 msgid "``splithost()``"
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:125
+#: deprecations/pending-removal-in-future.rst:143
 msgid "``splitnport()``"
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:126
+#: deprecations/pending-removal-in-future.rst:144
 msgid "``splitpasswd()``"
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:127
+#: deprecations/pending-removal-in-future.rst:145
 msgid "``splitport()``"
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:128
+#: deprecations/pending-removal-in-future.rst:146
 msgid "``splitquery()``"
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:129
+#: deprecations/pending-removal-in-future.rst:147
 msgid "``splittag()``"
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:130
+#: deprecations/pending-removal-in-future.rst:148
 msgid "``splittype()``"
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:131
+#: deprecations/pending-removal-in-future.rst:149
 msgid "``splituser()``"
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:132
+#: deprecations/pending-removal-in-future.rst:150
 msgid "``splitvalue()``"
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:133
+#: deprecations/pending-removal-in-future.rst:151
 msgid "``to_bytes()``"
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:135
-msgid ""
-":mod:`urllib.request`: :class:`~urllib.request.URLopener` "
-"and :class:`~urllib.request.FancyURLopener` style of invoking requests is "
-"deprecated. Use newer :func:`~urllib.request.urlopen` functions and methods."
-msgstr ""
-
-#: deprecations/pending-removal-in-future.rst:139
+#: deprecations/pending-removal-in-future.rst:153
 msgid ""
 ":mod:`wsgiref`: ``SimpleHandler.stdout.write()`` should not do partial "
 "writes."
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:142
+#: deprecations/pending-removal-in-future.rst:156
 msgid ""
 ":mod:`xml.etree.ElementTree`: Testing the truth value of "
 "an :class:`~xml.etree.ElementTree.Element` is deprecated. In a future "
@@ -359,8 +379,8 @@ msgid ""
 "``elem is not None`` tests instead."
 msgstr ""
 
-#: deprecations/pending-removal-in-future.rst:147
+#: deprecations/pending-removal-in-future.rst:161
 msgid ""
-":meth:`zipimport.zipimporter.load_module` is deprecated: "
-"use :meth:`~zipimport.zipimporter.exec_module` instead."
+":func:`sys._clear_type_cache` is deprecated: "
+"use :func:`sys._clear_internal_caches` instead."
 msgstr ""

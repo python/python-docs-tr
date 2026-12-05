@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -20,29 +20,30 @@ msgstr ""
 msgid ":mod:`!syslog` --- Unix syslog library routines"
 msgstr ""
 
-#: library/syslog.rst:10
+#: library/syslog.rst:9
 msgid ""
 "This module provides an interface to the Unix ``syslog`` library routines. "
 "Refer to the Unix manual pages for a detailed description of the ``syslog`` "
 "facility."
 msgstr ""
 
-#: library/syslog.rst:14
+#: library/syslog.rst:13
 msgid "Availability"
 msgstr ""
 
-#: library/syslog.rst:16
+#: library/syslog.rst:15
 msgid ""
 "This module wraps the system ``syslog`` family of routines.  A pure Python "
 "library that can speak to a syslog server is available in "
-"the :mod:`logging.handlers` module as :class:`SysLogHandler`."
+"the :mod:`logging.handlers` module "
+"as :class:`~logging.handlers.SysLogHandler`."
 msgstr ""
 
-#: library/syslog.rst:20
+#: library/syslog.rst:19
 msgid "The module defines the following functions:"
 msgstr ""
 
-#: library/syslog.rst:26
+#: library/syslog.rst:25
 msgid ""
 "Send the string *message* to the system logger.  A trailing newline is added "
 "if necessary.  Each message is tagged with a priority composed of a "
@@ -52,39 +53,39 @@ msgid ""
 "value given in the :func:`openlog` call is used."
 msgstr ""
 
-#: library/syslog.rst:33
+#: library/syslog.rst:32
 msgid ""
 "If :func:`openlog` has not been called prior to the call "
-"to :func:`syslog`, :func:`openlog` will be called with no arguments."
+"to :func:`~syslog.syslog`, :func:`openlog` will be called with no arguments."
 msgstr ""
 
-#: library/syslog.rst:36
+#: library/syslog.rst:35
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``syslog.syslog`` with arguments "
 "``priority``, ``message``."
 msgstr ""
 
-#: library/syslog.rst:38
+#: library/syslog.rst:37
 msgid ""
 "In previous versions, :func:`openlog` would not be called automatically if "
-"it wasn't called prior to the call to :func:`syslog`, deferring to the "
-"syslog implementation to call ``openlog()``."
+"it wasn't called prior to the call to :func:`~syslog.syslog`, deferring to "
+"the syslog implementation to call ``openlog()``."
 msgstr ""
 
-#: library/syslog.rst:43
+#: library/syslog.rst:42
 msgid ""
 "This function is restricted in subinterpreters. (Only code that runs in "
 "multiple interpreters is affected and the restriction is not relevant for "
 "most users.) :func:`openlog` must be called in the main interpreter "
-"before :func:`syslog` may be used in a subinterpreter.  Otherwise it will "
-"raise :exc:`RuntimeError`."
+"before :func:`~syslog.syslog` may be used in a subinterpreter.  Otherwise it "
+"will raise :exc:`RuntimeError`."
 msgstr ""
 
 #: library/syslog.rst:53
 msgid ""
-"Logging options of subsequent :func:`syslog` calls can be set by "
-"calling :func:`openlog`.  :func:`syslog` will call :func:`openlog` with no "
-"arguments if the log is not currently open."
+"Logging options of subsequent :func:`~syslog.syslog` calls can be set by "
+"calling :func:`openlog`.  :func:`~syslog.syslog` will call :func:`openlog` "
+"with no arguments if the log is not currently open."
 msgstr ""
 
 #: library/syslog.rst:57
@@ -125,8 +126,8 @@ msgstr ""
 #: library/syslog.rst:82
 msgid ""
 "This causes the module to behave as it does when initially imported.  For "
-"example, :func:`openlog` will be called on the first :func:`syslog` call "
-"(if :func:`openlog` hasn't already been called), and *ident* and "
+"example, :func:`openlog` will be called on the first :func:`~syslog.syslog` "
+"call (if :func:`openlog` hasn't already been called), and *ident* and "
 "other :func:`openlog` parameters are reset to defaults."
 msgstr ""
 
@@ -139,8 +140,8 @@ msgstr ""
 #: library/syslog.rst:99
 msgid ""
 "Set the priority mask to *maskpri* and return the previous mask value.  "
-"Calls to :func:`syslog` with a priority level not set in *maskpri* are "
-"ignored. The default is to log all priorities.  The function "
+"Calls to :func:`~syslog.syslog` with a priority level not set in *maskpri* "
+"are ignored. The default is to log all priorities.  The function "
 "``LOG_MASK(pri)`` calculates the mask for the individual priority *pri*.  "
 "The function ``LOG_UPTO(pri)`` calculates the mask for all priorities up to "
 "and including *pri*."
@@ -156,49 +157,42 @@ msgstr ""
 msgid "The module defines the following constants:"
 msgstr ""
 
-#: library/syslog.rst:110
-msgid "Priority levels (high to low):"
+#: library/syslog.rst:120
+msgid "Priority levels (high to low)."
 msgstr ""
 
-#: library/syslog.rst:111
-msgid ":const:`LOG_EMERG`, :const:`LOG_ALERT`, :const:`LOG_CRIT`, :const:`LOG_ERR`, :const:`LOG_WARNING`, :const:`LOG_NOTICE`, :const:`LOG_INFO`, :const:`LOG_DEBUG`."
-msgstr ""
-
-#: library/syslog.rst:115
-msgid "Facilities:"
-msgstr ""
-
-#: library/syslog.rst:116
+#: library/syslog.rst:149
 msgid ""
-":const:`LOG_KERN`, :const:`LOG_USER`, :const:`LOG_MAIL`, :const:`LOG_DAEMON`, :const:`LOG_AUTH`, :const:`LOG_LPR`, :const:`LOG_NEWS`, :const:`LOG_UUCP`, :const:`LOG_CRON`, :const:`LOG_SYSLOG`, :const:`LOG_LOCAL0` "
-"to :const:`LOG_LOCAL7`, and, if defined in "
-"``<syslog.h>``, :const:`LOG_AUTHPRIV`."
+"Facilities, depending on availability in ``<syslog.h>`` "
+"for :const:`LOG_AUTHPRIV`, :const:`LOG_FTP`, :const:`LOG_NETINFO`, :const:`LOG_REMOTEAUTH`, :const:`LOG_INSTALL` "
+"and :const:`LOG_RAS`."
 msgstr ""
 
-#: library/syslog.rst:122
-msgid "Log options:"
-msgstr ""
-
-#: library/syslog.rst:123
+#: library/syslog.rst:153
 msgid ""
-":const:`LOG_PID`, :const:`LOG_CONS`, :const:`LOG_NDELAY`, and, if defined in "
-"``<syslog.h>``, :const:`LOG_ODELAY`, :const:`LOG_NOWAIT`, "
-"and :const:`LOG_PERROR`."
+"Added :const:`LOG_FTP`, :const:`LOG_NETINFO`, :const:`LOG_REMOTEAUTH`, :const:`LOG_INSTALL`, :const:`LOG_RAS`, "
+"and :const:`LOG_LAUNCHD`."
 msgstr ""
 
-#: library/syslog.rst:129
+#: library/syslog.rst:164
+msgid ""
+"Log options, depending on availability in ``<syslog.h>`` "
+"for :const:`LOG_ODELAY`, :const:`LOG_NOWAIT` and :const:`LOG_PERROR`."
+msgstr ""
+
+#: library/syslog.rst:169
 msgid "Examples"
 msgstr ""
 
-#: library/syslog.rst:132
+#: library/syslog.rst:172
 msgid "Simple example"
 msgstr ""
 
-#: library/syslog.rst:134
+#: library/syslog.rst:174
 msgid "A simple set of examples::"
 msgstr ""
 
-#: library/syslog.rst:136
+#: library/syslog.rst:176
 msgid ""
 "import syslog\n"
 "\n"
@@ -207,14 +201,14 @@ msgid ""
 "    syslog.syslog(syslog.LOG_ERR, 'Processing started')"
 msgstr ""
 
-#: library/syslog.rst:142
+#: library/syslog.rst:182
 msgid ""
 "An example of setting some log options, these would include the process ID "
 "in logged messages, and write the messages to the destination facility used "
 "for mail logging::"
 msgstr ""
 
-#: library/syslog.rst:146
+#: library/syslog.rst:186
 msgid ""
 "syslog.openlog(logoption=syslog.LOG_PID, facility=syslog.LOG_MAIL)\n"
 "syslog.syslog('E-mail processing initiated...')"

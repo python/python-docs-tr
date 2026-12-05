@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: 2024-04-10 21:30+0300\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -76,14 +76,16 @@ msgstr ""
 msgid ""
 "# Fibonacci numbers module\n"
 "\n"
-"def fib(n):    # write Fibonacci series up to n\n"
+"def fib(n):\n"
+"    \"\"\"Write Fibonacci series up to n.\"\"\"\n"
 "    a, b = 0, 1\n"
 "    while a < n:\n"
 "        print(a, end=' ')\n"
 "        a, b = b, a+b\n"
 "    print()\n"
 "\n"
-"def fib2(n):   # return Fibonacci series up to n\n"
+"def fib2(n):\n"
+"    \"\"\"Return Fibonacci series up to n.\"\"\"\n"
 "    result = []\n"
 "    a, b = 0, 1\n"
 "    while a < n:\n"
@@ -92,7 +94,7 @@ msgid ""
 "    return result"
 msgstr ""
 
-#: tutorial/modules.rst:45
+#: tutorial/modules.rst:47
 msgid ""
 "Now enter the Python interpreter and import this module with the following "
 "command::"
@@ -100,11 +102,11 @@ msgstr ""
 "Şimdi Python yorumlayıcısına girin ve bu modülü aşağıdaki komutla içe "
 "aktarın::"
 
-#: tutorial/modules.rst:48
+#: tutorial/modules.rst:50
 msgid ">>> import fibo"
 msgstr ""
 
-#: tutorial/modules.rst:50
+#: tutorial/modules.rst:52
 msgid ""
 "This does not add the names of the functions defined in ``fibo``  directly "
 "to the current :term:`namespace` (see :ref:`tut-scopes` for more details); "
@@ -116,7 +118,7 @@ msgstr ""
 "bkz. :ref:`tut-scopes`); oraya sadece ``fibo`` modül adını ekler. Modül "
 "adını kullanarak şu işlevlere erişebilirsiniz:"
 
-#: tutorial/modules.rst:55
+#: tutorial/modules.rst:57
 msgid ""
 ">>> fibo.fib(1000)\n"
 "0 1 1 2 3 5 8 13 21 34 55 89 144 233 377 610 987\n"
@@ -126,37 +128,57 @@ msgid ""
 "'fibo'"
 msgstr ""
 
-#: tutorial/modules.rst:62
+#: tutorial/modules.rst:64
 msgid ""
 "If you intend to use a function often you can assign it to a local name::"
 msgstr ""
 "Bir işlevi sık sık kullanmayı düşünüyorsanız, işlevi yerel bir ada "
 "atayabilirsiniz::"
 
-#: tutorial/modules.rst:64
+#: tutorial/modules.rst:66
 msgid ""
 ">>> fib = fibo.fib\n"
 ">>> fib(500)\n"
 "0 1 1 2 3 5 8 13 21 34 55 89 144 233 377"
 msgstr ""
 
-#: tutorial/modules.rst:72
+#: tutorial/modules.rst:74
 msgid "More on Modules"
 msgstr "Modüller hakkında daha fazla"
 
-#: tutorial/modules.rst:74
+#: tutorial/modules.rst:76
+#, fuzzy
 msgid ""
 "A module can contain executable statements as well as function definitions. "
-"These statements are intended to initialize the module. They are executed "
-"only the *first* time the module name is encountered in an import statement. "
-"[#]_ (They are also run if the file is executed as a script.)"
+"These statements initialize the module. Python executes them only the "
+"*first* time it loads the module. [#]_ (They are also run if the file is "
+"executed as a script.)"
 msgstr ""
 "Bir modül, işlev tanımlarının yanı sıra çalıştırılabilir ifadeler de "
 "içerebilir. Bu ifadeler modülü başlatmayı amaçlamaktadır. Yalnızca bir "
 "import ifadesinde modül adıyla karşılaşıldığında *ilk* kez yürütülürler. "
 "[#]_ (Dosya komut dosyası olarak yürütülürse de çalıştırılırlar.)"
 
-#: tutorial/modules.rst:79
+#: tutorial/modules.rst:81
+msgid ""
+"A :ref:`lazy import <lazy-imports>` delays this execution until the first "
+"use of the imported name. For example, in a new interpreter session::"
+msgstr ""
+
+#: tutorial/modules.rst:84
+msgid ""
+">>> lazy import fibo\n"
+">>> fibo.fib(10)  # Loads the module, then calls fib().\n"
+"0 1 1 2 3 5 8"
+msgstr ""
+
+#: tutorial/modules.rst:88
+msgid ""
+"Lazy imports are permitted only at module scope and "
+"outside :keyword:`try`/:keyword:`except`/:keyword:`finally` blocks."
+msgstr ""
+
+#: tutorial/modules.rst:91
 msgid ""
 "Each module has its own private namespace, which is used as the global "
 "namespace by all functions defined in the module. Thus, the author of a "
@@ -173,7 +195,7 @@ msgstr ""
 "atıfta bulunmak için kullanılan ``modname.itemname`` notasyonuyla "
 "dokunabilirsiniz."
 
-#: tutorial/modules.rst:86
+#: tutorial/modules.rst:98
 msgid ""
 "Modules can import other modules.  It is customary but not required to place "
 "all :keyword:`import` statements at the beginning of a module (or script, "
@@ -187,7 +209,7 @@ msgstr ""
 "üst düzeyine yerleştirilirse (herhangi bir işlev veya sınıfın dışında), "
 "modülün genel ad alanına eklenir."
 
-#: tutorial/modules.rst:91
+#: tutorial/modules.rst:103
 msgid ""
 "There is a variant of the :keyword:`import` statement that imports names "
 "from a module directly into the importing module's namespace.  For example::"
@@ -195,14 +217,14 @@ msgstr ""
 ":keyword:`import` ifadesinin, bir modülden adları doğrudan içe aktaran "
 "modülün ad alanına aktaran bir çeşidi vardır. Örneğin::"
 
-#: tutorial/modules.rst:94
+#: tutorial/modules.rst:106
 msgid ""
 ">>> from fibo import fib, fib2\n"
 ">>> fib(500)\n"
 "0 1 1 2 3 5 8 13 21 34 55 89 144 233 377"
 msgstr ""
 
-#: tutorial/modules.rst:98
+#: tutorial/modules.rst:110
 msgid ""
 "This does not introduce the module name from which the imports are taken in "
 "the local namespace (so in the example, ``fibo`` is not defined)."
@@ -210,20 +232,20 @@ msgstr ""
 "Bu, içe aktarmaların yerel ad alanında alındığı modül adını tanıtmaz(bu "
 "nedenle örnekte ``fibo`` tanımlanmamıştır)."
 
-#: tutorial/modules.rst:101
+#: tutorial/modules.rst:113
 msgid "There is even a variant to import all names that a module defines::"
 msgstr ""
 "Bir modülün tanımladığı tüm adları içe aktarmak için bir varyant bile "
 "vardır::"
 
-#: tutorial/modules.rst:103
+#: tutorial/modules.rst:115
 msgid ""
 ">>> from fibo import *\n"
 ">>> fib(500)\n"
 "0 1 1 2 3 5 8 13 21 34 55 89 144 233 377"
 msgstr ""
 
-#: tutorial/modules.rst:107
+#: tutorial/modules.rst:119
 msgid ""
 "This imports all names except those beginning with an underscore (``_``). In "
 "most cases Python programmers do not use this facility since it introduces "
@@ -235,7 +257,7 @@ msgstr ""
 "bilinmeyen bir ad kümesi ekler ve muhtemelen önceden tanımladığınız bazı "
 "şeyleri gizler."
 
-#: tutorial/modules.rst:112
+#: tutorial/modules.rst:124
 msgid ""
 "Note that in general the practice of importing ``*`` from a module or "
 "package is frowned upon, since it often causes poorly readable code. "
@@ -246,7 +268,7 @@ msgstr ""
 "edin. Ancak, etkileşimli oturumlarda yazmayı kaydetmek için kullanmak sorun "
 "değildir."
 
-#: tutorial/modules.rst:116
+#: tutorial/modules.rst:128
 msgid ""
 "If the module name is followed by :keyword:`!as`, then the name "
 "following :keyword:`!as` is bound directly to the imported module."
@@ -254,14 +276,14 @@ msgstr ""
 "Modül adının ardından :keyword:`!as` geliyorsa, :keyword:`!as` 'den sonraki "
 "ad doğrudan içe aktarılan modüle bağlanır."
 
-#: tutorial/modules.rst:121
+#: tutorial/modules.rst:133
 msgid ""
 ">>> import fibo as fib\n"
 ">>> fib.fib(500)\n"
 "0 1 1 2 3 5 8 13 21 34 55 89 144 233 377"
 msgstr ""
 
-#: tutorial/modules.rst:125
+#: tutorial/modules.rst:137
 msgid ""
 "This is effectively importing the module in the same way that ``import "
 "fibo`` will do, with the only difference of it being available as ``fib``."
@@ -269,20 +291,20 @@ msgstr ""
 "Bu, modülün ``import fibo`` 'nun yapacağı şekilde etkin bir şekilde içe "
 "aktarılmasıdır, tek farkı ``fib`` olarak mevcut olmasıdır."
 
-#: tutorial/modules.rst:128
+#: tutorial/modules.rst:140
 msgid ""
 "It can also be used when utilising :keyword:`from` with similar effects::"
 msgstr ""
 "Benzer efektlere sahip :keyword:`from` kullanılırken de kullanılabilir::"
 
-#: tutorial/modules.rst:130
+#: tutorial/modules.rst:142
 msgid ""
 ">>> from fibo import fib as fibonacci\n"
 ">>> fibonacci(500)\n"
 "0 1 1 2 3 5 8 13 21 34 55 89 144 233 377"
 msgstr ""
 
-#: tutorial/modules.rst:137
+#: tutorial/modules.rst:149
 msgid ""
 "For efficiency reasons, each module is only imported once per interpreter "
 "session.  Therefore, if you change your modules, you must restart the "
@@ -296,19 +318,19 @@ msgstr ""
 "tek bir modülse, :func:`importlib.reload`, örneğin ``importlib; "
 "importlib.reload(modulename)``."
 
-#: tutorial/modules.rst:147
+#: tutorial/modules.rst:159
 msgid "Executing modules as scripts"
 msgstr "Modülleri komut dosyası olarak yürütme"
 
-#: tutorial/modules.rst:149
+#: tutorial/modules.rst:161
 msgid "When you run a Python module with ::"
 msgstr "Bir Python modülünü :: ile çalıştırdığınızda::"
 
-#: tutorial/modules.rst:151
+#: tutorial/modules.rst:163
 msgid "python fibo.py <arguments>"
 msgstr ""
 
-#: tutorial/modules.rst:153
+#: tutorial/modules.rst:165
 msgid ""
 "the code in the module will be executed, just as if you imported it, but "
 "with the ``__name__`` set to ``\"__main__\"``.  That means that by adding "
@@ -317,14 +339,14 @@ msgstr ""
 "modüldeki kod, içe aktardığınız gibi yürütülür, ancak ``__name__`` "
 "``\"__main__\"`` olarak ayarlanır. Bu, modülünüzün sonuna bu kodu ekleyerek:"
 
-#: tutorial/modules.rst:157
+#: tutorial/modules.rst:169
 msgid ""
 "if __name__ == \"__main__\":\n"
 "    import sys\n"
 "    fib(int(sys.argv[1]))"
 msgstr ""
 
-#: tutorial/modules.rst:161
+#: tutorial/modules.rst:173
 msgid ""
 "you can make the file usable as a script as well as an importable module, "
 "because the code that parses the command line only runs if the module is "
@@ -334,23 +356,23 @@ msgstr ""
 "kullanılabilir hale getirebilirsiniz, çünkü komut satırını ayrıştıran kod "
 "yalnızca modül \"main\" dosya olarak yürütülürse çalışır:"
 
-#: tutorial/modules.rst:165
+#: tutorial/modules.rst:177
 msgid ""
 "$ python fibo.py 50\n"
 "0 1 1 2 3 5 8 13 21 34"
 msgstr ""
 
-#: tutorial/modules.rst:170
+#: tutorial/modules.rst:182
 msgid "If the module is imported, the code is not run::"
 msgstr "Modül içe aktarılırsa kod çalıştırılmaz::"
 
-#: tutorial/modules.rst:172
+#: tutorial/modules.rst:184
 msgid ""
 ">>> import fibo\n"
 ">>>"
 msgstr ""
 
-#: tutorial/modules.rst:175
+#: tutorial/modules.rst:187
 msgid ""
 "This is often used either to provide a convenient user interface to a "
 "module, or for testing purposes (running the module as a script executes a "
@@ -360,11 +382,11 @@ msgstr ""
 "amacıyla kullanılır (modülü komut dosyası olarak çalıştırmak bir test paketi "
 "yürütür)."
 
-#: tutorial/modules.rst:182
+#: tutorial/modules.rst:194
 msgid "The Module Search Path"
 msgstr "Modül Arama Yolu"
 
-#: tutorial/modules.rst:186
+#: tutorial/modules.rst:198
 msgid ""
 "When a module named :mod:`!spam` is imported, the interpreter first searches "
 "for a built-in module with that name. These module names are listed "
@@ -380,7 +402,7 @@ msgstr ""
 "listesinde :file:`spam.py` adlı bir dosya arar. :data:`sys.path` bu "
 "konumlardan başlatılır:"
 
-#: tutorial/modules.rst:192
+#: tutorial/modules.rst:204
 msgid ""
 "The directory containing the input script (or the current directory when no "
 "file is specified)."
@@ -388,7 +410,7 @@ msgstr ""
 "Girdi komut dosyasını içeren dizin (veya dosya belirtilmediğinde geçerli "
 "dizin)."
 
-#: tutorial/modules.rst:194
+#: tutorial/modules.rst:206
 msgid ""
 ":envvar:`PYTHONPATH` (a list of directory names, with the same syntax as the "
 "shell variable :envvar:`PATH`)."
@@ -396,7 +418,7 @@ msgstr ""
 ":envvar:`PYTHONPATH` (kabuk değişkeni :envvar:`PATH` ile aynı sözdizimine "
 "sahip dizin adlarının listesi)."
 
-#: tutorial/modules.rst:196
+#: tutorial/modules.rst:208
 msgid ""
 "The installation-dependent default (by convention including a ``site-"
 "packages`` directory, handled by the :mod:`site` module)."
@@ -404,11 +426,11 @@ msgstr ""
 "Kuruluma bağlı varsayılan (kural olarak, :mod:`site` modülü tarafından "
 "işlenen bir \"site-packages\" dizini dahil)."
 
-#: tutorial/modules.rst:199
+#: tutorial/modules.rst:211
 msgid "More details are at :ref:`sys-path-init`."
 msgstr "Daha fazla ayrıntı :ref:`sys-path-init` adresindedir."
 
-#: tutorial/modules.rst:202
+#: tutorial/modules.rst:214
 msgid ""
 "On file systems which support symlinks, the directory containing the input "
 "script is calculated after the symlink is followed. In other words the "
@@ -418,7 +440,7 @@ msgstr ""
 "girdi komut dosyasını içeren dizin hesaplanır. Başka bir deyişle, symlink "
 "içeren dizin modül arama yoluna **not** eklenir."
 
-#: tutorial/modules.rst:206
+#: tutorial/modules.rst:218
 msgid ""
 "After initialization, Python programs can modify :data:`sys.path`.  The "
 "directory containing the script being run is placed at the beginning of the "
@@ -434,11 +456,11 @@ msgstr ""
 "anlamına gelir. Değiştirme amaçlanmadığı sürece bu bir hatadır.  Daha fazla "
 "bilgi için :ref:`tut-standardmodules` bölümüne bakın."
 
-#: tutorial/modules.rst:219
+#: tutorial/modules.rst:231
 msgid "\"Compiled\" Python files"
 msgstr "\"Derlenmiş\" Python dosyaları"
 
-#: tutorial/modules.rst:221
+#: tutorial/modules.rst:233
 msgid ""
 "To speed up loading modules, Python caches the compiled version of each "
 "module in the ``__pycache__`` directory under the name :file:`module."
@@ -456,7 +478,7 @@ msgstr ""
 "alınacaktır. Bu adlandırma kuralı, farklı sürümlerden ve Python'un farklı "
 "sürümlerinden derlenmiş modüllerin bir arada var olmasına izin verir."
 
-#: tutorial/modules.rst:229
+#: tutorial/modules.rst:241
 msgid ""
 "Python checks the modification date of the source against the compiled "
 "version to see if it's out of date and needs to be recompiled.  This is a "
@@ -470,7 +492,7 @@ msgstr ""
 "bağımsızdır, bu nedenle aynı kitaplık farklı mimarilere sahip sistemler "
 "arasında paylaşılabilir."
 
-#: tutorial/modules.rst:234
+#: tutorial/modules.rst:246
 msgid ""
 "Python does not check the cache in two circumstances.  First, it always "
 "recompiles and does not store the result for the module that's loaded "
@@ -485,11 +507,11 @@ msgstr ""
 "(yalnızca derlenmiş) bir dağıtımı desteklemek için, derlenen modül kaynak "
 "dizinde olmalı ve bir kaynak modül olmamalıdır."
 
-#: tutorial/modules.rst:241
+#: tutorial/modules.rst:253
 msgid "Some tips for experts:"
 msgstr "Uzmanlar için bazı ipuçları:"
 
-#: tutorial/modules.rst:243
+#: tutorial/modules.rst:255
 msgid ""
 "You can use the :option:`-O` or :option:`-OO` switches on the Python command "
 "to reduce the size of a compiled module.  The ``-O`` switch removes assert "
@@ -508,7 +530,7 @@ msgstr ""
 "etiketine sahiptir ve genellikle daha küçüktür. Gelecekteki sürümler, "
 "optimizasyonun etkilerini değiştirebilir."
 
-#: tutorial/modules.rst:251
+#: tutorial/modules.rst:263
 msgid ""
 "A program doesn't run any faster when it is read from a ``.pyc`` file than "
 "when it is read from a ``.py`` file; the only thing that's faster about "
@@ -518,7 +540,7 @@ msgstr ""
 "okunduğundan daha hızlı çalışmaz; ``.pyc`` dosyaları hakkında daha hızlı "
 "olan tek şey, yüklenme hızlarıdır."
 
-#: tutorial/modules.rst:255
+#: tutorial/modules.rst:267
 msgid ""
 "The module :mod:`compileall` can create .pyc files for all modules in a "
 "directory."
@@ -526,7 +548,7 @@ msgstr ""
 ":mod:`compileall` modülü, bir dizindeki tüm modüller için .pyc dosyaları "
 "oluşturabilir."
 
-#: tutorial/modules.rst:258
+#: tutorial/modules.rst:270
 msgid ""
 "There is more detail on this process, including a flow chart of the "
 "decisions, in :pep:`3147`."
@@ -534,11 +556,11 @@ msgstr ""
 ":pep:`3147` 'de, kararların bir akış şeması da dahil olmak üzere, bu süreç "
 "hakkında daha fazla ayrıntı bulunmaktadır."
 
-#: tutorial/modules.rst:265
+#: tutorial/modules.rst:277
 msgid "Standard Modules"
 msgstr "Standart modüller"
 
-#: tutorial/modules.rst:269
+#: tutorial/modules.rst:281
 msgid ""
 "Python comes with a library of standard modules, described in a separate "
 "document, the Python Library Reference (\"Library Reference\" hereafter).  "
@@ -565,7 +587,7 @@ msgstr ""
 "değişkenleri birincil ve ikincil istemler olarak kullanılan dizeleri "
 "tanımlar::"
 
-#: tutorial/modules.rst:281
+#: tutorial/modules.rst:293
 msgid ""
 ">>> import sys\n"
 ">>> sys.ps1\n"
@@ -578,13 +600,13 @@ msgid ""
 "C>"
 msgstr ""
 
-#: tutorial/modules.rst:292
+#: tutorial/modules.rst:304
 msgid ""
 "These two variables are only defined if the interpreter is in interactive "
 "mode."
 msgstr "Bu iki değişken yalnızca yorumlayıcı etkileşimli moddaysa tanımlanır."
 
-#: tutorial/modules.rst:294
+#: tutorial/modules.rst:306
 msgid ""
 "The variable ``sys.path`` is a list of strings that determines the "
 "interpreter's search path for modules. It is initialized to a default path "
@@ -598,17 +620,17 @@ msgstr ""
 "alınan varsayılan bir yola başlatılır. Standart liste işlemlerini kullanarak "
 "değiştirebilirsiniz::"
 
-#: tutorial/modules.rst:300
+#: tutorial/modules.rst:312
 msgid ""
 ">>> import sys\n"
 ">>> sys.path.append('/ufs/guido/lib/python')"
 msgstr ""
 
-#: tutorial/modules.rst:307
+#: tutorial/modules.rst:319
 msgid "The :func:`dir` Function"
 msgstr ":func:`dir` Fonksiyonu"
 
-#: tutorial/modules.rst:309
+#: tutorial/modules.rst:321
 msgid ""
 "The built-in function :func:`dir` is used to find out which names a module "
 "defines.  It returns a sorted list of strings::"
@@ -616,7 +638,7 @@ msgstr ""
 "Yerleşik fonksiyon :func:`dir`, bir modülün hangi adları tanımladığını "
 "bulmak için kullanılır. Sıralanmış bir dize listesi döndürür::"
 
-#: tutorial/modules.rst:312
+#: tutorial/modules.rst:324
 msgid ""
 ">>> import fibo, sys\n"
 ">>> dir(fibo)\n"
@@ -652,13 +674,13 @@ msgid ""
 " 'warnoptions']"
 msgstr ""
 
-#: tutorial/modules.rst:338
+#: tutorial/modules.rst:350
 msgid ""
 "Without arguments, :func:`dir` lists the names you have defined currently::"
 msgstr ""
 "Argümanlar olmadan, :func:`dir`, şu anda tanımladığınız adları listeler::"
 
-#: tutorial/modules.rst:340
+#: tutorial/modules.rst:352
 msgid ""
 ">>> a = [1, 2, 3, 4, 5]\n"
 ">>> import fibo\n"
@@ -667,14 +689,14 @@ msgid ""
 "['__builtins__', '__name__', 'a', 'fib', 'fibo', 'sys']"
 msgstr ""
 
-#: tutorial/modules.rst:346
+#: tutorial/modules.rst:358
 msgid ""
 "Note that it lists all types of names: variables, modules, functions, etc."
 msgstr ""
 "Her tür adın listelendiğini unutmayın: değişkenler, modüller, fonksiyonlar "
 "vb."
 
-#: tutorial/modules.rst:350
+#: tutorial/modules.rst:362
 msgid ""
 ":func:`dir` does not list the names of built-in functions and variables.  If "
 "you want a list of those, they are defined in the standard "
@@ -684,7 +706,7 @@ msgstr ""
 "Bunların bir listesini istiyorsanız, standart modül :mod:`builtins` 'de "
 "tanımlanırlar::"
 
-#: tutorial/modules.rst:354
+#: tutorial/modules.rst:366
 msgid ""
 ">>> import builtins\n"
 ">>> dir(builtins)\n"
@@ -720,11 +742,11 @@ msgid ""
 " 'zip']"
 msgstr ""
 
-#: tutorial/modules.rst:389
+#: tutorial/modules.rst:401
 msgid "Packages"
 msgstr "Paketler"
 
-#: tutorial/modules.rst:391
+#: tutorial/modules.rst:403
 msgid ""
 "Packages are a way of structuring Python's module namespace by using "
 "\"dotted module names\".  For example, the module name :mod:`!A.B` "
@@ -742,7 +764,7 @@ msgstr ""
 "NumPy veya Pillow gibi çok modüllü paketlerin yazarlarını birbirlerinin "
 "modül isimleri hakkında endişelenmekten kurtarır."
 
-#: tutorial/modules.rst:399
+#: tutorial/modules.rst:411
 msgid ""
 "Suppose you want to design a collection of modules (a \"package\") for the "
 "uniform handling of sound files and sound data.  There are many different "
@@ -768,7 +790,7 @@ msgstr ""
 "akışı yazıyor olacaksınız. İşte paketiniz için olası bir yapı (hiyerarşik "
 "bir dosya sistemi cinsinden ifade edilir):"
 
-#: tutorial/modules.rst:410
+#: tutorial/modules.rst:422
 msgid ""
 "sound/                          Top-level package\n"
 "      __init__.py               Initialize the sound package\n"
@@ -795,7 +817,7 @@ msgid ""
 "              ..."
 msgstr ""
 
-#: tutorial/modules.rst:436
+#: tutorial/modules.rst:448
 msgid ""
 "When importing the package, Python searches through the directories on "
 "``sys.path`` looking for the package subdirectory."
@@ -803,7 +825,7 @@ msgstr ""
 "Paketi içe aktarırken Python, paket alt dizinini arayan ``sys.path`` "
 "üzerindeki dizinleri arar."
 
-#: tutorial/modules.rst:439
+#: tutorial/modules.rst:451
 msgid ""
 "The :file:`__init__.py` files are required to make Python treat directories "
 "containing the file as packages (unless using a :term:`namespace package`, a "
@@ -822,7 +844,7 @@ msgstr ""
 "zamanda paket için başlatma kodunu çalıştırabilir veya daha sonra "
 "açıklanacak olan ``__all__`` değişkenini ayarlayabilir."
 
-#: tutorial/modules.rst:447
+#: tutorial/modules.rst:459
 msgid ""
 "Users of the package can import individual modules from the package, for "
 "example::"
@@ -830,11 +852,11 @@ msgstr ""
 "Paketin kullanıcıları, paketin içindeki ayrı modülleri içe aktarabilir, "
 "örneğin::"
 
-#: tutorial/modules.rst:450
+#: tutorial/modules.rst:462
 msgid "import sound.effects.echo"
 msgstr ""
 
-#: tutorial/modules.rst:452
+#: tutorial/modules.rst:464
 msgid ""
 "This loads the submodule :mod:`!sound.effects.echo`.  It must be referenced "
 "with its full name. ::"
@@ -842,19 +864,19 @@ msgstr ""
 "Bu, :mod:`!sound.effects.echo` alt modülünü yükler.  Tam adı ile referans "
 "verilmelidir. ::"
 
-#: tutorial/modules.rst:455
+#: tutorial/modules.rst:467
 msgid "sound.effects.echo.echofilter(input, output, delay=0.7, atten=4)"
 msgstr ""
 
-#: tutorial/modules.rst:457
+#: tutorial/modules.rst:469
 msgid "An alternative way of importing the submodule is::"
 msgstr "Alt modülü içe aktarmanın alternatif bir yolu::"
 
-#: tutorial/modules.rst:459
+#: tutorial/modules.rst:471
 msgid "from sound.effects import echo"
 msgstr ""
 
-#: tutorial/modules.rst:461
+#: tutorial/modules.rst:473
 msgid ""
 "This also loads the submodule :mod:`!echo`, and makes it available without "
 "its package prefix, so it can be used as follows::"
@@ -862,11 +884,11 @@ msgstr ""
 "Bu aynı zamanda :mod:`!echo` alt modülünü yükler ve paket öneki olmadan "
 "kullanılabilir hale getirir, böylece aşağıdaki gibi kullanılabilir::"
 
-#: tutorial/modules.rst:464
+#: tutorial/modules.rst:476
 msgid "echo.echofilter(input, output, delay=0.7, atten=4)"
 msgstr ""
 
-#: tutorial/modules.rst:466
+#: tutorial/modules.rst:478
 msgid ""
 "Yet another variation is to import the desired function or variable "
 "directly::"
@@ -874,11 +896,11 @@ msgstr ""
 "Yine başka bir varyasyon, istenen işlevi veya değişkeni doğrudan içe "
 "aktarmaktır::"
 
-#: tutorial/modules.rst:468
+#: tutorial/modules.rst:480
 msgid "from sound.effects.echo import echofilter"
 msgstr ""
 
-#: tutorial/modules.rst:470
+#: tutorial/modules.rst:482
 msgid ""
 "Again, this loads the submodule :mod:`!echo`, but this makes its "
 "function :func:`!echofilter` directly available::"
@@ -886,11 +908,11 @@ msgstr ""
 "Yine, bu, :mod:`!echo` alt modülünü yükler, ancak bu, :func:`!echofilter` "
 "fonksiyonunu doğrudan kullanılabilir hale getirir::"
 
-#: tutorial/modules.rst:473
+#: tutorial/modules.rst:485
 msgid "echofilter(input, output, delay=0.7, atten=4)"
 msgstr ""
 
-#: tutorial/modules.rst:475
+#: tutorial/modules.rst:487
 msgid ""
 "Note that when using ``from package import item``, the item can be either a "
 "submodule (or subpackage) of the package, or some  other name defined in the "
@@ -906,7 +928,7 @@ msgstr ""
 "varsayar ve yüklemeye çalışır. Onu bulamazsa, bir :exc:`ImportError` "
 "istisnası ortaya çıkar."
 
-#: tutorial/modules.rst:482
+#: tutorial/modules.rst:494
 msgid ""
 "Contrarily, when using syntax like ``import item.subitem.subsubitem``, each "
 "item except for the last must be a package; the last item can be a module or "
@@ -918,11 +940,11 @@ msgstr ""
 "olabilir, ancak önceki öğede tanımlanan bir sınıf, fonksiyon veya değişken "
 "olamaz."
 
-#: tutorial/modules.rst:491
+#: tutorial/modules.rst:503
 msgid "Importing \\* From a Package"
 msgstr "Bir Paketten \\* İçe Aktarma"
 
-#: tutorial/modules.rst:495
+#: tutorial/modules.rst:507
 msgid ""
 "Now what happens when the user writes ``from sound.effects import *``?  "
 "Ideally, one would hope that this somehow goes out to the filesystem, finds "
@@ -937,7 +959,7 @@ msgstr ""
 "içe aktarıldığında gerçekleşmesi gereken istenmeyen yan etkilere neden "
 "olabilir."
 
-#: tutorial/modules.rst:501
+#: tutorial/modules.rst:513
 msgid ""
 "The only solution is for the package author to provide an explicit index of "
 "the package.  The :keyword:`import` statement uses the following convention: "
@@ -959,11 +981,11 @@ msgstr ""
 "desteklememeye de karar verebilirler. Örneğin, :file:`sound/effects/"
 "__init__.py` dosyası şu kodu içerebilir::"
 
-#: tutorial/modules.rst:511
+#: tutorial/modules.rst:523
 msgid "__all__ = [\"echo\", \"surround\", \"reverse\"]"
 msgstr ""
 
-#: tutorial/modules.rst:513
+#: tutorial/modules.rst:525
 msgid ""
 "This would mean that ``from sound.effects import *`` would import the three "
 "named submodules of the :mod:`!sound.effects` package."
@@ -971,7 +993,7 @@ msgstr ""
 "Bu, ``from sound.effects import *`` ifadesinin :mod:`!sound.effects` "
 "paketinin üç adlandırılmış alt modülünü içe aktaracağı anlamına gelir."
 
-#: tutorial/modules.rst:516
+#: tutorial/modules.rst:528
 msgid ""
 "Be aware that submodules might become shadowed by locally defined names. For "
 "example, if you added a ``reverse`` function to the :file:`sound/effects/"
@@ -987,7 +1009,7 @@ msgstr ""
 "ancak *reverse`` alt modülünü içe aktarmaz, çünkü yerel olarak tanımlanmış "
 "``reverse`` fonksiyonu tarafından gölgelenir::"
 
-#: tutorial/modules.rst:523
+#: tutorial/modules.rst:535
 msgid ""
 "__all__ = [\n"
 "    \"echo\",      # refers to the 'echo.py' file\n"
@@ -999,7 +1021,7 @@ msgid ""
 "    return msg[::-1]    #     in the case of a 'from sound.effects import *'"
 msgstr ""
 
-#: tutorial/modules.rst:532
+#: tutorial/modules.rst:544
 msgid ""
 "If ``__all__`` is not defined, the statement ``from sound.effects import *`` "
 "does *not* import all submodules from the package :mod:`!sound.effects` into "
@@ -1021,14 +1043,14 @@ msgstr ""
 "deyimleri tarafından açıkça yüklenmiş olan paketin tüm alt modüllerini de "
 "içerir.  Bu kodu göz önünde bulundurun::"
 
-#: tutorial/modules.rst:541
+#: tutorial/modules.rst:553
 msgid ""
 "import sound.effects.echo\n"
 "import sound.effects.surround\n"
 "from sound.effects import *"
 msgstr ""
 
-#: tutorial/modules.rst:545
+#: tutorial/modules.rst:557
 msgid ""
 "In this example, the :mod:`!echo` and :mod:`!surround` modules are imported "
 "in the current namespace because they are defined in the :mod:`!"
@@ -1040,7 +1062,7 @@ msgstr ""
 "için geçerli ad alanında içe aktarılır.  (Bu aynı zamanda ``__all__`` "
 "tanımlandığında da çalışır)."
 
-#: tutorial/modules.rst:550
+#: tutorial/modules.rst:562
 msgid ""
 "Although certain modules are designed to export only names that follow "
 "certain patterns when you use ``import *``, it is still considered bad "
@@ -1050,7 +1072,7 @@ msgstr ""
 "eden adları dışa aktarmak üzere tasarlanmış olsa da, üretim kodunda yine de "
 "kötü uygulama olarak kabul edilir."
 
-#: tutorial/modules.rst:554
+#: tutorial/modules.rst:566
 msgid ""
 "Remember, there is nothing wrong with using ``from package import "
 "specific_submodule``!  In fact, this is the recommended notation unless the "
@@ -1061,11 +1083,11 @@ msgstr ""
 "tarafı yok! Aslında, içe aktarma modülünün farklı paketlerden aynı ada sahip "
 "alt modülleri kullanması gerekmedikçe, önerilen gösterim budur."
 
-#: tutorial/modules.rst:563
+#: tutorial/modules.rst:575
 msgid "Intra-package References"
 msgstr "Paket İçi Referanslar"
 
-#: tutorial/modules.rst:565
+#: tutorial/modules.rst:577
 msgid ""
 "When packages are structured into subpackages (as with the :mod:`!sound` "
 "package in the example), you can use absolute imports to refer to submodules "
@@ -1080,7 +1102,7 @@ msgstr ""
 "echo` modülünü kullanması gerekiyorsa, ``from sound.effects import echo`` "
 "kullanabilir."
 
-#: tutorial/modules.rst:571
+#: tutorial/modules.rst:583
 msgid ""
 "You can also write relative imports, with the ``from module import name`` "
 "form of import statement.  These imports use leading dots to indicate the "
@@ -1093,57 +1115,31 @@ msgstr ""
 "belirtmek için baştaki noktaları kullanır. Örneğin :mod:`!surround` "
 "modülünden şunları kullanabilirsiniz::"
 
-#: tutorial/modules.rst:576
+#: tutorial/modules.rst:588
 msgid ""
 "from . import echo\n"
 "from .. import formats\n"
 "from ..filters import equalizer"
 msgstr ""
 
-#: tutorial/modules.rst:580
+#: tutorial/modules.rst:592
+#, fuzzy
 msgid ""
-"Note that relative imports are based on the name of the current module.  "
-"Since the name of the main module is always ``\"__main__\"``, modules "
-"intended for use as the main module of a Python application must always use "
-"absolute imports."
+"Note that relative imports are based on the name of the current module's "
+"package. Since the main module does not have a package, modules intended for "
+"use as the main module of a Python application must always use absolute "
+"imports."
 msgstr ""
 "Göreceli içe aktarmaların geçerli modülün adını temel aldığını unutmayın.  "
 "Ana modülün adı her zaman  ``\"__main__\"`` olduğundan, bir Python "
 "uygulamasının ana modülü olarak kullanılması amaçlanan modüller her zaman "
 "mutlak içe aktarma kullanmalıdır."
 
-#: tutorial/modules.rst:586
-msgid "Packages in Multiple Directories"
-msgstr "Birden Çok Dizindeki Paketler"
-
-#: tutorial/modules.rst:588
-#, fuzzy
-msgid ""
-"Packages support one more special attribute, :attr:`~module.__path__`.  This "
-"is initialized to be a :term:`sequence` of strings containing the name of "
-"the directory holding the package's :file:`__init__.py` before the code in "
-"that file is executed.  This variable can be modified; doing so affects "
-"future searches for modules and subpackages contained in the package."
-msgstr ""
-"Paketler bir özel özelliği daha destekler, :attr:`__path__`. Bu, o dosyadaki "
-"kod yürütülmeden önce paketin :file:`__init__.py` dosyasını tutan dizinin "
-"adını içeren bir liste olacak şekilde başlatılır. Bu değişken "
-"değiştirilebilir; bunu yapmak, pakette bulunan modüller ve alt paketler için "
-"gelecekteki aramaları etkiler."
-
-#: tutorial/modules.rst:595
-msgid ""
-"While this feature is not often needed, it can be used to extend the set of "
-"modules found in a package."
-msgstr ""
-"Bu özelliğe sıklıkla ihtiyaç duyulmasa da, bir pakette bulunan modül "
-"dizisini genişletmek için kullanılabilir."
-
-#: tutorial/modules.rst:600
+#: tutorial/modules.rst:598
 msgid "Footnotes"
 msgstr "Dipnotlar"
 
-#: tutorial/modules.rst:601
+#: tutorial/modules.rst:599
 msgid ""
 "In fact function definitions are also 'statements' that are 'executed'; the "
 "execution of a module-level function definition adds the function name to "
@@ -1153,26 +1149,51 @@ msgstr ""
 "düzeyinde bir işlev tanımının çalıştırılması, işlev adını modülün genel ad "
 "alanına ekler."
 
-#: tutorial/modules.rst:267 tutorial/modules.rst:348
+#: tutorial/modules.rst:279 tutorial/modules.rst:360
 msgid "module"
 msgstr "modül"
 
-#: tutorial/modules.rst:184
+#: tutorial/modules.rst:196
 msgid "search"
 msgstr "arama"
 
-#: tutorial/modules.rst:184
+#: tutorial/modules.rst:196
 msgid "path"
 msgstr "dizin"
 
-#: tutorial/modules.rst:267
+#: tutorial/modules.rst:279
 msgid "sys"
 msgstr "sys"
 
-#: tutorial/modules.rst:348
+#: tutorial/modules.rst:360
 msgid "builtins"
 msgstr "yerleşikler"
 
-#: tutorial/modules.rst:493
+#: tutorial/modules.rst:505
 msgid "__all__"
 msgstr "__all__"
+
+#~ msgid "Packages in Multiple Directories"
+#~ msgstr "Birden Çok Dizindeki Paketler"
+
+#, fuzzy
+#~ msgid ""
+#~ "Packages support one more special attribute, :attr:`~module.__path__`.  "
+#~ "This is initialized to be a :term:`sequence` of strings containing the "
+#~ "name of the directory holding the package's :file:`__init__.py` before "
+#~ "the code in that file is executed.  This variable can be modified; doing "
+#~ "so affects future searches for modules and subpackages contained in the "
+#~ "package."
+#~ msgstr ""
+#~ "Paketler bir özel özelliği daha destekler, :attr:`__path__`. Bu, o "
+#~ "dosyadaki kod yürütülmeden önce paketin :file:`__init__.py` dosyasını "
+#~ "tutan dizinin adını içeren bir liste olacak şekilde başlatılır. Bu "
+#~ "değişken değiştirilebilir; bunu yapmak, pakette bulunan modüller ve alt "
+#~ "paketler için gelecekteki aramaları etkiler."
+
+#~ msgid ""
+#~ "While this feature is not often needed, it can be used to extend the set "
+#~ "of modules found in a package."
+#~ msgstr ""
+#~ "Bu özelliğe sıklıkla ihtiyaç duyulmasa da, bir pakette bulunan modül "
+#~ "dizisini genişletmek için kullanılabilir."

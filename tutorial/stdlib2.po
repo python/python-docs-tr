@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: 2022-01-02 22:55+0300\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -18,7 +18,8 @@ msgstr ""
 "X-Generator: Poedit 3.0.1\n"
 
 #: tutorial/stdlib2.rst:5
-msgid "Brief Tour of the Standard Library --- Part II"
+#, fuzzy
+msgid "Brief tour of the standard library --- part II"
 msgstr "Standart Kütüphanenin Kısa Özeti --- Bölüm II"
 
 #: tutorial/stdlib2.rst:7
@@ -31,7 +32,8 @@ msgstr ""
 "bulunur."
 
 #: tutorial/stdlib2.rst:14
-msgid "Output Formatting"
+#, fuzzy
+msgid "Output formatting"
 msgstr "Çıktı Biçimlendirmesi"
 
 #: tutorial/stdlib2.rst:16
@@ -234,7 +236,8 @@ msgstr ""
 "mümkün kılar."
 
 #: tutorial/stdlib2.rst:134
-msgid "Working with Binary Data Record Layouts"
+#, fuzzy
+msgid "Working with binary data record layouts"
 msgstr "İkili Veri Kaydı Düzenleriyle Çalışma"
 
 #: tutorial/stdlib2.rst:136
@@ -310,14 +313,13 @@ msgid ""
 "\n"
 "class AsyncZip(threading.Thread):\n"
 "    def __init__(self, infile, outfile):\n"
-"        threading.Thread.__init__(self)\n"
+"        super().__init__()\n"
 "        self.infile = infile\n"
 "        self.outfile = outfile\n"
 "\n"
 "    def run(self):\n"
-"        f = zipfile.ZipFile(self.outfile, 'w', zipfile.ZIP_DEFLATED)\n"
-"        f.write(self.infile)\n"
-"        f.close()\n"
+"        with zipfile.ZipFile(self.outfile, 'w', zipfile.ZIP_DEFLATED) as f:\n"
+"            f.write(self.infile)\n"
 "        print('Finished background zip of:', self.infile)\n"
 "\n"
 "background = AsyncZip('mydata.txt', 'myarchive.zip')\n"
@@ -328,7 +330,7 @@ msgid ""
 "print('Main program waited until background was done.')"
 msgstr ""
 
-#: tutorial/stdlib2.rst:198
+#: tutorial/stdlib2.rst:197
 msgid ""
 "The principal challenge of multi-threaded applications is coordinating "
 "threads that share data or other resources.  To that end, the threading "
@@ -340,7 +342,7 @@ msgstr ""
 "parçacığı modülü, kilitler, olaylar, koşul değişkenleri ve semaforlar dahil "
 "olmak üzere bir dizi senkronizasyon ilkesi sağlar."
 
-#: tutorial/stdlib2.rst:203
+#: tutorial/stdlib2.rst:202
 msgid ""
 "While those tools are powerful, minor design errors can result in problems "
 "that are difficult to reproduce.  So, the preferred approach to task "
@@ -359,11 +361,11 @@ msgstr ""
 "kullanan uygulamaların tasarımı daha kolay, daha okunaklı ve daha "
 "güvenilirdir."
 
-#: tutorial/stdlib2.rst:214
+#: tutorial/stdlib2.rst:213
 msgid "Logging"
 msgstr "Günlükleme"
 
-#: tutorial/stdlib2.rst:216
+#: tutorial/stdlib2.rst:215
 msgid ""
 "The :mod:`logging` module offers a full featured and flexible logging "
 "system. At its simplest, log messages are sent to a file or to "
@@ -373,7 +375,7 @@ msgstr ""
 "basit haliyle, günlük mesajları bir dosyaya veya ``sys.stderr`` adresine "
 "gönderilir::"
 
-#: tutorial/stdlib2.rst:219
+#: tutorial/stdlib2.rst:218
 msgid ""
 "import logging\n"
 "logging.debug('Debugging information')\n"
@@ -383,18 +385,18 @@ msgid ""
 "logging.critical('Critical error -- shutting down')"
 msgstr ""
 
-#: tutorial/stdlib2.rst:226
+#: tutorial/stdlib2.rst:225
 msgid "This produces the following output:"
 msgstr "Bu, aşağıdaki çıktıyı üretir:"
 
-#: tutorial/stdlib2.rst:228
+#: tutorial/stdlib2.rst:227
 msgid ""
 "WARNING:root:Warning:config file server.conf not found\n"
 "ERROR:root:Error occurred\n"
 "CRITICAL:root:Critical error -- shutting down"
 msgstr ""
 
-#: tutorial/stdlib2.rst:234
+#: tutorial/stdlib2.rst:233
 msgid ""
 "By default, informational and debugging messages are suppressed and the "
 "output is sent to standard error.  Other output options include routing "
@@ -410,7 +412,7 @@ msgstr ""
 "seçebilir: :const:`~logging.DEBUG`, :const:`~logging.INFO`, :const:`~logging.WARNING`, :const:`~logging.ERROR` , "
 "ve :const:`~logging.CRITICAL`."
 
-#: tutorial/stdlib2.rst:241
+#: tutorial/stdlib2.rst:240
 msgid ""
 "The logging system can be configured directly from Python or can be loaded "
 "from a user editable configuration file for customized logging without "
@@ -420,11 +422,12 @@ msgstr ""
 "değiştirmeden özelleştirilmiş günlük kaydı için kullanıcı tarafından "
 "düzenlenebilir bir yapılandırma dosyasından yüklenebilir."
 
-#: tutorial/stdlib2.rst:249
-msgid "Weak References"
+#: tutorial/stdlib2.rst:248
+#, fuzzy
+msgid "Weak references"
 msgstr "Zayıf Başvurular"
 
-#: tutorial/stdlib2.rst:251
+#: tutorial/stdlib2.rst:250
 msgid ""
 "Python does automatic memory management (reference counting for most objects "
 "and :term:`garbage collection` to eliminate cycles).  The memory is freed "
@@ -435,7 +438,7 @@ msgstr ""
 "yapılan son başvurunun ortadan kaldırılmasından kısa bir süre sonra serbest "
 "bırakılır."
 
-#: tutorial/stdlib2.rst:255
+#: tutorial/stdlib2.rst:254
 msgid ""
 "This approach works fine for most applications but occasionally there is a "
 "need to track objects only as long as they are being used by something else. "
@@ -455,7 +458,7 @@ msgstr ""
 "geri arama tetiklenir. Tipik uygulamalar, oluşturması pahalı olan nesneleri "
 "önbelleğe almayı içerir::"
 
-#: tutorial/stdlib2.rst:263
+#: tutorial/stdlib2.rst:262
 msgid ""
 ">>> import weakref, gc\n"
 ">>> class A:\n"
@@ -476,16 +479,17 @@ msgid ""
 "Traceback (most recent call last):\n"
 "  File \"<stdin>\", line 1, in <module>\n"
 "    d['primary']                # entry was automatically removed\n"
-"  File \"C:/python312/lib/weakref.py\", line 46, in __getitem__\n"
+"  File \"C:/python315/lib/weakref.py\", line 46, in __getitem__\n"
 "    o = self.data[key]()\n"
 "KeyError: 'primary'"
 msgstr ""
 
-#: tutorial/stdlib2.rst:290
-msgid "Tools for Working with Lists"
+#: tutorial/stdlib2.rst:289
+#, fuzzy
+msgid "Tools for working with lists"
 msgstr "Listelerle Çalışma Araçları"
 
-#: tutorial/stdlib2.rst:292
+#: tutorial/stdlib2.rst:291
 msgid ""
 "Many data structure needs can be met with the built-in list type. However, "
 "sometimes there is a need for alternative implementations with different "
@@ -495,7 +499,7 @@ msgstr ""
 "bazen farklı performans ödünleşimleri ile alternatif uygulamalara ihtiyaç "
 "duyulmaktadır."
 
-#: tutorial/stdlib2.rst:296
+#: tutorial/stdlib2.rst:295
 #, fuzzy
 msgid ""
 "The :mod:`array` module provides an :class:`~array.array` object that is "
@@ -510,7 +514,7 @@ msgstr ""
 "olağan 16 bayt yerine iki baytlık işaretsiz ikili sayılar (tür kodu "
 "``\"H\"``) olarak saklanan bir sayı dizisini gösterir:"
 
-#: tutorial/stdlib2.rst:302
+#: tutorial/stdlib2.rst:301
 msgid ""
 ">>> from array import array\n"
 ">>> a = array('H', [4000, 10, 700, 22222])\n"
@@ -520,7 +524,7 @@ msgid ""
 "array('H', [10, 700])"
 msgstr ""
 
-#: tutorial/stdlib2.rst:309
+#: tutorial/stdlib2.rst:308
 #, fuzzy
 msgid ""
 "The :mod:`collections` module provides a :class:`~collections.deque` object "
@@ -533,7 +537,7 @@ msgstr ""
 "bir :class:`~collections.deque()` nesnesi sağlar. Bu nesneler, kuyruklar "
 "uygulamak ve ilk ağaç aramalarını genişletmek için çok uygundur::"
 
-#: tutorial/stdlib2.rst:314
+#: tutorial/stdlib2.rst:313
 msgid ""
 ">>> from collections import deque\n"
 ">>> d = deque([\"task1\", \"task2\", \"task3\"])\n"
@@ -542,7 +546,7 @@ msgid ""
 "Handling task1"
 msgstr ""
 
-#: tutorial/stdlib2.rst:322
+#: tutorial/stdlib2.rst:321
 msgid ""
 "unsearched = deque([starting_node])\n"
 "def breadth_first_search(unsearched):\n"
@@ -553,7 +557,7 @@ msgid ""
 "        unsearched.append(m)"
 msgstr ""
 
-#: tutorial/stdlib2.rst:330
+#: tutorial/stdlib2.rst:329
 msgid ""
 "In addition to alternative list implementations, the library also offers "
 "other tools such as the :mod:`bisect` module with functions for manipulating "
@@ -563,7 +567,7 @@ msgstr ""
 "listeleri işlemek için işlevlere sahip :mod:`bisect` modülü gibi başka "
 "araçlar da sunar::"
 
-#: tutorial/stdlib2.rst:334
+#: tutorial/stdlib2.rst:333
 msgid ""
 ">>> import bisect\n"
 ">>> scores = [(100, 'perl'), (200, 'tcl'), (400, 'lua'), (500, 'python')]\n"
@@ -572,7 +576,7 @@ msgid ""
 "[(100, 'perl'), (200, 'tcl'), (300, 'ruby'), (400, 'lua'), (500, 'python')]"
 msgstr ""
 
-#: tutorial/stdlib2.rst:340
+#: tutorial/stdlib2.rst:339
 msgid ""
 "The :mod:`heapq` module provides functions for implementing heaps based on "
 "regular lists.  The lowest valued entry is always kept at position zero.  "
@@ -584,7 +588,7 @@ msgstr ""
 "Bu, en küçük öğeye tekrar tekrar erişen ancak tam liste sıralamasını "
 "çalıştırmak istemeyen uygulamalar için kullanışlıdır::"
 
-#: tutorial/stdlib2.rst:345
+#: tutorial/stdlib2.rst:344
 msgid ""
 ">>> from heapq import heapify, heappop, heappush\n"
 ">>> data = [1, 3, 5, 7, 9, 2, 4, 6, 8, 0]\n"
@@ -594,12 +598,12 @@ msgid ""
 "[-5, 0, 1]"
 msgstr ""
 
-#: tutorial/stdlib2.rst:356
+#: tutorial/stdlib2.rst:355
 #, fuzzy
-msgid "Decimal Floating-Point Arithmetic"
+msgid "Decimal floating-point arithmetic"
 msgstr "Ondalık Kayan Nokta Aritmetiği"
 
-#: tutorial/stdlib2.rst:358
+#: tutorial/stdlib2.rst:357
 #, fuzzy
 msgid ""
 "The :mod:`decimal` module offers a :class:`~decimal.Decimal` datatype for "
@@ -611,28 +615,28 @@ msgstr ""
 "yerleşik :class:`float` uygulamasıyla karşılaştırıldığında, sınıf özellikle "
 "için yararlıdır"
 
-#: tutorial/stdlib2.rst:362
+#: tutorial/stdlib2.rst:361
 msgid ""
 "financial applications and other uses which require exact decimal "
 "representation,"
 msgstr ""
 "tam ondalık gösterim gerektiren finansal uygulamalar ve diğer kullanımlar,"
 
-#: tutorial/stdlib2.rst:364
+#: tutorial/stdlib2.rst:363
 msgid "control over precision,"
 msgstr "hassasiyet üzerinde kontrol,"
 
-#: tutorial/stdlib2.rst:365
+#: tutorial/stdlib2.rst:364
 msgid "control over rounding to meet legal or regulatory requirements,"
 msgstr ""
 "yasal veya düzenleyici gereklilikleri karşılamak için yuvarlama üzerinde "
 "kontrol,"
 
-#: tutorial/stdlib2.rst:366
+#: tutorial/stdlib2.rst:365
 msgid "tracking of significant decimal places, or"
 msgstr "önemli ondalık basamakların izlenmesi veya"
 
-#: tutorial/stdlib2.rst:367
+#: tutorial/stdlib2.rst:366
 msgid ""
 "applications where the user expects the results to match calculations done "
 "by hand."
@@ -640,7 +644,7 @@ msgstr ""
 "kullanıcının sonuçların elle yapılan hesaplamalarla eşleşmesini beklediği "
 "uygulamalar."
 
-#: tutorial/stdlib2.rst:370
+#: tutorial/stdlib2.rst:369
 msgid ""
 "For example, calculating a 5% tax on a 70 cent phone charge gives different "
 "results in decimal floating point and binary floating point. The difference "
@@ -650,7 +654,7 @@ msgstr ""
 "nokta ve ikili kayan nokta için farklı sonuçlar verir. Sonuçlar en yakın "
 "küsurata yuvarlanırsa fark önemli hale gelir::"
 
-#: tutorial/stdlib2.rst:374
+#: tutorial/stdlib2.rst:373
 msgid ""
 ">>> from decimal import *\n"
 ">>> round(Decimal('0.70') * Decimal('1.05'), 2)\n"
@@ -659,7 +663,7 @@ msgid ""
 "0.73"
 msgstr ""
 
-#: tutorial/stdlib2.rst:380
+#: tutorial/stdlib2.rst:379
 msgid ""
 "The :class:`~decimal.Decimal` result keeps a trailing zero, automatically "
 "inferring four place significance from multiplicands with two place "
@@ -673,7 +677,7 @@ msgstr ""
 "ondalık miktarları tam olarak temsil edemediğinde ortaya çıkabilecek "
 "sorunları önler."
 
-#: tutorial/stdlib2.rst:386
+#: tutorial/stdlib2.rst:385
 msgid ""
 "Exact representation enables the :class:`~decimal.Decimal` class to perform "
 "modulo calculations and equality tests that are unsuitable for binary "
@@ -683,7 +687,7 @@ msgstr ""
 "uygun olmayan modlo hesaplamaları ve eşitlik testleri gerçekleştirmesini "
 "sağlar::"
 
-#: tutorial/stdlib2.rst:390
+#: tutorial/stdlib2.rst:389
 msgid ""
 ">>> Decimal('1.00') % Decimal('.10')\n"
 "Decimal('0.00')\n"
@@ -696,7 +700,7 @@ msgid ""
 "False"
 msgstr ""
 
-#: tutorial/stdlib2.rst:400
+#: tutorial/stdlib2.rst:399
 msgid ""
 "The :mod:`decimal` module provides arithmetic with as much precision as "
 "needed::"
@@ -704,7 +708,7 @@ msgstr ""
 ":mod:`decimal` modülü, aritmetikle birlikte gerektiği kadar hassasiyet "
 "sağlar::"
 
-#: tutorial/stdlib2.rst:402
+#: tutorial/stdlib2.rst:401
 msgid ""
 ">>> getcontext().prec = 36\n"
 ">>> Decimal(1) / Decimal(7)\n"

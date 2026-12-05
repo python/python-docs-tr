@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -20,11 +20,11 @@ msgstr ""
 msgid ":mod:`!zipfile` --- Work with ZIP archives"
 msgstr ""
 
-#: library/zipfile.rst:10
+#: library/zipfile.rst:7
 msgid "**Source code:** :source:`Lib/zipfile/`"
 msgstr ""
 
-#: library/zipfile.rst:14
+#: library/zipfile.rst:11
 msgid ""
 "The ZIP file format is a common archive and compression standard. This "
 "module provides tools to create, read, write, append, and list a ZIP file.  "
@@ -32,56 +32,66 @@ msgid ""
 "as defined in `PKZIP Application Note`_."
 msgstr ""
 
-#: library/zipfile.rst:19
+#: library/zipfile.rst:16
 msgid ""
-"This module does not currently handle multi-disk ZIP files. It can handle "
-"ZIP files that use the ZIP64 extensions (that is ZIP files that are more "
-"than 4 GiB in size).  It supports decryption of encrypted files in ZIP "
-"archives, but it currently cannot create an encrypted file.  Decryption is "
-"extremely slow as it is implemented in native Python rather than C."
+"This module does not handle multipart ZIP files. It can handle ZIP files "
+"that use the ZIP64 extensions (that is ZIP files that are more than 4 GiB in "
+"size).  It supports decryption of encrypted files in ZIP archives, but it "
+"cannot create an encrypted file.  Decryption is extremely slow as it is "
+"implemented in native Python rather than C."
 msgstr ""
 
 #: library/zipfile.rst:26
+msgid ""
+"Handling compressed archives requires :term:`optional modules <optional "
+"module>` such as :mod:`zlib`, :mod:`bz2`, :mod:`lzma`, "
+"and :mod:`compression.zstd`. If any of them are missing from your copy of "
+"CPython, look for documentation from your distributor (that is, whoever "
+"provided Python to you). If you are the distributor, see :ref:`optional-"
+"module-requirements`."
+msgstr ""
+
+#: library/zipfile.rst:33
 msgid "The module defines the following items:"
 msgstr ""
 
-#: library/zipfile.rst:30
+#: library/zipfile.rst:37
 msgid "The error raised for bad ZIP files."
 msgstr ""
 
-#: library/zipfile.rst:37
+#: library/zipfile.rst:44
 msgid ""
 "Alias of :exc:`BadZipFile`, for compatibility with older Python versions."
 msgstr ""
 
-#: library/zipfile.rst:44
+#: library/zipfile.rst:51
 msgid ""
 "The error raised when a ZIP file would require ZIP64 functionality but that "
 "has not been enabled."
 msgstr ""
 
-#: library/zipfile.rst:51
+#: library/zipfile.rst:58
 msgid ""
 "The class for reading and writing ZIP files.  See section :ref:`zipfile-"
 "objects` for constructor details."
 msgstr ""
 
-#: library/zipfile.rst:58
+#: library/zipfile.rst:65
 msgid ""
 "Class that implements a subset of the interface provided "
 "by :class:`pathlib.Path`, including the "
 "full :class:`importlib.resources.abc.Traversable` interface."
 msgstr ""
 
-#: library/zipfile.rst:68
+#: library/zipfile.rst:75
 msgid "Class for creating ZIP archives containing Python libraries."
 msgstr ""
 
-#: library/zipfile.rst:73
+#: library/zipfile.rst:80
 msgid ""
 "Class used to represent information about a member of an archive. Instances "
 "of this class are returned by the :meth:`.getinfo` and :meth:`.infolist` "
-"methods of :class:`ZipFile` objects.  Most users of the :mod:`zipfile` "
+"methods of :class:`ZipFile` objects.  Most users of the :mod:`!zipfile` "
 "module will not need to create these, but only use those created by this "
 "module. *filename* should be the full name of the archive member, and "
 "*date_time* should be a tuple containing six fields which describe the time "
@@ -89,79 +99,111 @@ msgid ""
 "section :ref:`zipinfo-objects`."
 msgstr ""
 
-#: library/zipfile.rst:84
+#: library/zipfile.rst:89
+msgid ""
+"A public :attr:`!compress_level` attribute has been added to expose the "
+"formerly protected :attr:`!_compresslevel`.  The older protected name "
+"continues to work as a property for backwards compatibility."
+msgstr ""
+
+#: library/zipfile.rst:97
+msgid ""
+"Resolve the date_time, compression attributes, and external attributes to "
+"suitable defaults as used by :meth:`ZipFile.writestr`."
+msgstr ""
+
+#: library/zipfile.rst:100
+msgid "Returns self for chaining."
+msgstr ""
+
+#: library/zipfile.rst:107
 msgid ""
 "Returns ``True`` if *filename* is a valid ZIP file based on its magic "
 "number, otherwise returns ``False``.  *filename* may be a file or file-like "
 "object too."
 msgstr ""
 
-#: library/zipfile.rst:87
+#: library/zipfile.rst:110
 msgid "Support for file and file-like objects."
 msgstr ""
 
-#: library/zipfile.rst:93
+#: library/zipfile.rst:116
 msgid "The numeric constant for an uncompressed archive member."
 msgstr ""
 
-#: library/zipfile.rst:98
+#: library/zipfile.rst:121
 msgid ""
 "The numeric constant for the usual ZIP compression method.  This requires "
 "the :mod:`zlib` module."
 msgstr ""
 
-#: library/zipfile.rst:104
+#: library/zipfile.rst:127
 msgid ""
 "The numeric constant for the BZIP2 compression method.  This requires "
 "the :mod:`bz2` module."
 msgstr ""
 
-#: library/zipfile.rst:111
+#: library/zipfile.rst:134
 msgid ""
 "The numeric constant for the LZMA compression method.  This requires "
 "the :mod:`lzma` module."
 msgstr ""
 
-#: library/zipfile.rst:118
+#: library/zipfile.rst:141
 msgid ""
-"The ZIP file format specification has included support for bzip2 compression "
-"since 2001, and for LZMA compression since 2006. However, some tools "
-"(including older Python releases) do not support these compression methods, "
-"and may either refuse to process the ZIP file altogether, or fail to extract "
-"individual files."
+"The numeric constant for Zstandard compression. This requires "
+"the :mod:`compression.zstd` module."
 msgstr ""
 
-#: library/zipfile.rst:127
+#: library/zipfile.rst:146
+msgid ""
+"In APPNOTE 6.3.7, the method ID ``20`` was assigned to Zstandard "
+"compression. This was changed in APPNOTE 6.3.8 to method ID ``93`` to avoid "
+"conflicts, with method ID ``20`` being deprecated. For compatibility, "
+"the :mod:`!zipfile` module reads both method IDs but will only write data "
+"with method ID ``93``."
+msgstr ""
+
+#: library/zipfile.rst:156
+msgid ""
+"The ZIP file format specification has included support for bzip2 compression "
+"since 2001, for LZMA compression since 2006, and Zstandard compression since "
+"2020. However, some tools (including older Python releases) do not support "
+"these compression methods, and may either refuse to process the ZIP file "
+"altogether, or fail to extract individual files."
+msgstr ""
+
+#: library/zipfile.rst:164
 msgid "`PKZIP Application Note`_"
 msgstr ""
 
-#: library/zipfile.rst:128
+#: library/zipfile.rst:165
 msgid ""
 "Documentation on the ZIP file format by Phil Katz, the creator of the format "
 "and algorithms used."
 msgstr ""
 
-#: library/zipfile.rst:131
+#: library/zipfile.rst:168
 msgid "`Info-ZIP Home Page <https://infozip.sourceforge.net/>`_"
 msgstr ""
 
-#: library/zipfile.rst:132
+#: library/zipfile.rst:169
 msgid ""
 "Information about the Info-ZIP project's ZIP archive programs and "
 "development libraries."
 msgstr ""
 
-#: library/zipfile.rst:139
-msgid "ZipFile Objects"
+#: library/zipfile.rst:176
+msgid "ZipFile objects"
 msgstr ""
 
-#: library/zipfile.rst:146
+#: library/zipfile.rst:183
 msgid ""
 "Open a ZIP file, where *file* can be a path to a file (a string), a file-"
 "like object or a :term:`path-like object`."
 msgstr ""
 
-#: library/zipfile.rst:149
+#: library/zipfile.rst:186
 msgid ""
 "The *mode* parameter should be ``'r'`` to read an existing file, ``'w'`` to "
 "truncate and write a new file, ``'a'`` to append to an existing file, or "
@@ -175,27 +217,28 @@ msgid ""
 "``'r'`` or ``'a'``, the file should be seekable."
 msgstr ""
 
-#: library/zipfile.rst:161
+#: library/zipfile.rst:198
 msgid ""
 "*compression* is the ZIP compression method to use when writing the archive, "
-"and should be :const:`ZIP_STORED`, :const:`ZIP_DEFLATED`, :const:`ZIP_BZIP2` "
-"or :const:`ZIP_LZMA`; unrecognized values will "
+"and should "
+"be :const:`ZIP_STORED`, :const:`ZIP_DEFLATED`, :const:`ZIP_BZIP2`, :const:`ZIP_LZMA`, "
+"or :const:`ZIP_ZSTANDARD`; unrecognized values will "
 "cause :exc:`NotImplementedError` to be raised.  "
-"If :const:`ZIP_DEFLATED`, :const:`ZIP_BZIP2` or :const:`ZIP_LZMA` is "
-"specified but the corresponding module (:mod:`zlib`, :mod:`bz2` "
-"or :mod:`lzma`) is not available, :exc:`RuntimeError` is raised. The default "
-"is :const:`ZIP_STORED`."
+"If :const:`ZIP_DEFLATED`, :const:`ZIP_BZIP2`, :const:`ZIP_LZMA`, "
+"or :const:`ZIP_ZSTANDARD` is specified but the corresponding module "
+"(:mod:`zlib`, :mod:`bz2`, :mod:`lzma`, or :mod:`compression.zstd`) is not "
+"available, :exc:`RuntimeError` is raised. The default is :const:`ZIP_STORED`."
 msgstr ""
 
-#: library/zipfile.rst:169
+#: library/zipfile.rst:207
 msgid ""
 "If *allowZip64* is ``True`` (the default) zipfile will create ZIP files that "
 "use the ZIP64 extensions when the zipfile is larger than 4 GiB. If it is "
-"``false`` :mod:`zipfile` will raise an exception when the ZIP file would "
+"``false`` :mod:`!zipfile` will raise an exception when the ZIP file would "
 "require ZIP64 extensions."
 msgstr ""
 
-#: library/zipfile.rst:174
+#: library/zipfile.rst:212
 msgid ""
 "The *compresslevel* parameter controls the compression level to use when "
 "writing files to the archive. When using :const:`ZIP_STORED` "
@@ -203,10 +246,14 @@ msgid ""
 "integers ``0`` through ``9`` are accepted (see :class:`zlib "
 "<zlib.compressobj>` for more information). When using :const:`ZIP_BZIP2` "
 "integers ``1`` through ``9`` are accepted (see :class:`bz2 <bz2.BZ2File>` "
-"for more information)."
+"for more information). When using :const:`ZIP_ZSTANDARD` integers "
+"``-131072`` through ``22`` are commonly accepted "
+"(see :attr:`CompressionParameter.compression_level "
+"<compression.zstd.CompressionParameter.compression_level>` for more on "
+"retrieving valid values and their meaning)."
 msgstr ""
 
-#: library/zipfile.rst:743
+#: library/zipfile.rst:811
 msgid ""
 "The *strict_timestamps* argument, when set to ``False``, allows to zip files "
 "older than 1980-01-01 at the cost of setting the timestamp to 1980-01-01. "
@@ -214,40 +261,40 @@ msgid ""
 "also set to the limit."
 msgstr ""
 
-#: library/zipfile.rst:188
+#: library/zipfile.rst:230
 msgid ""
 "When mode is ``'r'``, *metadata_encoding* may be set to the name of a codec, "
 "which will be used to decode metadata such as the names of members and ZIP "
 "comments."
 msgstr ""
 
-#: library/zipfile.rst:192
+#: library/zipfile.rst:234
 msgid ""
 "If the file is created with mode ``'w'``, ``'x'`` or ``'a'`` and "
 "then :meth:`closed <close>` without adding any files to the archive, the "
 "appropriate ZIP structures for an empty archive will be written to the file."
 msgstr ""
 
-#: library/zipfile.rst:196
+#: library/zipfile.rst:238
 msgid ""
 "ZipFile is also a context manager and therefore supports the :keyword:`with` "
 "statement.  In the example, *myzip* is closed after the :keyword:`!with` "
 "statement's suite is finished---even if an exception occurs::"
 msgstr ""
 
-#: library/zipfile.rst:200
+#: library/zipfile.rst:242
 msgid ""
 "with ZipFile('spam.zip', 'w') as myzip:\n"
 "    myzip.write('eggs.txt')"
 msgstr ""
 
-#: library/zipfile.rst:205
+#: library/zipfile.rst:247
 msgid ""
 "*metadata_encoding* is an instance-wide setting for the ZipFile. It is not "
-"currently possible to set this on a per-member basis."
+"possible to set this on a per-member basis."
 msgstr ""
 
-#: library/zipfile.rst:208
+#: library/zipfile.rst:250
 msgid ""
 "This attribute is a workaround for legacy implementations which produce "
 "archives with names in the current locale encoding or code page (mostly on "
@@ -257,73 +304,73 @@ msgid ""
 "is a Python-specific extension."
 msgstr ""
 
-#: library/zipfile.rst:216
+#: library/zipfile.rst:258
 msgid "Added the ability to use :class:`ZipFile` as a context manager."
 msgstr ""
 
-#: library/zipfile.rst:219
+#: library/zipfile.rst:261
 msgid "Added support for :mod:`bzip2 <bz2>` and :mod:`lzma` compression."
 msgstr ""
 
-#: library/zipfile.rst:656
+#: library/zipfile.rst:724
 msgid "ZIP64 extensions are enabled by default."
 msgstr ""
 
-#: library/zipfile.rst:225
+#: library/zipfile.rst:267
 msgid ""
 "Added support for writing to unseekable streams. Added support for the "
 "``'x'`` mode."
 msgstr ""
 
-#: library/zipfile.rst:229
+#: library/zipfile.rst:271
 msgid ""
 "Previously, a plain :exc:`RuntimeError` was raised for unrecognized "
 "compression values."
 msgstr ""
 
-#: library/zipfile.rst:233
+#: library/zipfile.rst:275
 msgid "The *file* parameter accepts a :term:`path-like object`."
 msgstr ""
 
-#: library/zipfile.rst:236
+#: library/zipfile.rst:278
 msgid "Add the *compresslevel* parameter."
 msgstr ""
 
-#: library/zipfile.rst:239
+#: library/zipfile.rst:281
 msgid "The *strict_timestamps* keyword-only parameter."
 msgstr ""
 
-#: library/zipfile.rst:242
+#: library/zipfile.rst:284
 msgid ""
 "Added support for specifying member name encoding for reading metadata in "
 "the zipfile's directory and file headers."
 msgstr ""
 
-#: library/zipfile.rst:249
+#: library/zipfile.rst:291
 msgid ""
 "Close the archive file.  You must call :meth:`close` before exiting your "
 "program or essential records will not be written."
 msgstr ""
 
-#: library/zipfile.rst:255
+#: library/zipfile.rst:297
 msgid ""
 "Return a :class:`ZipInfo` object with information about the archive member "
 "*name*.  Calling :meth:`getinfo` for a name not currently contained in the "
 "archive will raise a :exc:`KeyError`."
 msgstr ""
 
-#: library/zipfile.rst:262
+#: library/zipfile.rst:304
 msgid ""
 "Return a list containing a :class:`ZipInfo` object for each member of the "
 "archive.  The objects are in the same order as their entries in the actual "
 "ZIP file on disk if an existing archive was opened."
 msgstr ""
 
-#: library/zipfile.rst:269
+#: library/zipfile.rst:311
 msgid "Return a list of archive members by name."
 msgstr ""
 
-#: library/zipfile.rst:274
+#: library/zipfile.rst:316
 msgid ""
 "Access a member of the archive as a binary file-like object.  *name* can be "
 "either the name of a file within the archive or a :class:`ZipInfo` object.  "
@@ -332,20 +379,20 @@ msgid ""
 "a :class:`bytes` object."
 msgstr ""
 
-#: library/zipfile.rst:280
+#: library/zipfile.rst:322
 msgid ""
 ":meth:`~ZipFile.open` is also a context manager and therefore supports "
 "the :keyword:`with` statement::"
 msgstr ""
 
-#: library/zipfile.rst:283
+#: library/zipfile.rst:325
 msgid ""
 "with ZipFile('spam.zip') as myzip:\n"
 "    with myzip.open('eggs.txt') as myfile:\n"
 "        print(myfile.read())"
 msgstr ""
 
-#: library/zipfile.rst:287
+#: library/zipfile.rst:329
 msgid ""
 "With *mode* ``'r'`` the file-like object (``ZipExtFile``) is read-only and "
 "provides the following "
@@ -353,7 +400,7 @@ msgid ""
 "These objects can operate independently of the ZipFile."
 msgstr ""
 
-#: library/zipfile.rst:294
+#: library/zipfile.rst:336
 msgid ""
 "With ``mode='w'``, a writable file handle is returned, which supports "
 "the :meth:`~io.BufferedIOBase.write` method.  While a writable file handle "
@@ -361,7 +408,14 @@ msgid ""
 "a :exc:`ValueError`."
 msgstr ""
 
-#: library/zipfile.rst:299
+#: library/zipfile.rst:341
+msgid ""
+"In both cases the file-like object has also attributes :attr:`!name`, which "
+"is equivalent to the name of a file within the archive, and :attr:`!mode`, "
+"which is ``'rb'`` or ``'wb'`` depending on the input mode."
+msgstr ""
+
+#: library/zipfile.rst:345
 msgid ""
 "When writing a file, if the file size is not known in advance but may exceed "
 "2 GiB, pass ``force_zip64=True`` to ensure that the header format is capable "
@@ -370,32 +424,39 @@ msgid ""
 "as the *name* parameter."
 msgstr ""
 
-#: library/zipfile.rst:307
+#: library/zipfile.rst:353
 msgid ""
 "The :meth:`.open`, :meth:`read` and :meth:`extract` methods can take a "
 "filename or a :class:`ZipInfo` object.  You will appreciate this when trying "
 "to read a ZIP file that contains members with duplicate names."
 msgstr ""
 
-#: library/zipfile.rst:311
+#: library/zipfile.rst:357
 msgid ""
 "Removed support of ``mode='U'``.  Use :class:`io.TextIOWrapper` for reading "
 "compressed text files in :term:`universal newlines` mode."
 msgstr ""
 
-#: library/zipfile.rst:315
+#: library/zipfile.rst:361
 msgid ""
 ":meth:`ZipFile.open` can now be used to write files into the archive with "
 "the ``mode='w'`` option."
 msgstr ""
 
-#: library/zipfile.rst:319
+#: library/zipfile.rst:365
 msgid ""
 "Calling :meth:`.open` on a closed ZipFile will raise a :exc:`ValueError`. "
 "Previously, a :exc:`RuntimeError` was raised."
 msgstr ""
 
-#: library/zipfile.rst:326
+#: library/zipfile.rst:369
+msgid ""
+"Added attributes :attr:`!name` and :attr:`!mode` for the writeable file-like "
+"object. The value of the :attr:`!mode` attribute for the readable file-like "
+"object was changed from ``'r'`` to ``'rb'``."
+msgstr ""
+
+#: library/zipfile.rst:378
 msgid ""
 "Extract a member from the archive to the current working directory; *member* "
 "must be its full name or a :class:`ZipInfo` object.  Its file information is "
@@ -404,11 +465,11 @@ msgid ""
 "*pwd* is the password used for encrypted files as a :class:`bytes` object."
 msgstr ""
 
-#: library/zipfile.rst:332
+#: library/zipfile.rst:384
 msgid "Returns the normalized path created (a directory or new file)."
 msgstr ""
 
-#: library/zipfile.rst:336
+#: library/zipfile.rst:388
 msgid ""
 "If a member filename is an absolute path, a drive/UNC sharepoint and leading "
 "(back)slashes will be stripped, e.g.: ``///foo/bar`` becomes ``foo/bar`` on "
@@ -419,17 +480,17 @@ msgid ""
 "(``_``)."
 msgstr ""
 
-#: library/zipfile.rst:344
+#: library/zipfile.rst:396
 msgid ""
 "Calling :meth:`extract` on a closed ZipFile will raise a :exc:`ValueError`.  "
 "Previously, a :exc:`RuntimeError` was raised."
 msgstr ""
 
-#: library/zipfile.rst:371
+#: library/zipfile.rst:423
 msgid "The *path* parameter accepts a :term:`path-like object`."
 msgstr ""
 
-#: library/zipfile.rst:354
+#: library/zipfile.rst:406
 msgid ""
 "Extract all members from the archive to the current working directory.  "
 "*path* specifies a different directory to extract to.  *members* is optional "
@@ -437,31 +498,31 @@ msgid ""
 "password used for encrypted files as a :class:`bytes` object."
 msgstr ""
 
-#: library/zipfile.rst:361
+#: library/zipfile.rst:413
 msgid ""
 "Never extract archives from untrusted sources without prior inspection. It "
-"is possible that files are created outside of *path*, e.g. members that have "
-"absolute filenames starting with ``\"/\"`` or filenames with two dots ``\".."
-"\"``.  This module attempts to prevent that. See :meth:`extract` note."
+"is possible that files are created outside of *path*, for example, members "
+"that have absolute filenames or filenames with \"..\" components. This "
+"module attempts to prevent that. See :meth:`extract` note."
 msgstr ""
 
-#: library/zipfile.rst:367
+#: library/zipfile.rst:419
 msgid ""
 "Calling :meth:`extractall` on a closed ZipFile will raise "
 "a :exc:`ValueError`.  Previously, a :exc:`RuntimeError` was raised."
 msgstr ""
 
-#: library/zipfile.rst:377
+#: library/zipfile.rst:429
 msgid "Print a table of contents for the archive to ``sys.stdout``."
 msgstr ""
 
-#: library/zipfile.rst:382
+#: library/zipfile.rst:434
 msgid ""
 "Set *pwd* (a :class:`bytes` object) as default password to extract encrypted "
 "files."
 msgstr ""
 
-#: library/zipfile.rst:387
+#: library/zipfile.rst:439
 msgid ""
 "Return the bytes of the file *name* in the archive.  *name* is the name of "
 "the file in the archive, or a :class:`ZipInfo` object.  The archive must be "
@@ -469,30 +530,30 @@ msgid ""
 "a :class:`bytes` object and, if specified, overrides the default password "
 "set with :meth:`setpassword`. Calling :meth:`read` on a ZipFile that uses a "
 "compression method other "
-"than :const:`ZIP_STORED`, :const:`ZIP_DEFLATED`, :const:`ZIP_BZIP2` "
-"or :const:`ZIP_LZMA` will raise a :exc:`NotImplementedError`. An error will "
-"also be raised if the corresponding compression module is not available."
+"than :const:`ZIP_STORED`, :const:`ZIP_DEFLATED`, :const:`ZIP_BZIP2`, :const:`ZIP_LZMA`, "
+"or :const:`ZIP_ZSTANDARD` will raise a :exc:`NotImplementedError`. An error "
+"will also be raised if the corresponding compression module is not available."
 msgstr ""
 
-#: library/zipfile.rst:396
+#: library/zipfile.rst:449
 msgid ""
 "Calling :meth:`read` on a closed ZipFile will raise a :exc:`ValueError`. "
 "Previously, a :exc:`RuntimeError` was raised."
 msgstr ""
 
-#: library/zipfile.rst:403
+#: library/zipfile.rst:456
 msgid ""
 "Read all the files in the archive and check their CRC's and file headers. "
 "Return the name of the first bad file, or else return ``None``."
 msgstr ""
 
-#: library/zipfile.rst:406
+#: library/zipfile.rst:459
 msgid ""
 "Calling :meth:`testzip` on a closed ZipFile will raise a :exc:`ValueError`.  "
 "Previously, a :exc:`RuntimeError` was raised."
 msgstr ""
 
-#: library/zipfile.rst:414
+#: library/zipfile.rst:467
 msgid ""
 "Write the file named *filename* to the archive, giving it the archive name "
 "*arcname* (by default, this will be the same as *filename*, but without a "
@@ -503,7 +564,7 @@ msgid ""
 "``'x'`` or ``'a'``."
 msgstr ""
 
-#: library/zipfile.rst:424
+#: library/zipfile.rst:477
 msgid ""
 "The ZIP file standard historically did not specify a metadata encoding, but "
 "strongly recommended CP437 (the original IBM PC encoding) for "
@@ -513,33 +574,33 @@ msgid ""
 "in any encoding other than ASCII or UTF-8."
 msgstr ""
 
-#: library/zipfile.rst:433
+#: library/zipfile.rst:486
 msgid ""
 "Archive names should be relative to the archive root, that is, they should "
 "not start with a path separator."
 msgstr ""
 
-#: library/zipfile.rst:438
+#: library/zipfile.rst:491
 msgid ""
 "If ``arcname`` (or ``filename``, if ``arcname`` is  not given) contains a "
 "null byte, the name of the file in the archive will be truncated at the null "
 "byte."
 msgstr ""
 
-#: library/zipfile.rst:443
+#: library/zipfile.rst:496
 msgid ""
 "A leading slash in the filename may lead to the archive being impossible to "
 "open in some zip programs on Windows systems."
 msgstr ""
 
-#: library/zipfile.rst:446
+#: library/zipfile.rst:499
 msgid ""
 "Calling :meth:`write` on a ZipFile created with mode ``'r'`` or a closed "
 "ZipFile will raise a :exc:`ValueError`.  Previously, a :exc:`RuntimeError` "
 "was raised."
 msgstr ""
 
-#: library/zipfile.rst:455
+#: library/zipfile.rst:508
 msgid ""
 "Write a file into the archive.  The contents is *data*, which may be either "
 "a :class:`str` or a :class:`bytes` instance; if it is a :class:`str`, it is "
@@ -550,7 +611,7 @@ msgid ""
 "must be opened with mode ``'w'``, ``'x'`` or ``'a'``."
 msgstr ""
 
-#: library/zipfile.rst:463
+#: library/zipfile.rst:516
 msgid ""
 "If given, *compress_type* overrides the value given for the *compression* "
 "parameter to the constructor for the new entry, or in the *zinfo_or_arcname* "
@@ -558,7 +619,7 @@ msgid ""
 "override the constructor if given."
 msgstr ""
 
-#: library/zipfile.rst:470
+#: library/zipfile.rst:523
 msgid ""
 "When passing a :class:`ZipInfo` instance as the *zinfo_or_arcname* "
 "parameter, the compression method used will be that specified in the "
@@ -566,18 +627,25 @@ msgid ""
 "the :class:`ZipInfo` constructor sets this member to :const:`ZIP_STORED`."
 msgstr ""
 
-#: library/zipfile.rst:475
+#: library/zipfile.rst:528
 msgid "The *compress_type* argument."
 msgstr ""
 
-#: library/zipfile.rst:478
+#: library/zipfile.rst:531
 msgid ""
 "Calling :meth:`writestr` on a ZipFile created with mode ``'r'`` or a closed "
 "ZipFile will raise a :exc:`ValueError`.  Previously, a :exc:`RuntimeError` "
 "was raised."
 msgstr ""
 
-#: library/zipfile.rst:485
+#: library/zipfile.rst:536
+msgid ""
+"Now respects the :envvar:`SOURCE_DATE_EPOCH` environment variable. If set, "
+"it uses this value as the modification timestamp for the file written into "
+"the ZIP archive, instead of using the current time."
+msgstr ""
+
+#: library/zipfile.rst:543
 msgid ""
 "Create a directory inside the archive.  If *zinfo_or_directory* is a string, "
 "a directory is created inside the archive with the mode that is specified in "
@@ -585,26 +653,26 @@ msgid ""
 "instance then the *mode* argument is ignored."
 msgstr ""
 
-#: library/zipfile.rst:490
+#: library/zipfile.rst:548
 msgid "The archive must be opened with mode ``'w'``, ``'x'`` or ``'a'``."
 msgstr ""
 
-#: library/zipfile.rst:495
+#: library/zipfile.rst:553
 msgid "The following data attributes are also available:"
 msgstr ""
 
-#: library/zipfile.rst:499
+#: library/zipfile.rst:557
 msgid "Name of the ZIP file."
 msgstr ""
 
-#: library/zipfile.rst:503
+#: library/zipfile.rst:561
 msgid ""
 "The level of debug output to use.  This may be set from ``0`` (the default, "
 "no output) to ``3`` (the most output).  Debugging information is written to "
 "``sys.stdout``."
 msgstr ""
 
-#: library/zipfile.rst:509
+#: library/zipfile.rst:567
 msgid ""
 "The comment associated with the ZIP file as a :class:`bytes` object. If "
 "assigning a comment to a :class:`ZipFile` instance created with mode "
@@ -612,48 +680,48 @@ msgid ""
 "Comments longer than this will be truncated."
 msgstr ""
 
-#: library/zipfile.rst:519
-msgid "Path Objects"
+#: library/zipfile.rst:577
+msgid "Path objects"
 msgstr ""
 
-#: library/zipfile.rst:523
+#: library/zipfile.rst:581
 msgid ""
 "Construct a Path object from a ``root`` zipfile (which may be "
 "a :class:`ZipFile` instance or ``file`` suitable for passing to "
 "the :class:`ZipFile` constructor)."
 msgstr ""
 
-#: library/zipfile.rst:527
+#: library/zipfile.rst:585
 msgid ""
 "``at`` specifies the location of this Path within the zipfile, e.g. 'dir/"
 "file.txt', 'dir/', or ''. Defaults to the empty string, indicating the root."
 msgstr ""
 
-#: library/zipfile.rst:532
+#: library/zipfile.rst:590
 msgid ""
 "The :class:`Path` class does not sanitize filenames within the ZIP archive. "
 "Unlike the :meth:`ZipFile.extract` and :meth:`ZipFile.extractall` methods, "
 "it is the caller's responsibility to validate or sanitize filenames to "
-"prevent path traversal vulnerabilities (e.g., filenames containing \"..\" or "
-"absolute paths). When handling untrusted archives, consider resolving "
-"filenames using :func:`os.path.abspath` and checking against the target "
-"directory with :func:`os.path.commonpath`."
+"prevent path traversal vulnerabilities (for example, absolute paths or paths "
+"with \"..\" components). When handling untrusted archives, consider "
+"resolving filenames using :func:`os.path.abspath` and checking against the "
+"target directory with :func:`os.path.commonpath`."
 msgstr ""
 
-#: library/zipfile.rst:539
+#: library/zipfile.rst:597
 msgid ""
 "Path objects expose the following features of :mod:`pathlib.Path` objects:"
 msgstr ""
 
-#: library/zipfile.rst:542
+#: library/zipfile.rst:600
 msgid "Path objects are traversable using the ``/`` operator or ``joinpath``."
 msgstr ""
 
-#: library/zipfile.rst:546
+#: library/zipfile.rst:604
 msgid "The final path component."
 msgstr ""
 
-#: library/zipfile.rst:550
+#: library/zipfile.rst:608
 msgid ""
 "Invoke :meth:`ZipFile.open` on the current path. Allows opening for read or "
 "write, text or binary through supported modes: 'r', 'w', 'rb', 'wb'. "
@@ -662,12 +730,12 @@ msgid ""
 "``pwd`` is the ``pwd`` parameter to :meth:`ZipFile.open`."
 msgstr ""
 
-#: library/zipfile.rst:559
+#: library/zipfile.rst:617
 msgid ""
 "Added support for text and binary modes for open. Default mode is now text."
 msgstr ""
 
-#: library/zipfile.rst:614
+#: library/zipfile.rst:682
 msgid ""
 "The ``encoding`` parameter can be supplied as a positional argument without "
 "causing a :exc:`TypeError`. As it could in 3.9. Code needing to be "
@@ -675,124 +743,134 @@ msgid ""
 "all :class:`io.TextIOWrapper` arguments, ``encoding`` included, as keywords."
 msgstr ""
 
-#: library/zipfile.rst:571
+#: library/zipfile.rst:629
 msgid "Enumerate the children of the current directory."
 msgstr ""
 
-#: library/zipfile.rst:575
+#: library/zipfile.rst:633
 msgid "Return ``True`` if the current context references a directory."
 msgstr ""
 
-#: library/zipfile.rst:579
+#: library/zipfile.rst:637
 msgid "Return ``True`` if the current context references a file."
 msgstr ""
 
-#: library/zipfile.rst:583
+#: library/zipfile.rst:641
+msgid "Return ``True`` if the current context references a symbolic link."
+msgstr ""
+
+#: library/zipfile.rst:645
+msgid "Previously, ``is_symlink`` would unconditionally return ``False``."
+msgstr ""
+
+#: library/zipfile.rst:650
 msgid ""
 "Return ``True`` if the current context references a file or directory in the "
 "zip file."
 msgstr ""
 
-#: library/zipfile.rst:588
-msgid "The file extension of the final component."
+#: library/zipfile.rst:655
+msgid ""
+"The last dot-separated portion of the final component, if any. This is "
+"commonly called the file extension."
 msgstr ""
 
-#: library/zipfile.rst:590
+#: library/zipfile.rst:658
 msgid "Added :data:`Path.suffix` property."
 msgstr ""
 
-#: library/zipfile.rst:595
+#: library/zipfile.rst:663
 msgid "The final path component, without its suffix."
 msgstr ""
 
-#: library/zipfile.rst:597
+#: library/zipfile.rst:665
 msgid "Added :data:`Path.stem` property."
 msgstr ""
 
-#: library/zipfile.rst:602
-msgid "A list of the path’s file extensions."
+#: library/zipfile.rst:670
+msgid "A list of the path’s suffixes, commonly called file extensions."
 msgstr ""
 
-#: library/zipfile.rst:604
+#: library/zipfile.rst:672
 msgid "Added :data:`Path.suffixes` property."
 msgstr ""
 
-#: library/zipfile.rst:609
+#: library/zipfile.rst:677
 msgid ""
 "Read the current file as unicode text. Positional and keyword arguments are "
 "passed through to :class:`io.TextIOWrapper` (except ``buffer``, which is "
 "implied by the context)."
 msgstr ""
 
-#: library/zipfile.rst:622
+#: library/zipfile.rst:690
 msgid "Read the current file as bytes."
 msgstr ""
 
-#: library/zipfile.rst:626
+#: library/zipfile.rst:694
 msgid ""
 "Return a new Path object with each of the *other* arguments joined. The "
 "following are equivalent::"
 msgstr ""
 
-#: library/zipfile.rst:629
+#: library/zipfile.rst:697
 msgid ""
 ">>> Path(...).joinpath('child').joinpath('grandchild')\n"
 ">>> Path(...).joinpath('child', 'grandchild')\n"
 ">>> Path(...) / 'child' / 'grandchild'"
 msgstr ""
 
-#: library/zipfile.rst:633
+#: library/zipfile.rst:701
 msgid ""
 "Prior to 3.10, ``joinpath`` was undocumented and accepted exactly one "
 "parameter."
 msgstr ""
 
-#: library/zipfile.rst:637
+#: library/zipfile.rst:705
 msgid ""
 "The :pypi:`zipp` project provides backports of the latest path object "
 "functionality to older Pythons. Use ``zipp.Path`` in place of "
 "``zipfile.Path`` for early access to changes."
 msgstr ""
 
-#: library/zipfile.rst:645
-msgid "PyZipFile Objects"
+#: library/zipfile.rst:713
+msgid "PyZipFile objects"
 msgstr ""
 
-#: library/zipfile.rst:647
+#: library/zipfile.rst:715
 msgid ""
 "The :class:`PyZipFile` constructor takes the same parameters as "
 "the :class:`ZipFile` constructor, and one additional parameter, *optimize*."
 msgstr ""
 
-#: library/zipfile.rst:653
+#: library/zipfile.rst:721
 msgid "Added the *optimize* parameter."
 msgstr ""
 
-#: library/zipfile.rst:659
+#: library/zipfile.rst:727
 msgid ""
 "Instances have one method in addition to those of :class:`ZipFile` objects:"
 msgstr ""
 
-#: library/zipfile.rst:663
+#: library/zipfile.rst:731
 msgid ""
 "Search for files :file:`\\*.py` and add the corresponding file to the "
 "archive."
 msgstr ""
 
-#: library/zipfile.rst:666
+#: library/zipfile.rst:734
 msgid ""
 "If the *optimize* parameter to :class:`PyZipFile` was not given or ``-1``, "
 "the corresponding file is a :file:`\\*.pyc` file, compiling if necessary."
 msgstr ""
 
-#: library/zipfile.rst:669
+#: library/zipfile.rst:737
 msgid ""
 "If the *optimize* parameter to :class:`PyZipFile` was ``0``, ``1`` or ``2``, "
 "only files with that optimization level (see :func:`compile`) are added to "
 "the archive, compiling if necessary."
 msgstr ""
 
-#: library/zipfile.rst:673
+#: library/zipfile.rst:741
 msgid ""
 "If *pathname* is a file, the filename must end with :file:`.py`, and just "
 "the (corresponding :file:`\\*.pyc`) file is added at the top level (no path "
@@ -805,11 +883,11 @@ msgid ""
 "recursively in sorted order."
 msgstr ""
 
-#: library/zipfile.rst:683
+#: library/zipfile.rst:751
 msgid "*basename* is intended for internal use only."
 msgstr ""
 
-#: library/zipfile.rst:685
+#: library/zipfile.rst:753
 msgid ""
 "*filterfunc*, if given, must be a function taking a single string argument.  "
 "It will be passed each path (including each individual full file path) "
@@ -820,9 +898,9 @@ msgid ""
 "exclude them::"
 msgstr ""
 
-#: library/zipfile.rst:693
+#: library/zipfile.rst:761
 msgid ""
-">>> zf = PyZipFile('myprog.zip')\n"
+">>> zf = PyZipFile('myprog.zip', 'w')\n"
 ">>> def notests(s):\n"
 "...     fn = os.path.basename(s)\n"
 "...     return (not (fn == 'test' or fn.startswith('test_')))\n"
@@ -830,11 +908,11 @@ msgid ""
 ">>> zf.writepy('myprog', filterfunc=notests)"
 msgstr ""
 
-#: library/zipfile.rst:700
+#: library/zipfile.rst:768
 msgid "The :meth:`writepy` method makes archives with file names like this::"
 msgstr ""
 
-#: library/zipfile.rst:703
+#: library/zipfile.rst:771
 msgid ""
 "string.pyc                   # Top level name\n"
 "test/__init__.pyc            # Package directory\n"
@@ -843,303 +921,321 @@ msgid ""
 "test/bogus/myfile.pyc        # Submodule test.bogus.myfile"
 msgstr ""
 
-#: library/zipfile.rst:709
+#: library/zipfile.rst:777
 msgid "Added the *filterfunc* parameter."
 msgstr ""
 
-#: library/zipfile.rst:712
+#: library/zipfile.rst:780
 msgid "The *pathname* parameter accepts a :term:`path-like object`."
 msgstr ""
 
-#: library/zipfile.rst:715
+#: library/zipfile.rst:783
 msgid "Recursion sorts directory entries."
 msgstr ""
 
-#: library/zipfile.rst:722
-msgid "ZipInfo Objects"
+#: library/zipfile.rst:790
+msgid "ZipInfo objects"
 msgstr ""
 
-#: library/zipfile.rst:724
+#: library/zipfile.rst:792
 msgid ""
 "Instances of the :class:`ZipInfo` class are returned by the :meth:`.getinfo` "
 "and :meth:`.infolist` methods of :class:`ZipFile` objects.  Each object "
 "stores information about a single member of the ZIP archive."
 msgstr ""
 
-#: library/zipfile.rst:728
+#: library/zipfile.rst:796
 msgid ""
 "There is one classmethod to make a :class:`ZipInfo` instance for a "
 "filesystem file:"
 msgstr ""
 
-#: library/zipfile.rst:734
+#: library/zipfile.rst:802
 msgid ""
 "Construct a :class:`ZipInfo` instance for a file on the filesystem, in "
 "preparation for adding it to a zip file."
 msgstr ""
 
-#: library/zipfile.rst:737
+#: library/zipfile.rst:805
 msgid "*filename* should be the path to a file or directory on the filesystem."
 msgstr ""
 
-#: library/zipfile.rst:739
+#: library/zipfile.rst:807
 msgid ""
 "If *arcname* is specified, it is used as the name within the archive. If "
 "*arcname* is not specified, the name will be the same as *filename*, but "
 "with any drive letter and leading path separators removed."
 msgstr ""
 
-#: library/zipfile.rst:751
+#: library/zipfile.rst:819
 msgid "The *filename* parameter accepts a :term:`path-like object`."
 msgstr ""
 
-#: library/zipfile.rst:754
+#: library/zipfile.rst:822
 msgid "Added the *strict_timestamps* keyword-only parameter."
 msgstr ""
 
-#: library/zipfile.rst:758
+#: library/zipfile.rst:826
 msgid "Instances have the following methods and attributes:"
 msgstr ""
 
-#: library/zipfile.rst:762
+#: library/zipfile.rst:830
 msgid "Return ``True`` if this archive member is a directory."
 msgstr ""
 
-#: library/zipfile.rst:764
+#: library/zipfile.rst:832
 msgid "This uses the entry's name: directories should always end with ``/``."
 msgstr ""
 
-#: library/zipfile.rst:771
+#: library/zipfile.rst:839
 msgid "Name of the file in the archive."
 msgstr ""
 
-#: library/zipfile.rst:776
+#: library/zipfile.rst:844
 msgid ""
 "The time and date of the last modification to the archive member.  This is a "
-"tuple of six values:"
+"tuple of six values representing the \"last [modified] file time\" and "
+"\"last [modified] file date\" fields from the ZIP file's central directory."
 msgstr ""
 
-#: library/zipfile.rst:780
+#: library/zipfile.rst:848
+msgid "The tuple contains:"
+msgstr ""
+
+#: library/zipfile.rst:851
 msgid "Index"
 msgstr ""
 
-#: library/zipfile.rst:780
+#: library/zipfile.rst:851
 msgid "Value"
 msgstr ""
 
-#: library/zipfile.rst:782
+#: library/zipfile.rst:853
 msgid "``0``"
 msgstr ""
 
-#: library/zipfile.rst:782
+#: library/zipfile.rst:853
 msgid "Year (>= 1980)"
 msgstr ""
 
-#: library/zipfile.rst:784
+#: library/zipfile.rst:855
 msgid "``1``"
 msgstr ""
 
-#: library/zipfile.rst:784
+#: library/zipfile.rst:855
 msgid "Month (one-based)"
 msgstr ""
 
-#: library/zipfile.rst:786
+#: library/zipfile.rst:857
 msgid "``2``"
 msgstr ""
 
-#: library/zipfile.rst:786
+#: library/zipfile.rst:857
 msgid "Day of month (one-based)"
 msgstr ""
 
-#: library/zipfile.rst:788
+#: library/zipfile.rst:859
 msgid "``3``"
 msgstr ""
 
-#: library/zipfile.rst:788
+#: library/zipfile.rst:859
 msgid "Hours (zero-based)"
 msgstr ""
 
-#: library/zipfile.rst:790
+#: library/zipfile.rst:861
 msgid "``4``"
 msgstr ""
 
-#: library/zipfile.rst:790
+#: library/zipfile.rst:861
 msgid "Minutes (zero-based)"
 msgstr ""
 
-#: library/zipfile.rst:792
+#: library/zipfile.rst:863
 msgid "``5``"
 msgstr ""
 
-#: library/zipfile.rst:792
+#: library/zipfile.rst:863
 msgid "Seconds (zero-based)"
 msgstr ""
 
-#: library/zipfile.rst:797
-msgid "The ZIP file format does not support timestamps before 1980."
+#: library/zipfile.rst:868
+msgid ""
+"The ZIP format supports multiple timestamp fields in different locations "
+"(central directory, extra fields for NTFS/UNIX systems, etc.). This "
+"attribute specifically returns the timestamp from the central directory. The "
+"central directory timestamp format in ZIP files does not support timestamps "
+"before 1980. While some extra field formats (such as UNIX timestamps) can "
+"represent earlier dates, this attribute only returns the central directory "
+"timestamp."
 msgstr ""
 
-#: library/zipfile.rst:802
+#: library/zipfile.rst:875
+msgid ""
+"The central directory timestamp is interpreted as representing local time, "
+"rather than UTC time, to match the behavior of other zip tools."
+msgstr ""
+
+#: library/zipfile.rst:881
 msgid "Type of compression for the archive member."
 msgstr ""
 
-#: library/zipfile.rst:807
+#: library/zipfile.rst:886
 msgid "Comment for the individual archive member as a :class:`bytes` object."
 msgstr ""
 
-#: library/zipfile.rst:812
+#: library/zipfile.rst:891
 msgid ""
 "Expansion field data.  The `PKZIP Application Note`_ contains some comments "
 "on the internal structure of the data contained in this :class:`bytes` "
 "object."
 msgstr ""
 
-#: library/zipfile.rst:819
+#: library/zipfile.rst:898
 msgid "System which created ZIP archive."
 msgstr ""
 
-#: library/zipfile.rst:824
+#: library/zipfile.rst:903
 msgid "PKZIP version which created ZIP archive."
 msgstr ""
 
-#: library/zipfile.rst:829
+#: library/zipfile.rst:908
 msgid "PKZIP version needed to extract archive."
 msgstr ""
 
-#: library/zipfile.rst:834
+#: library/zipfile.rst:913
 msgid "Must be zero."
 msgstr ""
 
-#: library/zipfile.rst:839
+#: library/zipfile.rst:918
 msgid "ZIP flag bits."
 msgstr ""
 
-#: library/zipfile.rst:844
+#: library/zipfile.rst:923
 msgid "Volume number of file header."
 msgstr ""
 
-#: library/zipfile.rst:849
+#: library/zipfile.rst:928
 msgid "Internal attributes."
 msgstr ""
 
-#: library/zipfile.rst:854
+#: library/zipfile.rst:933
 msgid "External file attributes."
 msgstr ""
 
-#: library/zipfile.rst:859
+#: library/zipfile.rst:938
 msgid "Byte offset to the file header."
 msgstr ""
 
-#: library/zipfile.rst:864
+#: library/zipfile.rst:943
 msgid "CRC-32 of the uncompressed file."
 msgstr ""
 
-#: library/zipfile.rst:869
+#: library/zipfile.rst:948
 msgid "Size of the compressed data."
 msgstr ""
 
-#: library/zipfile.rst:874
+#: library/zipfile.rst:953
 msgid "Size of the uncompressed file."
 msgstr ""
 
-#: library/zipfile.rst:881
-msgid "Command-Line Interface"
+#: library/zipfile.rst:960
+msgid "Command-line interface"
 msgstr ""
 
-#: library/zipfile.rst:883
+#: library/zipfile.rst:962
 msgid ""
-"The :mod:`zipfile` module provides a simple command-line interface to "
+"The :mod:`!zipfile` module provides a simple command-line interface to "
 "interact with ZIP archives."
 msgstr ""
 
-#: library/zipfile.rst:886
+#: library/zipfile.rst:965
 msgid ""
 "If you want to create a new ZIP archive, specify its name after "
 "the :option:`-c` option and then list the filename(s) that should be "
 "included:"
 msgstr ""
 
-#: library/zipfile.rst:889
+#: library/zipfile.rst:968
 msgid "$ python -m zipfile -c monty.zip spam.txt eggs.txt"
 msgstr ""
 
-#: library/zipfile.rst:893
+#: library/zipfile.rst:972
 msgid "Passing a directory is also acceptable:"
 msgstr ""
 
-#: library/zipfile.rst:895
+#: library/zipfile.rst:974
 msgid "$ python -m zipfile -c monty.zip life-of-brian_1979/"
 msgstr ""
 
-#: library/zipfile.rst:899
+#: library/zipfile.rst:978
 msgid ""
 "If you want to extract a ZIP archive into the specified directory, use "
 "the :option:`-e` option:"
 msgstr ""
 
-#: library/zipfile.rst:902
+#: library/zipfile.rst:981
 msgid "$ python -m zipfile -e monty.zip target-dir/"
 msgstr ""
 
-#: library/zipfile.rst:906
+#: library/zipfile.rst:985
 msgid "For a list of the files in a ZIP archive, use the :option:`-l` option:"
 msgstr ""
 
-#: library/zipfile.rst:908
+#: library/zipfile.rst:987
 msgid "$ python -m zipfile -l monty.zip"
 msgstr ""
 
-#: library/zipfile.rst:914
+#: library/zipfile.rst:993
 msgid "Command-line options"
 msgstr ""
 
-#: library/zipfile.rst:919
+#: library/zipfile.rst:998
 msgid "List files in a zipfile."
 msgstr ""
 
-#: library/zipfile.rst:924
+#: library/zipfile.rst:1003
 msgid "Create zipfile from source files."
 msgstr ""
 
-#: library/zipfile.rst:929
+#: library/zipfile.rst:1008
 msgid "Extract zipfile into target directory."
 msgstr ""
 
-#: library/zipfile.rst:934
+#: library/zipfile.rst:1013
 msgid "Test whether the zipfile is valid or not."
 msgstr ""
 
-#: library/zipfile.rst:938
+#: library/zipfile.rst:1017
 msgid ""
 "Specify encoding of member names for :option:`-l`, :option:`-e` "
 "and :option:`-t`."
 msgstr ""
 
-#: library/zipfile.rst:945
+#: library/zipfile.rst:1024
 msgid "Decompression pitfalls"
 msgstr ""
 
-#: library/zipfile.rst:947
+#: library/zipfile.rst:1026
 msgid ""
 "The extraction in zipfile module might fail due to some pitfalls listed "
 "below."
 msgstr ""
 
-#: library/zipfile.rst:950
+#: library/zipfile.rst:1029
 msgid "From file itself"
 msgstr ""
 
-#: library/zipfile.rst:952
+#: library/zipfile.rst:1031
 msgid ""
 "Decompression may fail due to incorrect password / CRC checksum / ZIP format "
 "or unsupported compression method / decryption."
 msgstr ""
 
-#: library/zipfile.rst:956
-msgid "File System limitations"
+#: library/zipfile.rst:1035
+msgid "File system limitations"
 msgstr ""
 
-#: library/zipfile.rst:958
+#: library/zipfile.rst:1037
 msgid ""
 "Exceeding limitations on different file systems can cause decompression "
 "failed. Such as allowable characters in the directory entries, length of the "
@@ -1147,33 +1243,33 @@ msgid ""
 "files, etc."
 msgstr ""
 
-#: library/zipfile.rst:965
+#: library/zipfile.rst:1044
 msgid "Resources limitations"
 msgstr ""
 
-#: library/zipfile.rst:967
+#: library/zipfile.rst:1046
 msgid ""
 "The lack of memory or disk volume would lead to decompression failed. For "
 "example, decompression bombs (aka `ZIP bomb`_) apply to zipfile library that "
 "can cause disk volume exhaustion."
 msgstr ""
 
-#: library/zipfile.rst:972
+#: library/zipfile.rst:1051
 msgid "Interruption"
 msgstr ""
 
-#: library/zipfile.rst:974
+#: library/zipfile.rst:1053
 msgid ""
 "Interruption during the decompression, such as pressing control-C or killing "
 "the decompression process may result in incomplete decompression of the "
 "archive."
 msgstr ""
 
-#: library/zipfile.rst:978
+#: library/zipfile.rst:1057
 msgid "Default behaviors of extraction"
 msgstr ""
 
-#: library/zipfile.rst:980
+#: library/zipfile.rst:1059
 msgid ""
 "Not knowing the default extraction behaviors can cause unexpected "
 "decompression results. For example, when extracting the same archive twice, "

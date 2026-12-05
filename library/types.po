@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -269,7 +269,7 @@ msgstr ""
 #: library/types.rst:201
 msgid ""
 "The type for cell objects: such objects are used as containers for a "
-"function's free variables."
+"function's :term:`closure variables <closure variable>`."
 msgstr ""
 
 #: library/types.rst:209
@@ -391,25 +391,86 @@ msgid "The type of :ref:`union type expressions<types-union>`."
 msgstr ""
 
 #: library/types.rst:319
+msgid "This is now an alias for :class:`typing.Union`."
+msgstr ""
+
+#: library/types.rst:323
 msgid ""
 "The type of traceback objects such as found in "
 "``sys.exception().__traceback__``."
 msgstr ""
 
-#: library/types.rst:321
+#: library/types.rst:325
 msgid ""
 "See :ref:`the language reference <traceback-objects>` for details of the "
 "available attributes and operations, and guidance on creating tracebacks "
 "dynamically."
 msgstr ""
 
-#: library/types.rst:328
+#: library/types.rst:332
 msgid ""
 "The type of :ref:`frame objects <frame-objects>` such as found "
 "in :attr:`tb.tb_frame <traceback.tb_frame>` if ``tb`` is a traceback object."
 msgstr ""
 
-#: library/types.rst:334
+#: library/types.rst:338
+msgid ""
+"The type of frame locals proxy objects, as found on "
+"the :attr:`frame.f_locals` attribute."
+msgstr ""
+
+#: library/types.rst:343
+msgid ":pep:`667`"
+msgstr ""
+
+#: library/types.rst:348
+msgid ""
+"The type of :ref:`lazy import proxies <lazy-imports>`. A proxy represents a "
+"module or an imported attribute until resolution. You cannot create "
+"instances of this type directly."
+msgstr ""
+
+#: library/types.rst:352
+msgid ""
+"A direct read of an imported global name resolves its proxy. Access "
+"through :func:`globals` or :attr:`module.__dict__` returns the proxy itself::"
+msgstr ""
+
+#: library/types.rst:356
+msgid ""
+"import types\n"
+"lazy import json\n"
+"\n"
+"isinstance(globals()[\"json\"], types.LazyImportType)  # True\n"
+"json.dumps({\"key\": \"value\"})  # Resolves the import.\n"
+"isinstance(globals()[\"json\"], types.LazyImportType)  # False"
+msgstr ""
+
+#: library/types.rst:365
+msgid ":ref:`lazy-imports`"
+msgstr ""
+
+#: library/types.rst:369
+msgid ""
+"Resolve the lazy import and return the imported module or attribute. This "
+"method can leave the proxy in its namespace. To replace the proxy "
+"explicitly, assign the result to the imported name::"
+msgstr ""
+
+#: library/types.rst:373
+msgid ""
+"lazy import json\n"
+"json = globals()[\"json\"].resolve()"
+msgstr ""
+
+#: library/types.rst:376
+msgid ""
+"Each call to :func:`!resolve` call does a fresh import. The proxy itself "
+"does not store :func:`!resolve`'s result, relying on the import mechanism to "
+"use :attr:`sys.modules` to reuse modules that have already been imported."
+msgstr ""
+
+#: library/types.rst:383
 msgid ""
 "The type of objects defined in extension modules with ``PyGetSetDef``, such "
 "as :attr:`FrameType.f_locals <frame.f_locals>` or ``array.array.typecode``. "
@@ -418,7 +479,7 @@ msgid ""
 "modules."
 msgstr ""
 
-#: library/types.rst:343
+#: library/types.rst:392
 msgid ""
 "The type of objects defined in extension modules with ``PyMemberDef``, such "
 "as ``datetime.timedelta.days``.  This type is used as descriptor for simple "
@@ -427,7 +488,7 @@ msgid ""
 "modules."
 msgstr ""
 
-#: library/types.rst:348
+#: library/types.rst:397
 msgid ""
 "In addition, when a class is defined with a :attr:`~object.__slots__` "
 "attribute, then for each slot, an instance of :class:`!MemberDescriptorType` "
@@ -435,103 +496,126 @@ msgid ""
 "in the class's :attr:`~type.__dict__`."
 msgstr ""
 
-#: library/types.rst:354
+#: library/types.rst:403
 msgid ""
 "In other implementations of Python, this type may be identical to "
 "``GetSetDescriptorType``."
 msgstr ""
 
-#: library/types.rst:359
+#: library/types.rst:408
 msgid ""
 "Read-only proxy of a mapping. It provides a dynamic view on the mapping's "
 "entries, which means that when the mapping changes, the view reflects these "
 "changes."
 msgstr ""
 
-#: library/types.rst:367
+#: library/types.rst:412
+msgid ""
+":class:`!MappingProxyType`\\s are :ref:`generic <generics>` over two types, "
+"signifying (respectively) the types of the underlying mapping's keys and "
+"values."
+msgstr ""
+
+#: library/types.rst:420
 msgid ""
 "Updated to support the new union (``|``) operator from :pep:`584`, which "
 "simply delegates to the underlying mapping."
 msgstr ""
 
-#: library/types.rst:372
+#: library/types.rst:425
 msgid ""
 "Return ``True`` if the underlying mapping has a key *key*, else ``False``."
 msgstr ""
 
-#: library/types.rst:377
+#: library/types.rst:430
 msgid ""
 "Return the item of the underlying mapping with key *key*.  Raises "
 "a :exc:`KeyError` if *key* is not in the underlying mapping."
 msgstr ""
 
-#: library/types.rst:382
+#: library/types.rst:435
 msgid ""
 "Return an iterator over the keys of the underlying mapping.  This is a "
 "shortcut for ``iter(proxy.keys())``."
 msgstr ""
 
-#: library/types.rst:387
+#: library/types.rst:440
 msgid "Return the number of items in the underlying mapping."
 msgstr ""
 
-#: library/types.rst:391
+#: library/types.rst:444
 msgid "Return a shallow copy of the underlying mapping."
 msgstr ""
 
-#: library/types.rst:395
+#: library/types.rst:448
 msgid ""
 "Return the value for *key* if *key* is in the underlying mapping, else "
 "*default*.  If *default* is not given, it defaults to ``None``, so that this "
 "method never raises a :exc:`KeyError`."
 msgstr ""
 
-#: library/types.rst:401
+#: library/types.rst:454
 msgid ""
 "Return a new view of the underlying mapping's items (``(key, value)`` pairs)."
 msgstr ""
 
-#: library/types.rst:406
+#: library/types.rst:459
 msgid "Return a new view of the underlying mapping's keys."
 msgstr ""
 
-#: library/types.rst:410
+#: library/types.rst:463
 msgid "Return a new view of the underlying mapping's values."
 msgstr ""
 
-#: library/types.rst:414
+#: library/types.rst:467
 msgid "Return a reverse iterator over the keys of the underlying mapping."
 msgstr ""
 
-#: library/types.rst:420
+#: library/types.rst:473
 msgid "Return a hash of the underlying mapping."
 msgstr ""
 
-#: library/types.rst:426
+#: library/types.rst:479
+msgid "The type of :ref:`capsule objects <capsules>`."
+msgstr ""
+
+#: library/types.rst:485
 msgid "Additional Utility Classes and Functions"
 msgstr ""
 
-#: library/types.rst:430
+#: library/types.rst:489
 msgid ""
 "A simple :class:`object` subclass that provides attribute access to its "
 "namespace, as well as a meaningful repr."
 msgstr ""
 
-#: library/types.rst:433
+#: library/types.rst:492
 msgid ""
-"Unlike :class:`object`, with ``SimpleNamespace`` you can add and remove "
-"attributes.  If a ``SimpleNamespace`` object is initialized with keyword "
-"arguments, those are directly added to the underlying namespace."
+"Unlike :class:`object`, with :class:`!SimpleNamespace` you can add and "
+"remove attributes."
 msgstr ""
 
-#: library/types.rst:437
+#: library/types.rst:495
+msgid ""
+":py:class:`SimpleNamespace` objects may be initialized in the same way "
+"as :class:`dict`: either with keyword arguments, with a single positional "
+"argument, or with both. When initialized with keyword arguments, those are "
+"directly added to the underlying namespace. Alternatively, when initialized "
+"with a positional argument, the underlying namespace will be updated with "
+"key-value pairs from that argument (either a mapping object or "
+"an :term:`iterable` object producing key-value pairs). All such keys must be "
+"strings."
+msgstr ""
+
+#: library/types.rst:506
 msgid "The type is roughly equivalent to the following code::"
 msgstr ""
 
-#: library/types.rst:439
+#: library/types.rst:508
 msgid ""
 "class SimpleNamespace:\n"
-"    def __init__(self, /, **kwargs):\n"
+"    def __init__(self, mapping_or_iterable=(), /, **kwargs):\n"
+"        self.__dict__.update(mapping_or_iterable)\n"
 "        self.__dict__.update(kwargs)\n"
 "\n"
 "    def __repr__(self):\n"
@@ -545,43 +629,53 @@ msgid ""
 "        return NotImplemented"
 msgstr ""
 
-#: library/types.rst:452
+#: library/types.rst:522
 msgid ""
 "``SimpleNamespace`` may be useful as a replacement for ``class NS: pass``. "
 "However, for a structured record type use :func:`~collections.namedtuple` "
 "instead."
 msgstr ""
 
-#: library/types.rst:458
+#: library/types.rst:526
+msgid ""
+":class:`!SimpleNamespace` objects are supported by :func:`copy.replace`."
+msgstr ""
+
+#: library/types.rst:530
 msgid ""
 "Attribute order in the repr changed from alphabetical to insertion (like "
 "``dict``)."
 msgstr ""
 
-#: library/types.rst:464
-msgid "Route attribute access on a class to __getattr__."
+#: library/types.rst:534
+msgid "Added support for an optional positional argument."
 msgstr ""
 
-#: library/types.rst:466
+#: library/types.rst:539
+msgid "Route attribute access on a class to :meth:`~object.__getattr__`."
+msgstr ""
+
+#: library/types.rst:541
 msgid ""
 "This is a descriptor, used to define attributes that act differently when "
 "accessed through an instance and through a class.  Instance access remains "
 "normal, but access to an attribute through a class will be routed to the "
-"class's __getattr__ method; this is done by raising AttributeError."
+"class's ``__getattr__`` method; this is done by "
+"raising :exc:`AttributeError`."
 msgstr ""
 
-#: library/types.rst:471
+#: library/types.rst:546
 msgid ""
 "This allows one to have properties active on an instance, and have virtual "
 "attributes on the class with the same name (see :class:`enum.Enum` for an "
 "example)."
 msgstr ""
 
-#: library/types.rst:478
+#: library/types.rst:553
 msgid "Coroutine Utility Functions"
 msgstr ""
 
-#: library/types.rst:482
+#: library/types.rst:557
 msgid ""
 "This function transforms a :term:`generator` function into "
 "a :term:`coroutine function` which returns a generator-based coroutine. The "
@@ -591,11 +685,11 @@ msgid ""
 "method."
 msgstr ""
 
-#: library/types.rst:489
+#: library/types.rst:564
 msgid "If *gen_func* is a generator function, it will be modified in-place."
 msgstr ""
 
-#: library/types.rst:491
+#: library/types.rst:566
 msgid ""
 "If *gen_func* is not a generator function, it will be wrapped. If it returns "
 "an instance of :class:`collections.abc.Generator`, the instance will be "

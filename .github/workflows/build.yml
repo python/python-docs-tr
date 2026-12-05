@@ -21,7 +21,7 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.14"
       - name: Install ${{ matrix.tool.package }}
         run: |
           if [ -n "${{ matrix.tool.apt_dependencies }}" ]; then
@@ -54,7 +54,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.14"
       - name: Prepare environment
         run: |
           pwd
@@ -63,7 +63,5 @@ jobs:
           # Install the doc requirements of the commit `make` builds, not of main.
           git -C venv/cpython checkout "$(sed -n 's/^CPYTHON_CURRENT_COMMIT := //p' Makefile)"
           pip install -r venv/cpython/Doc/requirements.txt
-          # blurb 2.x rejects a malformed entry in the pinned commit's Misc/NEWS.d.
-          pip install "blurb<2"
       - name: Make
         run: make

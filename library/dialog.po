@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-12-17 01:28+0300\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -17,64 +17,120 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #: library/dialog.rst:2
-msgid "Tkinter Dialogs"
+msgid "Tkinter dialogs"
 msgstr ""
 
 #: library/dialog.rst:5
-msgid ":mod:`tkinter.simpledialog` --- Standard Tkinter input dialogs"
+msgid ":mod:`!tkinter.simpledialog` --- Standard Tkinter input dialogs"
 msgstr ""
 
-#: library/dialog.rst:11
+#: library/dialog.rst:10
 msgid "**Source code:** :source:`Lib/tkinter/simpledialog.py`"
 msgstr ""
 
-#: library/dialog.rst:15
+#: library/dialog.rst:14
 msgid ""
-"The :mod:`tkinter.simpledialog` module contains convenience classes and "
+"The :mod:`!tkinter.simpledialog` module contains convenience classes and "
 "functions for creating simple modal dialogs to get a value from the user."
 msgstr ""
 
-#: library/dialog.rst:23
+#: library/dialog.rst:22
 msgid ""
-"The above three functions provide dialogs that prompt the user to enter a "
-"value of the desired type."
+"Prompt the user to enter a value of the desired type and return it, or "
+"``None`` if the dialog is cancelled."
 msgstr ""
 
-#: library/dialog.rst:28
-msgid "The base class for custom dialogs."
+#: library/dialog.rst:25
+msgid ""
+"*title* is the dialog title and *prompt* the message shown above the entry. "
+"*initialvalue* is the value initially placed in the entry. *parent* is the "
+"window over which the dialog is shown. :func:`askinteger` "
+"and :func:`askfloat` also accept *minvalue* and *maxvalue*, which bound the "
+"accepted value. :func:`askstring` also accepts *show*, a character used to "
+"mask the entered text, for example ``'*'`` to hide a password."
 msgstr ""
 
-#: library/dialog.rst:32
+#: library/dialog.rst:35
+msgid ""
+"The base class for custom dialogs. Instantiating it shows the dialog modally "
+"and returns once the user closes it; the entered value is then available in "
+"the :attr:`!result` attribute."
+msgstr ""
+
+#: library/dialog.rst:41
+msgid ""
+"The value produced by :meth:`apply`, or ``None`` if the dialog was cancelled."
+msgstr ""
+
+#: library/dialog.rst:46
 msgid ""
 "Override to construct the dialog's interface and return the widget that "
 "should have initial focus."
 msgstr ""
 
-#: library/dialog.rst:37
+#: library/dialog.rst:51
 msgid ""
 "Default behaviour adds OK and Cancel buttons. Override for custom button "
 "layouts."
 msgstr ""
 
-#: library/dialog.rst:43
-msgid ":mod:`tkinter.filedialog` --- File selection dialogs"
+#: library/dialog.rst:56
+msgid ""
+"Validate the data entered by the user. Return true if it is valid, in which "
+"case the dialog proceeds to :meth:`apply`; return false to keep the dialog "
+"open. The default implementation always returns true; override it to check "
+"the input."
 msgstr ""
 
-#: library/dialog.rst:49
+#: library/dialog.rst:64
+msgid ""
+"Process the data entered by the user, for example by storing it in "
+"the :attr:`!result` attribute. Called after :meth:`validate` succeeds and "
+"just before the dialog is destroyed. The default implementation does "
+"nothing; override it to act on or store the result."
+msgstr ""
+
+#: library/dialog.rst:73
+msgid ""
+"Destroy the dialog window, clearing the reference to the widget that had the "
+"initial focus."
+msgstr ""
+
+#: library/dialog.rst:79
+msgid ""
+"A simple modal dialog that displays the message *text* above a row of push "
+"buttons whose labels are given by *buttons*, and returns the index of the "
+"button the user presses. *default* is the index of the button activated by "
+"the Return key, *cancel* the index returned when the window is closed "
+"through the window manager, *title* the window title, and *class_* the Tk "
+"class name of the window."
+msgstr ""
+
+#: library/dialog.rst:88
+msgid ""
+"Display the dialog, wait until the user presses a button or closes the "
+"window, and return the index of the chosen button."
+msgstr ""
+
+#: library/dialog.rst:94
+msgid ":mod:`!tkinter.filedialog` --- File selection dialogs"
+msgstr ""
+
+#: library/dialog.rst:99
 msgid "**Source code:** :source:`Lib/tkinter/filedialog.py`"
 msgstr ""
 
-#: library/dialog.rst:53
+#: library/dialog.rst:103
 msgid ""
-"The :mod:`tkinter.filedialog` module provides classes and factory functions "
+"The :mod:`!tkinter.filedialog` module provides classes and factory functions "
 "for creating file/directory selection windows."
 msgstr ""
 
-#: library/dialog.rst:57
-msgid "Native Load/Save Dialogs"
+#: library/dialog.rst:107
+msgid "Native load/save dialogs"
 msgstr ""
 
-#: library/dialog.rst:59
+#: library/dialog.rst:109
 msgid ""
 "The following classes and functions provide file dialog windows that combine "
 "a native look-and-feel with configuration options to customize behaviour. "
@@ -82,204 +138,250 @@ msgid ""
 "listed below:"
 msgstr ""
 
-#: library/dialog.rst:0
+#: library/dialog.rst:114
 msgid "*parent* - the window to place the dialog on top of"
 msgstr ""
 
-#: library/dialog.rst:0
+#: library/dialog.rst:116
 msgid "*title* - the title of the window"
 msgstr ""
 
-#: library/dialog.rst:0
+#: library/dialog.rst:118
 msgid "*initialdir* - the directory that the dialog starts in"
 msgstr ""
 
-#: library/dialog.rst:0
+#: library/dialog.rst:120
 msgid "*initialfile* - the file selected upon opening of the dialog"
 msgstr ""
 
-#: library/dialog.rst:0
+#: library/dialog.rst:122
 msgid ""
 "*filetypes* - a sequence of (label, pattern) tuples, '*' wildcard is allowed"
 msgstr ""
 
-#: library/dialog.rst:0
+#: library/dialog.rst:124
 msgid "*defaultextension* - default extension to append to file (save dialogs)"
 msgstr ""
 
-#: library/dialog.rst:0
+#: library/dialog.rst:126
 msgid "*multiple* - when true, selection of multiple items is allowed"
 msgstr ""
 
-#: library/dialog.rst:79
+#: library/dialog.rst:129
 msgid "**Static factory functions**"
 msgstr ""
 
-#: library/dialog.rst:81
+#: library/dialog.rst:131
 msgid ""
 "The below functions when called create a modal, native look-and-feel dialog, "
-"wait for the user's selection, then return the selected value(s) or ``None`` "
-"to the caller."
+"wait for the user's selection, and return it. The exact return value depends "
+"on the function (see below); when the dialog is cancelled it is an empty "
+"string, an empty tuple or ``None``. The precise type of this empty value may "
+"vary between platforms and Tk versions, so test the result for truth rather "
+"than comparing it with a specific value."
 msgstr ""
 
-#: library/dialog.rst:88
+#: library/dialog.rst:142
 msgid ""
-"The above two functions create an :class:`Open` dialog and return the opened "
-"file object(s) in read-only mode."
+"Create an :class:`Open` dialog. :func:`askopenfile` returns the opened file "
+"object, or ``None`` if the dialog is cancelled. :func:`askopenfiles` returns "
+"a list of the opened file objects, or an empty tuple if cancelled. The files "
+"are opened in mode *mode* (read-only ``'r'`` by default)."
 msgstr ""
 
-#: library/dialog.rst:93
+#: library/dialog.rst:151
 msgid ""
-"Create a :class:`SaveAs` dialog and return a file object opened in write-"
-"only mode."
+"Create a :class:`SaveAs` dialog and return the opened file object, or "
+"``None`` if the dialog is cancelled. The file is opened in mode *mode* "
+"(``'w'`` by default)."
 msgstr ""
 
-#: library/dialog.rst:98
+#: library/dialog.rst:158
 msgid ""
-"The above two functions create an :class:`Open` dialog and return the "
-"selected filename(s) that correspond to existing file(s)."
+"Create an :class:`Open` dialog. :func:`askopenfilename` returns the selected "
+"filename as a string, or an empty string if the dialog is "
+"cancelled. :func:`askopenfilenames` returns a tuple of the selected "
+"filenames, or an empty tuple if cancelled."
 msgstr ""
 
-#: library/dialog.rst:103
-msgid "Create a :class:`SaveAs` dialog and return the selected filename."
-msgstr ""
-
-#: library/dialog.rst:107
-msgid "Prompt user to select a directory."
-msgstr ""
-
-#: library/dialog.rst:108
-msgid "Additional keyword option:"
-msgstr ""
-
-#: library/dialog.rst:109
-msgid "*mustexist* - determines if selection must be an existing directory."
-msgstr ""
-
-#: library/dialog.rst:114
+#: library/dialog.rst:166
 msgid ""
-"The above two classes provide native dialog windows for saving and loading "
-"files."
+"Create a :class:`SaveAs` dialog and return the selected filename as a "
+"string, or an empty string if the dialog is cancelled."
 msgstr ""
 
-#: library/dialog.rst:117
+#: library/dialog.rst:171
+msgid ""
+"Prompt the user to select a directory, and return its path as a string, or "
+"an empty string if the dialog is cancelled. Additional keyword option: "
+"*mustexist* - if true, the user may only select an existing directory (false "
+"by default)."
+msgstr ""
+
+#: library/dialog.rst:180
+msgid ""
+"The above three classes provide native dialog windows for loading and saving "
+"files and for selecting a directory."
+msgstr ""
+
+#: library/dialog.rst:183
 msgid "**Convenience classes**"
 msgstr ""
 
-#: library/dialog.rst:119
+#: library/dialog.rst:185
 msgid ""
 "The below classes are used for creating file/directory windows from scratch. "
 "These do not emulate the native look-and-feel of the platform."
 msgstr ""
 
-#: library/dialog.rst:124
-msgid "Create a dialog prompting the user to select a directory."
-msgstr ""
-
-#: library/dialog.rst:126
+#: library/dialog.rst:188
 msgid ""
 "The *FileDialog* class should be subclassed for custom event handling and "
 "behaviour."
 msgstr ""
 
-#: library/dialog.rst:131
+#: library/dialog.rst:193
 msgid "Create a basic file selection dialog."
 msgstr ""
 
-#: library/dialog.rst:135
+#: library/dialog.rst:197
 msgid "Trigger the termination of the dialog window."
 msgstr ""
 
-#: library/dialog.rst:139
+#: library/dialog.rst:201
 msgid "Event handler for double-click event on directory."
 msgstr ""
 
-#: library/dialog.rst:143
+#: library/dialog.rst:205
 msgid "Event handler for click event on directory."
 msgstr ""
 
-#: library/dialog.rst:147
+#: library/dialog.rst:209
 msgid "Event handler for double-click event on file."
 msgstr ""
 
-#: library/dialog.rst:151
+#: library/dialog.rst:213
 msgid "Event handler for single-click event on file."
 msgstr ""
 
-#: library/dialog.rst:155
+#: library/dialog.rst:217
 msgid "Filter the files by directory."
 msgstr ""
 
-#: library/dialog.rst:159
+#: library/dialog.rst:221
 msgid "Retrieve the file filter currently in use."
 msgstr ""
 
-#: library/dialog.rst:163
+#: library/dialog.rst:225
 msgid "Retrieve the currently selected item."
 msgstr ""
 
-#: library/dialog.rst:167
+#: library/dialog.rst:229
 msgid "Render dialog and start event loop."
 msgstr ""
 
-#: library/dialog.rst:171
+#: library/dialog.rst:233
 msgid "Exit dialog returning current selection."
 msgstr ""
 
-#: library/dialog.rst:175
+#: library/dialog.rst:237
+msgid ""
+"Called when the user confirms the current selection. The base implementation "
+"accepts the selection and closes the dialog; :class:`LoadFileDialog` "
+"and :class:`SaveFileDialog` override it to check the selection first."
+msgstr ""
+
+#: library/dialog.rst:244
 msgid "Exit dialog returning filename, if any."
 msgstr ""
 
-#: library/dialog.rst:179
+#: library/dialog.rst:248
 msgid "Set the file filter."
 msgstr ""
 
-#: library/dialog.rst:183
+#: library/dialog.rst:252
 msgid "Update the current file selection to *file*."
 msgstr ""
 
-#: library/dialog.rst:188
+#: library/dialog.rst:257
 msgid ""
 "A subclass of FileDialog that creates a dialog window for selecting an "
 "existing file."
 msgstr ""
 
-#: library/dialog.rst:193
+#: library/dialog.rst:262
 msgid ""
 "Test that a file is provided and that the selection indicates an already "
 "existing file."
 msgstr ""
 
-#: library/dialog.rst:198
+#: library/dialog.rst:267
 msgid ""
 "A subclass of FileDialog that creates a dialog window for selecting a "
 "destination file."
 msgstr ""
 
-#: library/dialog.rst:203
+#: library/dialog.rst:272
 msgid ""
 "Test whether or not the selection points to a valid file that is not a "
 "directory. Confirmation is required if an already existing file is selected."
 msgstr ""
 
-#: library/dialog.rst:208
-msgid ":mod:`tkinter.commondialog` --- Dialog window templates"
+#: library/dialog.rst:277
+msgid ":mod:`!tkinter.commondialog` --- Dialog window templates"
 msgstr ""
 
-#: library/dialog.rst:214
+#: library/dialog.rst:282
 msgid "**Source code:** :source:`Lib/tkinter/commondialog.py`"
 msgstr ""
 
-#: library/dialog.rst:218
+#: library/dialog.rst:286
 msgid ""
-"The :mod:`tkinter.commondialog` module provides the :class:`Dialog` class "
+"The :mod:`!tkinter.commondialog` module provides the :class:`Dialog` class "
 "that is the base class for dialogs defined in other supporting modules."
 msgstr ""
 
-#: library/dialog.rst:225
+#: library/dialog.rst:293
 msgid "Render the Dialog window."
 msgstr ""
 
-#: library/dialog.rst:230
+#: library/dialog.rst:297
+msgid ":mod:`!tkinter.dialog` --- Classic Tk dialog boxes"
+msgstr ""
+
+#: library/dialog.rst:302
+msgid "**Source code:** :source:`Lib/tkinter/dialog.py`"
+msgstr ""
+
+#: library/dialog.rst:306
+msgid ""
+"The :mod:`!tkinter.dialog` module provides a simple modal dialog box built "
+"on the classic (non-themed) Tk widgets."
+msgstr ""
+
+#: library/dialog.rst:311
+msgid ""
+"The name of a bitmap (``'questhead'``) suitable for use as the *bitmap* of "
+"a :class:`Dialog`."
+msgstr ""
+
+#: library/dialog.rst:316
+msgid ""
+"Display a modal dialog box built from the classic (non-themed) Tk widgets "
+"and wait for the user to press one of its buttons. The options, given "
+"through *cnf* or as keyword arguments, are all required: *title* (the window "
+"title), *text* (the message), *bitmap* (the name of a bitmap icon, such "
+"as :data:`DIALOG_ICON`), *default* (the index of the default button) and "
+"*strings* (the sequence of button labels). After construction, the :attr:`!"
+"num` attribute holds the index of the button the user pressed."
+msgstr ""
+
+#: library/dialog.rst:327
+msgid ""
+"Do nothing. The dialog window is destroyed automatically before the "
+"constructor returns, so there is nothing left for this method to do."
+msgstr ""
+
+#: library/dialog.rst:334
 msgid "Modules :mod:`tkinter.messagebox`, :ref:`tut-files`"
 msgstr ""

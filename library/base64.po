@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -27,21 +27,14 @@ msgstr ""
 #: library/base64.rst:16
 msgid ""
 "This module provides functions for encoding binary data to printable ASCII "
-"characters and decoding such encodings back to binary data. It provides "
-"encoding and decoding functions for the encodings specified in :rfc:`4648`, "
-"which defines the Base16, Base32, and Base64 algorithms, and for the de-"
-"facto standard Ascii85 and Base85 encodings."
+"characters and decoding such encodings back to binary data. This includes "
+"the :ref:`encodings specified in <base64-rfc-4648>` :rfc:`4648` (Base64, "
+"Base32 and Base16), the :ref:`Base85 encoding <base64-base-85>` specified in "
+"`PDF 2.0 <https://pdfa.org/resource/iso-32000-2/>`_, and non-standard "
+"variants of Base85 used elsewhere."
 msgstr ""
 
-#: library/base64.rst:22
-msgid ""
-"The :rfc:`4648` encodings are suitable for encoding binary data so that it "
-"can be safely sent by email, used as parts of URLs, or included as part of "
-"an HTTP POST request.  The encoding algorithm is not the same as "
-"the :program:`uuencode` program."
-msgstr ""
-
-#: library/base64.rst:27
+#: library/base64.rst:24
 msgid ""
 "There are two interfaces provided by this module.  The modern interface "
 "supports encoding :term:`bytes-like objects <bytes-like object>` to "
@@ -51,40 +44,47 @@ msgid ""
 "supported."
 msgstr ""
 
-#: library/base64.rst:33
+#: library/base64.rst:30
 msgid ""
-"The legacy interface does not support decoding from strings, but it does "
-"provide functions for encoding and decoding to and from :term:`file objects "
-"<file object>`.  It only supports the Base64 standard alphabet, and it adds "
-"newlines every 76 characters as per :rfc:`2045`.  Note that if you are "
-"looking for :rfc:`2045` support you probably want to be looking at "
-"the :mod:`email` package instead."
+"The :ref:`legacy interface <base64-legacy>` does not support decoding from "
+"strings, but it does provide functions for encoding and decoding to and "
+"from :term:`file objects <file object>`.  It only supports the Base64 "
+"standard alphabet, and it adds newlines every 76 characters as "
+"per :rfc:`2045`.  Note that if you are looking for :rfc:`2045` support you "
+"probably want to be looking at the :mod:`email` package instead."
 msgstr ""
 
-#: library/base64.rst:41
+#: library/base64.rst:38
 msgid ""
 "ASCII-only Unicode strings are now accepted by the decoding functions of the "
 "modern interface."
 msgstr ""
 
-#: library/base64.rst:45
+#: library/base64.rst:42
 msgid ""
 "Any :term:`bytes-like objects <bytes-like object>` are now accepted by all "
 "encoding and decoding functions in this module.  Ascii85/Base85 support "
 "added."
 msgstr ""
 
-#: library/base64.rst:49
-msgid "The modern interface provides:"
+#: library/base64.rst:50
+msgid "RFC 4648 Encodings"
 msgstr ""
 
-#: library/base64.rst:53
+#: library/base64.rst:52
+msgid ""
+"The :rfc:`4648` encodings are suitable for encoding binary data so that it "
+"can be safely sent by email, used as parts of URLs, or included as part of "
+"an HTTP POST request."
+msgstr ""
+
+#: library/base64.rst:58
 msgid ""
 "Encode the :term:`bytes-like object` *s* using Base64 and return the "
 "encoded :class:`bytes`."
 msgstr ""
 
-#: library/base64.rst:56
+#: library/base64.rst:61
 msgid ""
 "Optional *altchars* must be a :term:`bytes-like object` of length 2 which "
 "specifies an alternative alphabet for the ``+`` and ``/`` characters. This "
@@ -93,71 +93,123 @@ msgid ""
 "used."
 msgstr ""
 
-#: library/base64.rst:61
+#: library/base64.rst:66
 msgid ""
-"May assert or raise a :exc:`ValueError` if the length of *altchars* is not "
-"2.  Raises a :exc:`TypeError` if *altchars* is not a :term:`bytes-like "
-"object`."
+"If *padded* is true (default), pad the encoded data with the '=' character "
+"to a size multiple of 4. If *padded* is false, do not add the pad characters."
 msgstr ""
 
-#: library/base64.rst:67
+#: library/base64.rst:323
+msgid ""
+"If *wrapcol* is non-zero, insert a newline (``b'\\n'``) character after at "
+"most every *wrapcol* characters. If *wrapcol* is zero (default), do not "
+"insert any newlines."
+msgstr ""
+
+#: library/base64.rst:183 library/base64.rst:231
+msgid "Added the *padded* and *wrapcol* parameters."
+msgstr ""
+
+#: library/base64.rst:81
 msgid ""
 "Decode the Base64 encoded :term:`bytes-like object` or ASCII string *s* and "
 "return the decoded :class:`bytes`."
 msgstr ""
 
-#: library/base64.rst:70
+#: library/base64.rst:84
 msgid ""
 "Optional *altchars* must be a :term:`bytes-like object` or ASCII string of "
 "length 2 which specifies the alternative alphabet used instead of the ``+`` "
 "and ``/`` characters."
 msgstr ""
 
-#: library/base64.rst:74
+#: library/base64.rst:88
+msgid ""
+"If *padded* is true, the last group of 4 base 64 alphabet characters must be "
+"padded with the '=' character. If *padded* is false, padding is neither "
+"required nor recognized: the '=' character is not treated as padding but as "
+"a non-alphabet character, which means it is silently discarded when "
+"*validate* is false, or causes an :exc:`~binascii.Error` when *validate* is "
+"true unless b'=' is included in *ignorechars*."
+msgstr ""
+
+#: library/base64.rst:96
 msgid ""
 "A :exc:`binascii.Error` exception is raised if *s* is incorrectly padded."
 msgstr ""
 
-#: library/base64.rst:77
+#: library/base64.rst:99
 msgid ""
-"If *validate* is ``False`` (the default), characters that are neither in the "
-"normal base-64 alphabet nor the alternative alphabet are discarded prior to "
-"the padding check.  If *validate* is ``True``, these non-alphabet characters "
-"in the input result in a :exc:`binascii.Error`."
+"If *ignorechars* is specified, it should be a :term:`bytes-like object` "
+"containing characters to ignore from the input when *validate* is true. If "
+"*ignorechars* contains the pad character ``'='``,  the pad characters "
+"presented before the end of the encoded data and the excess pad characters "
+"will be ignored. The default value of *validate* is ``True`` if "
+"*ignorechars* is specified, ``False`` otherwise."
 msgstr ""
 
-#: library/base64.rst:83
+#: library/base64.rst:107
+msgid ""
+"If *validate* is false, characters that are neither in the normal base-64 "
+"alphabet nor (if *ignorechars* is not specified) the alternative alphabet "
+"are discarded prior to the padding check, but the ``+`` and ``/`` characters "
+"keep their meaning if they are not in *altchars* (they will be discarded in "
+"future Python versions)."
+msgstr ""
+
+#: library/base64.rst:114
+msgid ""
+"If *validate* is true, these non-alphabet characters in the input result in "
+"a :exc:`binascii.Error`."
+msgstr ""
+
+#: library/base64.rst:117
+msgid ""
+"If *canonical* is true, non-zero padding bits are rejected. "
+"See :func:`binascii.a2b_base64` for details."
+msgstr ""
+
+#: library/base64.rst:120
 msgid ""
 "For more information about the strict base64 check, "
 "see :func:`binascii.a2b_base64`"
 msgstr ""
 
-#: library/base64.rst:85
-msgid ""
-"May assert or raise a :exc:`ValueError` if the length of *altchars* is not 2."
+#: library/base64.rst:220 library/base64.rst:247
+msgid "Added the *canonical*, *ignorechars*, and *padded* parameters."
 msgstr ""
 
-#: library/base64.rst:89
+#: library/base64.rst:125
+msgid ""
+"Accepting the ``+`` and ``/`` characters with an alternative alphabet is now "
+"deprecated."
+msgstr ""
+
+#: library/base64.rst:132
 msgid ""
 "Encode :term:`bytes-like object` *s* using the standard Base64 alphabet and "
 "return the encoded :class:`bytes`."
 msgstr ""
 
-#: library/base64.rst:95
+#: library/base64.rst:138
 msgid ""
 "Decode :term:`bytes-like object` or ASCII string *s* using the standard "
 "Base64 alphabet and return the decoded :class:`bytes`."
 msgstr ""
 
-#: library/base64.rst:101
+#: library/base64.rst:144
 msgid ""
 "Encode :term:`bytes-like object` *s* using the URL- and filesystem-safe "
 "alphabet, which substitutes ``-`` instead of ``+`` and ``_`` instead of ``/"
 "`` in the standard Base64 alphabet, and return the encoded :class:`bytes`.  "
-"The result can still contain ``=``."
+"The result can still contain ``=`` if *padded* is true (default)."
 msgstr ""
 
-#: library/base64.rst:110
+#: library/base64.rst:150
+msgid "Added the *padded* parameter."
+msgstr ""
+
+#: library/base64.rst:156
 msgid ""
 "Decode :term:`bytes-like object` or ASCII string *s* using the URL- and "
 "filesystem-safe alphabet, which substitutes ``-`` instead of ``+`` and ``_`` "
@@ -165,25 +217,48 @@ msgid ""
 "decoded :class:`bytes`."
 msgstr ""
 
-#: library/base64.rst:119
+#: library/base64.rst:162
+msgid ""
+"Added the *padded* parameter. Padding of input is no longer required by "
+"default."
+msgstr ""
+
+#: library/base64.rst:166
+msgid "Accepting the ``+`` and ``/`` characters is now deprecated."
+msgstr ""
+
+#: library/base64.rst:172
 msgid ""
 "Encode the :term:`bytes-like object` *s* using Base32 and return the "
 "encoded :class:`bytes`."
 msgstr ""
 
-#: library/base64.rst:125
+#: library/base64.rst:175
+msgid ""
+"If *padded* is true (default), pad the encoded data with the '=' character "
+"to a size multiple of 8. If *padded* is false, do not add the pad characters."
+msgstr ""
+
+#: library/base64.rst:256 library/base64.rst:421
+msgid ""
+"If *wrapcol* is non-zero, insert a newline (``b'\\n'``) character after at "
+"most every *wrapcol* characters. If *wrapcol* is zero (default), do not add "
+"any newlines."
+msgstr ""
+
+#: library/base64.rst:189
 msgid ""
 "Decode the Base32 encoded :term:`bytes-like object` or ASCII string *s* and "
 "return the decoded :class:`bytes`."
 msgstr ""
 
-#: library/base64.rst:176
+#: library/base64.rst:269
 msgid ""
 "Optional *casefold* is a flag specifying whether a lowercase alphabet is "
 "acceptable as input.  For security purposes, the default is ``False``."
 msgstr ""
 
-#: library/base64.rst:132
+#: library/base64.rst:196
 msgid ""
 ":rfc:`4648` allows for optional mapping of the digit 0 (zero) to the letter "
 "O (oh), and for optional mapping of the digit 1 (one) to either the letter I "
@@ -194,25 +269,46 @@ msgid ""
 "input."
 msgstr ""
 
-#: library/base64.rst:180
+#: library/base64.rst:203
+msgid ""
+"If *padded* is true, the last group of 8 base 32 alphabet characters must be "
+"padded with the '=' character. If *padded* is false, padding is neither "
+"required nor recognized: the '=' character is not treated as padding but as "
+"a non-alphabet character, which means it raises an :exc:`~binascii.Error` "
+"unless b'=' is included in *ignorechars*."
+msgstr ""
+
+#: library/base64.rst:273 library/base64.rst:439
+msgid ""
+"*ignorechars* should be a :term:`bytes-like object` containing characters to "
+"ignore from the input."
+msgstr ""
+
+#: library/base64.rst:213
+msgid ""
+"If *canonical* is true, non-zero padding bits are rejected. "
+"See :func:`binascii.a2b_base32` for details."
+msgstr ""
+
+#: library/base64.rst:276
 msgid ""
 "A :exc:`binascii.Error` is raised if *s* is incorrectly padded or if there "
 "are non-alphabet characters present in the input."
 msgstr ""
 
-#: library/base64.rst:146
+#: library/base64.rst:226
 msgid ""
 "Similar to :func:`b32encode` but uses the Extended Hex Alphabet, as defined "
 "in :rfc:`4648`."
 msgstr ""
 
-#: library/base64.rst:154
+#: library/base64.rst:237
 msgid ""
 "Similar to :func:`b32decode` but uses the Extended Hex Alphabet, as defined "
 "in :rfc:`4648`."
 msgstr ""
 
-#: library/base64.rst:157
+#: library/base64.rst:240
 msgid ""
 "This version does not allow the digit 0 (zero) to the letter O (oh) and "
 "digit 1 (one) to either the letter I (eye) or letter L (el) mappings, all "
@@ -220,101 +316,212 @@ msgid ""
 "interchangeable."
 msgstr ""
 
-#: library/base64.rst:167
+#: library/base64.rst:253
 msgid ""
 "Encode the :term:`bytes-like object` *s* using Base16 and return the "
 "encoded :class:`bytes`."
 msgstr ""
 
-#: library/base64.rst:173
+#: library/base64.rst:388 library/base64.rst:430
+msgid "Added the *wrapcol* parameter."
+msgstr ""
+
+#: library/base64.rst:266
 msgid ""
 "Decode the Base16 encoded :term:`bytes-like object` or ASCII string *s* and "
 "return the decoded :class:`bytes`."
 msgstr ""
 
-#: library/base64.rst:187
+#: library/base64.rst:280
+msgid "Added the *ignorechars* parameter."
+msgstr ""
+
+#: library/base64.rst:287
+msgid "Base85 Encodings"
+msgstr ""
+
+#: library/base64.rst:289
+msgid ""
+"Base85 encoding is a family of algorithms which represent four bytes using "
+"five ASCII characters.  Originally implemented in the Unix ``btoa(1)`` "
+"utility, a version of it was later adopted by Adobe in the PostScript "
+"language and is standardized in PDF 2.0 (ISO 32000-2). This version, in both "
+"its ``btoa`` and PDF variants, is implemented by :func:`a85encode`."
+msgstr ""
+
+#: library/base64.rst:296
+msgid ""
+"A separate version, using a different output character set, was defined as "
+"an April Fool's joke in :rfc:`1924` but is now used by Git and other "
+"software.  This version is implemented by :func:`b85encode`."
+msgstr ""
+
+#: library/base64.rst:300
+msgid ""
+"Finally, a third version, using yet another output character set designed "
+"for safe inclusion in programming language strings, is defined by ZeroMQ and "
+"implemented here by :func:`z85encode`."
+msgstr ""
+
+#: library/base64.rst:304
+msgid ""
+"The functions present in this module differ in how they handle the following:"
+msgstr ""
+
+#: library/base64.rst:306
+msgid "Whether to include and expect enclosing ``<~`` and ``~>`` markers."
+msgstr ""
+
+#: library/base64.rst:307
+msgid "Whether to fold the input into multiple lines."
+msgstr ""
+
+#: library/base64.rst:308
+msgid "The set of ASCII characters used for encoding."
+msgstr ""
+
+#: library/base64.rst:309
+msgid "Compact encodings of sequences of spaces and null bytes."
+msgstr ""
+
+#: library/base64.rst:310
+msgid "The encoding of zero-padding bytes applied to the input."
+msgstr ""
+
+#: library/base64.rst:312
+msgid ""
+"Refer to the documentation of the individual functions for more information."
+msgstr ""
+
+#: library/base64.rst:316
 msgid ""
 "Encode the :term:`bytes-like object` *b* using Ascii85 and return the "
 "encoded :class:`bytes`."
 msgstr ""
 
-#: library/base64.rst:190
+#: library/base64.rst:319
 msgid ""
 "*foldspaces* is an optional flag that uses the special short sequence 'y' "
 "instead of 4 consecutive spaces (ASCII 0x20) as supported by 'btoa'. This "
-"feature is not supported by the \"standard\" Ascii85 encoding."
+"feature is not supported by the standard encoding used in PDF."
 msgstr ""
 
-#: library/base64.rst:194
+#: library/base64.rst:327
 msgid ""
-"*wrapcol* controls whether the output should have newline (``b'\\n'``) "
-"characters added to it. If this is non-zero, each output line will be at "
-"most this many characters long, excluding the trailing newline."
+"*pad* controls whether zero-padding applied to the end of the input is fully "
+"retained in the output encoding, as done by ``btoa``, producing an exact "
+"multiple of 5 bytes of output. This is not part of the standard encoding "
+"used in PDF, as it does not preserve the length of the data."
 msgstr ""
 
-#: library/base64.rst:198
-msgid ""
-"*pad* controls whether the input is padded to a multiple of 4 before "
-"encoding. Note that the ``btoa`` implementation always pads."
-msgstr ""
-
-#: library/base64.rst:201
+#: library/base64.rst:333
 msgid ""
 "*adobe* controls whether the encoded byte sequence is framed with ``<~`` and "
-"``~>``, which is used by the Adobe implementation."
+"``~>``, as in a PostScript base-85 string literal.  Note that while "
+"ASCII85Decode streams in PDF documents *must* be terminated with ``~>``, "
+"they *must not* use a leading ``<~``."
 msgstr ""
 
-#: library/base64.rst:209
+#: library/base64.rst:343
 msgid ""
 "Decode the Ascii85 encoded :term:`bytes-like object` or ASCII string *b* and "
 "return the decoded :class:`bytes`."
 msgstr ""
 
-#: library/base64.rst:212
+#: library/base64.rst:346
 msgid ""
 "*foldspaces* is a flag that specifies whether the 'y' short sequence should "
 "be accepted as shorthand for 4 consecutive spaces (ASCII 0x20). This feature "
-"is not supported by the \"standard\" Ascii85 encoding."
+"is not supported by the standard Ascii85 encoding used in PDF and PostScript."
 msgstr ""
 
-#: library/base64.rst:216
+#: library/base64.rst:351
 msgid ""
-"*adobe* controls whether the input sequence is in Adobe Ascii85 format (i.e. "
-"is framed with <~ and ~>)."
+"*adobe* controls whether the ``<~`` and ``~>`` markers are present. While "
+"the leading ``<~`` is not required, the input must end with ``~>``, or "
+"a :exc:`ValueError` is raised."
 msgstr ""
 
-#: library/base64.rst:219
+#: library/base64.rst:355
 msgid ""
-"*ignorechars* should be a :term:`bytes-like object` or ASCII string "
-"containing characters to ignore from the input. This should only contain "
-"whitespace characters, and by default contains all whitespace characters in "
-"ASCII."
+"*ignorechars* should be a :term:`bytes-like object` containing characters to "
+"ignore from the input. This should only contain whitespace characters, and "
+"by default contains all whitespace characters in ASCII."
 msgstr ""
 
-#: library/base64.rst:229
+#: library/base64.rst:360
+msgid ""
+"If *canonical* is true, non-canonical encodings are rejected. "
+"See :func:`binascii.a2b_ascii85` for details."
+msgstr ""
+
+#: library/base64.rst:365
+msgid ""
+"Added the *canonical* parameter. Single-character final groups are now "
+"always rejected as encoding violations."
+msgstr ""
+
+#: library/base64.rst:373
 msgid ""
 "Encode the :term:`bytes-like object` *b* using base85 (as used in e.g. git-"
 "style binary diffs) and return the encoded :class:`bytes`."
 msgstr ""
 
-#: library/base64.rst:232
+#: library/base64.rst:376
 msgid ""
-"If *pad* is true, the input is padded with ``b'\\0'`` so its length is a "
-"multiple of 4 bytes before encoding."
+"The input is padded with ``b'\\0'`` so its length is a multiple of 4 bytes "
+"before encoding.  If *pad* is true, all the resulting characters are "
+"retained in the output, which will always be a multiple of 5 bytes, and thus "
+"the length of the data may not be preserved on decoding."
 msgstr ""
 
-#: library/base64.rst:240
+#: library/base64.rst:394
 msgid ""
 "Decode the base85-encoded :term:`bytes-like object` or ASCII string *b* and "
-"return the decoded :class:`bytes`.  Padding is implicitly removed, if "
-"necessary."
+"return the decoded :class:`bytes`."
 msgstr ""
 
-#: library/base64.rst:247
-msgid "The legacy interface:"
+#: library/base64.rst:442
+msgid ""
+"If *canonical* is true, non-canonical encodings are rejected. "
+"See :func:`binascii.a2b_base85` for details."
 msgstr ""
 
-#: library/base64.rst:251
+#: library/base64.rst:447
+msgid ""
+"Added the *canonical* and *ignorechars* parameters. Single-character final "
+"groups are now always rejected as encoding violations."
+msgstr ""
+
+#: library/base64.rst:413
+msgid ""
+"Encode the :term:`bytes-like object` *s* using Z85 (as used in ZeroMQ) and "
+"return the encoded :class:`bytes`."
+msgstr ""
+
+#: library/base64.rst:416
+msgid ""
+"The input is padded with ``b'\\0'`` so its length is a multiple of 4 bytes "
+"before encoding.  If *pad* is true, all the resulting characters are "
+"retained in the output, which will always be a multiple of 5 bytes, as "
+"required by the ZeroMQ standard."
+msgstr ""
+
+#: library/base64.rst:427
+msgid "The *pad* parameter was added."
+msgstr ""
+
+#: library/base64.rst:436
+msgid ""
+"Decode the Z85-encoded :term:`bytes-like object` or ASCII string *s* and "
+"return the decoded :class:`bytes`."
+msgstr ""
+
+#: library/base64.rst:456
+msgid "Legacy Interface"
+msgstr ""
+
+#: library/base64.rst:460
 msgid ""
 "Decode the contents of the binary *input* file and write the resulting "
 "binary data to the *output* file. *input* and *output* must be :term:`file "
@@ -322,13 +529,13 @@ msgid ""
 "returns an empty bytes object."
 msgstr ""
 
-#: library/base64.rst:259
+#: library/base64.rst:468
 msgid ""
 "Decode the :term:`bytes-like object` *s*, which must contain one or more "
 "lines of base64 encoded data, and return the decoded :class:`bytes`."
 msgstr ""
 
-#: library/base64.rst:267
+#: library/base64.rst:476
 msgid ""
 "Encode the contents of the binary *input* file and write the resulting "
 "base64 encoded data to the *output* file. *input* and *output* must "
@@ -339,7 +546,7 @@ msgid ""
 "(MIME)."
 msgstr ""
 
-#: library/base64.rst:277
+#: library/base64.rst:486
 msgid ""
 "Encode the :term:`bytes-like object` *s*, which can contain arbitrary binary "
 "data, and return :class:`bytes` containing the base64-encoded data, with "
@@ -347,41 +554,64 @@ msgid ""
 "that there is a trailing newline, as per :rfc:`2045` (MIME)."
 msgstr ""
 
-#: library/base64.rst:285
+#: library/base64.rst:494
 msgid "An example usage of the module:"
 msgstr ""
 
-#: library/base64.rst:298
+#: library/base64.rst:507
 msgid "Security Considerations"
 msgstr ""
 
-#: library/base64.rst:300
+#: library/base64.rst:509
 msgid ""
 "A new security considerations section was added to :rfc:`4648` (section 12); "
 "it's recommended to review the security section for any code deployed to "
 "production."
 msgstr ""
 
-#: library/base64.rst:305
+#: library/base64.rst:514
 msgid "Module :mod:`binascii`"
 msgstr ""
 
-#: library/base64.rst:306
+#: library/base64.rst:515
 msgid ""
 "Support module containing ASCII-to-binary and binary-to-ASCII conversions."
 msgstr ""
 
-#: library/base64.rst:308
+#: library/base64.rst:517
 msgid ""
 ":rfc:`1521` - MIME (Multipurpose Internet Mail Extensions) Part One: "
 "Mechanisms for Specifying and Describing the Format of Internet Message "
 "Bodies"
 msgstr ""
 
-#: library/base64.rst:309
+#: library/base64.rst:518
 msgid ""
 "Section 5.2, \"Base64 Content-Transfer-Encoding,\" provides the definition "
 "of the base64 encoding."
+msgstr ""
+
+#: library/base64.rst:521
+msgid ""
+"`ISO 32000-2 Portable document format - Part 2: PDF 2.0 <https://pdfa.org/"
+"resource/iso-32000-2/>`_"
+msgstr ""
+
+#: library/base64.rst:522
+msgid ""
+"Section 7.4.3, \"ASCII85Decode Filter,\" provides the definition of the "
+"Ascii85 encoding used in PDF and PostScript, including the output character "
+"set and the details of data length preservation using zero-padding and "
+"partial output groups."
+msgstr ""
+
+#: library/base64.rst:527
+msgid "`ZeroMQ RFC 32/Z85 <https://rfc.zeromq.org/spec/32/>`_"
+msgstr ""
+
+#: library/base64.rst:528
+msgid ""
+"The \"Formal Specification\" section provides the character set used in Z85."
 msgstr ""
 
 #: library/base64.rst:10

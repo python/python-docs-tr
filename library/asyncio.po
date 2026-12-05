@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: 2024-07-06 18:16+0300\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -16,15 +16,19 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: library/asyncio.rst:87
+#: library/asyncio.rst:107
 msgid "High-level APIs"
 msgstr "Yüksek seviye API'lar"
 
-#: library/asyncio.rst:99
+#: library/asyncio.rst:119
+msgid "Introspection APIs"
+msgstr ""
+
+#: library/asyncio.rst:126
 msgid "Low-level APIs"
 msgstr "Düşük seviye API'lar"
 
-#: library/asyncio.rst:110
+#: library/asyncio.rst:137
 msgid "Guides and Tutorials"
 msgstr "Rehberler ve Eğitimler"
 
@@ -32,7 +36,7 @@ msgstr "Rehberler ve Eğitimler"
 msgid ":mod:`!asyncio` --- Asynchronous I/O"
 msgstr ":mod:`!asyncio` --- Eşzamansız I/O"
 
-#: library/asyncio.rst:-1
+#: library/asyncio.rst:9
 msgid "Hello World!"
 msgstr "Merhaba Dünya!"
 
@@ -74,12 +78,20 @@ msgstr ""
 "asyncio, IO ağırlıklı  ve yüksek seviyeli **yapılandırılmış** ağ kodu için "
 "genellikle mükemmel bir seçimdir."
 
-#: library/asyncio.rst:32
+#: library/asyncio.rst:34
+msgid ":ref:`a-conceptual-overview-of-asyncio`"
+msgstr ""
+
+#: library/asyncio.rst:35
+msgid "Explanation of the fundamentals of asyncio."
+msgstr ""
+
+#: library/asyncio.rst:37
 msgid "asyncio provides a set of **high-level** APIs to:"
 msgstr ""
 "asyncio aşağıdakiler için bir takım **yüksek seviyeli** API'lar sağlar:"
 
-#: library/asyncio.rst:34
+#: library/asyncio.rst:39
 msgid ""
 ":ref:`run Python coroutines <coroutine>` concurrently and have full control "
 "over their execution;"
@@ -87,23 +99,38 @@ msgstr ""
 ":ref:`Python coroutine'lerini <coroutine>` eş zamanlı olarak çalıştırın ve "
 "yürütmeleri üzerinde tam kontrole sahip olun;"
 
-#: library/asyncio.rst:37
+#: library/asyncio.rst:42
 msgid "perform :ref:`network IO and IPC <asyncio-streams>`;"
 msgstr ":ref:`ağ IO ve IPC <asyncio-streams>` gerçekleştirimi;"
 
-#: library/asyncio.rst:39
+#: library/asyncio.rst:44
 msgid "control :ref:`subprocesses <asyncio-subprocess>`;"
 msgstr ":ref:`alt işlemlerin <asyncio-subprocess>` kontrolü;"
 
-#: library/asyncio.rst:41
+#: library/asyncio.rst:46
 msgid "distribute tasks via :ref:`queues <asyncio-queues>`;"
 msgstr ":ref:`kuyruklar <asyncio-queues>` aracılığı ile görevlerin dağıtımı;"
 
-#: library/asyncio.rst:43
+#: library/asyncio.rst:48
 msgid ":ref:`synchronize <asyncio-sync>` concurrent code;"
 msgstr "eş zamanlı kodun :ref:`senkronize edilmesi <asyncio-sync>`;"
 
-#: library/asyncio.rst:45
+#: library/asyncio.rst:50
+msgid "For **introspection**, asyncio provides APIs and tools for:"
+msgstr ""
+
+#: library/asyncio.rst:52
+msgid ""
+"inspecting the :ref:`async call graph <asyncio-graph>` of tasks and futures;"
+msgstr ""
+
+#: library/asyncio.rst:54
+msgid ""
+"inspecting tasks in another running Python process with :ref:`command-line "
+"tools <asyncio-introspection-tools>`;"
+msgstr ""
+
+#: library/asyncio.rst:57
 msgid ""
 "Additionally, there are **low-level** APIs for *library and framework "
 "developers* to:"
@@ -111,7 +138,7 @@ msgstr ""
 "Ek olarak , kütüphane ve dil çatısı geliştiricileri için **düşük seviyeli** "
 "API'lar bulunmaktadır:"
 
-#: library/asyncio.rst:48
+#: library/asyncio.rst:60
 msgid ""
 "create and manage :ref:`event loops <asyncio-event-loop>`, which provide "
 "asynchronous APIs for :ref:`networking <loop_create_server>`, "
@@ -123,7 +150,7 @@ msgstr ""
 "işlemek vb. işlemler için asenkron API'ler sağlayan :ref:`olay döngüleri "
 "<asyncio-event-loop>` oluşturun ve yönetin;"
 
-#: library/asyncio.rst:53
+#: library/asyncio.rst:65
 msgid ""
 "implement efficient protocols using :ref:`transports <asyncio-transports-"
 "protocols>`;"
@@ -131,7 +158,7 @@ msgstr ""
 ":ref:`aktarımları <asyncio-transports-protocols>` kullanarak verimli "
 "protokoller uygulayın ;"
 
-#: library/asyncio.rst:56
+#: library/asyncio.rst:68
 msgid ""
 ":ref:`bridge <asyncio-futures>` callback-based libraries and code with async/"
 "await syntax."
@@ -144,25 +171,28 @@ msgid "Availability"
 msgstr ""
 
 #: includes/wasm-notavail.rst:5
+#, fuzzy
 msgid ""
-"This module does not work or is not available on WebAssembly platforms "
-"``wasm32-emscripten`` and ``wasm32-wasi``. See :ref:`wasm-availability` for "
-"more information."
+"This module does not work or is not available on WebAssembly. See :ref:`wasm-"
+"availability` for more information."
 msgstr ""
 "Bu modül ``wasm32-emscripten`` ve ``wasm32-wasi`` WebAssembly platformları "
 "üzerinde çalışmaz veya mevcut değildir. Daha fazla bilgi için :ref:`wasm-"
 "availability` bölümüne bakınız."
 
-#: library/asyncio.rst:64
+#: library/asyncio.rst:76
 msgid "asyncio REPL"
 msgstr ""
 
-#: library/asyncio.rst:65
-msgid "You can experiment with an ``asyncio`` concurrent context in the REPL:"
+#: library/asyncio.rst:77
+#, fuzzy
+msgid ""
+"You can experiment with an ``asyncio`` concurrent context in "
+"the :term:`REPL`:"
 msgstr ""
 "REPL üzerinde ``asyncio`` ile eşzamanlı bağlamda denemeler yapabilirsiniz:"
 
-#: library/asyncio.rst:67
+#: library/asyncio.rst:79
 msgid ""
 "$ python -m asyncio\n"
 "asyncio REPL ...\n"
@@ -174,21 +204,34 @@ msgid ""
 "'hello'"
 msgstr ""
 
-#: library/asyncio.rst:77
+#: library/asyncio.rst:89
+msgid ""
+"This REPL provides limited compatibility with :envvar:`PYTHON_BASIC_REPL`. "
+"It is recommended that the default REPL is used for full functionality and "
+"the latest features."
+msgstr ""
+
+#: library/asyncio.rst:93
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``cpython.run_stdin`` with no "
 "arguments."
 msgstr ""
 
-#: library/asyncio.rst:79
+#: library/asyncio.rst:95
 msgid "(also 3.11.10, 3.10.15, 3.9.20, and 3.8.20) Emits audit events."
 msgstr ""
 
-#: library/asyncio.rst:86
+#: library/asyncio.rst:98
+msgid ""
+"Uses PyREPL if possible, in which case :envvar:`PYTHONSTARTUP` is also "
+"executed. Emits audit events."
+msgstr ""
+
+#: library/asyncio.rst:106
 msgid "Reference"
 msgstr "Referans"
 
-#: library/asyncio.rst:119
+#: library/asyncio.rst:147
 msgid "The source code for asyncio can be found in :source:`Lib/asyncio/`."
 msgstr "Asyncio için kaynak kodu :source:`Lib/asyncio/` dizininde bulunabilir."
 

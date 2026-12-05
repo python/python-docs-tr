@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -479,7 +479,7 @@ msgstr ""
 
 #: whatsnew/3.11.rst:364
 msgid ""
-"def run_query(sql: LiteralString) -> ...\n"
+"def run_query(sql: LiteralString) -> ...:\n"
 "    ...\n"
 "\n"
 "def caller(\n"
@@ -512,7 +512,7 @@ msgstr ""
 
 #: whatsnew/3.11.rst:391
 msgid ""
-":data:`~typing.dataclass_transform` may be used to decorate a class, "
+":deco:`~typing.dataclass_transform` may be used to decorate a class, "
 "metaclass, or a function that is itself a decorator. The presence of "
 "``@dataclass_transform()`` tells a static type checker that the decorated "
 "object performs runtime \"magic\" that transforms a class, giving "
@@ -898,8 +898,8 @@ msgstr ""
 
 #: whatsnew/3.11.rst:689
 msgid ""
-"Added the :func:`~enum.property` decorator, which works "
-"like :func:`property` except for enums. Use this instead "
+"Added the :deco:`~enum.property` decorator, which works "
+"like :deco:`property` except for enums. Use this instead "
 "of :func:`types.DynamicClassAttribute`."
 msgstr ""
 
@@ -968,8 +968,8 @@ msgstr ""
 
 #: whatsnew/3.11.rst:743
 msgid ""
-":func:`functools.singledispatch` now supports :data:`types.UnionType` "
-"and :data:`typing.Union` as annotations to the dispatch argument.::"
+":deco:`functools.singledispatch` now supports :class:`types.UnionType` "
+"and :class:`typing.Union` as annotations to the dispatch argument.::"
 msgstr ""
 
 #: whatsnew/3.11.rst:746
@@ -1515,7 +1515,7 @@ msgstr ""
 
 #: whatsnew/3.11.rst:1167
 msgid ""
-"The :func:`typing.final` decorator now sets the ``__final__`` attributed on "
+"The :deco:`typing.final` decorator now sets the ``__final__`` attributed on "
 "the decorated object. (Contributed by Jelle Zijlstra in :gh:`90500`.)"
 msgstr ""
 
@@ -1570,7 +1570,7 @@ msgstr ""
 
 #: whatsnew/3.11.rst:1200
 msgid ""
-":func:`typing.no_type_check` no longer modifies external classes and "
+":deco:`typing.no_type_check` no longer modifies external classes and "
 "functions. It also now correctly marks classmethods as not to be type "
 "checked. (Contributed by Nikita Sobolev in :gh:`90729`.)"
 msgstr ""
@@ -2329,11 +2329,11 @@ msgstr ""
 msgid "Notes"
 msgstr ""
 
-#: whatsnew/3.11.rst:0
+#: whatsnew/3.11.rst:1650
 msgid ":opcode:`!BINARY_*`"
 msgstr ""
 
-#: whatsnew/3.11.rst:0
+#: whatsnew/3.11.rst:1651
 msgid ":opcode:`!INPLACE_*`"
 msgstr ""
 
@@ -2345,31 +2345,31 @@ msgstr ""
 msgid "Replaced all numeric binary/in-place opcodes with a single opcode"
 msgstr ""
 
-#: whatsnew/3.11.rst:0
+#: whatsnew/3.11.rst:1653
 msgid ":opcode:`!CALL_FUNCTION`"
 msgstr ""
 
-#: whatsnew/3.11.rst:0
+#: whatsnew/3.11.rst:1654
 msgid ":opcode:`!CALL_FUNCTION_KW`"
 msgstr ""
 
-#: whatsnew/3.11.rst:0
+#: whatsnew/3.11.rst:1655
 msgid ":opcode:`!CALL_METHOD`"
 msgstr ""
 
-#: whatsnew/3.11.rst:0
+#: whatsnew/3.11.rst:1653
 msgid ":opcode:`CALL`"
 msgstr ""
 
-#: whatsnew/3.11.rst:0
+#: whatsnew/3.11.rst:1654
 msgid ":opcode:`!KW_NAMES`"
 msgstr ""
 
-#: whatsnew/3.11.rst:0
+#: whatsnew/3.11.rst:1655
 msgid ":opcode:`!PRECALL`"
 msgstr ""
 
-#: whatsnew/3.11.rst:0
+#: whatsnew/3.11.rst:1656
 msgid ":opcode:`PUSH_NULL`"
 msgstr ""
 
@@ -2379,35 +2379,35 @@ msgid ""
 "allows better specialization of calls"
 msgstr ""
 
-#: whatsnew/3.11.rst:0
+#: whatsnew/3.11.rst:1658
 msgid ":opcode:`!DUP_TOP`"
 msgstr ""
 
-#: whatsnew/3.11.rst:0
+#: whatsnew/3.11.rst:1659
 msgid ":opcode:`!DUP_TOP_TWO`"
 msgstr ""
 
-#: whatsnew/3.11.rst:0
+#: whatsnew/3.11.rst:1660
 msgid ":opcode:`!ROT_TWO`"
 msgstr ""
 
-#: whatsnew/3.11.rst:0
+#: whatsnew/3.11.rst:1661
 msgid ":opcode:`!ROT_THREE`"
 msgstr ""
 
-#: whatsnew/3.11.rst:0
+#: whatsnew/3.11.rst:1662
 msgid ":opcode:`!ROT_FOUR`"
 msgstr ""
 
-#: whatsnew/3.11.rst:0
+#: whatsnew/3.11.rst:1663
 msgid ":opcode:`!ROT_N`"
 msgstr ""
 
-#: whatsnew/3.11.rst:0
+#: whatsnew/3.11.rst:1658
 msgid ":opcode:`COPY`"
 msgstr ""
 
-#: whatsnew/3.11.rst:0
+#: whatsnew/3.11.rst:1659
 msgid ":opcode:`SWAP`"
 msgstr ""
 
@@ -2415,11 +2415,11 @@ msgstr ""
 msgid "Stack manipulation instructions"
 msgstr ""
 
-#: whatsnew/3.11.rst:0
+#: whatsnew/3.11.rst:1665
 msgid ":opcode:`!JUMP_IF_NOT_EXC_MATCH`"
 msgstr ""
 
-#: whatsnew/3.11.rst:0
+#: whatsnew/3.11.rst:1665
 msgid ":opcode:`CHECK_EXC_MATCH`"
 msgstr ""
 
@@ -2427,27 +2427,27 @@ msgstr ""
 msgid "Now performs check but doesn't jump"
 msgstr ""
 
-#: whatsnew/3.11.rst:0
+#: whatsnew/3.11.rst:1667
 msgid ":opcode:`!JUMP_ABSOLUTE`"
 msgstr ""
 
-#: whatsnew/3.11.rst:0
+#: whatsnew/3.11.rst:1668
 msgid ":opcode:`!POP_JUMP_IF_FALSE`"
 msgstr ""
 
-#: whatsnew/3.11.rst:0
+#: whatsnew/3.11.rst:1669
 msgid ":opcode:`!POP_JUMP_IF_TRUE`"
 msgstr ""
 
-#: whatsnew/3.11.rst:0
+#: whatsnew/3.11.rst:1667
 msgid ":opcode:`JUMP_BACKWARD`"
 msgstr ""
 
-#: whatsnew/3.11.rst:0
+#: whatsnew/3.11.rst:1668
 msgid ":opcode:`!POP_JUMP_BACKWARD_IF_*`"
 msgstr ""
 
-#: whatsnew/3.11.rst:0
+#: whatsnew/3.11.rst:1669
 msgid ":opcode:`!POP_JUMP_FORWARD_IF_*`"
 msgstr ""
 
@@ -2457,16 +2457,16 @@ msgid ""
 "variants for each direction"
 msgstr ""
 
-#: whatsnew/3.11.rst:0
+#: whatsnew/3.11.rst:1673
 msgid ":opcode:`!SETUP_WITH`"
 msgstr ""
 
-#: whatsnew/3.11.rst:0
+#: whatsnew/3.11.rst:1674
 msgid ":opcode:`!SETUP_ASYNC_WITH`"
 msgstr ""
 
 #: whatsnew/3.11.rst:1673
-msgid ":opcode:`BEFORE_WITH`"
+msgid ":opcode:`!BEFORE_WITH`"
 msgstr ""
 
 #: whatsnew/3.11.rst:1673
@@ -2561,79 +2561,79 @@ msgid ""
 msgstr ""
 
 #: whatsnew/3.11.rst:1752
-msgid ":mod:`aifc`"
+msgid ":mod:`!aifc`"
 msgstr ""
 
 #: whatsnew/3.11.rst:1752
-msgid ":mod:`chunk`"
+msgid ":mod:`!chunk`"
 msgstr ""
 
 #: whatsnew/3.11.rst:1752
-msgid ":mod:`msilib`"
+msgid ":mod:`!msilib`"
 msgstr ""
 
 #: whatsnew/3.11.rst:1752
-msgid ":mod:`pipes`"
+msgid ":mod:`!pipes`"
 msgstr ""
 
 #: whatsnew/3.11.rst:1752
-msgid ":mod:`telnetlib`"
+msgid ":mod:`!telnetlib`"
 msgstr ""
 
 #: whatsnew/3.11.rst:1754
-msgid ":mod:`audioop`"
+msgid ":mod:`!audioop`"
 msgstr ""
 
 #: whatsnew/3.11.rst:1754
-msgid ":mod:`crypt`"
+msgid ":mod:`!crypt`"
 msgstr ""
 
 #: whatsnew/3.11.rst:1754
-msgid ":mod:`nis`"
+msgid ":mod:`!nis`"
 msgstr ""
 
 #: whatsnew/3.11.rst:1754
-msgid ":mod:`sndhdr`"
+msgid ":mod:`!sndhdr`"
 msgstr ""
 
 #: whatsnew/3.11.rst:1754
-msgid ":mod:`uu`"
+msgid ":mod:`!uu`"
 msgstr ""
 
 #: whatsnew/3.11.rst:1756
-msgid ":mod:`cgi`"
+msgid ":mod:`!cgi`"
 msgstr ""
 
 #: whatsnew/3.11.rst:1756
-msgid ":mod:`imghdr`"
+msgid ":mod:`!imghdr`"
 msgstr ""
 
 #: whatsnew/3.11.rst:1756
-msgid ":mod:`nntplib`"
+msgid ":mod:`!nntplib`"
 msgstr ""
 
 #: whatsnew/3.11.rst:1756
-msgid ":mod:`spwd`"
+msgid ":mod:`!spwd`"
 msgstr ""
 
 #: whatsnew/3.11.rst:1756
-msgid ":mod:`xdrlib`"
+msgid ":mod:`!xdrlib`"
 msgstr ""
 
 #: whatsnew/3.11.rst:1758
-msgid ":mod:`cgitb`"
+msgid ":mod:`!cgitb`"
 msgstr ""
 
 #: whatsnew/3.11.rst:1758
-msgid ":mod:`mailcap`"
+msgid ":mod:`!mailcap`"
 msgstr ""
 
 #: whatsnew/3.11.rst:1758
-msgid ":mod:`ossaudiodev`"
+msgid ":mod:`!ossaudiodev`"
 msgstr ""
 
 #: whatsnew/3.11.rst:1758
-msgid ":mod:`sunau`"
+msgid ":mod:`!sunau`"
 msgstr ""
 
 #: whatsnew/3.11.rst:1761
@@ -2652,10 +2652,9 @@ msgstr ""
 
 #: whatsnew/3.11.rst:1769
 msgid ""
-"The :mod:`lib2to3` package and :ref:`2to3 <2to3-reference>` tool are now "
-"deprecated and may not be able to parse Python 3.10 or newer. "
-"See :pep:`617`, introducing the new PEG parser, for details. (Contributed by "
-"Victor Stinner in :issue:`40360`.)"
+"The :mod:`!lib2to3` package and ``2to3`` tool are now deprecated and may not "
+"be able to parse Python 3.10 or newer. See :pep:`617`, introducing the new "
+"PEG parser, for details. (Contributed by Victor Stinner in :issue:`40360`.)"
 msgstr ""
 
 #: whatsnew/3.11.rst:1774
@@ -2711,31 +2710,31 @@ msgid ""
 msgstr ""
 
 #: whatsnew/3.11.rst:1806
-msgid ":func:`importlib.resources.contents`"
+msgid ":func:`!importlib.resources.contents`"
 msgstr ""
 
 #: whatsnew/3.11.rst:1807
-msgid ":func:`importlib.resources.is_resource`"
+msgid ":func:`!importlib.resources.is_resource`"
 msgstr ""
 
 #: whatsnew/3.11.rst:1808
-msgid ":func:`importlib.resources.open_binary`"
+msgid ":func:`!importlib.resources.open_binary`"
 msgstr ""
 
 #: whatsnew/3.11.rst:1809
-msgid ":func:`importlib.resources.open_text`"
+msgid ":func:`!importlib.resources.open_text`"
 msgstr ""
 
 #: whatsnew/3.11.rst:1810
-msgid ":func:`importlib.resources.read_binary`"
+msgid ":func:`!importlib.resources.read_binary`"
 msgstr ""
 
 #: whatsnew/3.11.rst:1811
-msgid ":func:`importlib.resources.read_text`"
+msgid ":func:`!importlib.resources.read_text`"
 msgstr ""
 
 #: whatsnew/3.11.rst:1812
-msgid ":func:`importlib.resources.path`"
+msgid ":func:`!importlib.resources.path`"
 msgstr ""
 
 #: whatsnew/3.11.rst:1814
@@ -2749,8 +2748,8 @@ msgstr ""
 
 #: whatsnew/3.11.rst:1820
 msgid ""
-"The :func:`locale.resetlocale` function is deprecated and will be removed in "
-"Python 3.13. Use ``locale.setlocale(locale.LC_ALL, \"\")`` instead. "
+"The :func:`!locale.resetlocale` function is deprecated and will be removed "
+"in Python 3.13. Use ``locale.setlocale(locale.LC_ALL, \"\")`` instead. "
 "(Contributed by Victor Stinner in :gh:`90817`.)"
 msgstr ""
 
@@ -2776,7 +2775,7 @@ msgstr ""
 
 #: whatsnew/3.11.rst:1838
 msgid ""
-":func:`turtle.settiltangle` has been deprecated since Python 3.1; it now "
+":func:`!turtle.settiltangle` has been deprecated since Python 3.1; it now "
 "emits a deprecation warning and will be removed in Python 3.13. "
 "Use :func:`turtle.tiltangle` instead (it was earlier incorrectly marked as "
 "deprecated, and its docstring is now corrected). (Contributed by Hugo van "
@@ -2925,7 +2924,7 @@ msgid ":meth:`!importlib.machinery.BuiltinImporter.find_module`"
 msgstr ""
 
 #: whatsnew/3.11.rst:1907
-msgid ":meth:`!importlib.machinery.BuiltinLoader.module_repr`"
+msgid ":meth:`!importlib.machinery.BuiltinImporter.module_repr`"
 msgstr ""
 
 #: whatsnew/3.11.rst:1908
@@ -2941,7 +2940,7 @@ msgid ":meth:`!importlib.machinery.FrozenImporter.find_module`"
 msgstr ""
 
 #: whatsnew/3.11.rst:1911
-msgid ":meth:`!importlib.machinery.FrozenLoader.module_repr`"
+msgid ":meth:`!importlib.machinery.FrozenImporter.module_repr`"
 msgstr ""
 
 #: whatsnew/3.11.rst:1912
@@ -2957,11 +2956,11 @@ msgid ":func:`!importlib.util.module_for_loader`"
 msgstr ""
 
 #: whatsnew/3.11.rst:1915
-msgid ":func:`!importlib.util.set_loader_wrapper`"
+msgid ":func:`!importlib.util.set_loader`"
 msgstr ""
 
 #: whatsnew/3.11.rst:1916
-msgid ":func:`!importlib.util.set_package_wrapper`"
+msgid ":func:`!importlib.util.set_package`"
 msgstr ""
 
 #: whatsnew/3.11.rst:1917
@@ -3463,9 +3462,8 @@ msgstr ""
 #: whatsnew/3.11.rst:2170
 msgid ""
 "Freelists for object structs can now be disabled. A new :program:`configure` "
-"option :option:`--without-freelists` can be used to disable all freelists "
-"except empty tuple singleton. (Contributed by Christian Heimes "
-"in :issue:`45522`.)"
+"option ``--without-freelists`` can be used to disable all freelists except "
+"empty tuple singleton. (Contributed by Christian Heimes in :issue:`45522`.)"
 msgstr ""
 
 #: whatsnew/3.11.rst:2175
@@ -3718,7 +3716,7 @@ msgid ""
 "    PyObject_GC_UnTrack(p);\n"
 "    Py_TRASHCAN_SAFE_BEGIN(p);\n"
 "    ...\n"
-"    Py_TRASHCAN_SAFE_END\n"
+"    Py_TRASHCAN_SAFE_END(p)\n"
 "}"
 msgstr ""
 
@@ -4373,7 +4371,7 @@ msgstr ""
 
 #: whatsnew/3.11.rst:2676
 msgid ""
-"Exclude :c:func:`PyWeakref_GET_OBJECT` from the limited C API. It never "
+"Exclude :c:func:`!PyWeakref_GET_OBJECT` from the limited C API. It never "
 "worked since the :c:type:`!PyWeakReference` structure is opaque in the "
 "limited C API. (Contributed by Victor Stinner in :issue:`35134`.)"
 msgstr ""

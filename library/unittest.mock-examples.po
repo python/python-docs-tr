@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -20,46 +20,46 @@ msgstr ""
 msgid ":mod:`!unittest.mock` --- getting started"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:27
+#: library/unittest.mock-examples.rst:26
 msgid "Using Mock"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:30
-msgid "Mock Patching Methods"
+#: library/unittest.mock-examples.rst:29
+msgid "Mock patching methods"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:32
+#: library/unittest.mock-examples.rst:31
 msgid "Common uses for :class:`Mock` objects include:"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:34
+#: library/unittest.mock-examples.rst:33
 msgid "Patching methods"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:35
+#: library/unittest.mock-examples.rst:34
 msgid "Recording method calls on objects"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:37
+#: library/unittest.mock-examples.rst:36
 msgid ""
 "You might want to replace a method on an object to check that it is called "
 "with the correct arguments by another part of the system:"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:45
+#: library/unittest.mock-examples.rst:44
 msgid ""
 "Once our mock has been used (``real.method`` in this example) it has methods "
 "and attributes that allow you to make assertions about how it has been used."
 msgstr ""
 
-#: library/unittest.mock-examples.rst:50
+#: library/unittest.mock-examples.rst:49
 msgid ""
 "In most of these examples the :class:`Mock` and :class:`MagicMock` classes "
 "are interchangeable. As the ``MagicMock`` is the more capable class it makes "
 "a sensible one to use by default."
 msgstr ""
 
-#: library/unittest.mock-examples.rst:54
+#: library/unittest.mock-examples.rst:53
 msgid ""
 "Once the mock has been called its :attr:`~Mock.called` attribute is set to "
 "``True``. More importantly we can use the :meth:`~Mock.assert_called_with` "
@@ -67,17 +67,17 @@ msgid ""
 "with the correct arguments."
 msgstr ""
 
-#: library/unittest.mock-examples.rst:59
+#: library/unittest.mock-examples.rst:58
 msgid ""
 "This example tests that calling ``ProductionClass().method`` results in a "
 "call to the ``something`` method:"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:76
-msgid "Mock for Method Calls on an Object"
+#: library/unittest.mock-examples.rst:75
+msgid "Mock for method calls on an object"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:78
+#: library/unittest.mock-examples.rst:77
 msgid ""
 "In the last example we patched a method directly on an object to check that "
 "it was called correctly. Another common use case is to pass an object into a "
@@ -85,19 +85,19 @@ msgid ""
 "used in the correct way."
 msgstr ""
 
-#: library/unittest.mock-examples.rst:83
+#: library/unittest.mock-examples.rst:82
 msgid ""
 "The simple ``ProductionClass`` below has a ``closer`` method. If it is "
 "called with an object then it calls ``close`` on it."
 msgstr ""
 
-#: library/unittest.mock-examples.rst:91
+#: library/unittest.mock-examples.rst:90
 msgid ""
 "So to test it we need to pass in an object with a ``close`` method and check "
 "that it was called correctly."
 msgstr ""
 
-#: library/unittest.mock-examples.rst:99
+#: library/unittest.mock-examples.rst:98
 msgid ""
 "We don't have to do any work to provide the 'close' method on our mock. "
 "Accessing close creates it. So, if 'close' hasn't already been called then "
@@ -105,11 +105,11 @@ msgid ""
 "but :meth:`~Mock.assert_called_with` will raise a failure exception."
 msgstr ""
 
-#: library/unittest.mock-examples.rst:106
-msgid "Mocking Classes"
+#: library/unittest.mock-examples.rst:105
+msgid "Mocking classes"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:108
+#: library/unittest.mock-examples.rst:107
 msgid ""
 "A common use case is to mock out classes instantiated by your code under "
 "test. When you patch a class, then that class is replaced with a mock. "
@@ -117,7 +117,7 @@ msgid ""
 "\"mock instance\" by looking at the return value of the mocked class."
 msgstr ""
 
-#: library/unittest.mock-examples.rst:113
+#: library/unittest.mock-examples.rst:112
 msgid ""
 "In the example below we have a function ``some_function`` that instantiates "
 "``Foo`` and calls a method on it. The call to :func:`patch` replaces the "
@@ -126,7 +126,7 @@ msgid ""
 "mock :attr:`~Mock.return_value`. ::"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:118
+#: library/unittest.mock-examples.rst:117
 msgid ""
 ">>> def some_function():\n"
 "...     instance = module.Foo()\n"
@@ -139,29 +139,29 @@ msgid ""
 "...     assert result == 'the result'"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:130
+#: library/unittest.mock-examples.rst:129
 msgid "Naming your mocks"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:132
+#: library/unittest.mock-examples.rst:131
 msgid ""
 "It can be useful to give your mocks a name. The name is shown in the repr of "
 "the mock and can be helpful when the mock appears in test failure messages. "
 "The name is also propagated to attributes or methods of the mock:"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:144
-msgid "Tracking all Calls"
+#: library/unittest.mock-examples.rst:143
+msgid "Tracking all calls"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:146
+#: library/unittest.mock-examples.rst:145
 msgid ""
 "Often you want to track more than a single call to a method. "
 "The :attr:`~Mock.mock_calls` attribute records all calls to child attributes "
 "of the mock - and also to their children."
 msgstr ""
 
-#: library/unittest.mock-examples.rst:158
+#: library/unittest.mock-examples.rst:157
 msgid ""
 "If you make an assertion about ``mock_calls`` and any unexpected methods "
 "have been called, then the assertion will fail. This is useful because as "
@@ -169,74 +169,74 @@ msgid ""
 "checking that they were made in the right order and with no additional calls:"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:163
+#: library/unittest.mock-examples.rst:162
 msgid ""
 "You use the :data:`call` object to construct lists for comparing with "
 "``mock_calls``:"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:170
+#: library/unittest.mock-examples.rst:169
 msgid ""
 "However, parameters to calls that return mocks are not recorded, which means "
 "it is not possible to track nested calls where the parameters used to create "
 "ancestors are important:"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:181
-msgid "Setting Return Values and Attributes"
+#: library/unittest.mock-examples.rst:180
+msgid "Setting return values and attributes"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:183
+#: library/unittest.mock-examples.rst:182
 msgid "Setting the return values on a mock object is trivially easy:"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:190
+#: library/unittest.mock-examples.rst:189
 msgid "Of course you can do the same for methods on the mock:"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:197
+#: library/unittest.mock-examples.rst:196
 msgid "The return value can also be set in the constructor:"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:203
+#: library/unittest.mock-examples.rst:202
 msgid "If you need an attribute setting on your mock, just do it:"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:210
+#: library/unittest.mock-examples.rst:209
 msgid ""
 "Sometimes you want to mock up a more complex situation, like for example "
 "``mock.connection.cursor().execute(\"SELECT 1\")``. If we wanted this call "
 "to return a list, then we have to configure the result of the nested call."
 msgstr ""
 
-#: library/unittest.mock-examples.rst:214
+#: library/unittest.mock-examples.rst:213
 msgid ""
 "We can use :data:`call` to construct the set of calls in a \"chained call\" "
 "like this for easy assertion afterwards:"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:228
+#: library/unittest.mock-examples.rst:227
 msgid ""
 "It is the call to ``.call_list()`` that turns our call object into a list of "
 "calls representing the chained calls."
 msgstr ""
 
-#: library/unittest.mock-examples.rst:233
+#: library/unittest.mock-examples.rst:232
 msgid "Raising exceptions with mocks"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:235
+#: library/unittest.mock-examples.rst:234
 msgid ""
 "A useful attribute is :attr:`~Mock.side_effect`. If you set this to an "
 "exception class or instance then the exception will be raised when the mock "
 "is called."
 msgstr ""
 
-#: library/unittest.mock-examples.rst:247
+#: library/unittest.mock-examples.rst:246
 msgid "Side effect functions and iterables"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:249
+#: library/unittest.mock-examples.rst:248
 msgid ""
 "``side_effect`` can also be set to a function or an iterable. The use case "
 "for ``side_effect`` as an iterable is where your mock is going to be called "
@@ -245,7 +245,7 @@ msgid ""
 "value from the iterable:"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:264
+#: library/unittest.mock-examples.rst:263
 msgid ""
 "For more advanced use cases, like dynamically varying the return values "
 "depending on what the mock is called with, ``side_effect`` can be a "
@@ -253,11 +253,11 @@ msgid ""
 "Whatever the function returns is what the call returns:"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:281
+#: library/unittest.mock-examples.rst:280
 msgid "Mocking asynchronous iterators"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:283
+#: library/unittest.mock-examples.rst:282
 msgid ""
 "Since Python 3.8, ``AsyncMock`` and ``MagicMock`` have support to "
 "mock :ref:`async-iterators` through ``__aiter__``. "
@@ -265,11 +265,11 @@ msgid ""
 "the return values to be used for iteration."
 msgstr ""
 
-#: library/unittest.mock-examples.rst:298
+#: library/unittest.mock-examples.rst:297
 msgid "Mocking asynchronous context manager"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:300
+#: library/unittest.mock-examples.rst:299
 msgid ""
 "Since Python 3.8, ``AsyncMock`` and ``MagicMock`` have support to "
 "mock :ref:`async-context-managers` through ``__aenter__`` and ``__aexit__``. "
@@ -277,11 +277,11 @@ msgid ""
 "that return an async function."
 msgstr ""
 
-#: library/unittest.mock-examples.rst:322
-msgid "Creating a Mock from an Existing Object"
+#: library/unittest.mock-examples.rst:321
+msgid "Creating a mock from an existing object"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:324
+#: library/unittest.mock-examples.rst:323
 msgid ""
 "One problem with over use of mocking is that it couples your tests to the "
 "implementation of your mocks rather than your real code. Suppose you have a "
@@ -291,7 +291,7 @@ msgid ""
 "then your tests will continue to pass even though your code is now broken!"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:331
+#: library/unittest.mock-examples.rst:330
 msgid ""
 ":class:`Mock` allows you to provide an object as a specification for the "
 "mock, using the *spec* keyword argument. Accessing methods / attributes on "
@@ -301,14 +301,14 @@ msgid ""
 "without you having to instantiate the class in those tests."
 msgstr ""
 
-#: library/unittest.mock-examples.rst:344
+#: library/unittest.mock-examples.rst:343
 msgid ""
 "Using a specification also enables a smarter matching of calls made to the "
 "mock, regardless of whether some parameters were passed as positional or "
 "named arguments::"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:348
+#: library/unittest.mock-examples.rst:347
 msgid ""
 ">>> def f(a, b, c): pass\n"
 "...\n"
@@ -318,24 +318,24 @@ msgid ""
 ">>> mock.assert_called_with(a=1, b=2, c=3)"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:355
+#: library/unittest.mock-examples.rst:354
 msgid ""
 "If you want this smarter matching to also work with method calls on the "
 "mock, you can use :ref:`auto-speccing <auto-speccing>`."
 msgstr ""
 
-#: library/unittest.mock-examples.rst:358
+#: library/unittest.mock-examples.rst:357
 msgid ""
 "If you want a stronger form of specification that prevents the setting of "
 "arbitrary attributes as well as the getting of them then you can use "
 "*spec_set* instead of *spec*."
 msgstr ""
 
-#: library/unittest.mock-examples.rst:364
+#: library/unittest.mock-examples.rst:363
 msgid "Using side_effect to return per file content"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:366
+#: library/unittest.mock-examples.rst:365
 msgid ""
 ":func:`mock_open` is used to patch :func:`open` "
 "method. :attr:`~Mock.side_effect` can be used to return a new Mock object "
@@ -343,7 +343,7 @@ msgid ""
 "dictionary::"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:370
+#: library/unittest.mock-examples.rst:369
 msgid ""
 "DEFAULT = \"default\"\n"
 "data_dict = {\"file1\": \"data1\",\n"
@@ -363,18 +363,18 @@ msgid ""
 "        assert file2.read() == \"default\""
 msgstr ""
 
-#: library/unittest.mock-examples.rst:389
-msgid "Patch Decorators"
+#: library/unittest.mock-examples.rst:388
+msgid "Patch decorators"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:393
+#: library/unittest.mock-examples.rst:392
 msgid ""
 "With :func:`patch` it matters that you patch objects in the namespace where "
 "they are looked up. This is normally straightforward, but for a quick guide "
 "read :ref:`where to patch <where-to-patch>`."
 msgstr ""
 
-#: library/unittest.mock-examples.rst:398
+#: library/unittest.mock-examples.rst:397
 msgid ""
 "A common need in tests is to patch a class attribute or a module attribute, "
 "for example patching a builtin or patching a class in a module to test that "
@@ -383,7 +383,7 @@ msgid ""
 "tests and cause hard to diagnose problems."
 msgstr ""
 
-#: library/unittest.mock-examples.rst:404
+#: library/unittest.mock-examples.rst:403
 msgid ""
 "mock provides three convenient decorators for "
 "this: :func:`patch`, :func:`patch.object` and :func:`patch.dict`. ``patch`` "
@@ -394,11 +394,11 @@ msgid ""
 "patched, plus optionally the value to patch it with."
 msgstr ""
 
-#: library/unittest.mock-examples.rst:412
+#: library/unittest.mock-examples.rst:411
 msgid "``patch.object``::"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:414
+#: library/unittest.mock-examples.rst:413
 msgid ""
 ">>> original = SomeClass.attribute\n"
 ">>> @patch.object(SomeClass, 'attribute', sentinel.attribute)\n"
@@ -416,18 +416,18 @@ msgid ""
 ">>> test()"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:429
+#: library/unittest.mock-examples.rst:428
 msgid ""
 "If you are patching a module (including :mod:`builtins`) then "
 "use :func:`patch` instead of :func:`patch.object`:"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:439
+#: library/unittest.mock-examples.rst:438
 msgid ""
 "The module name can be 'dotted', in the form ``package.module`` if needed::"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:441
+#: library/unittest.mock-examples.rst:440
 msgid ""
 ">>> @patch('package.module.ClassName.attribute', sentinel.attribute)\n"
 "... def test():\n"
@@ -437,22 +437,22 @@ msgid ""
 ">>> test()"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:448
+#: library/unittest.mock-examples.rst:447
 msgid "A nice pattern is to actually decorate test methods themselves:"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:459
+#: library/unittest.mock-examples.rst:458
 msgid ""
 "If you want to patch with a Mock, you can use :func:`patch` with only one "
 "argument (or :func:`patch.object` with two arguments). The mock will be "
 "created for you and passed into the test function / method:"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:471
+#: library/unittest.mock-examples.rst:470
 msgid "You can stack up multiple patch decorators using this pattern::"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:473
+#: library/unittest.mock-examples.rst:472
 msgid ""
 ">>> class MyTest(unittest.TestCase):\n"
 "...     @patch('package.module.ClassName1')\n"
@@ -464,53 +464,53 @@ msgid ""
 ">>> MyTest('test_something').test_something()"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:482
+#: library/unittest.mock-examples.rst:481
 msgid ""
 "When you nest patch decorators the mocks are passed in to the decorated "
 "function in the same order they applied (the normal *Python* order that "
 "decorators are applied). This means from the bottom up, so in the example "
-"above the mock for ``test_module.ClassName2`` is passed in first."
+"above the mock for ``package.module.ClassName2`` is passed in first."
 msgstr ""
 
-#: library/unittest.mock-examples.rst:487
+#: library/unittest.mock-examples.rst:486
 msgid ""
 "There is also :func:`patch.dict` for setting values in a dictionary just "
 "during a scope and restoring the dictionary to its original state when the "
 "test ends:"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:498
+#: library/unittest.mock-examples.rst:497
 msgid ""
 "``patch``, ``patch.object`` and ``patch.dict`` can all be used as context "
 "managers."
 msgstr ""
 
-#: library/unittest.mock-examples.rst:500
+#: library/unittest.mock-examples.rst:499
 msgid ""
 "Where you use :func:`patch` to create a mock for you, you can get a "
 "reference to the mock using the \"as\" form of the with statement:"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:515
+#: library/unittest.mock-examples.rst:514
 msgid ""
 "As an alternative ``patch``, ``patch.object`` and ``patch.dict`` can be used "
 "as class decorators. When used in this way it is the same as applying the "
 "decorator individually to every method whose name starts with \"test\"."
 msgstr ""
 
-#: library/unittest.mock-examples.rst:523
-msgid "Further Examples"
+#: library/unittest.mock-examples.rst:522
+msgid "Further examples"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:526
+#: library/unittest.mock-examples.rst:525
 msgid "Here are some more examples for some slightly more advanced scenarios."
 msgstr ""
 
-#: library/unittest.mock-examples.rst:530
+#: library/unittest.mock-examples.rst:529
 msgid "Mocking chained calls"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:532
+#: library/unittest.mock-examples.rst:531
 msgid ""
 "Mocking chained calls is actually straightforward with mock once you "
 "understand the :attr:`~Mock.return_value` attribute. When a mock is called "
@@ -518,31 +518,31 @@ msgid ""
 "called, a new :class:`Mock` is created."
 msgstr ""
 
-#: library/unittest.mock-examples.rst:537
+#: library/unittest.mock-examples.rst:536
 msgid ""
 "This means that you can see how the object returned from a call to a mocked "
 "object has been used by interrogating the ``return_value`` mock:"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:545
+#: library/unittest.mock-examples.rst:544
 msgid ""
 "From here it is a simple step to configure and then make assertions about "
 "chained calls. Of course another alternative is writing your code in a more "
 "testable way in the first place..."
 msgstr ""
 
-#: library/unittest.mock-examples.rst:549
+#: library/unittest.mock-examples.rst:548
 msgid "So, suppose we have some code that looks a little bit like this:"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:558
+#: library/unittest.mock-examples.rst:557
 msgid ""
 "Assuming that ``BackendProvider`` is already well tested, how do we test "
 "``method()``? Specifically, we want to test that the code section ``# more "
 "code`` uses the response object in the correct way."
 msgstr ""
 
-#: library/unittest.mock-examples.rst:562
+#: library/unittest.mock-examples.rst:561
 msgid ""
 "As this chain of calls is made from an instance attribute we can monkey "
 "patch the ``backend`` attribute on a ``Something`` instance. In this "
@@ -552,27 +552,27 @@ msgid ""
 "response object uses the builtin :func:`open` as its ``spec``."
 msgstr ""
 
-#: library/unittest.mock-examples.rst:569
+#: library/unittest.mock-examples.rst:568
 msgid ""
 "To do this we create a mock instance as our mock backend and create a mock "
 "response object for it. To set the response as the return value for that "
 "final ``start_call`` we could do this::"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:573
+#: library/unittest.mock-examples.rst:572
 msgid ""
 "mock_backend.get_endpoint.return_value.create_call.return_value.start_call.return_value "
 "= mock_response"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:575
+#: library/unittest.mock-examples.rst:574
 msgid ""
 "We can do that in a slightly nicer way using "
 "the :meth:`~Mock.configure_mock` method to directly set the return value for "
 "us::"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:578
+#: library/unittest.mock-examples.rst:577
 msgid ""
 ">>> something = Something()\n"
 ">>> mock_response = Mock(spec=open)\n"
@@ -583,19 +583,19 @@ msgid ""
 ">>> mock_backend.configure_mock(**config)"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:584
+#: library/unittest.mock-examples.rst:583
 msgid ""
 "With these we monkey patch the \"mock backend\" in place and can make the "
 "real call::"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:587
+#: library/unittest.mock-examples.rst:586
 msgid ""
 ">>> something.backend = mock_backend\n"
 ">>> something.method()"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:590
+#: library/unittest.mock-examples.rst:589
 msgid ""
 "Using :attr:`~Mock.mock_calls` we can check the chained call with a single "
 "assert. A chained call is several calls in one line of code, so there will "
@@ -603,7 +603,7 @@ msgid ""
 "create this list of calls for us::"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:595
+#: library/unittest.mock-examples.rst:594
 msgid ""
 ">>> chained = call.get_endpoint('foobar').create_call('spam', "
 "'eggs').start_call()\n"
@@ -611,27 +611,27 @@ msgid ""
 ">>> assert mock_backend.mock_calls == call_list"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:601
+#: library/unittest.mock-examples.rst:600
 msgid "Partial mocking"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:603
+#: library/unittest.mock-examples.rst:602
 msgid ""
-"In some tests I wanted to mock out a call to :meth:`datetime.date.today` to "
-"return a known date, but I didn't want to prevent the code under test from "
-"creating new date objects. Unfortunately :class:`datetime.date` is written "
-"in C, and so I couldn't just monkey-patch out the "
-"static :meth:`datetime.date.today` method."
+"For some tests, you may want to mock out a call "
+"to :meth:`datetime.date.today` to return a known date, but don't want to "
+"prevent the code under test from creating new date objects. "
+"Unfortunately :class:`datetime.date` is written in C, so you cannot just "
+"monkey-patch out the static :meth:`datetime.date.today` method."
 msgstr ""
 
-#: library/unittest.mock-examples.rst:608
+#: library/unittest.mock-examples.rst:607
 msgid ""
-"I found a simple way of doing this that involved effectively wrapping the "
-"date class with a mock, but passing through calls to the constructor to the "
-"real class (and returning real instances)."
+"Instead, you can effectively wrap the date class with a mock, while passing "
+"through calls to the constructor to the real class (and returning real "
+"instances)."
 msgstr ""
 
-#: library/unittest.mock-examples.rst:612
+#: library/unittest.mock-examples.rst:611
 msgid ""
 "The :func:`patch decorator <patch>` is used here to mock out the ``date`` "
 "class in the module under test. The :attr:`~Mock.side_effect` attribute on "
@@ -640,24 +640,24 @@ msgid ""
 "returned by ``side_effect``. ::"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:618
+#: library/unittest.mock-examples.rst:617
 msgid ""
-">>> from datetime import date\n"
+">>> import datetime as dt\n"
 ">>> with patch('mymodule.date') as mock_date:\n"
-"...     mock_date.today.return_value = date(2010, 10, 8)\n"
-"...     mock_date.side_effect = lambda *args, **kw: date(*args, **kw)\n"
+"...     mock_date.today.return_value = dt.date(2010, 10, 8)\n"
+"...     mock_date.side_effect = lambda *args, **kw: dt.date(*args, **kw)\n"
 "...\n"
-"...     assert mymodule.date.today() == date(2010, 10, 8)\n"
-"...     assert mymodule.date(2009, 6, 8) == date(2009, 6, 8)"
+"...     assert mymodule.date.today() == dt.date(2010, 10, 8)\n"
+"...     assert mymodule.date(2009, 6, 8) == dt.date(2009, 6, 8)"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:626
+#: library/unittest.mock-examples.rst:625
 msgid ""
 "Note that we don't patch :class:`datetime.date` globally, we patch ``date`` "
 "in the module that *uses* it. See :ref:`where to patch <where-to-patch>`."
 msgstr ""
 
-#: library/unittest.mock-examples.rst:629
+#: library/unittest.mock-examples.rst:628
 msgid ""
 "When ``date.today()`` is called a known date is returned, but calls to the "
 "``date(...)`` constructor still return normal dates. Without this you can "
@@ -665,30 +665,30 @@ msgid ""
 "algorithm as the code under test, which is a classic testing anti-pattern."
 msgstr ""
 
-#: library/unittest.mock-examples.rst:634
+#: library/unittest.mock-examples.rst:633
 msgid ""
 "Calls to the date constructor are recorded in the ``mock_date`` attributes "
 "(``call_count`` and friends) which may also be useful for your tests."
 msgstr ""
 
-#: library/unittest.mock-examples.rst:637
+#: library/unittest.mock-examples.rst:636
 msgid ""
 "An alternative way of dealing with mocking dates, or other builtin classes, "
 "is discussed in `this blog entry <https://williambert.online/2011/07/how-to-"
 "unit-testing-in-django-with-mocking-and-patching/>`_."
 msgstr ""
 
-#: library/unittest.mock-examples.rst:643
-msgid "Mocking a Generator Method"
+#: library/unittest.mock-examples.rst:642
+msgid "Mocking a generator method"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:645
+#: library/unittest.mock-examples.rst:644
 msgid ""
 "A Python generator is a function or method that uses the :keyword:`yield` "
 "statement to return a series of values when iterated over [#]_."
 msgstr ""
 
-#: library/unittest.mock-examples.rst:648
+#: library/unittest.mock-examples.rst:647
 msgid ""
 "A generator method / function is called to return the generator object. It "
 "is the generator object that is then iterated over. The protocol method for "
@@ -696,23 +696,23 @@ msgid ""
 "a :class:`MagicMock`."
 msgstr ""
 
-#: library/unittest.mock-examples.rst:653
+#: library/unittest.mock-examples.rst:652
 msgid ""
 "Here's an example class with an \"iter\" method implemented as a generator:"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:665
+#: library/unittest.mock-examples.rst:664
 msgid "How would we mock this class, and in particular its \"iter\" method?"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:667
+#: library/unittest.mock-examples.rst:666
 msgid ""
 "To configure the values returned from the iteration (implicit in the call "
 "to :class:`list`), we need to configure the object returned by the call to "
 "``foo.iter()``."
 msgstr ""
 
-#: library/unittest.mock-examples.rst:675
+#: library/unittest.mock-examples.rst:674
 msgid ""
 "There are also generator expressions and more `advanced uses <http://"
 "www.dabeaz.com/coroutines/index.html>`_ of generators, but we aren't "
@@ -721,11 +721,11 @@ msgid ""
 "www.dabeaz.com/generators/>`_."
 msgstr ""
 
-#: library/unittest.mock-examples.rst:683
+#: library/unittest.mock-examples.rst:682
 msgid "Applying the same patch to every test method"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:685
+#: library/unittest.mock-examples.rst:684
 msgid ""
 "If you want several patches in place for multiple test methods the obvious "
 "way is to apply the patch decorators to every method. This can feel like "
@@ -735,7 +735,7 @@ msgid ""
 "start with ``test``::"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:692
+#: library/unittest.mock-examples.rst:691
 msgid ""
 ">>> @patch('mymodule.SomeClass')\n"
 "... class MyTest(unittest.TestCase):\n"
@@ -755,14 +755,14 @@ msgid ""
 "'something'"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:709
+#: library/unittest.mock-examples.rst:708
 msgid ""
 "An alternative way of managing patches is to use the :ref:`start-and-stop`. "
 "These allow you to move the patching into your ``setUp`` and ``tearDown`` "
 "methods. ::"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:713
+#: library/unittest.mock-examples.rst:712
 msgid ""
 ">>> class MyTest(unittest.TestCase):\n"
 "...     def setUp(self):\n"
@@ -778,7 +778,7 @@ msgid ""
 ">>> MyTest('test_foo').run()"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:726
+#: library/unittest.mock-examples.rst:725
 msgid ""
 "If you use this technique you must ensure that the patching is \"undone\" by "
 "calling ``stop``. This can be fiddlier than you might think, because if an "
@@ -786,7 +786,7 @@ msgid ""
 "called. :meth:`unittest.TestCase.addCleanup` makes this easier::"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:731
+#: library/unittest.mock-examples.rst:730
 msgid ""
 ">>> class MyTest(unittest.TestCase):\n"
 "...     def setUp(self):\n"
@@ -800,25 +800,25 @@ msgid ""
 ">>> MyTest('test_foo').run()"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:744
-msgid "Mocking Unbound Methods"
+#: library/unittest.mock-examples.rst:743
+msgid "Mocking unbound methods"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:746
+#: library/unittest.mock-examples.rst:745
 msgid ""
-"Whilst writing tests today I needed to patch an *unbound method* (patching "
-"the method on the class rather than on the instance). I needed self to be "
-"passed in as the first argument because I want to make asserts about which "
-"objects were calling this particular method. The issue is that you can't "
-"patch with a mock for this, because if you replace an unbound method with a "
-"mock it doesn't become a bound method when fetched from the instance, and so "
-"it doesn't get self passed in. The workaround is to patch the unbound method "
-"with a real function instead. The :func:`patch` decorator makes it so simple "
-"to patch out methods with a mock that having to create a real function "
-"becomes a nuisance."
+"Sometimes a test needs to patch an *unbound method*, which means patching "
+"the method on the class rather than on the instance. In order to make "
+"assertions about which objects were calling this particular method, you need "
+"to pass ``self`` as the first argument. The issue is that you can't patch "
+"with a mock for this, because if you replace an unbound method with a mock "
+"it doesn't become a bound method when fetched from the instance, and so it "
+"doesn't get ``self`` passed in. The workaround is to patch the unbound "
+"method with a real function instead. The :func:`patch` decorator makes it so "
+"simple to patch out methods with a mock that having to create a real "
+"function becomes a nuisance."
 msgstr ""
 
-#: library/unittest.mock-examples.rst:757
+#: library/unittest.mock-examples.rst:755
 msgid ""
 "If you pass ``autospec=True`` to patch then it does the patching with a "
 "*real* function object. This function object has the same signature as the "
@@ -827,33 +827,33 @@ msgid ""
 "though, is that if you use it to patch out an unbound method on a class the "
 "mocked function will be turned into a bound method if it is fetched from an "
 "instance. It will have ``self`` passed in as the first argument, which is "
-"exactly what I wanted:"
+"exactly what was needed:"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:778
+#: library/unittest.mock-examples.rst:776
 msgid ""
 "If we don't use ``autospec=True`` then the unbound method is patched out "
 "with a Mock instance instead, and isn't called with ``self``."
 msgstr ""
 
-#: library/unittest.mock-examples.rst:783
+#: library/unittest.mock-examples.rst:781
 msgid "Checking multiple calls with mock"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:785
+#: library/unittest.mock-examples.rst:783
 msgid ""
 "mock has a nice API for making assertions about how your mock objects are "
 "used."
 msgstr ""
 
-#: library/unittest.mock-examples.rst:792
+#: library/unittest.mock-examples.rst:790
 msgid ""
 "If your mock is only being called once you can use "
 "the :meth:`~Mock.assert_called_once_with` method that also asserts that "
 "the :attr:`~Mock.call_count` is one."
 msgstr ""
 
-#: library/unittest.mock-examples.rst:803
+#: library/unittest.mock-examples.rst:802
 msgid ""
 "Both ``assert_called_with`` and ``assert_called_once_with`` make assertions "
 "about the *most recent* call. If your mock is going to be called several "
@@ -861,7 +861,7 @@ msgid ""
 "use :attr:`~Mock.call_args_list`:"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:815
+#: library/unittest.mock-examples.rst:814
 msgid ""
 "The :data:`call` helper makes it easy to make assertions about these calls. "
 "You can build up a list of expected calls and compare it to "
@@ -869,11 +869,11 @@ msgid ""
 "``call_args_list``:"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:825
+#: library/unittest.mock-examples.rst:824
 msgid "Coping with mutable arguments"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:827
+#: library/unittest.mock-examples.rst:826
 msgid ""
 "Another situation is rare, but can bite you, is when your mock is called "
 "with mutable arguments. ``call_args`` and ``call_args_list`` store "
@@ -882,13 +882,13 @@ msgid ""
 "when the mock was called."
 msgstr ""
 
-#: library/unittest.mock-examples.rst:832
+#: library/unittest.mock-examples.rst:831
 msgid ""
 "Here's some example code that shows the problem. Imagine the following "
 "functions defined in 'mymodule'::"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:835
+#: library/unittest.mock-examples.rst:834
 msgid ""
 "def frob(val):\n"
 "    pass\n"
@@ -899,13 +899,13 @@ msgid ""
 "    val.clear()"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:843
+#: library/unittest.mock-examples.rst:842
 msgid ""
 "When we try to test that ``grob`` calls ``frob`` with the correct argument "
 "look what happens::"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:846
+#: library/unittest.mock-examples.rst:845
 msgid ""
 ">>> with patch('mymodule.frob') as mock_frob:\n"
 "...     val = {6}\n"
@@ -920,25 +920,25 @@ msgid ""
 "Called with: ((set(),), {})"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:858
+#: library/unittest.mock-examples.rst:857
 msgid ""
 "One possibility would be for mock to copy the arguments you pass in. This "
 "could then cause problems if you do assertions that rely on object identity "
 "for equality."
 msgstr ""
 
-#: library/unittest.mock-examples.rst:862
+#: library/unittest.mock-examples.rst:861
 msgid ""
 "Here's one solution that uses the :attr:`~Mock.side_effect` functionality. "
 "If you provide a ``side_effect`` function for a mock then ``side_effect`` "
 "will be called with the same args as the mock. This gives us an opportunity "
 "to copy the arguments and store them for later assertions. In this example "
-"I'm using *another* mock to store the arguments so that I can use the mock "
-"methods for doing the assertion. Again a helper function sets this up for "
-"me. ::"
+"we're using *another* mock to store the arguments so that we can use the "
+"mock methods for doing the assertion. Again a helper function sets this up "
+"for us. ::"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:870
+#: library/unittest.mock-examples.rst:869
 msgid ""
 ">>> from copy import deepcopy\n"
 ">>> from unittest.mock import Mock, patch, DEFAULT\n"
@@ -962,21 +962,21 @@ msgid ""
 "call({6})"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:891
+#: library/unittest.mock-examples.rst:890
 msgid ""
 "``copy_call_args`` is called with the mock that will be called. It returns a "
 "new mock that we do the assertion on. The ``side_effect`` function makes a "
 "copy of the args and calls our ``new_mock`` with the copy."
 msgstr ""
 
-#: library/unittest.mock-examples.rst:897
+#: library/unittest.mock-examples.rst:896
 msgid ""
 "If your mock is only going to be used once there is an easier way of "
 "checking arguments at the point they are called. You can simply do the "
 "checking inside a ``side_effect`` function."
 msgstr ""
 
-#: library/unittest.mock-examples.rst:911
+#: library/unittest.mock-examples.rst:910
 msgid ""
 "An alternative approach is to create a subclass of :class:`Mock` "
 "or :class:`MagicMock` that copies (using :func:`copy.deepcopy`) the "
@@ -992,7 +992,7 @@ msgid ""
 msgstr ""
 
 #: library/unittest.mock-examples.rst:941
-msgid "Nesting Patches"
+msgid "Nesting patches"
 msgstr ""
 
 #: library/unittest.mock-examples.rst:943
@@ -1312,22 +1312,22 @@ msgid ""
 "isn't sufficient:"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:1298
+#: library/unittest.mock-examples.rst:1299
 msgid ""
 "A comparison function for our ``Foo`` class might look something like this:"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:1310
+#: library/unittest.mock-examples.rst:1311
 msgid ""
 "And a matcher object that can use comparison functions like this for its "
 "equality operation would look something like this:"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:1321
+#: library/unittest.mock-examples.rst:1322
 msgid "Putting all this together:"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:1326
+#: library/unittest.mock-examples.rst:1327
 msgid ""
 "The ``Matcher`` is instantiated with our compare function and the ``Foo`` "
 "object we want to compare against. In ``assert_called_with`` the ``Matcher`` "
@@ -1337,13 +1337,13 @@ msgid ""
 "raised:"
 msgstr ""
 
-#: library/unittest.mock-examples.rst:1339
+#: library/unittest.mock-examples.rst:1340
 msgid ""
 "With a bit of tweaking you could have the comparison function raise "
 "the :exc:`AssertionError` directly and provide a more useful failure message."
 msgstr ""
 
-#: library/unittest.mock-examples.rst:1342
+#: library/unittest.mock-examples.rst:1343
 msgid ""
 "As of version 1.5, the Python testing library `PyHamcrest <https://"
 "pyhamcrest.readthedocs.io/>`_ provides similar functionality, that may be "

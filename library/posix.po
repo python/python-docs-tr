@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -20,41 +20,41 @@ msgstr ""
 msgid ":mod:`!posix` --- The most common POSIX system calls"
 msgstr ""
 
-#: library/posix.rst:10
+#: library/posix.rst:9
 msgid ""
 "This module provides access to operating system functionality that is "
 "standardized by the C Standard and the POSIX standard (a thinly disguised "
 "Unix interface)."
 msgstr ""
 
-#: library/posix.rst:14
+#: library/posix.rst:13
 msgid "Availability"
 msgstr ""
 
-#: library/posix.rst:18
+#: library/posix.rst:17
 msgid ""
 "**Do not import this module directly.**  Instead, import the "
 "module :mod:`os`, which provides a *portable* version of this interface.  On "
-"Unix, the :mod:`os` module provides a superset of the :mod:`posix` "
-"interface.  On non-Unix operating systems the :mod:`posix` module is not "
+"Unix, the :mod:`os` module provides a superset of the :mod:`!posix` "
+"interface.  On non-Unix operating systems the :mod:`!posix` module is not "
 "available, but a subset is always available through the :mod:`os` "
 "interface.  Once :mod:`os` is imported, there is *no* performance penalty in "
-"using it instead of :mod:`posix`.  In addition, :mod:`os` provides some "
+"using it instead of :mod:`!posix`.  In addition, :mod:`os` provides some "
 "additional functionality, such as automatically calling :func:`~os.putenv` "
 "when an entry in ``os.environ`` is changed."
 msgstr ""
 
-#: library/posix.rst:27
+#: library/posix.rst:26
 msgid ""
 "Errors are reported as exceptions; the usual exceptions are given for type "
 "errors, while errors reported by the system calls raise :exc:`OSError`."
 msgstr ""
 
-#: library/posix.rst:34
+#: library/posix.rst:33
 msgid "Large File Support"
 msgstr ""
 
-#: library/posix.rst:42
+#: library/posix.rst:39
 msgid ""
 "Several operating systems (including AIX and Solaris) provide support for "
 "files that are larger than 2 GiB from a C programming model "
@@ -63,7 +63,7 @@ msgid ""
 "values. Such files are sometimes referred to as :dfn:`large files`."
 msgstr ""
 
-#: library/posix.rst:48
+#: library/posix.rst:45
 msgid ""
 "Large file support is enabled in Python when the size of an :c:type:`off_t` "
 "is larger than a :c:expr:`long` and the :c:expr:`long long` is at least as "
@@ -72,34 +72,34 @@ msgid ""
 "Solaris 2.6 and 2.7 you need to do something like::"
 msgstr ""
 
-#: library/posix.rst:55
+#: library/posix.rst:52
 msgid ""
 "CFLAGS=\"`getconf LFS_CFLAGS`\" OPT=\"-g -O2 $CFLAGS\" \\\n"
 "        ./configure"
 msgstr ""
 
-#: library/posix.rst:58
+#: library/posix.rst:55
 msgid "On large-file-capable Linux systems, this might work::"
 msgstr ""
 
-#: library/posix.rst:60
+#: library/posix.rst:57
 msgid ""
 "CFLAGS='-D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64' OPT=\"-g -O2 $CFLAGS\" "
 "\\\n"
 "        ./configure"
 msgstr ""
 
-#: library/posix.rst:67
+#: library/posix.rst:64
 msgid "Notable Module Contents"
 msgstr ""
 
-#: library/posix.rst:69
+#: library/posix.rst:66
 msgid ""
 "In addition to many functions described in the :mod:`os` module "
-"documentation, :mod:`posix` defines the following data item:"
+"documentation, :mod:`!posix` defines the following data item:"
 msgstr ""
 
-#: library/posix.rst:74
+#: library/posix.rst:71
 msgid ""
 "A dictionary representing the string environment at the time the interpreter "
 "was started. Keys and values are bytes on Unix and str on Windows. For "
@@ -107,7 +107,7 @@ msgid ""
 "pathname of your home directory, equivalent to ``getenv(\"HOME\")`` in C."
 msgstr ""
 
-#: library/posix.rst:79
+#: library/posix.rst:76
 msgid ""
 "Modifying this dictionary does not affect the string environment passed on "
 "by :func:`~os.execv`, :func:`~os.popen` or :func:`~os.system`; if you need "
@@ -116,31 +116,31 @@ msgid ""
 "for :func:`~os.system` or :func:`~os.popen`."
 msgstr ""
 
-#: library/posix.rst:85
+#: library/posix.rst:82
 msgid "On Unix, keys and values are bytes."
 msgstr ""
 
-#: library/posix.rst:90
+#: library/posix.rst:87
 msgid ""
 "The :mod:`os` module provides an alternate implementation of ``environ`` "
 "which updates the environment on modification. Note also that "
 "updating :data:`os.environ` will render this dictionary obsolete. Use of "
 "the :mod:`os` module version of this is recommended over direct access to "
-"the :mod:`posix` module."
+"the :mod:`!posix` module."
 msgstr ""
 
-#: library/posix.rst:16
+#: library/posix.rst:15
 msgid "module"
 msgstr ""
 
-#: library/posix.rst:16
+#: library/posix.rst:15
 msgid "os"
 msgstr ""
 
-#: library/posix.rst:36
+#: library/posix.rst:35
 msgid "large files"
 msgstr ""
 
-#: library/posix.rst:36
+#: library/posix.rst:35
 msgid "file"
 msgstr ""

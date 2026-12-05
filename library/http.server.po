@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -30,7 +30,7 @@ msgstr ""
 
 #: library/http.server.rst:22
 msgid ""
-":mod:`http.server` is not recommended for production. It only "
+":mod:`!http.server` is not recommended for production. It only "
 "implements :ref:`basic security checks <http.server-security>`."
 msgstr ""
 
@@ -40,9 +40,8 @@ msgstr ""
 
 #: includes/wasm-notavail.rst:5
 msgid ""
-"This module does not work or is not available on WebAssembly platforms "
-"``wasm32-emscripten`` and ``wasm32-wasi``. See :ref:`wasm-availability` for "
-"more information."
+"This module does not work or is not available on WebAssembly. See :ref:`wasm-"
+"availability` for more information."
 msgstr ""
 
 #: library/http.server.rst:27
@@ -65,10 +64,19 @@ msgid ""
 "This class builds on the :class:`~socketserver.TCPServer` class by storing "
 "the server address as instance variables named :attr:`server_name` "
 "and :attr:`server_port`. The server is accessible by the handler, typically "
-"through the handler's :attr:`server` instance variable."
+"through the handler's :attr:`~socketserver.BaseRequestHandler.server` "
+"instance variable."
 msgstr ""
 
-#: library/http.server.rst:46
+#: library/http.server.rst:47
+msgid "The HTTP server's fully qualified domain name."
+msgstr ""
+
+#: library/http.server.rst:51
+msgid "The HTTP server's port number obtained from *server_address*."
+msgstr ""
+
+#: library/http.server.rst:56
 msgid ""
 "This class is identical to HTTPServer but uses threads to handle requests by "
 "using the :class:`~socketserver.ThreadingMixIn`. This is useful to handle "
@@ -76,23 +84,69 @@ msgid ""
 "indefinitely."
 msgstr ""
 
-#: library/http.server.rst:54
+#: library/http.server.rst:68
 msgid ""
-"The :class:`HTTPServer` and :class:`ThreadingHTTPServer` must be given a "
-"*RequestHandlerClass* on instantiation, of which this module provides three "
-"different variants:"
+"Subclass of :class:`HTTPServer` with a wrapped socket using the :mod:`ssl` "
+"module. If the :mod:`ssl` module is not available, instantiating a :class:`!"
+"HTTPSServer` object fails with a :exc:`RuntimeError`."
 msgstr ""
 
-#: library/http.server.rst:60
+#: library/http.server.rst:72
+msgid ""
+"The *certfile* argument is the path to the SSL certificate chain file, and "
+"the *keyfile* is the path to the file containing the private key."
+msgstr ""
+
+#: library/http.server.rst:75
+msgid ""
+"A *password* can be specified for files protected and wrapped with PKCS#8, "
+"but beware that this could possibly expose hardcoded passwords in clear."
+msgstr ""
+
+#: library/http.server.rst:80
+msgid ""
+"See :meth:`ssl.SSLContext.load_cert_chain` for additional information on the "
+"accepted values for *certfile*, *keyfile* and *password*."
+msgstr ""
+
+#: library/http.server.rst:84
+msgid ""
+"When specified, the *alpn_protocols* argument must be a sequence of strings "
+"specifying the \"Application-Layer Protocol Negotiation\" (ALPN) protocols "
+"supported by the server. ALPN allows the server and the client to negotiate "
+"the application protocol during the TLS handshake."
+msgstr ""
+
+#: library/http.server.rst:89
+msgid ""
+"By default, it is set to ``[\"http/1.1\"]``, meaning the server supports "
+"HTTP/1.1."
+msgstr ""
+
+#: library/http.server.rst:97
+msgid ""
+"This class is identical to :class:`HTTPSServer` but uses threads to handle "
+"requests by inheriting from :class:`~socketserver.ThreadingMixIn`. This is "
+"analogous to :class:`ThreadingHTTPServer` only using :class:`HTTPSServer`."
+msgstr ""
+
+#: library/http.server.rst:104
+msgid ""
+"The :class:`HTTPServer`, :class:`ThreadingHTTPServer`, :class:`HTTPSServer` "
+"and :class:`ThreadingHTTPSServer` must be given a *RequestHandlerClass* on "
+"instantiation, of which this module provides three different variants:"
+msgstr ""
+
+#: library/http.server.rst:110
 msgid ""
 "This class is used to handle the HTTP requests that arrive at the server.  "
 "By itself, it cannot respond to any actual HTTP requests; it must be "
-"subclassed to handle each request method (e.g. GET or "
-"POST). :class:`BaseHTTPRequestHandler` provides a number of class and "
+"subclassed to handle each request method (for example, ``'GET'`` or "
+"``'POST'``). :class:`BaseHTTPRequestHandler` provides a number of class and "
 "instance variables, and methods for use by subclasses."
 msgstr ""
 
-#: library/http.server.rst:66
+#: library/http.server.rst:116
 msgid ""
 "The handler will parse the request and the headers, then call a method "
 "specific to the request type. The method name is constructed from the "
@@ -102,28 +156,28 @@ msgid ""
 "override or extend the :meth:`!__init__` method."
 msgstr ""
 
-#: library/http.server.rst:73
+#: library/http.server.rst:123
 msgid ":class:`BaseHTTPRequestHandler` has the following instance variables:"
 msgstr ""
 
-#: library/http.server.rst:77
+#: library/http.server.rst:127
 msgid ""
 "Contains a tuple of the form ``(host, port)`` referring to the client's "
 "address."
 msgstr ""
 
-#: library/http.server.rst:82
+#: library/http.server.rst:132
 msgid "Contains the server instance."
 msgstr ""
 
-#: library/http.server.rst:86
+#: library/http.server.rst:136
 msgid ""
 "Boolean that should be set before :meth:`handle_one_request` returns, "
 "indicating if another request may be expected, or if the connection should "
 "be shut down."
 msgstr ""
 
-#: library/http.server.rst:92
+#: library/http.server.rst:142
 msgid ""
 "Contains the string representation of the HTTP request line. The terminating "
 "CRLF is stripped. This attribute should be set "
@@ -131,81 +185,81 @@ msgid ""
 "should be set to the empty string."
 msgstr ""
 
-#: library/http.server.rst:99
+#: library/http.server.rst:149
 msgid "Contains the command (request type). For example, ``'GET'``."
 msgstr ""
 
-#: library/http.server.rst:103
+#: library/http.server.rst:153
 msgid ""
-"Contains the request path. If query component of the URL is present, then "
-"``path`` includes the query. Using the terminology of :rfc:`3986`, ``path`` "
-"here includes ``hier-part`` and the ``query``."
+"Contains the request path. If the query component of the URL is present, "
+"then ``path`` includes the query. Using the terminology of :rfc:`3986`, "
+"``path`` here includes ``hier-part`` and the ``query``."
 msgstr ""
 
-#: library/http.server.rst:109
+#: library/http.server.rst:159
 msgid ""
 "Contains the version string from the request. For example, ``'HTTP/1.0'``."
 msgstr ""
 
-#: library/http.server.rst:113
+#: library/http.server.rst:163
 msgid ""
 "Holds an instance of the class specified by the :attr:`MessageClass` class "
 "variable. This instance parses and manages the headers in the HTTP request. "
 "The :func:`~http.client.parse_headers` function from :mod:`http.client` is "
 "used to parse the headers and it requires that the HTTP request provide a "
-"valid :rfc:`2822` style header."
+"valid :rfc:`5322` style header."
 msgstr ""
 
-#: library/http.server.rst:121
+#: library/http.server.rst:171
 msgid ""
 "An :class:`io.BufferedIOBase` input stream, ready to read from the start of "
 "the optional input data."
 msgstr ""
 
-#: library/http.server.rst:126
+#: library/http.server.rst:176
 msgid ""
 "Contains the output stream for writing a response back to the client. Proper "
 "adherence to the HTTP protocol must be used when writing to this stream in "
 "order to achieve successful interoperation with HTTP clients."
 msgstr ""
 
-#: library/http.server.rst:131
+#: library/http.server.rst:181
 msgid "This is an :class:`io.BufferedIOBase` stream."
 msgstr ""
 
-#: library/http.server.rst:134
+#: library/http.server.rst:184
 msgid ":class:`BaseHTTPRequestHandler` has the following attributes:"
 msgstr ""
 
-#: library/http.server.rst:138
+#: library/http.server.rst:188
 msgid ""
 "Specifies the server software version.  You may want to override this. The "
 "format is multiple whitespace-separated strings, where each string is of the "
 "form name[/version]. For example, ``'BaseHTTP/0.2'``."
 msgstr ""
 
-#: library/http.server.rst:144
+#: library/http.server.rst:194
 msgid ""
 "Contains the Python system version, in a form usable by "
 "the :attr:`version_string` method and the :attr:`server_version` class "
 "variable. For example, ``'Python/1.4'``."
 msgstr ""
 
-#: library/http.server.rst:150
+#: library/http.server.rst:200
 msgid ""
 "Specifies a format string that should be used by :meth:`send_error` method "
 "for building an error response to the client. The string is filled by "
-"default with variables from :attr:`responses` based on the status code that "
+"default with variables from :attr:`responses` based on the status code "
 "passed to :meth:`send_error`."
 msgstr ""
 
-#: library/http.server.rst:157
+#: library/http.server.rst:207
 msgid ""
 "Specifies the Content-Type HTTP header of error responses sent to the "
 "client.  The default value is ``'text/html'``."
 msgstr ""
 
-#: library/http.server.rst:162
+#: library/http.server.rst:212
 msgid ""
 "Specifies the HTTP version to which the server is conformant. It is sent in "
 "responses to let the client know the server's communication capabilities for "
@@ -216,14 +270,14 @@ msgid ""
 "``'HTTP/1.0'``."
 msgstr ""
 
-#: library/http.server.rst:172
+#: library/http.server.rst:222
 msgid ""
 "Specifies an :class:`email.message.Message`\\ -like class to parse HTTP "
 "headers.  Typically, this is not overridden, and it defaults "
 "to :class:`http.client.HTTPMessage`."
 msgstr ""
 
-#: library/http.server.rst:178
+#: library/http.server.rst:228
 msgid ""
 "This attribute contains a mapping of error code integers to two-element "
 "tuples containing a short and long message. For example, ``{code: "
@@ -232,33 +286,33 @@ msgid ""
 "It is used by :meth:`send_response_only` and :meth:`send_error` methods."
 msgstr ""
 
-#: library/http.server.rst:184
+#: library/http.server.rst:234
 msgid "A :class:`BaseHTTPRequestHandler` instance has the following methods:"
 msgstr ""
 
-#: library/http.server.rst:188
+#: library/http.server.rst:238
 msgid ""
 "Calls :meth:`handle_one_request` once (or, if persistent connections are "
 "enabled, multiple times) to handle incoming HTTP requests. You should never "
 "need to override it; instead, implement appropriate :meth:`!do_\\*` methods."
 msgstr ""
 
-#: library/http.server.rst:195
+#: library/http.server.rst:245
 msgid ""
 "This method will parse and dispatch the request to the appropriate :meth:`!"
 "do_\\*` method.  You should never need to override it."
 msgstr ""
 
-#: library/http.server.rst:200
+#: library/http.server.rst:250
 msgid ""
 "When an HTTP/1.1 conformant server receives an ``Expect: 100-continue`` "
-"request header it responds back with a ``100 Continue`` followed by ``200 "
-"OK`` headers. This method can be overridden to raise an error if the server "
-"does not want the client to continue.  For e.g. server can choose to send "
+"request header it responds with a ``100 Continue`` followed by ``200 OK`` "
+"headers. This method can be overridden to raise an error if the server does "
+"not want the client to continue.  For example, the server can choose to send "
 "``417 Expectation Failed`` as a response header and ``return False``."
 msgstr ""
 
-#: library/http.server.rst:211
+#: library/http.server.rst:261
 msgid ""
 "Sends and logs a complete error reply to the client. The numeric *code* "
 "specifies the HTTP error code, with *message* as an optional, short, human "
@@ -273,13 +327,13 @@ msgid ""
 "``205 Reset Content``, ``304 Not Modified``."
 msgstr ""
 
-#: library/http.server.rst:223
+#: library/http.server.rst:273
 msgid ""
 "The error response includes a Content-Length header. Added the *explain* "
 "argument."
 msgstr ""
 
-#: library/http.server.rst:229
+#: library/http.server.rst:279
 msgid ""
 "Adds a response header to the headers buffer and logs the accepted request. "
 "The HTTP response line is written to the internal buffer, followed by "
@@ -290,13 +344,13 @@ msgid ""
 "followed by an :meth:`end_headers` call."
 msgstr ""
 
-#: library/http.server.rst:238
+#: library/http.server.rst:288
 msgid ""
 "Headers are stored to an internal buffer and :meth:`end_headers` needs to be "
 "called explicitly."
 msgstr ""
 
-#: library/http.server.rst:244
+#: library/http.server.rst:294
 msgid ""
 "Adds the HTTP header to an internal buffer which will be written to the "
 "output stream when either :meth:`end_headers` or :meth:`flush_headers` is "
@@ -305,164 +359,204 @@ msgid ""
 "done, :meth:`end_headers` MUST BE called in order to complete the operation."
 msgstr ""
 
-#: library/http.server.rst:250
+#: library/http.server.rst:300
+msgid "This method does not reject input containing CRLF sequences."
+msgstr ""
+
+#: library/http.server.rst:302
 msgid "Headers are stored in an internal buffer."
 msgstr ""
 
-#: library/http.server.rst:255
+#: library/http.server.rst:307
 msgid ""
 "Sends the response header only, used for the purposes when ``100 Continue`` "
-"response is sent by the server to the client. The headers not buffered and "
-"sent directly the output stream.If the *message* is not specified, the HTTP "
-"message corresponding the response *code*  is sent."
+"response is sent by the server to the client. The headers are not buffered "
+"and sent directly the output stream. If the *message* is not specified, the "
+"HTTP message corresponding the response *code*  is sent."
 msgstr ""
 
-#: library/http.server.rst:264
+#: library/http.server.rst:312
+msgid "This method does not reject *message* containing CRLF sequences."
+msgstr ""
+
+#: library/http.server.rst:318
 msgid ""
 "Adds a blank line (indicating the end of the HTTP headers in the response) "
 "to the headers buffer and calls :meth:`flush_headers`."
 msgstr ""
 
-#: library/http.server.rst:268
+#: library/http.server.rst:322
 msgid "The buffered headers are written to the output stream."
 msgstr ""
 
-#: library/http.server.rst:273
+#: library/http.server.rst:327
 msgid ""
 "Finally send the headers to the output stream and flush the internal headers "
 "buffer."
 msgstr ""
 
-#: library/http.server.rst:280
+#: library/http.server.rst:334
 msgid ""
 "Logs an accepted (successful) request. *code* should specify the numeric "
 "HTTP code associated with the response. If a size of the response is "
 "available, then it should be passed as the *size* parameter."
 msgstr ""
 
-#: library/http.server.rst:286
+#: library/http.server.rst:340
 msgid ""
 "Logs an error when a request cannot be fulfilled. By default, it passes the "
 "message to :meth:`log_message`, so it takes the same arguments (*format* and "
 "additional values)."
 msgstr ""
 
-#: library/http.server.rst:293
+#: library/http.server.rst:347
 msgid ""
 "Logs an arbitrary message to ``sys.stderr``. This is typically overridden to "
 "create custom error logging mechanisms. The *format* argument is a standard "
 "printf-style format string, where the additional arguments "
 "to :meth:`log_message` are applied as inputs to the formatting. The client "
-"ip address and current date and time are prefixed to every message logged."
+"IP address and current date and time are prefixed to every message logged."
 msgstr ""
 
-#: library/http.server.rst:301
+#: library/http.server.rst:355
 msgid ""
 "Returns the server software's version string. This is a combination of "
 "the :attr:`server_version` and :attr:`sys_version` attributes."
 msgstr ""
 
-#: library/http.server.rst:306
+#: library/http.server.rst:360
 msgid ""
 "Returns the date and time given by *timestamp* (which must be ``None`` or in "
 "the format returned by :func:`time.time`), formatted for a message header. "
 "If *timestamp* is omitted, it uses the current date and time."
 msgstr ""
 
-#: library/http.server.rst:310
+#: library/http.server.rst:364
 msgid "The result looks like ``'Sun, 06 Nov 1994 08:49:37 GMT'``."
 msgstr ""
 
-#: library/http.server.rst:314
+#: library/http.server.rst:368
 msgid "Returns the current date and time, formatted for logging."
 msgstr ""
 
-#: library/http.server.rst:318
+#: library/http.server.rst:372
 msgid "Returns the client address."
 msgstr ""
 
-#: library/http.server.rst:320
+#: library/http.server.rst:374
 msgid ""
 "Previously, a name lookup was performed. To avoid name resolution delays, it "
 "now always returns the IP address."
 msgstr ""
 
-#: library/http.server.rst:327
+#: library/http.server.rst:382
 msgid ""
 "This class serves files from the directory *directory* and below, or the "
 "current directory if *directory* is not provided, directly mapping the "
 "directory structure to HTTP requests."
 msgstr ""
 
-#: library/http.server.rst:331
+#: library/http.server.rst:386
 msgid "Added the *directory* parameter."
 msgstr ""
 
-#: library/http.server.rst:334
+#: library/http.server.rst:389
 msgid "The *directory* parameter accepts a :term:`path-like object`."
 msgstr ""
 
-#: library/http.server.rst:337
+#: library/http.server.rst:392
+msgid "Added *extra_response_headers* parameter."
+msgstr ""
+
+#: library/http.server.rst:395
 msgid ""
 "A lot of the work, such as parsing the request, is done by the base "
 "class :class:`BaseHTTPRequestHandler`.  This class implements "
 "the :func:`do_GET` and :func:`do_HEAD` functions."
 msgstr ""
 
-#: library/http.server.rst:341
+#: library/http.server.rst:399
 msgid ""
 "The following are defined as class-level attributes "
 "of :class:`SimpleHTTPRequestHandler`:"
 msgstr ""
 
-#: library/http.server.rst:346
+#: library/http.server.rst:404
 msgid ""
 "This will be ``\"SimpleHTTP/\" + __version__``, where ``__version__`` is "
 "defined at the module level."
 msgstr ""
 
-#: library/http.server.rst:351
+#: library/http.server.rst:409
+msgid ""
+"Specifies the Content-Type header value sent when the MIME type cannot be "
+"guessed from the file extension of the requested URL. By default, it is set "
+"to ``'application/octet-stream'``."
+msgstr ""
+
+#: library/http.server.rst:417
+msgid "Specifies the filenames that are treated as directory index pages."
+msgstr ""
+
+#: library/http.server.rst:419
+msgid "Defaults to ``(\"index.html\", \"index.htm\")``."
+msgstr ""
+
+#: library/http.server.rst:425
 msgid ""
 "A dictionary mapping suffixes into MIME types, contains custom overrides for "
 "the default system mappings. The mapping is used case-insensitively, and so "
 "should contain only lower-cased keys."
 msgstr ""
 
-#: library/http.server.rst:355
+#: library/http.server.rst:429
 msgid ""
 "This dictionary is no longer filled with the default system mappings, but "
 "only contains overrides."
 msgstr ""
 
-#: library/http.server.rst:359
+#: library/http.server.rst:435
+msgid ""
+"A sequence of ``(name, value)`` pairs containing user-defined extra HTTP "
+"response headers to add to each successful HTTP status 200 response. These "
+"headers are not included in other status code responses."
+msgstr ""
+
+#: library/http.server.rst:439
+msgid ""
+"Headers that the server sends automatically such as ``Content-Type`` will "
+"not be overwritten by :attr:`!extra_response_headers`."
+msgstr ""
+
+#: library/http.server.rst:442
 msgid ""
 "The :class:`SimpleHTTPRequestHandler` class defines the following methods:"
 msgstr ""
 
-#: library/http.server.rst:363
+#: library/http.server.rst:446
 msgid ""
 "This method serves the ``'HEAD'`` request type: it sends the headers it "
 "would send for the equivalent ``GET`` request. See the :meth:`do_GET` method "
 "for a more complete explanation of the possible headers."
 msgstr ""
 
-#: library/http.server.rst:369
+#: library/http.server.rst:452
 msgid ""
 "The request is mapped to a local file by interpreting the request as a path "
 "relative to the current working directory."
 msgstr ""
 
-#: library/http.server.rst:372
+#: library/http.server.rst:455
 msgid ""
-"If the request was mapped to a directory, the directory is checked for a "
-"file named ``index.html`` or ``index.htm`` (in that order). If found, the "
-"file's contents are returned; otherwise a directory listing is generated by "
-"calling the :meth:`list_directory` method. This method "
-"uses :func:`os.listdir` to scan the directory, and returns a ``404`` error "
-"response if the :func:`~os.listdir` fails."
+"If the request was mapped to a directory, the directory is checked for an "
+"index page as specified by :attr:`index_pages`. If found, the file's "
+"contents are returned; otherwise a directory listing is generated by calling "
+"the :meth:`list_directory` method. This method uses :func:`os.listdir` to "
+"scan the directory, and returns a ``404`` error response if "
+"the :func:`~os.listdir` fails."
 msgstr ""
 
-#: library/http.server.rst:379
+#: library/http.server.rst:462
 msgid ""
 "If the request was mapped to a file, it is opened. Any :exc:`OSError` "
 "exception in opening the requested file is mapped to a ``404``, ``'File not "
@@ -473,38 +567,74 @@ msgid ""
 "*extensions_map* variable, and the file contents are returned."
 msgstr ""
 
-#: library/http.server.rst:387
+#: library/http.server.rst:470
 msgid ""
 "A ``'Content-type:'`` header with the guessed content type is output, "
 "followed by a ``'Content-Length:'`` header with the file's size and a "
 "``'Last-Modified:'`` header with the file's modification time."
 msgstr ""
 
-#: library/http.server.rst:391
+#: library/http.server.rst:474
 msgid ""
-"Then follows a blank line signifying the end of the headers, and then the "
-"contents of the file are output. If the file's MIME type starts with ``text/"
-"`` the file is opened in text mode; otherwise binary mode is used."
+"The instance attribute :attr:`extra_response_headers` is a sequence of "
+"``(name, value)`` pairs containing user-defined extra response headers."
 msgstr ""
 
-#: library/http.server.rst:395
+#: library/http.server.rst:477
+msgid ""
+"Then follows a blank line signifying the end of the headers, and then the "
+"contents of the file are output."
+msgstr ""
+
+#: library/http.server.rst:480
 msgid ""
 "For example usage, see the implementation of the ``test`` function "
 "in :source:`Lib/http/server.py`."
 msgstr ""
 
-#: library/http.server.rst:398
+#: library/http.server.rst:483
 msgid "Support of the ``'If-Modified-Since'`` header."
 msgstr ""
 
-#: library/http.server.rst:401
-msgid ""
-"The :class:`SimpleHTTPRequestHandler` class can be used in the following "
-"manner in order to create a very basic webserver serving files relative to "
-"the current directory::"
+#: library/http.server.rst:488
+msgid "Helper to list the contents of *path* when no index page is present."
 msgstr ""
 
-#: library/http.server.rst:405
+#: library/http.server.rst:490
+msgid ""
+"This returns either a :term:`file-like object` (which must be closed by the "
+"caller) or ``None`` to indicate an error, in which case the caller has "
+"nothing further to do. In either case, the headers are sent."
+msgstr ""
+
+#: library/http.server.rst:496
+msgid "Guess the type of the file at the given *path*."
+msgstr ""
+
+#: library/http.server.rst:498
+msgid ""
+"This returns a string of the form ``type/subtype``, usable for a MIME "
+"Content-type header."
+msgstr ""
+
+#: library/http.server.rst:501
+msgid ""
+"The default implementation looks the file's extension up "
+"in :attr:`extensions_map`, falling back to :func:`mimetypes.guess_file_type` "
+"and then to :attr:`default_content_type`."
+msgstr ""
+
+#: library/http.server.rst:506
+msgid "Add :func:`mimetypes.guess_file_type` as a fallback."
+msgstr ""
+
+#: library/http.server.rst:510
+msgid ""
+"The :class:`SimpleHTTPRequestHandler` class can be used to create a very "
+"basic webserver serving files relative to the current directory as follows::"
+msgstr ""
+
+#: library/http.server.rst:513
 msgid ""
 "import http.server\n"
 "import socketserver\n"
@@ -518,165 +648,147 @@ msgid ""
 "    httpd.serve_forever()"
 msgstr ""
 
-#: library/http.server.rst:417
+#: library/http.server.rst:525
 msgid ""
 ":class:`SimpleHTTPRequestHandler` can also be subclassed to enhance "
 "behavior, such as using different index file names by overriding the class "
-"attribute :attr:`index_pages`."
+"attribute :attr:`~SimpleHTTPRequestHandler.index_pages`."
 msgstr ""
 
-#: library/http.server.rst:424
-msgid ""
-"This class is used to serve either files or output of CGI scripts from the "
-"current directory and below. Note that mapping HTTP hierarchic structure to "
-"local directory structure is exactly as in :class:`SimpleHTTPRequestHandler`."
-msgstr ""
-
-#: library/http.server.rst:430
-msgid ""
-"CGI scripts run by the :class:`CGIHTTPRequestHandler` class cannot execute "
-"redirects (HTTP code 302), because code 200 (script output follows) is sent "
-"prior to execution of the CGI script.  This pre-empts the status code."
-msgstr ""
-
-#: library/http.server.rst:435
-msgid ""
-"The class will however, run the CGI script, instead of serving it as a file, "
-"if it guesses it to be a CGI script.  Only directory-based CGI are used --- "
-"the other common server configuration is to treat special extensions as "
-"denoting CGI scripts."
-msgstr ""
-
-#: library/http.server.rst:440
-msgid ""
-"The :func:`do_GET` and :func:`do_HEAD` functions are modified to run CGI "
-"scripts and serve the output, instead of serving files, if the request leads "
-"to somewhere below the ``cgi_directories`` path."
-msgstr ""
-
-#: library/http.server.rst:444
-msgid "The :class:`CGIHTTPRequestHandler` defines the following data member:"
-msgstr ""
-
-#: library/http.server.rst:448
-msgid ""
-"This defaults to ``['/cgi-bin', '/htbin']`` and describes directories to "
-"treat as containing CGI scripts."
-msgstr ""
-
-#: library/http.server.rst:451
-msgid "The :class:`CGIHTTPRequestHandler` defines the following method:"
-msgstr ""
-
-#: library/http.server.rst:455
-msgid ""
-"This method serves the ``'POST'`` request type, only allowed for CGI "
-"scripts.  Error 501, \"Can only POST to CGI scripts\", is output when trying "
-"to POST to a non-CGI url."
-msgstr ""
-
-#: library/http.server.rst:459
-msgid ""
-"Note that CGI scripts will be run with UID of user nobody, for security "
-"reasons.  Problems with the CGI script will be translated to error 403."
-msgstr ""
-
-#: library/http.server.rst:466
+#: library/http.server.rst:533
 msgid "Command-line interface"
 msgstr ""
 
-#: library/http.server.rst:468
+#: library/http.server.rst:535
 msgid ""
-":mod:`http.server` can also be invoked directly using the :option:`-m` "
+":mod:`!http.server` can also be invoked directly using the :option:`-m` "
 "switch of the interpreter.  The following example illustrates how to serve "
-"files relative to the current directory::"
+"files relative to the current directory:"
 msgstr ""
 
-#: library/http.server.rst:472
+#: library/http.server.rst:539
 msgid "python -m http.server [OPTIONS] [port]"
 msgstr ""
 
-#: library/http.server.rst:474
+#: library/http.server.rst:543
 msgid "The following options are accepted:"
 msgstr ""
 
-#: library/http.server.rst:480
+#: library/http.server.rst:549
 msgid ""
 "The server listens to port 8000 by default. The default can be overridden by "
-"passing the desired port number as an argument::"
+"passing the desired port number as an argument:"
 msgstr ""
 
-#: library/http.server.rst:483
+#: library/http.server.rst:552
 msgid "python -m http.server 9000"
 msgstr ""
 
-#: library/http.server.rst:487
+#: library/http.server.rst:558
 msgid ""
 "Specifies a specific address to which it should bind. Both IPv4 and IPv6 "
 "addresses are supported. By default, the server binds itself to all "
 "interfaces. For example, the following command causes the server to bind to "
-"localhost only::"
+"localhost only:"
 msgstr ""
 
-#: library/http.server.rst:492
+#: library/http.server.rst:563
 msgid "python -m http.server --bind 127.0.0.1"
 msgstr ""
 
-#: library/http.server.rst:496
+#: library/http.server.rst:569
 msgid "Support IPv6 in the ``--bind`` option."
 msgstr ""
 
-#: library/http.server.rst:501
+#: library/http.server.rst:574
 msgid ""
 "Specifies a directory to which it should serve the files. By default, the "
 "server uses the current directory. For example, the following command uses a "
-"specific directory::"
+"specific directory:"
 msgstr ""
 
-#: library/http.server.rst:505
+#: library/http.server.rst:578
 msgid "python -m http.server --directory /tmp/"
 msgstr ""
 
-#: library/http.server.rst:511
+#: library/http.server.rst:586
 msgid ""
 "Specifies the HTTP version to which the server is conformant. By default, "
 "the server is conformant to HTTP/1.0. For example, the following command "
-"runs an HTTP/1.1 conformant server::"
+"runs an HTTP/1.1 conformant server:"
 msgstr ""
 
-#: library/http.server.rst:515
+#: library/http.server.rst:590
 msgid "python -m http.server --protocol HTTP/1.1"
 msgstr ""
 
-#: library/http.server.rst:521
+#: library/http.server.rst:598
 msgid ""
-":class:`CGIHTTPRequestHandler` can be enabled in the command line by passing "
-"the ``--cgi`` option::"
+"Specifies the default Content-Type HTTP header used when the MIME type "
+"cannot be guessed from the URL's file extension. By default, the server uses "
+"``'application/octet-stream'``:"
 msgstr ""
 
-#: library/http.server.rst:524
-msgid "python -m http.server --cgi"
+#: library/http.server.rst:602
+msgid "python -m http.server --content-type text/html"
 msgstr ""
 
-#: library/http.server.rst:528
+#: library/http.server.rst:610
+msgid "Specifies a TLS certificate chain for HTTPS connections:"
+msgstr ""
+
+#: library/http.server.rst:612
+msgid "python -m http.server --tls-cert fullchain.pem"
+msgstr ""
+
+#: library/http.server.rst:620
+msgid "Specifies a private key file for HTTPS connections."
+msgstr ""
+
+#: library/http.server.rst:637
+msgid "This option requires ``--tls-cert`` to be specified."
+msgstr ""
+
+#: library/http.server.rst:628
+msgid "Specifies the password file for password-protected private keys:"
+msgstr ""
+
+#: library/http.server.rst:630
 msgid ""
-":class:`CGIHTTPRequestHandler` and the ``--cgi`` command-line option are not "
-"intended for use by untrusted clients and may be vulnerable to exploitation. "
-"Always use within a secure environment."
+"python -m http.server \\\n"
+"       --tls-cert cert.pem \\\n"
+"       --tls-key key.pem \\\n"
+"       --tls-password-file password.txt"
 msgstr ""
 
-#: library/http.server.rst:536
+#: library/http.server.rst:643
+msgid ""
+"Specify an additional HTTP Response Header to send on successful HTTP 200 "
+"responses. Can be used multiple times to send additional custom response "
+"headers. Headers that are sent automatically by the server (for instance "
+"Content-Type) will not be overwritten by the server."
+msgstr ""
+
+#: library/http.server.rst:654
 msgid "Security considerations"
 msgstr ""
 
-#: library/http.server.rst:540
+#: library/http.server.rst:658
 msgid ""
 ":class:`SimpleHTTPRequestHandler` will follow symbolic links when handling "
-"requests, this makes it possible for files outside of the specified "
+"requests which makes it possible for files outside of the specified "
 "directory to be served."
 msgstr ""
 
-#: library/http.server.rst:544
+#: library/http.server.rst:662
+msgid ""
+"Methods :meth:`BaseHTTPRequestHandler.send_header` "
+"and :meth:`BaseHTTPRequestHandler.send_response_only` assume sanitized input "
+"and do not perform input validation such as checking for the presence of "
+"CRLF sequences. Untrusted input may result in HTTP header injection attacks."
+msgstr ""
+
+#: library/http.server.rst:667
 msgid ""
 "Earlier versions of Python did not scrub control characters from the log "
 "messages emitted to stderr from ``python -m http.server`` or the "
@@ -685,7 +797,7 @@ msgid ""
 "control codes to your terminal."
 msgstr ""
 
-#: library/http.server.rst:550
+#: library/http.server.rst:673
 msgid "Control characters are scrubbed in stderr logs."
 msgstr ""
 
@@ -713,10 +825,10 @@ msgstr ""
 msgid "httpd"
 msgstr ""
 
-#: library/http.server.rst:538
+#: library/http.server.rst:656
 msgid "http.server"
 msgstr ""
 
-#: library/http.server.rst:538
+#: library/http.server.rst:656
 msgid "security"
 msgstr ""

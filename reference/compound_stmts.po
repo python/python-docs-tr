@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -143,13 +143,13 @@ msgstr ""
 
 #: reference/compound_stmts.rst:160
 msgid ""
-"The ``starred_list`` expression is evaluated once; it should yield "
-"an :term:`iterable` object.  An :term:`iterator` is created for that "
-"iterable. The first item provided by the iterator is then assigned to the "
-"target list using the standard rules for assignments "
-"(see :ref:`assignment`), and the suite is executed.  This repeats for each "
-"item provided by the iterator.  When the iterator is exhausted, the suite in "
-"the :keyword:`!else` clause, if present, is executed, and the loop "
+"The :token:`~python-grammar:starred_expression_list` expression is evaluated "
+"once; it should yield an :term:`iterable` object. An :term:`iterator` is "
+"created for that iterable. The first item provided by the iterator is then "
+"assigned to the target list using the standard rules for assignments "
+"(see :ref:`assignment`), and the suite is executed. This repeats for each "
+"item provided by the iterator. When the iterator is :term:`exhausted`, the "
+"suite in the :keyword:`!else` clause, if present, is executed, and the loop "
 "terminates."
 msgstr ""
 
@@ -208,11 +208,17 @@ msgid ""
 "statement to generate exceptions may be found in section :ref:`raise`."
 msgstr ""
 
-#: reference/compound_stmts.rst:239
-msgid ":keyword:`!except` clause"
+#: reference/compound_stmts.rst:235
+msgid ""
+"Support for optionally dropping grouping parentheses when using multiple "
+"exception types. See :pep:`758`."
 msgstr ""
 
 #: reference/compound_stmts.rst:241
+msgid ":keyword:`!except` clause"
+msgstr ""
+
+#: reference/compound_stmts.rst:243
 msgid ""
 "The :keyword:`!except` clause(s) specify one or more exception handlers. "
 "When no exception occurs in the :keyword:`try` clause, no exception handler "
@@ -223,23 +229,25 @@ msgid ""
 "matches any exception."
 msgstr ""
 
-#: reference/compound_stmts.rst:249
+#: reference/compound_stmts.rst:251
 msgid ""
 "For an :keyword:`!except` clause with an expression, the expression must "
-"evaluate to an exception type or a tuple of exception types. The raised "
-"exception matches an :keyword:`!except` clause whose expression evaluates to "
-"the class or a :term:`non-virtual base class <abstract base class>` of the "
-"exception object, or to a tuple that contains such a class."
+"evaluate to an exception type or a tuple of exception types. Parentheses can "
+"be dropped if multiple exception types are provided and the ``as`` clause is "
+"not used. The raised exception matches an :keyword:`!except` clause whose "
+"expression evaluates to the class or a :term:`non-virtual base class "
+"<abstract base class>` of the exception object, or to a tuple that contains "
+"such a class."
 msgstr ""
 
-#: reference/compound_stmts.rst:255
+#: reference/compound_stmts.rst:258
 msgid ""
 "If no :keyword:`!except` clause matches the exception, the search for an "
 "exception handler continues in the surrounding code and on the invocation "
 "stack.  [#]_"
 msgstr ""
 
-#: reference/compound_stmts.rst:259
+#: reference/compound_stmts.rst:262
 msgid ""
 "If the evaluation of an expression in the header of an :keyword:`!except` "
 "clause raises an exception, the original search for a handler is canceled "
@@ -248,7 +256,7 @@ msgid ""
 "the exception)."
 msgstr ""
 
-#: reference/compound_stmts.rst:267
+#: reference/compound_stmts.rst:270
 msgid ""
 "When a matching :keyword:`!except` clause is found, the exception is "
 "assigned to the target specified after the :keyword:`!as` keyword in "
@@ -261,23 +269,23 @@ msgid ""
 "handle the exception.)"
 msgstr ""
 
-#: reference/compound_stmts.rst:278
+#: reference/compound_stmts.rst:281
 msgid ""
 "When an exception has been assigned using ``as target``, it is cleared at "
-"the end of the :keyword:`!except` clause.  This is as if ::"
+"the end of the :keyword:`!except` clause.  This is as if::"
 msgstr ""
 
-#: reference/compound_stmts.rst:281
+#: reference/compound_stmts.rst:284
 msgid ""
 "except E as N:\n"
 "    foo"
 msgstr ""
 
-#: reference/compound_stmts.rst:284
-msgid "was translated to ::"
+#: reference/compound_stmts.rst:287
+msgid "was translated to::"
 msgstr ""
 
-#: reference/compound_stmts.rst:286
+#: reference/compound_stmts.rst:289
 msgid ""
 "except E as N:\n"
 "    try:\n"
@@ -286,7 +294,7 @@ msgid ""
 "        del N"
 msgstr ""
 
-#: reference/compound_stmts.rst:292
+#: reference/compound_stmts.rst:295
 msgid ""
 "This means the exception must be assigned to a different name to be able to "
 "refer to it after the :keyword:`!except` clause. Exceptions are cleared "
@@ -295,7 +303,7 @@ msgid ""
 "garbage collection occurs."
 msgstr ""
 
-#: reference/compound_stmts.rst:302
+#: reference/compound_stmts.rst:305
 msgid ""
 "Before an :keyword:`!except` clause's suite is executed, the exception is "
 "stored in the :mod:`sys` module, where it can be accessed from within the "
@@ -304,7 +312,7 @@ msgid ""
 "is reset to its previous value::"
 msgstr ""
 
-#: reference/compound_stmts.rst:308
+#: reference/compound_stmts.rst:311
 msgid ""
 ">>> print(sys.exception())\n"
 "None\n"
@@ -325,24 +333,46 @@ msgid ""
 "None"
 msgstr ""
 
-#: reference/compound_stmts.rst:333
+#: reference/compound_stmts.rst:336
 msgid ":keyword:`!except*` clause"
 msgstr ""
 
-#: reference/compound_stmts.rst:335
+#: reference/compound_stmts.rst:338
 msgid ""
-"The :keyword:`!except*` clause(s) are used for "
-"handling :exc:`ExceptionGroup`\\s. The exception type for matching is "
-"interpreted as in the case of :keyword:`except`, but in the case of "
-"exception groups we can have partial matches when the type matches some of "
-"the exceptions in the group. This means that multiple :keyword:`!except*` "
-"clauses can execute, each handling part of the exception group. Each clause "
-"executes at most once and handles an exception group of all matching "
-"exceptions.  Each exception in the group is handled by at most "
-"one :keyword:`!except*` clause, the first that matches it. ::"
+"The :keyword:`!except*` clause(s) specify one or more handlers for groups of "
+"exceptions (:exc:`BaseExceptionGroup` instances). A :keyword:`try` statement "
+"can have either :keyword:`except` or :keyword:`!except*` clauses, but not "
+"both. The exception type for matching is mandatory in the case of :keyword:`!"
+"except*`, so ``except*:`` is a syntax error. The type is interpreted as in "
+"the case of :keyword:`!except`, but matching is performed on the exceptions "
+"contained in the group that is being handled. A :exc:`TypeError` is raised "
+"if a matching type is a subclass of :exc:`!BaseExceptionGroup`, because that "
+"would have ambiguous semantics."
 msgstr ""
 
-#: reference/compound_stmts.rst:345
+#: reference/compound_stmts.rst:348
+msgid ""
+"When an exception group is raised in the try block, each :keyword:`!except*` "
+"clause splits (see :meth:`~BaseExceptionGroup.split`) it into the subgroups "
+"of matching and non-matching exceptions. If the matching subgroup is not "
+"empty, it becomes the handled exception (the value returned "
+"from :func:`sys.exception`) and assigned to the target of the :keyword:`!"
+"except*` clause (if there is one). Then, the body of the :keyword:`!except*` "
+"clause executes. If the non-matching subgroup is not empty, it is processed "
+"by the next :keyword:`!except*` in the same manner. This continues until all "
+"exceptions in the group have been matched, or the last :keyword:`!except*` "
+"clause has run."
+msgstr ""
+
+#: reference/compound_stmts.rst:358
+msgid ""
+"After all :keyword:`!except*` clauses execute, the group of unhandled "
+"exceptions is merged with any exceptions that were raised or re-raised from "
+"within :keyword:`!except*` clauses. This merged exception group propagates "
+"on::"
+msgstr ""
+
+#: reference/compound_stmts.rst:362
 msgid ""
 ">>> try:\n"
 "...     raise ExceptionGroup(\"eg\",\n"
@@ -355,57 +385,45 @@ msgid ""
 "caught <class 'ExceptionGroup'> with nested (TypeError(2),)\n"
 "caught <class 'ExceptionGroup'> with nested (OSError(3), OSError(4))\n"
 "  + Exception Group Traceback (most recent call last):\n"
-"  |   File \"<stdin>\", line 2, in <module>\n"
-"  | ExceptionGroup: eg\n"
+"  |   File \"<doctest default[0]>\", line 2, in <module>\n"
+"  |     raise ExceptionGroup(\"eg\",\n"
+"  |         [ValueError(1), TypeError(2), OSError(3), OSError(4)])\n"
+"  | ExceptionGroup: eg (1 sub-exception)\n"
 "  +-+---------------- 1 ----------------\n"
 "    | ValueError: 1\n"
 "    +------------------------------------"
 msgstr ""
 
-#: reference/compound_stmts.rst:363
+#: reference/compound_stmts.rst:381
 msgid ""
-"Any remaining exceptions that were not handled by any :keyword:`!except*` "
-"clause are re-raised at the end, along with all exceptions that were raised "
-"from within the :keyword:`!except*` clauses. If this list contains more than "
-"one exception to reraise, they are combined into an exception group."
+"If the exception raised from the :keyword:`try` block is not an exception "
+"group and its type matches one of the :keyword:`!except*` clauses, it is "
+"caught and wrapped by an exception group with an empty message string. This "
+"ensures that the type of the target ``e`` is "
+"consistently :exc:`BaseExceptionGroup`::"
 msgstr ""
 
-#: reference/compound_stmts.rst:369
-msgid ""
-"If the raised exception is not an exception group and its type matches one "
-"of the :keyword:`!except*` clauses, it is caught and wrapped by an exception "
-"group with an empty message string. ::"
-msgstr ""
-
-#: reference/compound_stmts.rst:373
+#: reference/compound_stmts.rst:386
 msgid ""
 ">>> try:\n"
 "...     raise BlockingIOError\n"
 "... except* BlockingIOError as e:\n"
 "...     print(repr(e))\n"
 "...\n"
-"ExceptionGroup('', (BlockingIOError()))"
+"ExceptionGroup('', (BlockingIOError(),))"
 msgstr ""
 
-#: reference/compound_stmts.rst:380
+#: reference/compound_stmts.rst:393
 msgid ""
-"An :keyword:`!except*` clause must have a matching expression; it cannot be "
-"``except*:``. Furthermore, this expression cannot contain exception group "
-"types, because that would have ambiguous semantics."
+":keyword:`break`, :keyword:`continue` and :keyword:`return` cannot appear in "
+"an :keyword:`!except*` clause."
 msgstr ""
 
-#: reference/compound_stmts.rst:384
-msgid ""
-"It is not possible to mix :keyword:`except` and :keyword:`!except*` in the "
-"same :keyword:`try`. :keyword:`break`, :keyword:`continue` "
-"and :keyword:`return` cannot appear in an :keyword:`!except*` clause."
-msgstr ""
-
-#: reference/compound_stmts.rst:399
+#: reference/compound_stmts.rst:406
 msgid ":keyword:`!else` clause"
 msgstr ""
 
-#: reference/compound_stmts.rst:401
+#: reference/compound_stmts.rst:408
 msgid ""
 "The optional :keyword:`!else` clause is executed if the control flow leaves "
 "the :keyword:`try` suite, no exception was raised, and "
@@ -414,43 +432,41 @@ msgid ""
 "preceding :keyword:`except` clauses."
 msgstr ""
 
-#: reference/compound_stmts.rst:413
+#: reference/compound_stmts.rst:420
 msgid ":keyword:`!finally` clause"
 msgstr ""
 
-#: reference/compound_stmts.rst:415
+#: reference/compound_stmts.rst:422
 msgid ""
 "If :keyword:`!finally` is present, it specifies a 'cleanup' handler.  "
 "The :keyword:`try` clause is executed, including any :keyword:`except` "
-"and :keyword:`else` clauses.  If an exception occurs in any of the clauses "
-"and is not handled, the exception is temporarily saved. The :keyword:`!"
-"finally` clause is executed.  If there is a saved exception it is re-raised "
-"at the end of the :keyword:`!finally` clause.  If the :keyword:`!finally` "
-"clause raises another exception, the saved exception is set as the context "
-"of the new exception. If the :keyword:`!finally` clause executes "
-"a :keyword:`return`, :keyword:`break` or :keyword:`continue` statement, the "
-"saved exception is discarded::"
+"and :keyword:`else <except_else>` clauses. If an exception occurs in any of "
+"the clauses and is not handled, the exception is temporarily saved. "
+"The :keyword:`!finally` clause is executed.  If there is a saved exception "
+"it is re-raised at the end of the :keyword:`!finally` clause. If "
+"the :keyword:`!finally` clause raises another exception, the saved exception "
+"is set as the context of the new exception. If the :keyword:`!finally` "
+"clause executes a :keyword:`return`, :keyword:`break` or :keyword:`continue` "
+"statement, the saved exception is discarded. For example, this function "
+"returns 42."
 msgstr ""
 
-#: reference/compound_stmts.rst:425
+#: reference/compound_stmts.rst:435
 msgid ""
-">>> def f():\n"
-"...     try:\n"
-"...         1/0\n"
-"...     finally:\n"
-"...         return 42\n"
-"...\n"
-">>> f()\n"
-"42"
+"def f():\n"
+"    try:\n"
+"        1/0\n"
+"    finally:\n"
+"        return 42"
 msgstr ""
 
-#: reference/compound_stmts.rst:434
+#: reference/compound_stmts.rst:443
 msgid ""
 "The exception information is not available to the program during execution "
 "of the :keyword:`!finally` clause."
 msgstr ""
 
-#: reference/compound_stmts.rst:442
+#: reference/compound_stmts.rst:451
 msgid ""
 "When a :keyword:`return`, :keyword:`break` or :keyword:`continue` statement "
 "is executed in the :keyword:`try` suite of a :keyword:`!try`...\\ :keyword:`!"
@@ -458,37 +474,42 @@ msgid ""
 "way out.'"
 msgstr ""
 
-#: reference/compound_stmts.rst:446
+#: reference/compound_stmts.rst:455
 msgid ""
 "The return value of a function is determined by the last :keyword:`return` "
 "statement executed.  Since the :keyword:`!finally` clause always executes, "
 "a :keyword:`!return` statement executed in the :keyword:`!finally` clause "
-"will always be the last one executed::"
-msgstr ""
-
-#: reference/compound_stmts.rst:451
-msgid ""
-">>> def foo():\n"
-"...     try:\n"
-"...         return 'try'\n"
-"...     finally:\n"
-"...         return 'finally'\n"
-"...\n"
-">>> foo()\n"
-"'finally'"
+"will always be the last one executed. The following function returns "
+"'finally'."
 msgstr ""
 
 #: reference/compound_stmts.rst:460
+msgid ""
+"def foo():\n"
+"    try:\n"
+"        return 'try'\n"
+"    finally:\n"
+"        return 'finally'"
+msgstr ""
+
+#: reference/compound_stmts.rst:468
 msgid ""
 "Prior to Python 3.8, a :keyword:`continue` statement was illegal in "
 "the :keyword:`!finally` clause due to a problem with the implementation."
 msgstr ""
 
-#: reference/compound_stmts.rst:469
+#: reference/compound_stmts.rst:472
+msgid ""
+"The compiler emits a :exc:`SyntaxWarning` when "
+"a :keyword:`return`, :keyword:`break` or :keyword:`continue` appears in "
+"a :keyword:`!finally` block (see :pep:`765`)."
+msgstr ""
+
+#: reference/compound_stmts.rst:482
 msgid "The :keyword:`!with` statement"
 msgstr ""
 
-#: reference/compound_stmts.rst:478
+#: reference/compound_stmts.rst:491
 msgid ""
 "The :keyword:`with` statement is used to wrap the execution of a block with "
 "methods defined by a context manager (see section :ref:`context-managers`). "
@@ -496,38 +517,38 @@ msgid ""
 "\\ :keyword:`finally` usage patterns to be encapsulated for convenient reuse."
 msgstr ""
 
-#: reference/compound_stmts.rst:488
+#: reference/compound_stmts.rst:501
 msgid ""
 "The execution of the :keyword:`with` statement with one \"item\" proceeds as "
 "follows:"
 msgstr ""
 
-#: reference/compound_stmts.rst:490
+#: reference/compound_stmts.rst:503
 msgid ""
 "The context expression (the expression given in the :token:`~python-"
 "grammar:with_item`) is evaluated to obtain a context manager."
 msgstr ""
 
-#: reference/compound_stmts.rst:493
+#: reference/compound_stmts.rst:506
 msgid ""
 "The context manager's :meth:`~object.__enter__` is loaded for later use."
 msgstr ""
 
-#: reference/compound_stmts.rst:495
+#: reference/compound_stmts.rst:508
 msgid "The context manager's :meth:`~object.__exit__` is loaded for later use."
 msgstr ""
 
-#: reference/compound_stmts.rst:497
+#: reference/compound_stmts.rst:510
 msgid "The context manager's :meth:`~object.__enter__` method is invoked."
 msgstr ""
 
-#: reference/compound_stmts.rst:499
+#: reference/compound_stmts.rst:512
 msgid ""
 "If a target was included in the :keyword:`with` statement, the return value "
 "from :meth:`~object.__enter__` is assigned to it."
 msgstr ""
 
-#: reference/compound_stmts.rst:504
+#: reference/compound_stmts.rst:517
 msgid ""
 "The :keyword:`with` statement guarantees that if "
 "the :meth:`~object.__enter__` method returns without an error, "
@@ -536,11 +557,11 @@ msgid ""
 "as an error occurring within the suite would be. See step 7 below."
 msgstr ""
 
-#: reference/compound_stmts.rst:510
+#: reference/compound_stmts.rst:523
 msgid "The suite is executed."
 msgstr ""
 
-#: reference/compound_stmts.rst:512
+#: reference/compound_stmts.rst:525
 msgid ""
 "The context manager's :meth:`~object.__exit__` method is invoked.  If an "
 "exception caused the suite to be exited, its type, value, and traceback are "
@@ -548,7 +569,7 @@ msgid ""
 "three :const:`None` arguments are supplied."
 msgstr ""
 
-#: reference/compound_stmts.rst:517
+#: reference/compound_stmts.rst:530
 msgid ""
 "If the suite was exited due to an exception, and the return value from "
 "the :meth:`~object.__exit__` method was false, the exception is reraised.  "
@@ -556,35 +577,35 @@ msgid ""
 "continues with the statement following the :keyword:`with` statement."
 msgstr ""
 
-#: reference/compound_stmts.rst:522
+#: reference/compound_stmts.rst:535
 msgid ""
 "If the suite was exited for any reason other than an exception, the return "
 "value from :meth:`~object.__exit__` is ignored, and execution proceeds at "
 "the normal location for the kind of exit that was taken."
 msgstr ""
 
-#: reference/compound_stmts.rst:526 reference/compound_stmts.rst:1549
-#: reference/compound_stmts.rst:1590
+#: reference/compound_stmts.rst:539 reference/compound_stmts.rst:1677
+#: reference/compound_stmts.rst:1718
 msgid "The following code::"
 msgstr ""
 
-#: reference/compound_stmts.rst:528
+#: reference/compound_stmts.rst:541
 msgid ""
 "with EXPRESSION as TARGET:\n"
 "    SUITE"
 msgstr ""
 
-#: reference/compound_stmts.rst:531 reference/compound_stmts.rst:556
-#: reference/compound_stmts.rst:1595
+#: reference/compound_stmts.rst:544 reference/compound_stmts.rst:572
+#: reference/compound_stmts.rst:1723
 msgid "is semantically equivalent to::"
 msgstr ""
 
-#: reference/compound_stmts.rst:533
+#: reference/compound_stmts.rst:546
 msgid ""
 "manager = (EXPRESSION)\n"
-"enter = type(manager).__enter__\n"
-"exit = type(manager).__exit__\n"
-"value = enter(manager)\n"
+"enter = manager.__enter__\n"
+"exit = manager.__exit__\n"
+"value = enter()\n"
 "hit_except = False\n"
 "\n"
 "try:\n"
@@ -592,39 +613,45 @@ msgid ""
 "    SUITE\n"
 "except:\n"
 "    hit_except = True\n"
-"    if not exit(manager, *sys.exc_info()):\n"
+"    if not exit(*sys.exc_info()):\n"
 "        raise\n"
 "finally:\n"
 "    if not hit_except:\n"
-"        exit(manager, None, None, None)"
+"        exit(None, None, None)"
 msgstr ""
 
-#: reference/compound_stmts.rst:550
+#: reference/compound_stmts.rst:563
+msgid ""
+"except that implicit :ref:`special method lookup <special-lookup>` is used "
+"for :meth:`~object.__enter__` and :meth:`~object.__exit__`."
+msgstr ""
+
+#: reference/compound_stmts.rst:566
 msgid ""
 "With more than one item, the context managers are processed as if "
 "multiple :keyword:`with` statements were nested::"
 msgstr ""
 
-#: reference/compound_stmts.rst:553
+#: reference/compound_stmts.rst:569
 msgid ""
 "with A() as a, B() as b:\n"
 "    SUITE"
 msgstr ""
 
-#: reference/compound_stmts.rst:558
+#: reference/compound_stmts.rst:574
 msgid ""
 "with A() as a:\n"
 "    with B() as b:\n"
 "        SUITE"
 msgstr ""
 
-#: reference/compound_stmts.rst:562
+#: reference/compound_stmts.rst:578
 msgid ""
 "You can also write multi-item context managers in multiple lines if the "
 "items are surrounded by parentheses. For example::"
 msgstr ""
 
-#: reference/compound_stmts.rst:565
+#: reference/compound_stmts.rst:581
 msgid ""
 "with (\n"
 "    A() as a,\n"
@@ -633,86 +660,86 @@ msgid ""
 "    SUITE"
 msgstr ""
 
-#: reference/compound_stmts.rst:571
+#: reference/compound_stmts.rst:587
 msgid "Support for multiple context expressions."
 msgstr ""
 
-#: reference/compound_stmts.rst:574
+#: reference/compound_stmts.rst:590
 msgid ""
 "Support for using grouping parentheses to break the statement in multiple "
 "lines."
 msgstr ""
 
-#: reference/compound_stmts.rst:579
+#: reference/compound_stmts.rst:595
 msgid ":pep:`343` - The \"with\" statement"
 msgstr ""
 
-#: reference/compound_stmts.rst:580
+#: reference/compound_stmts.rst:596
 msgid ""
 "The specification, background, and examples for the Python :keyword:`with` "
 "statement."
 msgstr ""
 
-#: reference/compound_stmts.rst:586
+#: reference/compound_stmts.rst:603
 msgid "The :keyword:`!match` statement"
 msgstr ""
 
-#: reference/compound_stmts.rst:600
+#: reference/compound_stmts.rst:617
 msgid "The match statement is used for pattern matching.  Syntax:"
 msgstr ""
 
-#: reference/compound_stmts.rst:609
+#: reference/compound_stmts.rst:626
 msgid ""
 "This section uses single quotes to denote :ref:`soft keywords <soft-"
 "keywords>`."
 msgstr ""
 
-#: reference/compound_stmts.rst:612
+#: reference/compound_stmts.rst:629
 msgid ""
 "Pattern matching takes a pattern as input (following ``case``) and a subject "
 "value (following ``match``).  The pattern (which may contain subpatterns) is "
 "matched against the subject value.  The outcomes are:"
 msgstr ""
 
-#: reference/compound_stmts.rst:616
+#: reference/compound_stmts.rst:633
 msgid "A match success or failure (also termed a pattern success or failure)."
 msgstr ""
 
-#: reference/compound_stmts.rst:618
+#: reference/compound_stmts.rst:635
 msgid ""
 "Possible binding of matched values to a name.  The prerequisites for this "
 "are further discussed below."
 msgstr ""
 
-#: reference/compound_stmts.rst:621
+#: reference/compound_stmts.rst:638
 msgid ""
 "The ``match`` and ``case`` keywords are :ref:`soft keywords <soft-keywords>`."
 msgstr ""
 
-#: reference/compound_stmts.rst:625 reference/compound_stmts.rst:1182
+#: reference/compound_stmts.rst:642 reference/compound_stmts.rst:1200
 msgid ":pep:`634` -- Structural Pattern Matching: Specification"
 msgstr ""
 
-#: reference/compound_stmts.rst:626 reference/compound_stmts.rst:1183
+#: reference/compound_stmts.rst:643 reference/compound_stmts.rst:1201
 msgid ":pep:`636` -- Structural Pattern Matching: Tutorial"
 msgstr ""
 
-#: reference/compound_stmts.rst:630
+#: reference/compound_stmts.rst:647
 msgid "Overview"
 msgstr ""
 
-#: reference/compound_stmts.rst:632
+#: reference/compound_stmts.rst:649
 msgid "Here's an overview of the logical flow of a match statement:"
 msgstr ""
 
-#: reference/compound_stmts.rst:635
+#: reference/compound_stmts.rst:652
 msgid ""
 "The subject expression ``subject_expr`` is evaluated and a resulting subject "
 "value obtained. If the subject expression contains a comma, a tuple is "
 "constructed using :ref:`the standard rules <typesseq-tuple>`."
 msgstr ""
 
-#: reference/compound_stmts.rst:639
+#: reference/compound_stmts.rst:656
 msgid ""
 "Each pattern in a ``case_block`` is attempted to match with the subject "
 "value. The specific rules for success or failure are described below. The "
@@ -722,7 +749,7 @@ msgid ""
 "outlive the executed block and can be used after the match statement**."
 msgstr ""
 
-#: reference/compound_stmts.rst:648
+#: reference/compound_stmts.rst:665
 msgid ""
 "During failed pattern matches, some subpatterns may succeed.  Do not rely on "
 "bindings being made for a failed match.  Conversely, do not rely on "
@@ -731,38 +758,38 @@ msgid ""
 "made to allow different implementations to add optimizations."
 msgstr ""
 
-#: reference/compound_stmts.rst:655
+#: reference/compound_stmts.rst:672
 msgid ""
 "If the pattern succeeds, the corresponding guard (if present) is evaluated. "
 "In this case all name bindings are guaranteed to have happened."
 msgstr ""
 
-#: reference/compound_stmts.rst:658
+#: reference/compound_stmts.rst:675
 msgid ""
 "If the guard evaluates as true or is missing, the ``block`` inside "
 "``case_block`` is executed."
 msgstr ""
 
-#: reference/compound_stmts.rst:661
+#: reference/compound_stmts.rst:678
 msgid "Otherwise, the next ``case_block`` is attempted as described above."
 msgstr ""
 
-#: reference/compound_stmts.rst:663
+#: reference/compound_stmts.rst:680
 msgid "If there are no further case blocks, the match statement is completed."
 msgstr ""
 
-#: reference/compound_stmts.rst:667
+#: reference/compound_stmts.rst:684
 msgid ""
 "Users should generally never rely on a pattern being evaluated.  Depending "
 "on implementation, the interpreter may cache values or use other "
 "optimizations which skip repeated evaluations."
 msgstr ""
 
-#: reference/compound_stmts.rst:671
+#: reference/compound_stmts.rst:688
 msgid "A sample match statement::"
 msgstr ""
 
-#: reference/compound_stmts.rst:673
+#: reference/compound_stmts.rst:690
 msgid ""
 ">>> flag = False\n"
 ">>> match (100, 200):\n"
@@ -778,56 +805,56 @@ msgid ""
 "Case 3, y: 200"
 msgstr ""
 
-#: reference/compound_stmts.rst:687
+#: reference/compound_stmts.rst:704
 msgid ""
 "In this case, ``if flag`` is a guard.  Read more about that in the next "
 "section."
 msgstr ""
 
-#: reference/compound_stmts.rst:690
+#: reference/compound_stmts.rst:707
 msgid "Guards"
 msgstr ""
 
-#: reference/compound_stmts.rst:697
+#: reference/compound_stmts.rst:714
 msgid ""
 "A ``guard`` (which is part of the ``case``) must succeed for code inside the "
 "``case`` block to execute.  It takes the form: :keyword:`if` followed by an "
 "expression."
 msgstr ""
 
-#: reference/compound_stmts.rst:702
+#: reference/compound_stmts.rst:719
 msgid "The logical flow of a ``case`` block with a ``guard`` follows:"
 msgstr ""
 
-#: reference/compound_stmts.rst:704
+#: reference/compound_stmts.rst:721
 msgid ""
 "Check that the pattern in the ``case`` block succeeded.  If the pattern "
 "failed, the ``guard`` is not evaluated and the next ``case`` block is "
 "checked."
 msgstr ""
 
-#: reference/compound_stmts.rst:708
+#: reference/compound_stmts.rst:725
 msgid "If the pattern succeeded, evaluate the ``guard``."
 msgstr ""
 
-#: reference/compound_stmts.rst:710
+#: reference/compound_stmts.rst:727
 msgid ""
 "If the ``guard`` condition evaluates as true, the case block is selected."
 msgstr ""
 
-#: reference/compound_stmts.rst:713
+#: reference/compound_stmts.rst:730
 msgid ""
 "If the ``guard`` condition evaluates as false, the case block is not "
 "selected."
 msgstr ""
 
-#: reference/compound_stmts.rst:716
+#: reference/compound_stmts.rst:733
 msgid ""
 "If the ``guard`` raises an exception during evaluation, the exception "
 "bubbles up."
 msgstr ""
 
-#: reference/compound_stmts.rst:719
+#: reference/compound_stmts.rst:736
 msgid ""
 "Guards are allowed to have side effects as they are expressions.  Guard "
 "evaluation must proceed from the first to the last case block, one at a "
@@ -836,17 +863,17 @@ msgid ""
 "block is selected."
 msgstr ""
 
-#: reference/compound_stmts.rst:729
+#: reference/compound_stmts.rst:746
 msgid "Irrefutable Case Blocks"
 msgstr ""
 
-#: reference/compound_stmts.rst:733
+#: reference/compound_stmts.rst:750
 msgid ""
 "An irrefutable case block is a match-all case block.  A match statement may "
 "have at most one irrefutable case block, and it must be last."
 msgstr ""
 
-#: reference/compound_stmts.rst:736
+#: reference/compound_stmts.rst:753
 msgid ""
 "A case block is considered irrefutable if it has no guard and its pattern is "
 "irrefutable.  A pattern is considered irrefutable if we can prove from its "
@@ -854,47 +881,47 @@ msgid ""
 "irrefutable:"
 msgstr ""
 
-#: reference/compound_stmts.rst:741
+#: reference/compound_stmts.rst:758
 msgid ":ref:`as-patterns` whose left-hand side is irrefutable"
 msgstr ""
 
-#: reference/compound_stmts.rst:743
+#: reference/compound_stmts.rst:760
 msgid ":ref:`or-patterns` containing at least one irrefutable pattern"
 msgstr ""
 
-#: reference/compound_stmts.rst:745
+#: reference/compound_stmts.rst:762
 msgid ":ref:`capture-patterns`"
 msgstr ""
 
-#: reference/compound_stmts.rst:747
+#: reference/compound_stmts.rst:764
 msgid ":ref:`wildcard-patterns`"
 msgstr ""
 
-#: reference/compound_stmts.rst:749
+#: reference/compound_stmts.rst:766
 msgid "parenthesized irrefutable patterns"
 msgstr ""
 
-#: reference/compound_stmts.rst:753
+#: reference/compound_stmts.rst:770
 msgid "Patterns"
 msgstr ""
 
-#: reference/compound_stmts.rst:760
+#: reference/compound_stmts.rst:777
 msgid "This section uses grammar notations beyond standard EBNF:"
 msgstr ""
 
-#: reference/compound_stmts.rst:762
+#: reference/compound_stmts.rst:779
 msgid "the notation ``SEP.RULE+`` is shorthand for ``RULE (SEP RULE)*``"
 msgstr ""
 
-#: reference/compound_stmts.rst:764
+#: reference/compound_stmts.rst:781
 msgid "the notation ``!RULE`` is shorthand for a negative lookahead assertion"
 msgstr ""
 
-#: reference/compound_stmts.rst:767
+#: reference/compound_stmts.rst:784
 msgid "The top-level syntax for ``patterns`` is:"
 msgstr ""
 
-#: reference/compound_stmts.rst:781
+#: reference/compound_stmts.rst:798
 msgid ""
 "The descriptions below will include a description \"in simple terms\" of "
 "what a pattern does for illustration purposes (credits to Raymond Hettinger "
@@ -904,113 +931,113 @@ msgid ""
 "forms."
 msgstr ""
 
-#: reference/compound_stmts.rst:791
+#: reference/compound_stmts.rst:808
 msgid "OR Patterns"
 msgstr ""
 
-#: reference/compound_stmts.rst:793
+#: reference/compound_stmts.rst:810
 msgid ""
 "An OR pattern is two or more patterns separated by vertical bars ``|``.  "
 "Syntax:"
 msgstr ""
 
-#: reference/compound_stmts.rst:799
+#: reference/compound_stmts.rst:816
 msgid ""
 "Only the final subpattern may be :ref:`irrefutable <irrefutable_case>`, and "
 "each subpattern must bind the same set of names to avoid ambiguity."
 msgstr ""
 
-#: reference/compound_stmts.rst:802
+#: reference/compound_stmts.rst:819
 msgid ""
 "An OR pattern matches each of its subpatterns in turn to the subject value, "
 "until one succeeds.  The OR pattern is then considered successful.  "
 "Otherwise, if none of the subpatterns succeed, the OR pattern fails."
 msgstr ""
 
-#: reference/compound_stmts.rst:806
+#: reference/compound_stmts.rst:823
 msgid ""
 "In simple terms, ``P1 | P2 | ...`` will try to match ``P1``, if it fails it "
 "will try to match ``P2``, succeeding immediately if any succeeds, failing "
 "otherwise."
 msgstr ""
 
-#: reference/compound_stmts.rst:812
+#: reference/compound_stmts.rst:829
 msgid "AS Patterns"
 msgstr ""
 
-#: reference/compound_stmts.rst:814
+#: reference/compound_stmts.rst:831
 msgid ""
 "An AS pattern matches an OR pattern on the left of the :keyword:`as` keyword "
 "against a subject.  Syntax:"
 msgstr ""
 
-#: reference/compound_stmts.rst:820
+#: reference/compound_stmts.rst:837
 msgid ""
 "If the OR pattern fails, the AS pattern fails.  Otherwise, the AS pattern "
 "binds the subject to the name on the right of the as keyword and succeeds. "
 "``capture_pattern`` cannot be a ``_``."
 msgstr ""
 
-#: reference/compound_stmts.rst:824
+#: reference/compound_stmts.rst:841
 msgid ""
 "In simple terms ``P as NAME`` will match with ``P``, and on success it will "
 "set ``NAME = <subject>``."
 msgstr ""
 
-#: reference/compound_stmts.rst:831
+#: reference/compound_stmts.rst:848
 msgid "Literal Patterns"
 msgstr ""
 
-#: reference/compound_stmts.rst:833
+#: reference/compound_stmts.rst:850
 msgid ""
 "A literal pattern corresponds to most :ref:`literals <literals>` in Python.  "
 "Syntax:"
 msgstr ""
 
-#: reference/compound_stmts.rst:846
+#: reference/compound_stmts.rst:863
 msgid ""
 "The rule ``strings`` and the token ``NUMBER`` are defined in "
 "the :doc:`standard Python grammar <./grammar>`.  Triple-quoted strings are "
 "supported.  Raw strings and byte strings are supported.  :ref:`f-strings` "
-"are not supported."
+"and :ref:`t-strings` are not supported."
 msgstr ""
 
-#: reference/compound_stmts.rst:851
+#: reference/compound_stmts.rst:868
 msgid ""
 "The forms ``signed_number '+' NUMBER`` and ``signed_number '-' NUMBER`` are "
 "for expressing :ref:`complex numbers <imaginary>`; they require a real "
 "number on the left and an imaginary number on the right. E.g. ``3 + 4j``."
 msgstr ""
 
-#: reference/compound_stmts.rst:855
+#: reference/compound_stmts.rst:872
 msgid ""
 "In simple terms, ``LITERAL`` will succeed only if ``<subject> == LITERAL``. "
 "For the singletons ``None``, ``True`` and ``False``, the :keyword:`is` "
 "operator is used."
 msgstr ""
 
-#: reference/compound_stmts.rst:861
+#: reference/compound_stmts.rst:878
 msgid "Capture Patterns"
 msgstr ""
 
-#: reference/compound_stmts.rst:863
+#: reference/compound_stmts.rst:880
 msgid "A capture pattern binds the subject value to a name. Syntax:"
 msgstr ""
 
-#: reference/compound_stmts.rst:869
+#: reference/compound_stmts.rst:886
 msgid ""
 "A single underscore ``_`` is not a capture pattern (this is what ``!'_'`` "
 "expresses). It is instead treated as a :token:`~python-"
 "grammar:wildcard_pattern`."
 msgstr ""
 
-#: reference/compound_stmts.rst:873
+#: reference/compound_stmts.rst:890
 msgid ""
 "In a given pattern, a given name can only be bound once.  E.g. ``case x, "
 "x: ...`` is invalid while ``case [x] | x: ...`` is allowed."
 msgstr ""
 
-#: reference/compound_stmts.rst:876
+#: reference/compound_stmts.rst:893
 msgid ""
 "Capture patterns always succeed.  The binding follows scoping rules "
 "established by the assignment expression operator in :pep:`572`; the name "
@@ -1018,55 +1045,55 @@ msgid ""
 "there's an applicable :keyword:`global` or :keyword:`nonlocal` statement."
 msgstr ""
 
-#: reference/compound_stmts.rst:881
+#: reference/compound_stmts.rst:898
 msgid ""
 "In simple terms ``NAME`` will always succeed and it will set ``NAME = "
 "<subject>``."
 msgstr ""
 
-#: reference/compound_stmts.rst:886
+#: reference/compound_stmts.rst:903
 msgid "Wildcard Patterns"
 msgstr ""
 
-#: reference/compound_stmts.rst:888
+#: reference/compound_stmts.rst:905
 msgid ""
 "A wildcard pattern always succeeds (matches anything) and binds no name.  "
 "Syntax:"
 msgstr ""
 
-#: reference/compound_stmts.rst:894
+#: reference/compound_stmts.rst:911
 msgid ""
 "``_`` is a :ref:`soft keyword <soft-keywords>` within any pattern, but only "
 "within patterns.  It is an identifier, as usual, even within ``match`` "
 "subject expressions, ``guard``\\ s, and ``case`` blocks."
 msgstr ""
 
-#: reference/compound_stmts.rst:898
+#: reference/compound_stmts.rst:915
 msgid "In simple terms, ``_`` will always succeed."
 msgstr ""
 
-#: reference/compound_stmts.rst:903
+#: reference/compound_stmts.rst:920
 msgid "Value Patterns"
 msgstr ""
 
-#: reference/compound_stmts.rst:905
+#: reference/compound_stmts.rst:922
 msgid "A value pattern represents a named value in Python. Syntax:"
 msgstr ""
 
-#: reference/compound_stmts.rst:913
+#: reference/compound_stmts.rst:930
 msgid ""
 "The dotted name in the pattern is looked up using standard Python :ref:`name "
 "resolution rules <resolve_names>`.  The pattern succeeds if the value found "
 "compares equal to the subject value (using the ``==`` equality operator)."
 msgstr ""
 
-#: reference/compound_stmts.rst:918
+#: reference/compound_stmts.rst:935
 msgid ""
 "In simple terms ``NAME1.NAME2`` will succeed only if ``<subject> == "
 "NAME1.NAME2``"
 msgstr ""
 
-#: reference/compound_stmts.rst:922
+#: reference/compound_stmts.rst:939
 msgid ""
 "If the same value occurs multiple times in the same match statement, the "
 "interpreter may cache the first value found and reuse it rather than repeat "
@@ -1074,44 +1101,44 @@ msgid ""
 "given match statement."
 msgstr ""
 
-#: reference/compound_stmts.rst:930
+#: reference/compound_stmts.rst:947
 msgid "Group Patterns"
 msgstr ""
 
-#: reference/compound_stmts.rst:932
+#: reference/compound_stmts.rst:949
 msgid ""
 "A group pattern allows users to add parentheses around patterns to emphasize "
 "the intended grouping.  Otherwise, it has no additional syntax. Syntax:"
 msgstr ""
 
-#: reference/compound_stmts.rst:939
+#: reference/compound_stmts.rst:956
 msgid "In simple terms ``(P)`` has the same effect as ``P``."
 msgstr ""
 
-#: reference/compound_stmts.rst:944
+#: reference/compound_stmts.rst:961
 msgid "Sequence Patterns"
 msgstr ""
 
-#: reference/compound_stmts.rst:946
+#: reference/compound_stmts.rst:963
 msgid ""
 "A sequence pattern contains several subpatterns to be matched against "
 "sequence elements. The syntax is similar to the unpacking of a list or tuple."
 msgstr ""
 
-#: reference/compound_stmts.rst:957
+#: reference/compound_stmts.rst:974
 msgid ""
 "There is no difference if parentheses  or square brackets are used for "
 "sequence patterns (i.e. ``(...)`` vs ``[...]`` )."
 msgstr ""
 
-#: reference/compound_stmts.rst:961
+#: reference/compound_stmts.rst:978
 msgid ""
 "A single pattern enclosed in parentheses without a trailing comma (e.g. ``(3 "
 "| 4)``) is a :ref:`group pattern <group-patterns>`. While a single pattern "
 "enclosed in square brackets (e.g. ``[3 | 4]``) is still a sequence pattern."
 msgstr ""
 
-#: reference/compound_stmts.rst:966
+#: reference/compound_stmts.rst:983
 msgid ""
 "At most one star subpattern may be in a sequence pattern.  The star "
 "subpattern may occur in any position. If no star subpattern is present, the "
@@ -1119,40 +1146,40 @@ msgid ""
 "variable-length sequence pattern."
 msgstr ""
 
-#: reference/compound_stmts.rst:971
+#: reference/compound_stmts.rst:988
 msgid ""
 "The following is the logical flow for matching a sequence pattern against a "
 "subject value:"
 msgstr ""
 
-#: reference/compound_stmts.rst:974
+#: reference/compound_stmts.rst:991
 msgid ""
 "If the subject value is not a sequence [#]_, the sequence pattern fails."
 msgstr ""
 
-#: reference/compound_stmts.rst:977
+#: reference/compound_stmts.rst:994
 msgid ""
 "If the subject value is an instance of ``str``, ``bytes`` or ``bytearray`` "
 "the sequence pattern fails."
 msgstr ""
 
-#: reference/compound_stmts.rst:980
+#: reference/compound_stmts.rst:997
 msgid ""
 "The subsequent steps depend on whether the sequence pattern is fixed or "
 "variable-length."
 msgstr ""
 
-#: reference/compound_stmts.rst:983
+#: reference/compound_stmts.rst:1000
 msgid "If the sequence pattern is fixed-length:"
 msgstr ""
 
-#: reference/compound_stmts.rst:985
+#: reference/compound_stmts.rst:1002
 msgid ""
 "If the length of the subject sequence is not equal to the number of "
 "subpatterns, the sequence pattern fails"
 msgstr ""
 
-#: reference/compound_stmts.rst:988
+#: reference/compound_stmts.rst:1005
 msgid ""
 "Subpatterns in the sequence pattern are matched to their corresponding items "
 "in the subject sequence from left to right.  Matching stops as soon as a "
@@ -1160,373 +1187,373 @@ msgid ""
 "corresponding item, the sequence pattern succeeds."
 msgstr ""
 
-#: reference/compound_stmts.rst:993
+#: reference/compound_stmts.rst:1010
 msgid "Otherwise, if the sequence pattern is variable-length:"
 msgstr ""
 
-#: reference/compound_stmts.rst:995
+#: reference/compound_stmts.rst:1012
 msgid ""
 "If the length of the subject sequence is less than the number of non-star "
 "subpatterns, the sequence pattern fails."
 msgstr ""
 
-#: reference/compound_stmts.rst:998
+#: reference/compound_stmts.rst:1015
 msgid ""
 "The leading non-star subpatterns are matched to their corresponding items as "
 "for fixed-length sequences."
 msgstr ""
 
-#: reference/compound_stmts.rst:1001
+#: reference/compound_stmts.rst:1018
 msgid ""
 "If the previous step succeeds, the star subpattern matches a list formed of "
 "the remaining subject items, excluding the remaining items corresponding to "
 "non-star subpatterns following the star subpattern."
 msgstr ""
 
-#: reference/compound_stmts.rst:1005
+#: reference/compound_stmts.rst:1022
 msgid ""
 "Remaining non-star subpatterns are matched to their corresponding subject "
 "items, as for a fixed-length sequence."
 msgstr ""
 
-#: reference/compound_stmts.rst:1008
+#: reference/compound_stmts.rst:1025
 msgid ""
 "The length of the subject sequence is obtained via :func:`len` (i.e. via "
-"the :meth:`__len__` protocol).  This length may be cached by the interpreter "
-"in a similar manner as :ref:`value patterns <value-patterns>`."
+"the :meth:`~object.__len__` protocol). This length may be cached by the "
+"interpreter in a similar manner as :ref:`value patterns <value-patterns>`."
 msgstr ""
 
-#: reference/compound_stmts.rst:1014
+#: reference/compound_stmts.rst:1031
 msgid ""
 "In simple terms ``[P1, P2, P3,`` ... ``, P<N>]`` matches only if all the "
 "following happens:"
 msgstr ""
 
-#: reference/compound_stmts.rst:1017
+#: reference/compound_stmts.rst:1034
 msgid "check ``<subject>`` is a sequence"
 msgstr ""
 
-#: reference/compound_stmts.rst:1018
+#: reference/compound_stmts.rst:1035
 msgid "``len(subject) == <N>``"
 msgstr ""
 
-#: reference/compound_stmts.rst:1019
+#: reference/compound_stmts.rst:1036
 msgid ""
 "``P1`` matches ``<subject>[0]`` (note that this match can also bind names)"
 msgstr ""
 
-#: reference/compound_stmts.rst:1020
+#: reference/compound_stmts.rst:1037
 msgid ""
 "``P2`` matches ``<subject>[1]`` (note that this match can also bind names)"
 msgstr ""
 
-#: reference/compound_stmts.rst:1021
+#: reference/compound_stmts.rst:1038
 msgid "... and so on for the corresponding pattern/element."
 msgstr ""
 
-#: reference/compound_stmts.rst:1026
+#: reference/compound_stmts.rst:1043
 msgid "Mapping Patterns"
 msgstr ""
 
-#: reference/compound_stmts.rst:1028
+#: reference/compound_stmts.rst:1045
 msgid ""
 "A mapping pattern contains one or more key-value patterns.  The syntax is "
 "similar to the construction of a dictionary. Syntax:"
 msgstr ""
 
-#: reference/compound_stmts.rst:1039
+#: reference/compound_stmts.rst:1056
 msgid ""
 "At most one double star pattern may be in a mapping pattern.  The double "
 "star pattern must be the last subpattern in the mapping pattern."
 msgstr ""
 
-#: reference/compound_stmts.rst:1042
+#: reference/compound_stmts.rst:1059
 msgid ""
 "Duplicate keys in mapping patterns are disallowed. Duplicate literal keys "
 "will raise a :exc:`SyntaxError`. Two keys that otherwise have the same value "
 "will raise a :exc:`ValueError` at runtime."
 msgstr ""
 
-#: reference/compound_stmts.rst:1046
+#: reference/compound_stmts.rst:1063
 msgid ""
 "The following is the logical flow for matching a mapping pattern against a "
 "subject value:"
 msgstr ""
 
-#: reference/compound_stmts.rst:1049
+#: reference/compound_stmts.rst:1066
 msgid "If the subject value is not a mapping [#]_,the mapping pattern fails."
 msgstr ""
 
-#: reference/compound_stmts.rst:1051
+#: reference/compound_stmts.rst:1068
 msgid ""
 "If every key given in the mapping pattern is present in the subject mapping, "
 "and the pattern for each key matches the corresponding item of the subject "
 "mapping, the mapping pattern succeeds."
 msgstr ""
 
-#: reference/compound_stmts.rst:1055
+#: reference/compound_stmts.rst:1072
 msgid ""
 "If duplicate keys are detected in the mapping pattern, the pattern is "
 "considered invalid. A :exc:`SyntaxError` is raised for duplicate literal "
 "values; or a :exc:`ValueError` for named keys of the same value."
 msgstr ""
 
-#: reference/compound_stmts.rst:1059
+#: reference/compound_stmts.rst:1076
 msgid ""
 "Key-value pairs are matched using the two-argument form of the mapping "
 "subject's ``get()`` method.  Matched key-value pairs must already be present "
-"in the mapping, and not created on-the-fly via :meth:`__missing__` "
+"in the mapping, and not created on-the-fly via :meth:`~object.__missing__` "
 "or :meth:`~object.__getitem__`."
 msgstr ""
 
-#: reference/compound_stmts.rst:1064
+#: reference/compound_stmts.rst:1081
 msgid ""
 "In simple terms ``{KEY1: P1, KEY2: P2, ... }`` matches only if all the "
 "following happens:"
 msgstr ""
 
-#: reference/compound_stmts.rst:1067
+#: reference/compound_stmts.rst:1084
 msgid "check ``<subject>`` is a mapping"
 msgstr ""
 
-#: reference/compound_stmts.rst:1068
+#: reference/compound_stmts.rst:1085
 msgid "``KEY1 in <subject>``"
 msgstr ""
 
-#: reference/compound_stmts.rst:1069
+#: reference/compound_stmts.rst:1086
 msgid "``P1`` matches ``<subject>[KEY1]``"
 msgstr ""
 
-#: reference/compound_stmts.rst:1070
+#: reference/compound_stmts.rst:1087
 msgid "... and so on for the corresponding KEY/pattern pair."
 msgstr ""
 
-#: reference/compound_stmts.rst:1076
+#: reference/compound_stmts.rst:1093
 msgid "Class Patterns"
 msgstr ""
 
-#: reference/compound_stmts.rst:1078
+#: reference/compound_stmts.rst:1095
 msgid ""
 "A class pattern represents a class and its positional and keyword arguments "
 "(if any).  Syntax:"
 msgstr ""
 
-#: reference/compound_stmts.rst:1089
+#: reference/compound_stmts.rst:1106
 msgid "The same keyword should not be repeated in class patterns."
 msgstr ""
 
-#: reference/compound_stmts.rst:1091
+#: reference/compound_stmts.rst:1108
 msgid ""
 "The following is the logical flow for matching a class pattern against a "
 "subject value:"
 msgstr ""
 
-#: reference/compound_stmts.rst:1094
+#: reference/compound_stmts.rst:1111
 msgid ""
 "If ``name_or_attr`` is not an instance of the builtin :class:`type` , "
 "raise :exc:`TypeError`."
 msgstr ""
 
-#: reference/compound_stmts.rst:1097
+#: reference/compound_stmts.rst:1114
 msgid ""
 "If the subject value is not an instance of ``name_or_attr`` (tested "
 "via :func:`isinstance`), the class pattern fails."
 msgstr ""
 
-#: reference/compound_stmts.rst:1100
+#: reference/compound_stmts.rst:1117
 msgid ""
 "If no pattern arguments are present, the pattern succeeds.  Otherwise, the "
 "subsequent steps depend on whether keyword or positional argument patterns "
 "are present."
 msgstr ""
 
-#: reference/compound_stmts.rst:1104
+#: reference/compound_stmts.rst:1121
 msgid ""
 "For a number of built-in types (specified below), a single positional "
 "subpattern is accepted which will match the entire subject; for these types "
 "keyword patterns also work as for other types."
 msgstr ""
 
-#: reference/compound_stmts.rst:1108
+#: reference/compound_stmts.rst:1125
 msgid ""
 "If only keyword patterns are present, they are processed as follows, one by "
 "one:"
 msgstr ""
 
-#: reference/compound_stmts.rst:1111
-msgid "I. The keyword is looked up as an attribute on the subject."
+#: reference/compound_stmts.rst:1128
+msgid "The keyword is looked up as an attribute on the subject."
 msgstr ""
 
-#: reference/compound_stmts.rst:1113
+#: reference/compound_stmts.rst:1130
 msgid ""
 "If this raises an exception other than :exc:`AttributeError`, the exception "
 "bubbles up."
 msgstr ""
 
-#: reference/compound_stmts.rst:1116
+#: reference/compound_stmts.rst:1133
 msgid "If this raises :exc:`AttributeError`, the class pattern has failed."
 msgstr ""
 
-#: reference/compound_stmts.rst:1118
+#: reference/compound_stmts.rst:1135
 msgid ""
 "Else, the subpattern associated with the keyword pattern is matched against "
 "the subject's attribute value.  If this fails, the class pattern fails; if "
 "this succeeds, the match proceeds to the next keyword."
 msgstr ""
 
-#: reference/compound_stmts.rst:1123
-msgid "II. If all keyword patterns succeed, the class pattern succeeds."
+#: reference/compound_stmts.rst:1140
+msgid "If all keyword patterns succeed, the class pattern succeeds."
 msgstr ""
 
-#: reference/compound_stmts.rst:1125
+#: reference/compound_stmts.rst:1142
 msgid ""
 "If any positional patterns are present, they are converted to keyword "
 "patterns using the :data:`~object.__match_args__` attribute on the class "
 "``name_or_attr`` before matching:"
 msgstr ""
 
-#: reference/compound_stmts.rst:1129
-msgid ""
-"I. The equivalent of ``getattr(cls, \"__match_args__\", ())`` is called."
+#: reference/compound_stmts.rst:1146
+msgid "The equivalent of ``getattr(cls, \"__match_args__\", ())`` is called."
 msgstr ""
 
-#: reference/compound_stmts.rst:1131
+#: reference/compound_stmts.rst:1148
 msgid "If this raises an exception, the exception bubbles up."
 msgstr ""
 
-#: reference/compound_stmts.rst:1133
+#: reference/compound_stmts.rst:1150
 msgid ""
 "If the returned value is not a tuple, the conversion fails "
 "and :exc:`TypeError` is raised."
 msgstr ""
 
-#: reference/compound_stmts.rst:1136
+#: reference/compound_stmts.rst:1153
 msgid ""
 "If there are more positional patterns than "
 "``len(cls.__match_args__)``, :exc:`TypeError` is raised."
 msgstr ""
 
-#: reference/compound_stmts.rst:1139
+#: reference/compound_stmts.rst:1156
 msgid ""
 "Otherwise, positional pattern ``i`` is converted to a keyword pattern using "
 "``__match_args__[i]`` as the keyword.  ``__match_args__[i]`` must be a "
 "string; if not :exc:`TypeError` is raised."
 msgstr ""
 
-#: reference/compound_stmts.rst:1143
+#: reference/compound_stmts.rst:1160
 msgid "If there are duplicate keywords, :exc:`TypeError` is raised."
 msgstr ""
 
-#: reference/compound_stmts.rst:1145
+#: reference/compound_stmts.rst:1162
 msgid ":ref:`class-pattern-matching`"
 msgstr ""
 
-#: reference/compound_stmts.rst:1147
+#: reference/compound_stmts.rst:1164
 msgid ""
-"II. Once all positional patterns have been converted to keyword patterns,"
+"Once all positional patterns have been converted to keyword patterns, the "
+"match proceeds as if there were only keyword patterns."
 msgstr ""
 
-#: reference/compound_stmts.rst:1148
-msgid "the match proceeds as if there were only keyword patterns."
-msgstr ""
-
-#: reference/compound_stmts.rst:1150
+#: reference/compound_stmts.rst:1167
 msgid ""
 "For the following built-in types the handling of positional subpatterns is "
 "different:"
 msgstr ""
 
-#: reference/compound_stmts.rst:1153
+#: reference/compound_stmts.rst:1170
 msgid ":class:`bool`"
 msgstr ""
 
-#: reference/compound_stmts.rst:1154
+#: reference/compound_stmts.rst:1171
 msgid ":class:`bytearray`"
 msgstr ""
 
-#: reference/compound_stmts.rst:1155
+#: reference/compound_stmts.rst:1172
 msgid ":class:`bytes`"
 msgstr ""
 
-#: reference/compound_stmts.rst:1156
+#: reference/compound_stmts.rst:1173
 msgid ":class:`dict`"
 msgstr ""
 
-#: reference/compound_stmts.rst:1157
+#: reference/compound_stmts.rst:1174
 msgid ":class:`float`"
 msgstr ""
 
-#: reference/compound_stmts.rst:1158
+#: reference/compound_stmts.rst:1175
+msgid ":class:`frozendict`"
+msgstr ""
+
+#: reference/compound_stmts.rst:1176
 msgid ":class:`frozenset`"
 msgstr ""
 
-#: reference/compound_stmts.rst:1159
+#: reference/compound_stmts.rst:1177
 msgid ":class:`int`"
 msgstr ""
 
-#: reference/compound_stmts.rst:1160 reference/compound_stmts.rst:1865
+#: reference/compound_stmts.rst:1178 reference/compound_stmts.rst:2053
 msgid ":class:`list`"
 msgstr ""
 
-#: reference/compound_stmts.rst:1161
+#: reference/compound_stmts.rst:1179
 msgid ":class:`set`"
 msgstr ""
 
-#: reference/compound_stmts.rst:1162
+#: reference/compound_stmts.rst:1180
 msgid ":class:`str`"
 msgstr ""
 
-#: reference/compound_stmts.rst:1163 reference/compound_stmts.rst:1868
+#: reference/compound_stmts.rst:1181 reference/compound_stmts.rst:2056
 msgid ":class:`tuple`"
 msgstr ""
 
-#: reference/compound_stmts.rst:1165
+#: reference/compound_stmts.rst:1183
 msgid ""
 "These classes accept a single positional argument, and the pattern there is "
 "matched against the whole object rather than an attribute. For example "
 "``int(0|1)`` matches the value ``0``, but not the value ``0.0``."
 msgstr ""
 
-#: reference/compound_stmts.rst:1169
+#: reference/compound_stmts.rst:1187
 msgid ""
 "In simple terms ``CLS(P1, attr=P2)`` matches only if the following happens:"
 msgstr ""
 
-#: reference/compound_stmts.rst:1171
+#: reference/compound_stmts.rst:1189
 msgid "``isinstance(<subject>, CLS)``"
 msgstr ""
 
-#: reference/compound_stmts.rst:1172
+#: reference/compound_stmts.rst:1190
 msgid "convert ``P1`` to a keyword pattern using ``CLS.__match_args__``"
 msgstr ""
 
-#: reference/compound_stmts.rst:1173
+#: reference/compound_stmts.rst:1191
 msgid "For each keyword argument ``attr=P2``:"
 msgstr ""
 
-#: reference/compound_stmts.rst:1175
+#: reference/compound_stmts.rst:1193
 msgid "``hasattr(<subject>, \"attr\")``"
 msgstr ""
 
-#: reference/compound_stmts.rst:1176
+#: reference/compound_stmts.rst:1194
 msgid "``P2`` matches ``<subject>.attr``"
 msgstr ""
 
-#: reference/compound_stmts.rst:1178
+#: reference/compound_stmts.rst:1196
 msgid "... and so on for the corresponding keyword argument/pattern pair."
 msgstr ""
 
-#: reference/compound_stmts.rst:1193
+#: reference/compound_stmts.rst:1211
 msgid "Function definitions"
 msgstr ""
 
-#: reference/compound_stmts.rst:1208
+#: reference/compound_stmts.rst:1226
 msgid ""
 "A function definition defines a user-defined function object (see "
 "section :ref:`types`):"
 msgstr ""
 
-#: reference/compound_stmts.rst:1230
+#: reference/compound_stmts.rst:1248
 msgid ""
 "A function definition is an executable statement.  Its execution binds the "
 "function name in the current local namespace to a function object (a wrapper "
@@ -1535,13 +1562,13 @@ msgid ""
 "used when the function is called."
 msgstr ""
 
-#: reference/compound_stmts.rst:1236
+#: reference/compound_stmts.rst:1254
 msgid ""
 "The function definition does not execute the function body; this gets "
 "executed only when the function is called. [#]_"
 msgstr ""
 
-#: reference/compound_stmts.rst:1242
+#: reference/compound_stmts.rst:1260
 msgid ""
 "A function definition may be wrapped by one or more :term:`decorator` "
 "expressions. Decorator expressions are evaluated when the function is "
@@ -1552,37 +1579,37 @@ msgid ""
 "example, the following code ::"
 msgstr ""
 
-#: reference/compound_stmts.rst:1249
+#: reference/compound_stmts.rst:1267
 msgid ""
 "@f1(arg)\n"
 "@f2\n"
 "def func(): pass"
 msgstr ""
 
-#: reference/compound_stmts.rst:1253 reference/compound_stmts.rst:1448
+#: reference/compound_stmts.rst:1271 reference/compound_stmts.rst:1463
 msgid "is roughly equivalent to ::"
 msgstr ""
 
-#: reference/compound_stmts.rst:1255
+#: reference/compound_stmts.rst:1273
 msgid ""
 "def func(): pass\n"
 "func = f1(arg)(f2(func))"
 msgstr ""
 
-#: reference/compound_stmts.rst:1258
+#: reference/compound_stmts.rst:1276
 msgid ""
 "except that the original function is not temporarily bound to the name "
 "``func``."
 msgstr ""
 
-#: reference/compound_stmts.rst:1260
+#: reference/compound_stmts.rst:1278
 msgid ""
 "Functions may be decorated with any valid :token:`~python-"
 "grammar:assignment_expression`. Previously, the grammar was much more "
 "restrictive; see :pep:`614` for details."
 msgstr ""
 
-#: reference/compound_stmts.rst:1265
+#: reference/compound_stmts.rst:1283
 msgid ""
 "A list of :ref:`type parameters <type-params>` may be given in square "
 "brackets between the function's name and the opening parenthesis for its "
@@ -1592,11 +1619,11 @@ msgid ""
 "functions` for more."
 msgstr ""
 
-#: reference/compound_stmts.rst:1272 reference/compound_stmts.rst:1467
+#: reference/compound_stmts.rst:1290 reference/compound_stmts.rst:1482
 msgid "Type parameter lists are new in Python 3.12."
 msgstr ""
 
-#: reference/compound_stmts.rst:1280
+#: reference/compound_stmts.rst:1298
 msgid ""
 "When one or more :term:`parameters <parameter>` have the form *parameter* "
 "``=`` *expression*, the function is said to have \"default parameter values."
@@ -1607,7 +1634,7 @@ msgid ""
 "syntactic restriction that is not expressed by the grammar."
 msgstr ""
 
-#: reference/compound_stmts.rst:1288
+#: reference/compound_stmts.rst:1306
 msgid ""
 "**Default parameter values are evaluated from left to right when the "
 "function definition is executed.** This means that the expression is "
@@ -1617,10 +1644,11 @@ msgid ""
 "list or a dictionary: if the function modifies the object (e.g. by appending "
 "an item to a list), the default parameter value is in effect modified.  This "
 "is generally not what was intended.  A way around this is to use ``None`` as "
-"the default, and explicitly test for it in the body of the function, e.g.::"
+"the default, and explicitly test for it in the body of the function, for "
+"example::"
 msgstr ""
 
-#: reference/compound_stmts.rst:1298
+#: reference/compound_stmts.rst:1316
 msgid ""
 "def whats_on_the_telly(penguin=None):\n"
 "    if penguin is None:\n"
@@ -1629,7 +1657,7 @@ msgid ""
 "    return penguin"
 msgstr ""
 
-#: reference/compound_stmts.rst:1309
+#: reference/compound_stmts.rst:1327
 msgid ""
 "Function call semantics are described in more detail in "
 "section :ref:`calls`. A function call always assigns values to all "
@@ -1645,13 +1673,13 @@ msgid ""
 "passed by positional arguments."
 msgstr ""
 
-#: reference/compound_stmts.rst:1321
+#: reference/compound_stmts.rst:1339
 msgid ""
 "The ``/`` function parameter syntax may be used to indicate positional-only "
 "parameters. See :pep:`570` for details."
 msgstr ""
 
-#: reference/compound_stmts.rst:1330
+#: reference/compound_stmts.rst:1348
 msgid ""
 "Parameters may have an :term:`annotation <function annotation>` of the form "
 "\"``: expression``\" following the parameter name.  Any parameter may have "
@@ -1660,23 +1688,17 @@ msgid ""
 "annotation \"``: *expression``\".) Functions may have \"return\" annotation "
 "of the form \"``-> expression``\" after the parameter list.  These "
 "annotations can be any valid Python expression.  The presence of annotations "
-"does not change the semantics of a function.  The annotation values are "
-"available as values of a dictionary keyed by the parameters' names in "
-"the :attr:`__annotations__` attribute of the function object.  If the "
-"``annotations`` import from :mod:`__future__` is used, annotations are "
-"preserved as strings at runtime which enables postponed evaluation.  "
-"Otherwise, they are evaluated when the function definition is executed.  In "
-"this case annotations may be evaluated in a different order than they appear "
-"in the source code."
+"does not change the semantics of a function. See :ref:`annotations` for more "
+"information on annotations."
 msgstr ""
 
-#: reference/compound_stmts.rst:1344
+#: reference/compound_stmts.rst:1356
 msgid ""
 "Parameters of the form \"``*identifier``\" may have an annotation \"``: "
 "*expression``\". See :pep:`646`."
 msgstr ""
 
-#: reference/compound_stmts.rst:1350
+#: reference/compound_stmts.rst:1362
 msgid ""
 "It is also possible to create anonymous functions (functions not bound to a "
 "name), for immediate use in expressions.  This uses lambda expressions, "
@@ -1688,7 +1710,7 @@ msgid ""
 "execution of multiple statements and annotations."
 msgstr ""
 
-#: reference/compound_stmts.rst:1358
+#: reference/compound_stmts.rst:1370
 msgid ""
 "**Programmer's note:** Functions are first-class objects.  A \"``def``\" "
 "statement executed inside a function definition defines a local function "
@@ -1697,61 +1719,61 @@ msgid ""
 "See section :ref:`naming` for details."
 msgstr ""
 
-#: reference/compound_stmts.rst:1366
+#: reference/compound_stmts.rst:1378
 msgid ":pep:`3107` - Function Annotations"
 msgstr ""
 
-#: reference/compound_stmts.rst:1367
+#: reference/compound_stmts.rst:1379
 msgid "The original specification for function annotations."
 msgstr ""
 
-#: reference/compound_stmts.rst:1369
+#: reference/compound_stmts.rst:1381
 msgid ":pep:`484` - Type Hints"
 msgstr ""
 
-#: reference/compound_stmts.rst:1370
+#: reference/compound_stmts.rst:1382
 msgid "Definition of a standard meaning for annotations: type hints."
 msgstr ""
 
-#: reference/compound_stmts.rst:1372
+#: reference/compound_stmts.rst:1384
 msgid ":pep:`526` - Syntax for Variable Annotations"
 msgstr ""
 
-#: reference/compound_stmts.rst:1373
+#: reference/compound_stmts.rst:1385
 msgid ""
 "Ability to type hint variable declarations, including class variables and "
 "instance variables."
 msgstr ""
 
-#: reference/compound_stmts.rst:1376
+#: reference/compound_stmts.rst:1388
 msgid ":pep:`563` - Postponed Evaluation of Annotations"
 msgstr ""
 
-#: reference/compound_stmts.rst:1377
+#: reference/compound_stmts.rst:1389
 msgid ""
 "Support for forward references within annotations by preserving annotations "
 "in a string form at runtime instead of eager evaluation."
 msgstr ""
 
-#: reference/compound_stmts.rst:1380
+#: reference/compound_stmts.rst:1392
 msgid ":pep:`318` - Decorators for Functions and Methods"
 msgstr ""
 
-#: reference/compound_stmts.rst:1381
+#: reference/compound_stmts.rst:1393
 msgid ""
 "Function and method decorators were introduced. Class decorators were "
 "introduced in :pep:`3129`."
 msgstr ""
 
-#: reference/compound_stmts.rst:1387
+#: reference/compound_stmts.rst:1399
 msgid "Class definitions"
 msgstr ""
 
-#: reference/compound_stmts.rst:1402
+#: reference/compound_stmts.rst:1414
 msgid "A class definition defines a class object (see section :ref:`types`):"
 msgstr ""
 
-#: reference/compound_stmts.rst:1409
+#: reference/compound_stmts.rst:1421
 msgid ""
 "A class definition is an executable statement.  The inheritance list usually "
 "gives a list of base classes (see :ref:`metaclasses` for more advanced "
@@ -1760,23 +1782,29 @@ msgid ""
 "default, from the base class :class:`object`; hence, ::"
 msgstr ""
 
-#: reference/compound_stmts.rst:1415
+#: reference/compound_stmts.rst:1427
 msgid ""
 "class Foo:\n"
 "    pass"
 msgstr ""
 
-#: reference/compound_stmts.rst:1418
+#: reference/compound_stmts.rst:1430
 msgid "is equivalent to ::"
 msgstr ""
 
-#: reference/compound_stmts.rst:1420
+#: reference/compound_stmts.rst:1432
 msgid ""
 "class Foo(object):\n"
 "    pass"
 msgstr ""
 
-#: reference/compound_stmts.rst:1423
+#: reference/compound_stmts.rst:1435
+msgid ""
+"There may be one or more base classes; see :ref:`multiple-inheritance` below "
+"for more information."
+msgstr ""
+
+#: reference/compound_stmts.rst:1438
 msgid ""
 "The class's suite is then executed in a new execution frame "
 "(see :ref:`naming`), using a newly created local namespace and the original "
@@ -1788,7 +1816,7 @@ msgid ""
 "this class object in the original local namespace."
 msgstr ""
 
-#: reference/compound_stmts.rst:1432
+#: reference/compound_stmts.rst:1447
 msgid ""
 "The order in which attributes are defined in the class body is preserved in "
 "the new class's :attr:`~type.__dict__`.  Note that this is reliable only "
@@ -1796,43 +1824,43 @@ msgid ""
 "using the definition syntax."
 msgstr ""
 
-#: reference/compound_stmts.rst:1437
+#: reference/compound_stmts.rst:1452
 msgid ""
 "Class creation can be customized heavily using :ref:`metaclasses "
 "<metaclasses>`."
 msgstr ""
 
-#: reference/compound_stmts.rst:1442
+#: reference/compound_stmts.rst:1457
 msgid "Classes can also be decorated: just like when decorating functions, ::"
 msgstr ""
 
-#: reference/compound_stmts.rst:1444
+#: reference/compound_stmts.rst:1459
 msgid ""
 "@f1(arg)\n"
 "@f2\n"
 "class Foo: pass"
 msgstr ""
 
-#: reference/compound_stmts.rst:1450
+#: reference/compound_stmts.rst:1465
 msgid ""
 "class Foo: pass\n"
 "Foo = f1(arg)(f2(Foo))"
 msgstr ""
 
-#: reference/compound_stmts.rst:1453
+#: reference/compound_stmts.rst:1468
 msgid ""
 "The evaluation rules for the decorator expressions are the same as for "
 "function decorators.  The result is then bound to the class name."
 msgstr ""
 
-#: reference/compound_stmts.rst:1456
+#: reference/compound_stmts.rst:1471
 msgid ""
 "Classes may be decorated with any valid :token:`~python-"
 "grammar:assignment_expression`. Previously, the grammar was much more "
 "restrictive; see :pep:`614` for details."
 msgstr ""
 
-#: reference/compound_stmts.rst:1461
+#: reference/compound_stmts.rst:1476
 msgid ""
 "A list of :ref:`type parameters <type-params>` may be given in square "
 "brackets immediately after the class's name. This indicates to static type "
@@ -1841,7 +1869,7 @@ msgid ""
 "See :ref:`generic-classes` for more."
 msgstr ""
 
-#: reference/compound_stmts.rst:1470
+#: reference/compound_stmts.rst:1485
 msgid ""
 "**Programmer's note:** Variables defined in the class definition are class "
 "attributes; they are shared by instances.  Instance attributes can be set in "
@@ -1854,35 +1882,193 @@ msgid ""
 "implementation details."
 msgstr ""
 
-#: reference/compound_stmts.rst:1482
+#: reference/compound_stmts.rst:1497
 msgid ":pep:`3115` - Metaclasses in Python 3000"
 msgstr ""
 
-#: reference/compound_stmts.rst:1483
+#: reference/compound_stmts.rst:1498
 msgid ""
 "The proposal that changed the declaration of metaclasses to the current "
 "syntax, and the semantics for how classes with metaclasses are constructed."
 msgstr ""
 
-#: reference/compound_stmts.rst:1487
+#: reference/compound_stmts.rst:1502
 msgid ":pep:`3129` - Class Decorators"
 msgstr ""
 
-#: reference/compound_stmts.rst:1488
+#: reference/compound_stmts.rst:1503
 msgid ""
 "The proposal that added class decorators.  Function and method decorators "
 "were introduced in :pep:`318`."
 msgstr ""
 
-#: reference/compound_stmts.rst:1495
+#: reference/compound_stmts.rst:1510
+msgid "Multiple inheritance"
+msgstr ""
+
+#: reference/compound_stmts.rst:1512
+msgid ""
+"Python classes may have multiple base classes, a technique known as "
+"*multiple inheritance*.  The base classes are specified in the class "
+"definition by listing them in parentheses after the class name, separated by "
+"commas. For example, the following class definition:"
+msgstr ""
+
+#: reference/compound_stmts.rst:1517
+msgid ""
+">>> class A: pass\n"
+">>> class B: pass\n"
+">>> class C(A, B): pass"
+msgstr ""
+
+#: reference/compound_stmts.rst:1523
+msgid "defines a class ``C`` that inherits from classes ``A`` and ``B``."
+msgstr ""
+
+#: reference/compound_stmts.rst:1525
+msgid ""
+"The :term:`method resolution order` (MRO) is the order in which base classes "
+"are searched when looking up an attribute on a class. "
+"See :ref:`python_2.3_mro` for a description of how Python determines the MRO "
+"for a class."
+msgstr ""
+
+#: reference/compound_stmts.rst:1529
+msgid ""
+"Multiple inheritance is not always allowed. Attempting to define a class "
+"with multiple inheritance will raise an error if one of the bases does not "
+"allow subclassing, if a consistent MRO cannot be created, if no valid "
+"metaclass can be determined, or if there is an instance layout conflict. "
+"We'll discuss each of these in turn."
+msgstr ""
+
+#: reference/compound_stmts.rst:1534
+msgid ""
+"First, all base classes must allow subclassing. While most classes allow "
+"subclassing, some built-in classes do not, such as :class:`bool`:"
+msgstr ""
+
+#: reference/compound_stmts.rst:1537
+msgid ""
+">>> class SubBool(bool):  # TypeError\n"
+"...    pass\n"
+"Traceback (most recent call last):\n"
+"   ...\n"
+"TypeError: type 'bool' is not an acceptable base type"
+msgstr ""
+
+#: reference/compound_stmts.rst:1545
+msgid ""
+"In the resolved MRO of a class, the class's bases appear in the order they "
+"were specified in the class's bases list. Additionally, the MRO always lists "
+"a child class before any of its bases. A class definition will fail if it is "
+"impossible to resolve a consistent MRO that satisfies these rules from the "
+"list of bases provided:"
+msgstr ""
+
+#: reference/compound_stmts.rst:1550
+msgid ""
+">>> class Base: pass\n"
+">>> class Child(Base): pass\n"
+">>> class Grandchild(Base, Child): pass  # TypeError\n"
+"Traceback (most recent call last):\n"
+"   ...\n"
+"TypeError: Cannot create a consistent method resolution order (MRO) for "
+"bases Base, Child"
+msgstr ""
+
+#: reference/compound_stmts.rst:1559
+msgid ""
+"In the MRO of ``Grandchild``, ``Base`` must appear before ``Child`` because "
+"it is first in the base class list, but it must also appear after ``Child`` "
+"because it is a parent of ``Child``. This is a contradiction, so the class "
+"cannot be defined."
+msgstr ""
+
+#: reference/compound_stmts.rst:1563
+msgid ""
+"If some of the bases have a custom :term:`metaclass`, the metaclass of the "
+"resulting class is chosen among the metaclasses of the bases and the "
+"explicitly specified metaclass of the child class. It must be a metaclass "
+"that is a subclass of all other candidate metaclasses. If no such metaclass "
+"exists among the candidates, the class cannot be created, as explained "
+"in :ref:`metaclass-determination`."
+msgstr ""
+
+#: reference/compound_stmts.rst:1569
+msgid ""
+"Finally, the instance layouts of the bases must be compatible. This means "
+"that it must be possible to compute a *solid base* for the class. Exactly "
+"which classes are solid bases depends on the Python implementation."
+msgstr ""
+
+#: reference/compound_stmts.rst:1575
+msgid ""
+"In CPython, a class is a solid base if it has a "
+"nonempty :attr:`~object.__slots__` definition. Many but not all classes "
+"defined in C are also solid bases, including most builtins (such "
+"as :class:`int` or :class:`BaseException`) but excluding most "
+"concrete :class:`Exception` classes. Generally, a C class is a solid base if "
+"its underlying struct is different in size from its base class."
+msgstr ""
+
+#: reference/compound_stmts.rst:1582
+msgid ""
+"Every class has a solid base. :class:`object`, the base class, has itself as "
+"its solid base. If there is a single base, the child class's solid base is "
+"that class if it is a solid base, or else the base class's solid base. If "
+"there are multiple bases, we first find the solid base for each base class "
+"to produce a list of candidate solid bases. If there is a unique solid base "
+"that is a subclass of all others, then that class is the solid base. "
+"Otherwise, class creation fails."
+msgstr ""
+
+#: reference/compound_stmts.rst:1589
+msgid "Example:"
+msgstr ""
+
+#: reference/compound_stmts.rst:1591
+msgid ""
+">>> class Solid1:\n"
+"...    __slots__ = (\"solid1\",)\n"
+">>>\n"
+">>> class Solid2:\n"
+"...    __slots__ = (\"solid2\",)\n"
+">>>\n"
+">>> class SolidChild(Solid1):\n"
+"...    __slots__ = (\"solid_child\",)\n"
+">>>\n"
+">>> class C1:  # solid base is `object`\n"
+"...    pass\n"
+">>>\n"
+">>> # OK: solid bases are `Solid1` and `object`, and `Solid1` is a subclass "
+"of `object`.\n"
+">>> class C2(Solid1, C1):  # solid base is `Solid1`\n"
+"...    pass\n"
+">>>\n"
+">>> # OK: solid bases are `SolidChild` and `Solid1`, and `SolidChild` is a "
+"subclass of `Solid1`.\n"
+">>> class C3(SolidChild, Solid1):  # solid base is `SolidChild`\n"
+"...    pass\n"
+">>>\n"
+">>> # Error: solid bases are `Solid1` and `Solid2`, but neither is a "
+"subclass of the other.\n"
+">>> class C4(Solid1, Solid2):  # error: no single solid base\n"
+"...    pass\n"
+"Traceback (most recent call last):\n"
+"  ...\n"
+"TypeError: multiple bases have instance lay-out conflict"
+msgstr ""
+
+#: reference/compound_stmts.rst:1623
 msgid "Coroutines"
 msgstr ""
 
-#: reference/compound_stmts.rst:1503
+#: reference/compound_stmts.rst:1631
 msgid "Coroutine function definition"
 msgstr ""
 
-#: reference/compound_stmts.rst:1513
+#: reference/compound_stmts.rst:1641
 msgid ""
 "Execution of Python coroutines can be suspended and resumed at many points "
 "(see :term:`coroutine`). :keyword:`await` expressions, :keyword:`async for` "
@@ -1890,53 +2076,53 @@ msgid ""
 "function."
 msgstr ""
 
-#: reference/compound_stmts.rst:1517
+#: reference/compound_stmts.rst:1645
 msgid ""
 "Functions defined with ``async def`` syntax are always coroutine functions, "
 "even if they do not contain ``await`` or ``async`` keywords."
 msgstr ""
 
-#: reference/compound_stmts.rst:1520
+#: reference/compound_stmts.rst:1648
 msgid ""
 "It is a :exc:`SyntaxError` to use a ``yield from`` expression inside the "
 "body of a coroutine function."
 msgstr ""
 
-#: reference/compound_stmts.rst:1523
+#: reference/compound_stmts.rst:1651
 msgid "An example of a coroutine function::"
 msgstr ""
 
-#: reference/compound_stmts.rst:1525
+#: reference/compound_stmts.rst:1653
 msgid ""
 "async def func(param1, param2):\n"
 "    do_stuff()\n"
 "    await some_coroutine()"
 msgstr ""
 
-#: reference/compound_stmts.rst:1529
+#: reference/compound_stmts.rst:1657
 msgid ""
 "``await`` and ``async`` are now keywords; previously they were only treated "
 "as such inside the body of a coroutine function."
 msgstr ""
 
-#: reference/compound_stmts.rst:1537
+#: reference/compound_stmts.rst:1665
 msgid "The :keyword:`!async for` statement"
 msgstr ""
 
-#: reference/compound_stmts.rst:1542
+#: reference/compound_stmts.rst:1670
 msgid ""
 "An :term:`asynchronous iterable` provides an ``__aiter__`` method that "
 "directly returns an :term:`asynchronous iterator`, which can call "
 "asynchronous code in its ``__anext__`` method."
 msgstr ""
 
-#: reference/compound_stmts.rst:1546
+#: reference/compound_stmts.rst:1674
 msgid ""
 "The ``async for`` statement allows convenient iteration over asynchronous "
 "iterables."
 msgstr ""
 
-#: reference/compound_stmts.rst:1551
+#: reference/compound_stmts.rst:1679
 msgid ""
 "async for TARGET in ITER:\n"
 "    SUITE\n"
@@ -1944,19 +2130,18 @@ msgid ""
 "    SUITE2"
 msgstr ""
 
-#: reference/compound_stmts.rst:1556
+#: reference/compound_stmts.rst:1684
 msgid "Is semantically equivalent to::"
 msgstr ""
 
-#: reference/compound_stmts.rst:1558
+#: reference/compound_stmts.rst:1686
 msgid ""
-"iter = (ITER)\n"
-"iter = type(iter).__aiter__(iter)\n"
+"iter = (ITER).__aiter__()\n"
 "running = True\n"
 "\n"
 "while running:\n"
 "    try:\n"
-"        TARGET = await type(iter).__anext__(iter)\n"
+"        TARGET = await iter.__anext__()\n"
 "    except StopAsyncIteration:\n"
 "        running = False\n"
 "    else:\n"
@@ -1965,39 +2150,40 @@ msgid ""
 "    SUITE2"
 msgstr ""
 
-#: reference/compound_stmts.rst:1572
+#: reference/compound_stmts.rst:1699
 msgid ""
-"See also :meth:`~object.__aiter__` and :meth:`~object.__anext__` for details."
+"except that implicit :ref:`special method lookup <special-lookup>` is used "
+"for :meth:`~object.__aiter__` and :meth:`~object.__anext__`."
 msgstr ""
 
-#: reference/compound_stmts.rst:1574
+#: reference/compound_stmts.rst:1702
 msgid ""
 "It is a :exc:`SyntaxError` to use an ``async for`` statement outside the "
 "body of a coroutine function."
 msgstr ""
 
-#: reference/compound_stmts.rst:1582
+#: reference/compound_stmts.rst:1710
 msgid "The :keyword:`!async with` statement"
 msgstr ""
 
-#: reference/compound_stmts.rst:1587
+#: reference/compound_stmts.rst:1715
 msgid ""
 "An :term:`asynchronous context manager` is a :term:`context manager` that is "
 "able to suspend execution in its *enter* and *exit* methods."
 msgstr ""
 
-#: reference/compound_stmts.rst:1592
+#: reference/compound_stmts.rst:1720
 msgid ""
 "async with EXPRESSION as TARGET:\n"
 "    SUITE"
 msgstr ""
 
-#: reference/compound_stmts.rst:1597
+#: reference/compound_stmts.rst:1725
 msgid ""
 "manager = (EXPRESSION)\n"
-"aenter = type(manager).__aenter__\n"
-"aexit = type(manager).__aexit__\n"
-"value = await aenter(manager)\n"
+"aenter = manager.__aenter__\n"
+"aexit = manager.__aexit__\n"
+"value = await aenter()\n"
 "hit_except = False\n"
 "\n"
 "try:\n"
@@ -2005,47 +2191,51 @@ msgid ""
 "    SUITE\n"
 "except:\n"
 "    hit_except = True\n"
-"    if not await aexit(manager, *sys.exc_info()):\n"
+"    if not await aexit(*sys.exc_info()):\n"
 "        raise\n"
 "finally:\n"
 "    if not hit_except:\n"
-"        await aexit(manager, None, None, None)"
+"        await aexit(None, None, None)"
 msgstr ""
 
-#: reference/compound_stmts.rst:1614
+#: reference/compound_stmts.rst:1742
 msgid ""
-"See also :meth:`~object.__aenter__` and :meth:`~object.__aexit__` for "
-"details."
+"except that implicit :ref:`special method lookup <special-lookup>` is used "
+"for :meth:`~object.__aenter__` and :meth:`~object.__aexit__`."
 msgstr ""
 
-#: reference/compound_stmts.rst:1616
+#: reference/compound_stmts.rst:1745
 msgid ""
 "It is a :exc:`SyntaxError` to use an ``async with`` statement outside the "
 "body of a coroutine function."
 msgstr ""
 
-#: reference/compound_stmts.rst:1621
+#: reference/compound_stmts.rst:1750
 msgid ":pep:`492` - Coroutines with async and await syntax"
 msgstr ""
 
-#: reference/compound_stmts.rst:1622
+#: reference/compound_stmts.rst:1751
 msgid ""
 "The proposal that made coroutines a proper standalone concept in Python, and "
 "added supporting syntax."
 msgstr ""
 
-#: reference/compound_stmts.rst:1628
+#: reference/compound_stmts.rst:1757
 msgid "Type parameter lists"
 msgstr ""
 
-#: reference/compound_stmts.rst:1642
+#: reference/compound_stmts.rst:1761
+msgid "Support for default values was added (see :pep:`696`)."
+msgstr ""
+
+#: reference/compound_stmts.rst:1774
 msgid ""
 ":ref:`Functions <def>` (including :ref:`coroutines <async "
 "def>`), :ref:`classes <class>` and :ref:`type aliases <type>` may contain a "
 "type parameter list::"
 msgstr ""
 
-#: reference/compound_stmts.rst:1646
+#: reference/compound_stmts.rst:1778
 msgid ""
 "def max[T](args: list[T]) -> T:\n"
 "    ...\n"
@@ -2063,7 +2253,7 @@ msgid ""
 "type ListOrSet[T] = list[T] | set[T]"
 msgstr ""
 
-#: reference/compound_stmts.rst:1661
+#: reference/compound_stmts.rst:1793
 msgid ""
 "Semantically, this indicates that the function, class, or type alias is "
 "generic over a type variable. This information is primarily used by static "
@@ -2071,7 +2261,7 @@ msgid ""
 "generic counterparts."
 msgstr ""
 
-#: reference/compound_stmts.rst:1666
+#: reference/compound_stmts.rst:1798
 msgid ""
 "Type parameters are declared in square brackets (``[]``) immediately after "
 "the name of the function, class, or type alias. The type parameters are "
@@ -2083,37 +2273,37 @@ msgid ""
 "wraps the creation of the generic object."
 msgstr ""
 
-#: reference/compound_stmts.rst:1675
+#: reference/compound_stmts.rst:1807
 msgid ""
 "Generic functions, classes, and type aliases have "
 "a :attr:`~definition.__type_params__` attribute listing their type "
 "parameters."
 msgstr ""
 
-#: reference/compound_stmts.rst:1678
+#: reference/compound_stmts.rst:1810
 msgid "Type parameters come in three kinds:"
 msgstr ""
 
-#: reference/compound_stmts.rst:1680
+#: reference/compound_stmts.rst:1812
 msgid ""
 ":data:`typing.TypeVar`, introduced by a plain name (e.g., ``T``). "
 "Semantically, this represents a single type to a type checker."
 msgstr ""
 
-#: reference/compound_stmts.rst:1682
+#: reference/compound_stmts.rst:1814
 msgid ""
 ":data:`typing.TypeVarTuple`, introduced by a name prefixed with a single "
 "asterisk (e.g., ``*Ts``). Semantically, this stands for a tuple of any "
 "number of types."
 msgstr ""
 
-#: reference/compound_stmts.rst:1685
+#: reference/compound_stmts.rst:1817
 msgid ""
 ":data:`typing.ParamSpec`, introduced by a name prefixed with two asterisks "
 "(e.g., ``**P``). Semantically, this stands for the parameters of a callable."
 msgstr ""
 
-#: reference/compound_stmts.rst:1688
+#: reference/compound_stmts.rst:1820
 msgid ""
 ":data:`typing.TypeVar` declarations can define *bounds* and *constraints* "
 "with a colon (``:``) followed by an expression. A single expression after "
@@ -2125,7 +2315,7 @@ msgid ""
 "variables can only take on one of the types in the list of constraints."
 msgstr ""
 
-#: reference/compound_stmts.rst:1697
+#: reference/compound_stmts.rst:1829
 msgid ""
 "For :data:`!typing.TypeVar`\\ s declared using the type parameter list "
 "syntax, the bound and constraints are not evaluated when the generic object "
@@ -2135,51 +2325,66 @@ msgid ""
 "<annotation-scopes>`."
 msgstr ""
 
-#: reference/compound_stmts.rst:1703
+#: reference/compound_stmts.rst:1835
 msgid ""
 ":data:`typing.TypeVarTuple`\\ s and :data:`typing.ParamSpec`\\ s cannot have "
 "bounds or constraints."
 msgstr ""
 
-#: reference/compound_stmts.rst:1706
+#: reference/compound_stmts.rst:1838
+msgid ""
+"All three flavors of type parameters can also have a *default value*, which "
+"is used when the type parameter is not explicitly provided. This is added by "
+"appending a single equals sign (``=``) followed by an expression. Like the "
+"bounds and constraints of type variables, the default value is not evaluated "
+"when the object is created, but only when the type parameter's "
+"``__default__`` attribute is accessed. To this end, the default value is "
+"evaluated in a separate :ref:`annotation scope <annotation-scopes>`. If no "
+"default value is specified for a type parameter, the ``__default__`` "
+"attribute is set to the special sentinel object :data:`typing.NoDefault`."
+msgstr ""
+
+#: reference/compound_stmts.rst:1848
 msgid ""
 "The following example indicates the full set of allowed type parameter "
 "declarations::"
 msgstr ""
 
-#: reference/compound_stmts.rst:1708
+#: reference/compound_stmts.rst:1850
 msgid ""
 "def overly_generic[\n"
 "   SimpleTypeVar,\n"
 "   TypeVarWithBound: int,\n"
 "   TypeVarWithConstraints: (str, bytes),\n"
-"   *SimpleTypeVarTuple,\n"
-"   **SimpleParamSpec,\n"
+"   TypeVarWithDefault = int,\n"
+"   *SimpleTypeVarTuple = (int, float),\n"
+"   **SimpleParamSpec = (str, bytearray),\n"
 "](\n"
 "   a: SimpleTypeVar,\n"
-"   b: TypeVarWithBound,\n"
-"   c: Callable[SimpleParamSpec, TypeVarWithConstraints],\n"
-"   *d: SimpleTypeVarTuple,\n"
+"   b: TypeVarWithDefault,\n"
+"   c: TypeVarWithBound,\n"
+"   d: Callable[SimpleParamSpec, TypeVarWithConstraints],\n"
+"   *e: SimpleTypeVarTuple,\n"
 "): ..."
 msgstr ""
 
-#: reference/compound_stmts.rst:1724
+#: reference/compound_stmts.rst:1868
 msgid "Generic functions"
 msgstr ""
 
-#: reference/compound_stmts.rst:1726
+#: reference/compound_stmts.rst:1870
 msgid "Generic functions are declared as follows::"
 msgstr ""
 
-#: reference/compound_stmts.rst:1728
+#: reference/compound_stmts.rst:1872
 msgid "def func[T](arg: T): ..."
 msgstr ""
 
-#: reference/compound_stmts.rst:1730 reference/compound_stmts.rst:1790
+#: reference/compound_stmts.rst:1874 reference/compound_stmts.rst:1934
 msgid "This syntax is equivalent to::"
 msgstr ""
 
-#: reference/compound_stmts.rst:1732
+#: reference/compound_stmts.rst:1876
 msgid ""
 "annotation-def TYPE_PARAMS_OF_func():\n"
 "    T = typing.TypeVar(\"T\")\n"
@@ -2189,7 +2394,7 @@ msgid ""
 "func = TYPE_PARAMS_OF_func()"
 msgstr ""
 
-#: reference/compound_stmts.rst:1739
+#: reference/compound_stmts.rst:1883
 msgid ""
 "Here ``annotation-def`` indicates an :ref:`annotation scope <annotation-"
 "scopes>`, which is not actually bound to any name at runtime. (One other "
@@ -2198,33 +2403,33 @@ msgid ""
 "of :data:`typing.TypeVar` directly.)"
 msgstr ""
 
-#: reference/compound_stmts.rst:1745
+#: reference/compound_stmts.rst:1889
 msgid ""
 "The annotations of generic functions are evaluated within the annotation "
 "scope used for declaring the type parameters, but the function's defaults "
 "and decorators are not."
 msgstr ""
 
-#: reference/compound_stmts.rst:1749
+#: reference/compound_stmts.rst:1893
 msgid ""
 "The following example illustrates the scoping rules for these cases, as well "
 "as for additional flavors of type parameters::"
 msgstr ""
 
-#: reference/compound_stmts.rst:1752
+#: reference/compound_stmts.rst:1896
 msgid ""
 "@decorator\n"
 "def func[T: int, *Ts, **P](*args: *Ts, arg: Callable[P, T] = some_default):\n"
 "    ..."
 msgstr ""
 
-#: reference/compound_stmts.rst:1756
+#: reference/compound_stmts.rst:1900
 msgid ""
 "Except for the :ref:`lazy evaluation <lazy-evaluation>` of "
 "the :class:`~typing.TypeVar` bound, this is equivalent to::"
 msgstr ""
 
-#: reference/compound_stmts.rst:1759
+#: reference/compound_stmts.rst:1903
 msgid ""
 "DEFAULT_OF_arg = some_default\n"
 "\n"
@@ -2246,25 +2451,25 @@ msgid ""
 "func = decorator(TYPE_PARAMS_OF_func())"
 msgstr ""
 
-#: reference/compound_stmts.rst:1778
+#: reference/compound_stmts.rst:1922
 msgid ""
 "The capitalized names like ``DEFAULT_OF_arg`` are not actually bound at "
 "runtime."
 msgstr ""
 
-#: reference/compound_stmts.rst:1784
+#: reference/compound_stmts.rst:1928
 msgid "Generic classes"
 msgstr ""
 
-#: reference/compound_stmts.rst:1786
+#: reference/compound_stmts.rst:1930
 msgid "Generic classes are declared as follows::"
 msgstr ""
 
-#: reference/compound_stmts.rst:1788
+#: reference/compound_stmts.rst:1932
 msgid "class Bag[T]: ..."
 msgstr ""
 
-#: reference/compound_stmts.rst:1792
+#: reference/compound_stmts.rst:1936
 msgid ""
 "annotation-def TYPE_PARAMS_OF_Bag():\n"
 "    T = typing.TypeVar(\"T\")\n"
@@ -2275,14 +2480,14 @@ msgid ""
 "Bag = TYPE_PARAMS_OF_Bag()"
 msgstr ""
 
-#: reference/compound_stmts.rst:1800
+#: reference/compound_stmts.rst:1944
 msgid ""
 "Here again ``annotation-def`` (not a real keyword) indicates "
 "an :ref:`annotation scope <annotation-scopes>`, and the name "
 "``TYPE_PARAMS_OF_Bag`` is not actually bound at runtime."
 msgstr ""
 
-#: reference/compound_stmts.rst:1804
+#: reference/compound_stmts.rst:1948
 msgid ""
 "Generic classes implicitly inherit from :data:`typing.Generic`. The base "
 "classes and keyword arguments of generic classes are evaluated within the "
@@ -2290,17 +2495,17 @@ msgid ""
 "that scope. This is illustrated by this example::"
 msgstr ""
 
-#: reference/compound_stmts.rst:1810
+#: reference/compound_stmts.rst:1954
 msgid ""
 "@decorator\n"
-"class Bag(Base[T], arg=T): ..."
+"class Bag[T](Base[T], arg=T): ..."
 msgstr ""
 
-#: reference/compound_stmts.rst:1813
+#: reference/compound_stmts.rst:1957
 msgid "This is equivalent to::"
 msgstr ""
 
-#: reference/compound_stmts.rst:1815
+#: reference/compound_stmts.rst:1959
 msgid ""
 "annotation-def TYPE_PARAMS_OF_Bag():\n"
 "    T = typing.TypeVar(\"T\")\n"
@@ -2311,27 +2516,27 @@ msgid ""
 "Bag = decorator(TYPE_PARAMS_OF_Bag())"
 msgstr ""
 
-#: reference/compound_stmts.rst:1826
+#: reference/compound_stmts.rst:1970
 msgid "Generic type aliases"
 msgstr ""
 
-#: reference/compound_stmts.rst:1828
+#: reference/compound_stmts.rst:1972
 msgid ""
 "The :keyword:`type` statement can also be used to create a generic type "
 "alias::"
 msgstr ""
 
-#: reference/compound_stmts.rst:1830
+#: reference/compound_stmts.rst:1974
 msgid "type ListOrSet[T] = list[T] | set[T]"
 msgstr ""
 
-#: reference/compound_stmts.rst:1832
+#: reference/compound_stmts.rst:1976
 msgid ""
 "Except for the :ref:`lazy evaluation <lazy-evaluation>` of the value, this "
 "is equivalent to::"
 msgstr ""
 
-#: reference/compound_stmts.rst:1835
+#: reference/compound_stmts.rst:1979
 msgid ""
 "annotation-def TYPE_PARAMS_OF_ListOrSet():\n"
 "    T = typing.TypeVar(\"T\")\n"
@@ -2344,104 +2549,175 @@ msgid ""
 "ListOrSet = TYPE_PARAMS_OF_ListOrSet()"
 msgstr ""
 
-#: reference/compound_stmts.rst:1844
+#: reference/compound_stmts.rst:1988
 msgid ""
 "Here, ``annotation-def`` (not a real keyword) indicates an :ref:`annotation "
 "scope <annotation-scopes>`. The capitalized names like "
 "``TYPE_PARAMS_OF_ListOrSet`` are not actually bound at runtime."
 msgstr ""
 
-#: reference/compound_stmts.rst:1849
+#: reference/compound_stmts.rst:1995
+msgid "Annotations"
+msgstr ""
+
+#: reference/compound_stmts.rst:1997
+msgid "Annotations are now lazily evaluated by default."
+msgstr ""
+
+#: reference/compound_stmts.rst:2000
+msgid ""
+"Variables and function parameters may carry :term:`annotations "
+"<annotation>`, created by adding a colon after the name, followed by an "
+"expression::"
+msgstr ""
+
+#: reference/compound_stmts.rst:2003
+msgid ""
+"x: annotation = 1\n"
+"def f(param: annotation): ..."
+msgstr ""
+
+#: reference/compound_stmts.rst:2006
+msgid "Functions may also carry a return annotation following an arrow::"
+msgstr ""
+
+#: reference/compound_stmts.rst:2008
+msgid "def f() -> annotation: ..."
+msgstr ""
+
+#: reference/compound_stmts.rst:2010
+msgid ""
+"Annotations are conventionally used for :term:`type hints <type hint>`, but "
+"this is not enforced by the language, and in general annotations may contain "
+"arbitrary expressions. The presence of annotations does not change the "
+"runtime semantics of the code, except if some mechanism is used that "
+"introspects and uses the annotations (such as :mod:`dataclasses` "
+"or :deco:`functools.singledispatch`)."
+msgstr ""
+
+#: reference/compound_stmts.rst:2016
+msgid ""
+"By default, annotations are lazily evaluated in an :ref:`annotation scope "
+"<annotation-scopes>`. This means that they are not evaluated when the code "
+"containing the annotation is evaluated. Instead, the interpreter saves "
+"information that can be used to evaluate the annotation later if requested. "
+"The :mod:`annotationlib` module provides tools for evaluating annotations."
+msgstr ""
+
+#: reference/compound_stmts.rst:2021
+msgid ""
+"If the :ref:`future statement <future>` ``from __future__ import "
+"annotations`` is present, all annotations are instead stored as strings::"
+msgstr ""
+
+#: reference/compound_stmts.rst:2024
+msgid ""
+">>> from __future__ import annotations\n"
+">>> def f(param: annotation): ...\n"
+">>> f.__annotations__\n"
+"{'param': 'annotation'}"
+msgstr ""
+
+#: reference/compound_stmts.rst:2029
+msgid ""
+"This future statement will be deprecated and removed in a future version of "
+"Python, but not before Python 3.13 reaches its end of life (see :pep:`749`). "
+"When it is used, introspection tools "
+"like :func:`annotationlib.get_annotations` and :func:`typing.get_type_hints` "
+"are less likely to be able to resolve annotations at runtime."
+msgstr ""
+
+#: reference/compound_stmts.rst:2037
 msgid "Footnotes"
 msgstr ""
 
-#: reference/compound_stmts.rst:1850
+#: reference/compound_stmts.rst:2038
 msgid ""
 "The exception is propagated to the invocation stack unless there is "
 "a :keyword:`finally` clause which happens to raise another exception. That "
 "new exception causes the old one to be lost."
 msgstr ""
 
-#: reference/compound_stmts.rst:1854
+#: reference/compound_stmts.rst:2042
 msgid "In pattern matching, a sequence is defined as one of the following:"
 msgstr ""
 
-#: reference/compound_stmts.rst:1856
+#: reference/compound_stmts.rst:2044
 msgid "a class that inherits from :class:`collections.abc.Sequence`"
 msgstr ""
 
-#: reference/compound_stmts.rst:1857
+#: reference/compound_stmts.rst:2045
 msgid ""
 "a Python class that has been registered as :class:`collections.abc.Sequence`"
 msgstr ""
 
-#: reference/compound_stmts.rst:1858
+#: reference/compound_stmts.rst:2046
 msgid ""
 "a builtin class that has its (CPython) :c:macro:`Py_TPFLAGS_SEQUENCE` bit set"
 msgstr ""
 
-#: reference/compound_stmts.rst:1859 reference/compound_stmts.rst:1878
+#: reference/compound_stmts.rst:2047 reference/compound_stmts.rst:2066
 msgid "a class that inherits from any of the above"
 msgstr ""
 
-#: reference/compound_stmts.rst:1861
+#: reference/compound_stmts.rst:2049
 msgid "The following standard library classes are sequences:"
 msgstr ""
 
-#: reference/compound_stmts.rst:1863
+#: reference/compound_stmts.rst:2051
 msgid ":class:`array.array`"
 msgstr ""
 
-#: reference/compound_stmts.rst:1864
+#: reference/compound_stmts.rst:2052
 msgid ":class:`collections.deque`"
 msgstr ""
 
-#: reference/compound_stmts.rst:1866
+#: reference/compound_stmts.rst:2054
 msgid ":class:`memoryview`"
 msgstr ""
 
-#: reference/compound_stmts.rst:1867
+#: reference/compound_stmts.rst:2055
 msgid ":class:`range`"
 msgstr ""
 
-#: reference/compound_stmts.rst:1870
+#: reference/compound_stmts.rst:2058
 msgid ""
 "Subject values of type ``str``, ``bytes``, and ``bytearray`` do not match "
 "sequence patterns."
 msgstr ""
 
-#: reference/compound_stmts.rst:1873
+#: reference/compound_stmts.rst:2061
 msgid "In pattern matching, a mapping is defined as one of the following:"
 msgstr ""
 
-#: reference/compound_stmts.rst:1875
+#: reference/compound_stmts.rst:2063
 msgid "a class that inherits from :class:`collections.abc.Mapping`"
 msgstr ""
 
-#: reference/compound_stmts.rst:1876
+#: reference/compound_stmts.rst:2064
 msgid ""
 "a Python class that has been registered as :class:`collections.abc.Mapping`"
 msgstr ""
 
-#: reference/compound_stmts.rst:1877
+#: reference/compound_stmts.rst:2065
 msgid ""
 "a builtin class that has its (CPython) :c:macro:`Py_TPFLAGS_MAPPING` bit set"
 msgstr ""
 
-#: reference/compound_stmts.rst:1880
+#: reference/compound_stmts.rst:2068
 msgid ""
 "The standard library classes :class:`dict` "
 "and :class:`types.MappingProxyType` are mappings."
 msgstr ""
 
-#: reference/compound_stmts.rst:1883
+#: reference/compound_stmts.rst:2071
 msgid ""
 "A string literal appearing as the first statement in the function body is "
 "transformed into the function's :attr:`~function.__doc__` attribute and "
 "therefore the function's :term:`docstring`."
 msgstr ""
 
-#: reference/compound_stmts.rst:1887
+#: reference/compound_stmts.rst:2075
 msgid ""
 "A string literal appearing as the first statement in the class body is "
 "transformed into the namespace's :attr:`~type.__doc__` item and therefore "
@@ -2455,11 +2731,11 @@ msgstr ""
 #: reference/compound_stmts.rst:86 reference/compound_stmts.rst:111
 #: reference/compound_stmts.rst:129 reference/compound_stmts.rst:144
 #: reference/compound_stmts.rst:169 reference/compound_stmts.rst:207
-#: reference/compound_stmts.rst:390 reference/compound_stmts.rst:437
-#: reference/compound_stmts.rst:471 reference/compound_stmts.rst:588
-#: reference/compound_stmts.rst:1195 reference/compound_stmts.rst:1389
-#: reference/compound_stmts.rst:1499 reference/compound_stmts.rst:1533
-#: reference/compound_stmts.rst:1578
+#: reference/compound_stmts.rst:397 reference/compound_stmts.rst:446
+#: reference/compound_stmts.rst:484 reference/compound_stmts.rst:605
+#: reference/compound_stmts.rst:1213 reference/compound_stmts.rst:1401
+#: reference/compound_stmts.rst:1627 reference/compound_stmts.rst:1661
+#: reference/compound_stmts.rst:1706
 msgid "statement"
 msgstr ""
 
@@ -2489,19 +2765,19 @@ msgstr ""
 
 #: reference/compound_stmts.rst:64 reference/compound_stmts.rst:86
 #: reference/compound_stmts.rst:111 reference/compound_stmts.rst:144
-#: reference/compound_stmts.rst:207 reference/compound_stmts.rst:390
+#: reference/compound_stmts.rst:207 reference/compound_stmts.rst:397
 msgid "else"
 msgstr ""
 
-#: reference/compound_stmts.rst:86 reference/compound_stmts.rst:588
+#: reference/compound_stmts.rst:86 reference/compound_stmts.rst:605
 msgid "if"
 msgstr ""
 
 #: reference/compound_stmts.rst:86 reference/compound_stmts.rst:111
 #: reference/compound_stmts.rst:144 reference/compound_stmts.rst:207
-#: reference/compound_stmts.rst:327 reference/compound_stmts.rst:390
-#: reference/compound_stmts.rst:408 reference/compound_stmts.rst:471
-#: reference/compound_stmts.rst:588 reference/compound_stmts.rst:1509
+#: reference/compound_stmts.rst:330 reference/compound_stmts.rst:397
+#: reference/compound_stmts.rst:415 reference/compound_stmts.rst:484
+#: reference/compound_stmts.rst:605 reference/compound_stmts.rst:1637
 msgid "keyword"
 msgstr ""
 
@@ -2511,16 +2787,16 @@ msgstr ""
 
 #: reference/compound_stmts.rst:86 reference/compound_stmts.rst:111
 #: reference/compound_stmts.rst:144 reference/compound_stmts.rst:207
-#: reference/compound_stmts.rst:471 reference/compound_stmts.rst:588
-#: reference/compound_stmts.rst:1195 reference/compound_stmts.rst:1325
-#: reference/compound_stmts.rst:1389
+#: reference/compound_stmts.rst:484 reference/compound_stmts.rst:605
+#: reference/compound_stmts.rst:1213 reference/compound_stmts.rst:1343
+#: reference/compound_stmts.rst:1401
 msgid ": (colon)"
 msgstr ""
 
 #: reference/compound_stmts.rst:86 reference/compound_stmts.rst:111
 #: reference/compound_stmts.rst:144 reference/compound_stmts.rst:207
-#: reference/compound_stmts.rst:471 reference/compound_stmts.rst:588
-#: reference/compound_stmts.rst:1195 reference/compound_stmts.rst:1389
+#: reference/compound_stmts.rst:484 reference/compound_stmts.rst:605
+#: reference/compound_stmts.rst:1213 reference/compound_stmts.rst:1401
 msgid "compound statement"
 msgstr ""
 
@@ -2533,12 +2809,12 @@ msgid "loop"
 msgstr ""
 
 #: reference/compound_stmts.rst:129 reference/compound_stmts.rst:169
-#: reference/compound_stmts.rst:390 reference/compound_stmts.rst:437
+#: reference/compound_stmts.rst:397 reference/compound_stmts.rst:446
 msgid "break"
 msgstr ""
 
 #: reference/compound_stmts.rst:129 reference/compound_stmts.rst:169
-#: reference/compound_stmts.rst:390 reference/compound_stmts.rst:437
+#: reference/compound_stmts.rst:397 reference/compound_stmts.rst:446
 msgid "continue"
 msgstr ""
 
@@ -2558,8 +2834,8 @@ msgstr ""
 msgid "list"
 msgstr ""
 
-#: reference/compound_stmts.rst:144 reference/compound_stmts.rst:298
-#: reference/compound_stmts.rst:1195 reference/compound_stmts.rst:1389
+#: reference/compound_stmts.rst:144 reference/compound_stmts.rst:301
+#: reference/compound_stmts.rst:1213 reference/compound_stmts.rst:1401
 msgid "object"
 msgstr ""
 
@@ -2583,230 +2859,230 @@ msgstr ""
 msgid "except"
 msgstr ""
 
-#: reference/compound_stmts.rst:207 reference/compound_stmts.rst:408
+#: reference/compound_stmts.rst:207 reference/compound_stmts.rst:415
 msgid "finally"
 msgstr ""
 
-#: reference/compound_stmts.rst:207 reference/compound_stmts.rst:265
-#: reference/compound_stmts.rst:471 reference/compound_stmts.rst:588
+#: reference/compound_stmts.rst:207 reference/compound_stmts.rst:268
+#: reference/compound_stmts.rst:484 reference/compound_stmts.rst:605
 msgid "as"
 msgstr ""
 
-#: reference/compound_stmts.rst:265
+#: reference/compound_stmts.rst:268
 msgid "except clause"
 msgstr ""
 
-#: reference/compound_stmts.rst:298
+#: reference/compound_stmts.rst:301
 msgid "module"
 msgstr ""
 
-#: reference/compound_stmts.rst:298
+#: reference/compound_stmts.rst:301
 msgid "sys"
 msgstr ""
 
-#: reference/compound_stmts.rst:298
+#: reference/compound_stmts.rst:301
 msgid "traceback"
 msgstr ""
 
-#: reference/compound_stmts.rst:327
+#: reference/compound_stmts.rst:330
 msgid "except_star"
 msgstr ""
 
-#: reference/compound_stmts.rst:390 reference/compound_stmts.rst:437
+#: reference/compound_stmts.rst:397 reference/compound_stmts.rst:446
 msgid "return"
 msgstr ""
 
-#: reference/compound_stmts.rst:471
+#: reference/compound_stmts.rst:484
 msgid "with"
 msgstr ""
 
-#: reference/compound_stmts.rst:471
+#: reference/compound_stmts.rst:484
 msgid "with statement"
 msgstr ""
 
-#: reference/compound_stmts.rst:471 reference/compound_stmts.rst:1195
-#: reference/compound_stmts.rst:1389
+#: reference/compound_stmts.rst:484 reference/compound_stmts.rst:1213
+#: reference/compound_stmts.rst:1401
 msgid ", (comma)"
 msgstr ""
 
-#: reference/compound_stmts.rst:588
+#: reference/compound_stmts.rst:605
 msgid "match"
 msgstr ""
 
-#: reference/compound_stmts.rst:588
+#: reference/compound_stmts.rst:605
 msgid "case"
 msgstr ""
 
-#: reference/compound_stmts.rst:588
+#: reference/compound_stmts.rst:605
 msgid "pattern matching"
 msgstr ""
 
-#: reference/compound_stmts.rst:588
+#: reference/compound_stmts.rst:605
 msgid "match statement"
 msgstr ""
 
-#: reference/compound_stmts.rst:692
+#: reference/compound_stmts.rst:709
 msgid "guard"
 msgstr ""
 
-#: reference/compound_stmts.rst:731
+#: reference/compound_stmts.rst:748
 msgid "irrefutable case block"
 msgstr ""
 
-#: reference/compound_stmts.rst:731
+#: reference/compound_stmts.rst:748
 msgid "case block"
 msgstr ""
 
-#: reference/compound_stmts.rst:755
+#: reference/compound_stmts.rst:772
 msgid "! patterns"
 msgstr ""
 
-#: reference/compound_stmts.rst:755
+#: reference/compound_stmts.rst:772
 msgid "AS pattern, OR pattern, capture pattern, wildcard pattern"
 msgstr ""
 
-#: reference/compound_stmts.rst:1186 reference/compound_stmts.rst:1275
+#: reference/compound_stmts.rst:1204 reference/compound_stmts.rst:1293
 msgid "parameter"
 msgstr ""
 
-#: reference/compound_stmts.rst:1186 reference/compound_stmts.rst:1195
-#: reference/compound_stmts.rst:1239 reference/compound_stmts.rst:1275
-#: reference/compound_stmts.rst:1304
+#: reference/compound_stmts.rst:1204 reference/compound_stmts.rst:1213
+#: reference/compound_stmts.rst:1257 reference/compound_stmts.rst:1293
+#: reference/compound_stmts.rst:1322
 msgid "function definition"
 msgstr ""
 
-#: reference/compound_stmts.rst:1195
+#: reference/compound_stmts.rst:1213
 msgid "def"
 msgstr ""
 
-#: reference/compound_stmts.rst:1195 reference/compound_stmts.rst:1325
+#: reference/compound_stmts.rst:1213 reference/compound_stmts.rst:1343
 msgid "function"
 msgstr ""
 
-#: reference/compound_stmts.rst:1195 reference/compound_stmts.rst:1389
+#: reference/compound_stmts.rst:1213 reference/compound_stmts.rst:1401
 msgid "definition"
 msgstr ""
 
-#: reference/compound_stmts.rst:1195 reference/compound_stmts.rst:1389
+#: reference/compound_stmts.rst:1213 reference/compound_stmts.rst:1401
 msgid "name"
 msgstr ""
 
-#: reference/compound_stmts.rst:1195 reference/compound_stmts.rst:1389
+#: reference/compound_stmts.rst:1213 reference/compound_stmts.rst:1401
 msgid "binding"
 msgstr ""
 
-#: reference/compound_stmts.rst:1195
+#: reference/compound_stmts.rst:1213
 msgid "user-defined function"
 msgstr ""
 
-#: reference/compound_stmts.rst:1195 reference/compound_stmts.rst:1389
+#: reference/compound_stmts.rst:1213 reference/compound_stmts.rst:1401
 msgid "() (parentheses)"
 msgstr ""
 
-#: reference/compound_stmts.rst:1195
+#: reference/compound_stmts.rst:1213
 msgid "parameter list"
 msgstr ""
 
-#: reference/compound_stmts.rst:1239 reference/compound_stmts.rst:1439
+#: reference/compound_stmts.rst:1257 reference/compound_stmts.rst:1454
 msgid "@ (at)"
 msgstr ""
 
-#: reference/compound_stmts.rst:1275
+#: reference/compound_stmts.rst:1293
 msgid "default"
 msgstr ""
 
-#: reference/compound_stmts.rst:1275
+#: reference/compound_stmts.rst:1293
 msgid "value"
 msgstr ""
 
-#: reference/compound_stmts.rst:1275
+#: reference/compound_stmts.rst:1293
 msgid "argument"
 msgstr ""
 
-#: reference/compound_stmts.rst:1275
+#: reference/compound_stmts.rst:1293
 msgid "= (equals)"
 msgstr ""
 
-#: reference/compound_stmts.rst:1304
+#: reference/compound_stmts.rst:1322
 msgid "/ (slash)"
 msgstr ""
 
-#: reference/compound_stmts.rst:1304
+#: reference/compound_stmts.rst:1322
 msgid "* (asterisk)"
 msgstr ""
 
-#: reference/compound_stmts.rst:1304
+#: reference/compound_stmts.rst:1322
 msgid "**"
 msgstr ""
 
-#: reference/compound_stmts.rst:1325
+#: reference/compound_stmts.rst:1343
 msgid "annotations"
 msgstr ""
 
-#: reference/compound_stmts.rst:1325
+#: reference/compound_stmts.rst:1343
 msgid "->"
 msgstr ""
 
-#: reference/compound_stmts.rst:1325
+#: reference/compound_stmts.rst:1343
 msgid "function annotations"
 msgstr ""
 
-#: reference/compound_stmts.rst:1348
+#: reference/compound_stmts.rst:1360
 msgid "lambda"
 msgstr ""
 
-#: reference/compound_stmts.rst:1348
+#: reference/compound_stmts.rst:1360
 msgid "expression"
 msgstr ""
 
-#: reference/compound_stmts.rst:1389
+#: reference/compound_stmts.rst:1401
 msgid "class"
 msgstr ""
 
-#: reference/compound_stmts.rst:1389
+#: reference/compound_stmts.rst:1401
 msgid "execution"
 msgstr ""
 
-#: reference/compound_stmts.rst:1389
+#: reference/compound_stmts.rst:1401
 msgid "frame"
 msgstr ""
 
-#: reference/compound_stmts.rst:1389
+#: reference/compound_stmts.rst:1401
 msgid "inheritance"
 msgstr ""
 
-#: reference/compound_stmts.rst:1389
+#: reference/compound_stmts.rst:1401
 msgid "docstring"
 msgstr ""
 
-#: reference/compound_stmts.rst:1389 reference/compound_stmts.rst:1439
+#: reference/compound_stmts.rst:1401 reference/compound_stmts.rst:1454
 msgid "class definition"
 msgstr ""
 
-#: reference/compound_stmts.rst:1389
+#: reference/compound_stmts.rst:1401
 msgid "expression list"
 msgstr ""
 
-#: reference/compound_stmts.rst:1499
+#: reference/compound_stmts.rst:1627
 msgid "async def"
 msgstr ""
 
-#: reference/compound_stmts.rst:1509
+#: reference/compound_stmts.rst:1637
 msgid "async"
 msgstr ""
 
-#: reference/compound_stmts.rst:1509
+#: reference/compound_stmts.rst:1637
 msgid "await"
 msgstr ""
 
-#: reference/compound_stmts.rst:1533
+#: reference/compound_stmts.rst:1661
 msgid "async for"
 msgstr ""
 
-#: reference/compound_stmts.rst:1578
+#: reference/compound_stmts.rst:1706
 msgid "async with"
 msgstr ""
 
-#: reference/compound_stmts.rst:1632
+#: reference/compound_stmts.rst:1764
 msgid "type parameters"
 msgstr ""

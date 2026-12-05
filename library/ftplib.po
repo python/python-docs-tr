@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -44,13 +44,12 @@ msgstr ""
 
 #: includes/wasm-notavail.rst:5
 msgid ""
-"This module does not work or is not available on WebAssembly platforms "
-"``wasm32-emscripten`` and ``wasm32-wasi``. See :ref:`wasm-availability` for "
-"more information."
+"This module does not work or is not available on WebAssembly. See :ref:`wasm-"
+"availability` for more information."
 msgstr ""
 
 #: library/ftplib.rst:26
-msgid "Here's a sample session using the :mod:`ftplib` module::"
+msgid "Here's a sample session using the :mod:`!ftplib` module::"
 msgstr ""
 
 #: library/ftplib.rst:28
@@ -69,7 +68,7 @@ msgid ""
 "drwxr-xr-x    3 1176     1176         4096 Oct 10  2012 tools\n"
 "'226 Directory send OK.'\n"
 ">>> with open('README', 'wb') as fp:\n"
-">>>     ftp.retrbinary('RETR README', fp.write)\n"
+"...     ftp.retrbinary('RETR README', fp.write)\n"
 "'226 Transfer complete.'\n"
 ">>> ftp.quit()\n"
 "'221 Goodbye.'"
@@ -99,7 +98,7 @@ msgstr ""
 
 #: library/ftplib.rst:465
 msgid ""
-"|param_doc_user| If given, :code:`login(host, passwd, acct)` is implicitly "
+"|param_doc_user| If given, :code:`login(user, passwd, acct)` is implicitly "
 "called by the constructor."
 msgstr ""
 
@@ -527,65 +526,59 @@ msgid ""
 msgstr ""
 
 #: library/ftplib.rst:529
-msgid "The SSL version to use (defaults to :data:`ssl.PROTOCOL_SSLv23`)."
+msgid "Set up a secure control connection by using TLS."
 msgstr ""
 
-#: library/ftplib.rst:533
-msgid ""
-"Set up a secure control connection by using TLS or SSL, depending on what is "
-"specified in the :attr:`ssl_version` attribute."
-msgstr ""
-
-#: library/ftplib.rst:536
+#: library/ftplib.rst:531
 msgid ""
 "The method now supports hostname check "
 "with :attr:`ssl.SSLContext.check_hostname` and *Server Name Indication* "
 "(see :const:`ssl.HAS_SNI`)."
 msgstr ""
 
-#: library/ftplib.rst:543
+#: library/ftplib.rst:538
 msgid ""
 "Revert control channel back to plaintext.  This can be useful to take "
 "advantage of firewalls that know how to handle NAT with non-secure FTP "
 "without opening fixed ports."
 msgstr ""
 
-#: library/ftplib.rst:551
-msgid "Set up secure data connection."
+#: library/ftplib.rst:546
+msgid "Set up secure data connection by using TLS."
 msgstr ""
 
-#: library/ftplib.rst:555
+#: library/ftplib.rst:550
 msgid "Set up clear text data connection."
 msgstr ""
 
-#: library/ftplib.rst:559
+#: library/ftplib.rst:554
 msgid "Module variables"
 msgstr ""
 
-#: library/ftplib.rst:563
+#: library/ftplib.rst:558
 msgid "Exception raised when an unexpected reply is received from the server."
 msgstr ""
 
-#: library/ftplib.rst:568
+#: library/ftplib.rst:563
 msgid ""
 "Exception raised when an error code signifying a temporary error (response "
 "codes in the range 400--499) is received."
 msgstr ""
 
-#: library/ftplib.rst:574
+#: library/ftplib.rst:569
 msgid ""
 "Exception raised when an error code signifying a permanent error (response "
 "codes in the range 500--599) is received."
 msgstr ""
 
-#: library/ftplib.rst:580
+#: library/ftplib.rst:575
 msgid ""
 "Exception raised when a reply is received from the server that does not fit "
 "the response specifications of the File Transfer Protocol, i.e. begin with a "
 "digit in the range 1--5."
 msgstr ""
 
-#: library/ftplib.rst:587
+#: library/ftplib.rst:582
 msgid ""
 "The set of all exceptions (as a tuple) that methods of :class:`FTP` "
 "instances may raise as a result of problems with the FTP connection (as "
@@ -593,11 +586,11 @@ msgid ""
 "four exceptions listed above as well as :exc:`OSError` and :exc:`EOFError`."
 msgstr ""
 
-#: library/ftplib.rst:595
+#: library/ftplib.rst:590
 msgid "Module :mod:`netrc`"
 msgstr ""
 
-#: library/ftplib.rst:596
+#: library/ftplib.rst:591
 msgid ""
 "Parser for the :file:`.netrc` file format.  The file :file:`.netrc` is "
 "typically used by FTP clients to load user authentication information before "

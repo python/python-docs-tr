@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -20,207 +20,141 @@ msgstr ""
 msgid "XML Processing Modules"
 msgstr ""
 
-#: library/xml.rst:12
+#: library/xml.rst:9
 msgid "**Source code:** :source:`Lib/xml/`"
 msgstr ""
 
-#: library/xml.rst:16
+#: library/xml.rst:13
 msgid ""
 "Python's interfaces for processing XML are grouped in the ``xml`` package."
 msgstr ""
 
-#: library/xml.rst:20
+#: library/xml.rst:17
 msgid ""
-"The XML modules are not secure against erroneous or maliciously constructed "
-"data.  If you need to parse untrusted or unauthenticated data see "
-"the :ref:`xml-vulnerabilities` and :ref:`defusedxml-package` sections."
+"If you need to parse untrusted or unauthenticated data, see :ref:`xml-"
+"security`."
 msgstr ""
 
-#: library/xml.rst:25
+#: library/xml.rst:20
 msgid ""
-"It is important to note that modules in the :mod:`xml` package require that "
+"It is important to note that modules in the :mod:`!xml` package require that "
 "there be at least one SAX-compliant XML parser available. The Expat parser "
 "is included with Python, so the :mod:`xml.parsers.expat` module will always "
 "be available."
 msgstr ""
 
-#: library/xml.rst:30
+#: library/xml.rst:25
 msgid ""
 "The documentation for the :mod:`xml.dom` and :mod:`xml.sax` packages are the "
 "definition of the Python bindings for the DOM and SAX interfaces."
 msgstr ""
 
-#: library/xml.rst:33
+#: library/xml.rst:28
 msgid "The XML handling submodules are:"
 msgstr ""
 
-#: library/xml.rst:35
+#: library/xml.rst:30
 msgid ""
 ":mod:`xml.etree.ElementTree`: the ElementTree API, a simple and lightweight "
 "XML processor"
 msgstr ""
 
-#: library/xml.rst:40
+#: library/xml.rst:35
 msgid ":mod:`xml.dom`: the DOM API definition"
 msgstr ""
 
-#: library/xml.rst:41
+#: library/xml.rst:36
 msgid ":mod:`xml.dom.minidom`: a minimal DOM implementation"
 msgstr ""
 
-#: library/xml.rst:42
+#: library/xml.rst:37
 msgid ":mod:`xml.dom.pulldom`: support for building partial DOM trees"
 msgstr ""
 
-#: library/xml.rst:46
+#: library/xml.rst:41
 msgid ":mod:`xml.sax`: SAX2 base classes and convenience functions"
 msgstr ""
 
-#: library/xml.rst:47
+#: library/xml.rst:42
 msgid ":mod:`xml.parsers.expat`: the Expat parser binding"
 msgstr ""
 
-#: library/xml.rst:53
-msgid "XML vulnerabilities"
+#: library/xml.rst:44
+msgid "This module also defines utility functions."
 msgstr ""
 
-#: library/xml.rst:55
+#: library/xml.rst:48
 msgid ""
-"The XML processing modules are not secure against maliciously constructed "
-"data. An attacker can abuse XML features to carry out denial of service "
-"attacks, access local files, generate network connections to other machines, "
-"or circumvent firewalls."
+"Return ``True`` if the string is a valid element or attribute name, "
+"``False`` otherwise."
 msgstr ""
 
-#: library/xml.rst:60
+#: library/xml.rst:51
 msgid ""
-"The following table gives an overview of the known attacks and whether the "
-"various modules are vulnerable to them."
+"Almost all characters are permitted in names, except control characters and "
+"those which either are or reasonably could be used as delimiters. Characters "
+"like \":\", \"-\", \".\", \"_\", and \"·\" are permitted, but \"<\", \"/\", "
+"\"!\", \"?\", and \"=\" are forbidden. The name cannot start with a digit or "
+"a character like \"-\", \".\", and \"·\"."
 msgstr ""
 
-#: library/xml.rst:64
-msgid "kind"
-msgstr ""
-
-#: library/xml.rst:64
-msgid "sax"
-msgstr ""
-
-#: library/xml.rst:64
-msgid "etree"
-msgstr ""
-
-#: library/xml.rst:64
-msgid "minidom"
-msgstr ""
-
-#: library/xml.rst:64
-msgid "pulldom"
-msgstr ""
-
-#: library/xml.rst:64
-msgid "xmlrpc"
-msgstr ""
-
-#: library/xml.rst:66
-msgid "billion laughs"
-msgstr ""
-
-#: library/xml.rst:67
-msgid "**Vulnerable** (1)"
-msgstr ""
-
-#: library/xml.rst:67
-msgid "quadratic blowup"
-msgstr ""
-
-#: library/xml.rst:106
-msgid "external entity expansion"
-msgstr ""
-
-#: library/xml.rst:69
-msgid "Safe (5)"
-msgstr ""
-
-#: library/xml.rst:68
-msgid "Safe (2)"
-msgstr ""
-
-#: library/xml.rst:68
-msgid "Safe (3)"
-msgstr ""
-
-#: library/xml.rst:68
-msgid "Safe (4)"
-msgstr ""
-
-#: library/xml.rst:111
-msgid "`DTD`_ retrieval"
-msgstr ""
-
-#: library/xml.rst:70
-msgid "Safe"
-msgstr ""
-
-#: library/xml.rst:116
-msgid "decompression bomb"
-msgstr ""
-
-#: library/xml.rst:70
-msgid "**Vulnerable**"
-msgstr ""
-
-#: library/xml.rst:123
-msgid "large tokens"
-msgstr ""
-
-#: library/xml.rst:71
-msgid "**Vulnerable** (6)"
-msgstr ""
-
-#: library/xml.rst:74
+#: library/xml.rst:62
 msgid ""
-"Expat 2.4.1 and newer is not vulnerable to the \"billion laughs\" and "
-"\"quadratic blowup\" vulnerabilities. Items still listed as vulnerable due "
-"to potential reliance on system-provided libraries. Check :const:`!"
-"pyexpat.EXPAT_VERSION`."
+"Return ``True`` if the string is a sequence of legal XML 1.0 characters, "
+"``False`` otherwise."
+msgstr ""
+
+#: library/xml.rst:65
+msgid ""
+"Almost all characters are permitted in XML 1.0 documents, except C0 control "
+"characters (excluding TAB, CR and LF), surrogate characters and special "
+"Unicode characters U+FFFE and U+FFFF."
+msgstr ""
+
+#: library/xml.rst:76
+msgid "XML security"
 msgstr ""
 
 #: library/xml.rst:78
 msgid ""
-":mod:`xml.etree.ElementTree` doesn't expand external entities and raises "
-"a :exc:`~xml.etree.ElementTree.ParseError` when an entity occurs."
-msgstr ""
-
-#: library/xml.rst:80
-msgid ""
-":mod:`xml.dom.minidom` doesn't expand external entities and simply returns "
-"the unexpanded entity verbatim."
-msgstr ""
-
-#: library/xml.rst:82
-msgid ":mod:`xmlrpc.client` doesn't expand external entities and omits them."
+"An attacker can abuse XML features to carry out denial of service attacks, "
+"access local files, generate network connections to other machines, or "
+"circumvent firewalls when attacker-controlled XML is being parsed, in Python "
+"or elsewhere."
 msgstr ""
 
 #: library/xml.rst:83
 msgid ""
-"Since Python 3.7.1, external general entities are no longer processed by "
-"default."
+"The built-in XML parsers of Python rely on the library `libexpat`_, commonly "
+"called Expat, for parsing XML."
 msgstr ""
 
-#: library/xml.rst:85
+#: library/xml.rst:86
 msgid ""
-"Expat 2.6.0 and newer is not vulnerable to denial of service through "
-"quadratic runtime caused by parsing large tokens. Items still listed as "
-"vulnerable due to potential reliance on system-provided libraries. "
-"Check :const:`!pyexpat.EXPAT_VERSION`."
+"By default, Expat itself does not access local files or create network "
+"connections."
 msgstr ""
 
-#: library/xml.rst:92
+#: library/xml.rst:89
+msgid ""
+"Expat versions lower than 2.7.2 may be vulnerable to the \"billion laughs\", "
+"\"quadratic blowup\" and \"large tokens\" vulnerabilities, or to "
+"disproportional use of dynamic memory. Python bundles a copy of Expat, and "
+"whether Python uses the bundled or a system-wide Expat, depends on how the "
+"Python interpreter :option:`has been configured <--with-system-expat>` in "
+"your environment. Python may be vulnerable if it uses such older versions of "
+"Expat. Check :const:`!pyexpat.EXPAT_VERSION`."
+msgstr ""
+
+#: library/xml.rst:98
+msgid ":mod:`xmlrpc` is **vulnerable** to the \"decompression bomb\" attack."
+msgstr ""
+
+#: library/xml.rst:101
 msgid "billion laughs / exponential entity expansion"
 msgstr ""
 
-#: library/xml.rst:93
+#: library/xml.rst:102
 msgid ""
 "The `Billion Laughs`_ attack -- also known as exponential entity expansion "
 "-- uses multiple levels of nested entities. Each entity refers to another "
@@ -229,11 +163,11 @@ msgid ""
 "consumes lots of memory and CPU time."
 msgstr ""
 
-#: library/xml.rst:99
+#: library/xml.rst:108
 msgid "quadratic blowup entity expansion"
 msgstr ""
 
-#: library/xml.rst:100
+#: library/xml.rst:109
 msgid ""
 "A quadratic blowup attack is similar to a `Billion Laughs`_ attack; it "
 "abuses entity expansion, too. Instead of nested entities it repeats one "
@@ -242,21 +176,11 @@ msgid ""
 "countermeasures that forbid deeply nested entities."
 msgstr ""
 
-#: library/xml.rst:107
-msgid ""
-"Entity declarations can contain more than just text for replacement. They "
-"can also point to external resources or local files. The XML parser accesses "
-"the resource and embeds the content into the XML document."
+#: library/xml.rst:115
+msgid "decompression bomb"
 msgstr ""
 
-#: library/xml.rst:112
-msgid ""
-"Some XML libraries like Python's :mod:`xml.dom.pulldom` retrieve document "
-"type definitions from remote or local locations. The feature has similar "
-"implications as the external entity expansion issue."
-msgstr ""
-
-#: library/xml.rst:117
+#: library/xml.rst:116
 msgid ""
 "Decompression bombs (aka `ZIP bomb`_) apply to all XML libraries that can "
 "parse compressed XML streams such as gzipped HTTP streams or LZMA-compressed "
@@ -264,29 +188,14 @@ msgid ""
 "magnitudes or more."
 msgstr ""
 
-#: library/xml.rst:124
+#: library/xml.rst:122
+msgid "large tokens"
+msgstr ""
+
+#: library/xml.rst:123
 msgid ""
 "Expat needs to re-parse unfinished tokens; without the protection introduced "
 "in Expat 2.6.0, this can lead to quadratic runtime that can be used to cause "
 "denial of service in the application parsing XML. The issue is known "
 "as :cve:`2023-52425`."
-msgstr ""
-
-#: library/xml.rst:129
-msgid ""
-"The documentation for :pypi:`defusedxml` on PyPI has further information "
-"about all known attack vectors with examples and references."
-msgstr ""
-
-#: library/xml.rst:135
-msgid "The :mod:`!defusedxml` Package"
-msgstr ""
-
-#: library/xml.rst:137
-msgid ""
-":pypi:`defusedxml` is a pure Python package with modified subclasses of all "
-"stdlib XML parsers that prevent any potentially malicious operation. Use of "
-"this package is recommended for any server code that parses untrusted XML "
-"data. The package also ships with example exploits and extended "
-"documentation on more XML exploits such as XPath injection."
 msgstr ""

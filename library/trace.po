@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -26,7 +26,7 @@ msgstr ""
 
 #: library/trace.rst:11
 msgid ""
-"The :mod:`trace` module allows you to trace program execution, generate "
+"The :mod:`!trace` module allows you to trace program execution, generate "
 "annotated statement coverage listings, print caller/callee relationships and "
 "list functions executed during a program run.  It can be used in another "
 "program or from the command line."
@@ -48,7 +48,7 @@ msgstr ""
 
 #: library/trace.rst:27
 msgid ""
-"The :mod:`trace` module can be invoked from the command line.  It can be as "
+"The :mod:`!trace` module can be invoked from the command line.  It can be as "
 "simple as ::"
 msgstr ""
 
@@ -72,7 +72,7 @@ msgid "Display the version of the module and exit."
 msgstr ""
 
 #: library/trace.rst:45
-msgid "Added ``--module`` option that allows to run an executable module."
+msgid "Added ``--module`` option that allows running an executable module."
 msgstr ""
 
 #: library/trace.rst:49
@@ -81,11 +81,11 @@ msgstr ""
 
 #: library/trace.rst:51
 msgid ""
-"At least one of the following options must be specified when "
-"invoking :mod:`trace`.  The :option:`--listfuncs <-l>` option is mutually "
-"exclusive with the :option:`--trace <-t>` and :option:`--count <-c>` "
-"options. When :option:`--listfuncs <-l>` is provided, neither :option:`--"
-"count <-c>` nor :option:`--trace <-t>` are accepted, and vice versa."
+"At least one of the following options must be specified when invoking :mod:`!"
+"trace`.  The :option:`--listfuncs <-l>` option is mutually exclusive with "
+"the :option:`--trace <-t>` and :option:`--count <-c>` options. "
+"When :option:`--listfuncs <-l>` is provided, neither :option:`--count <-c>` "
+"nor :option:`--trace <-t>` are accepted, and vice versa."
 msgstr ""
 
 #: library/trace.rst:61
@@ -230,7 +230,7 @@ msgstr ""
 msgid "Merge in data from another :class:`CoverageResults` object."
 msgstr ""
 
-#: library/trace.rst:192
+#: library/trace.rst:193
 msgid ""
 "Write coverage results.  Set *show_missing* to show lines that had no hits.  "
 "Set *summary* to include in the output the coverage summary per module.  "
@@ -239,11 +239,22 @@ msgid ""
 "directory."
 msgstr ""
 
-#: library/trace.rst:198
+#: library/trace.rst:199
+msgid ""
+"If *ignore_missing_files* is ``True``, coverage counts for files that no "
+"longer exist are silently ignored. Otherwise, a missing file will raise "
+"a :exc:`FileNotFoundError`."
+msgstr ""
+
+#: library/trace.rst:203
+msgid "Added *ignore_missing_files* parameter."
+msgstr ""
+
+#: library/trace.rst:206
 msgid "A simple example demonstrating the use of the programmatic interface::"
 msgstr ""
 
-#: library/trace.rst:200
+#: library/trace.rst:208
 msgid ""
 "import sys\n"
 "import trace\n"

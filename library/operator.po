@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -20,13 +20,13 @@ msgstr ""
 msgid ":mod:`!operator` --- Standard operators as functions"
 msgstr ""
 
-#: library/operator.rst:9
+#: library/operator.rst:7
 msgid "**Source code:** :source:`Lib/operator.py`"
 msgstr ""
 
-#: library/operator.rst:18
+#: library/operator.rst:16
 msgid ""
-"The :mod:`operator` module exports a set of efficient functions "
+"The :mod:`!operator` module exports a set of efficient functions "
 "corresponding to the intrinsic operators of Python.  For example, "
 "``operator.add(x, y)`` is equivalent to the expression ``x+y``. Many "
 "function names are those used for special methods, without the double "
@@ -35,19 +35,19 @@ msgid ""
 "preferred for clarity."
 msgstr ""
 
-#: library/operator.rst:25
+#: library/operator.rst:23
 msgid ""
 "The functions fall into categories that perform object comparisons, logical "
 "operations, mathematical operations and sequence operations."
 msgstr ""
 
-#: library/operator.rst:28
+#: library/operator.rst:26
 msgid ""
 "The object comparison functions are useful for all objects, and are named "
 "after the rich comparison operators they support:"
 msgstr ""
 
-#: library/operator.rst:45
+#: library/operator.rst:43
 msgid ""
 "Perform \"rich comparisons\" between *a* and *b*. Specifically, ``lt(a, b)`` "
 "is equivalent to ``a < b``, ``le(a, b)`` is equivalent to ``a <= b``, "
@@ -58,13 +58,13 @@ msgid ""
 "See :ref:`comparisons` for more information about rich comparisons."
 msgstr ""
 
-#: library/operator.rst:54
+#: library/operator.rst:52
 msgid ""
 "The logical operations are also generally applicable to all objects, and "
 "support truth tests, identity tests, and boolean operations:"
 msgstr ""
 
-#: library/operator.rst:61
+#: library/operator.rst:59
 msgid ""
 "Return the outcome of :keyword:`not` *obj*.  (Note that there is no :meth:`!"
 "__not__` method for object instances; only the interpreter core defines this "
@@ -72,191 +72,197 @@ msgid ""
 "and :meth:`~object.__len__` methods.)"
 msgstr ""
 
-#: library/operator.rst:69
+#: library/operator.rst:67
 msgid ""
 "Return :const:`True` if *obj* is true, and :const:`False` otherwise.  This "
 "is equivalent to using the :class:`bool` constructor."
 msgstr ""
 
-#: library/operator.rst:75
+#: library/operator.rst:73
 msgid "Return ``a is b``.  Tests object identity."
 msgstr ""
 
-#: library/operator.rst:80
+#: library/operator.rst:78
 msgid "Return ``a is not b``.  Tests object identity."
 msgstr ""
 
 #: library/operator.rst:83
-msgid "The mathematical and bitwise operations are the most numerous:"
+msgid "Return ``a is None``.  Tests object identity."
 msgstr ""
 
-#: library/operator.rst:89
-msgid "Return the absolute value of *obj*."
+#: library/operator.rst:90
+msgid "Return ``a is not None``.  Tests object identity."
 msgstr ""
 
 #: library/operator.rst:95
-msgid "Return ``a + b``, for *a* and *b* numbers."
+msgid "The mathematical and bitwise operations are the most numerous:"
 msgstr ""
 
 #: library/operator.rst:101
-msgid "Return the bitwise and of *a* and *b*."
+msgid "Return the absolute value of *obj*."
 msgstr ""
 
 #: library/operator.rst:107
-msgid "Return ``a // b``."
+msgid "Return ``a + b``, for *a* and *b* numbers."
 msgstr ""
 
 #: library/operator.rst:113
+msgid "Return ``a & b``."
+msgstr ""
+
+#: library/operator.rst:119
+msgid "Return ``a // b``."
+msgstr ""
+
+#: library/operator.rst:125
 msgid "Return *a* converted to an integer.  Equivalent to ``a.__index__()``."
 msgstr ""
 
-#: library/operator.rst:115
+#: library/operator.rst:127
 msgid ""
 "The result always has exact type :class:`int`.  Previously, the result could "
 "have been an instance of a subclass of ``int``."
 msgstr ""
 
-#: library/operator.rst:125
-msgid ""
-"Return the bitwise inverse of the number *obj*.  This is equivalent to "
-"``~obj``."
-msgstr ""
-
-#: library/operator.rst:131
-msgid "Return *a* shifted left by *b*."
-msgstr ""
-
 #: library/operator.rst:137
-msgid "Return ``a % b``."
+msgid "Return ``~obj``."
 msgstr ""
 
 #: library/operator.rst:143
-msgid "Return ``a * b``, for *a* and *b* numbers."
+msgid "Return ``a << b``."
 msgstr ""
 
 #: library/operator.rst:149
+msgid "Return ``a % b``."
+msgstr ""
+
+#: library/operator.rst:155
+msgid "Return ``a * b``."
+msgstr ""
+
+#: library/operator.rst:161
 msgid "Return ``a @ b``."
 msgstr ""
 
-#: library/operator.rst:157
+#: library/operator.rst:169
 msgid "Return *obj* negated (``-obj``)."
 msgstr ""
 
-#: library/operator.rst:163
-msgid "Return the bitwise or of *a* and *b*."
-msgstr ""
-
-#: library/operator.rst:169
-msgid "Return *obj* positive (``+obj``)."
-msgstr ""
-
 #: library/operator.rst:175
-msgid "Return ``a ** b``, for *a* and *b* numbers."
+msgid "Return ``a | b``."
 msgstr ""
 
 #: library/operator.rst:181
-msgid "Return *a* shifted right by *b*."
+msgid "Return ``+obj``."
 msgstr ""
 
 #: library/operator.rst:187
-msgid "Return ``a - b``."
+msgid "Return ``a ** b``."
 msgstr ""
 
 #: library/operator.rst:193
+msgid "Return ``a >> b``."
+msgstr ""
+
+#: library/operator.rst:199
+msgid "Return ``a - b``."
+msgstr ""
+
+#: library/operator.rst:205
 msgid ""
 "Return ``a / b`` where 2/3 is .66 rather than 0.  This is also known as "
 "\"true\" division."
 msgstr ""
 
-#: library/operator.rst:200
-msgid "Return the bitwise exclusive or of *a* and *b*."
+#: library/operator.rst:212
+msgid "Return ``a ^ b``."
 msgstr ""
 
-#: library/operator.rst:203
+#: library/operator.rst:215
 msgid ""
 "Operations which work with sequences (some of them with mappings too) "
 "include:"
 msgstr ""
 
-#: library/operator.rst:208
+#: library/operator.rst:220
 msgid "Return ``a + b`` for *a* and *b* sequences."
 msgstr ""
 
-#: library/operator.rst:214
+#: library/operator.rst:226
 msgid "Return the outcome of the test ``b in a``. Note the reversed operands."
 msgstr ""
 
-#: library/operator.rst:219
+#: library/operator.rst:231
 msgid "Return the number of occurrences of *b* in *a*."
 msgstr ""
 
-#: library/operator.rst:225
+#: library/operator.rst:237
 msgid "Remove the value of *a* at index *b*."
 msgstr ""
 
-#: library/operator.rst:231
+#: library/operator.rst:243
 msgid "Return the value of *a* at index *b*."
 msgstr ""
 
-#: library/operator.rst:236
+#: library/operator.rst:248
 msgid "Return the index of the first of occurrence of *b* in *a*."
 msgstr ""
 
-#: library/operator.rst:242
+#: library/operator.rst:254
 msgid "Set the value of *a* at index *b* to *c*."
 msgstr ""
 
-#: library/operator.rst:247
+#: library/operator.rst:259
 msgid ""
 "Return an estimated length for the object *obj*. First try to return its "
 "actual length, then an estimate using :meth:`object.__length_hint__`, and "
 "finally return the default value."
 msgstr ""
 
-#: library/operator.rst:254
+#: library/operator.rst:266
 msgid "The following operation works with callables:"
 msgstr ""
 
-#: library/operator.rst:259
+#: library/operator.rst:271
 msgid "Return ``obj(*args, **kwargs)``."
 msgstr ""
 
-#: library/operator.rst:264
+#: library/operator.rst:276
 msgid ""
-"The :mod:`operator` module also defines tools for generalized attribute and "
+"The :mod:`!operator` module also defines tools for generalized attribute and "
 "item lookups.  These are useful for making fast field extractors as "
 "arguments for :func:`map`, :func:`sorted`, :meth:`itertools.groupby`, or "
 "other functions that expect a function argument."
 msgstr ""
 
-#: library/operator.rst:273
+#: library/operator.rst:285
 msgid ""
 "Return a callable object that fetches *attr* from its operand. If more than "
 "one attribute is requested, returns a tuple of attributes. The attribute "
 "names can also contain dots. For example:"
 msgstr ""
 
-#: library/operator.rst:277
+#: library/operator.rst:289
 msgid "After ``f = attrgetter('name')``, the call ``f(b)`` returns ``b.name``."
 msgstr ""
 
-#: library/operator.rst:279
+#: library/operator.rst:291
 msgid ""
 "After ``f = attrgetter('name', 'date')``, the call ``f(b)`` returns "
 "``(b.name, b.date)``."
 msgstr ""
 
-#: library/operator.rst:282
+#: library/operator.rst:294
 msgid ""
 "After ``f = attrgetter('name.first', 'name.last')``, the call ``f(b)`` "
 "returns ``(b.name.first, b.name.last)``."
 msgstr ""
 
-#: library/operator.rst:317 library/operator.rst:365
+#: library/operator.rst:329 library/operator.rst:377
 msgid "Equivalent to::"
 msgstr ""
 
-#: library/operator.rst:287
+#: library/operator.rst:299
 msgid ""
 "def attrgetter(*items):\n"
 "    if any(not isinstance(item, str) for item in items):\n"
@@ -276,24 +282,24 @@ msgid ""
 "    return obj"
 msgstr ""
 
-#: library/operator.rst:308
+#: library/operator.rst:320
 msgid ""
 "Return a callable object that fetches *item* from its operand using the "
 "operand's :meth:`~object.__getitem__` method.  If multiple items are "
 "specified, returns a tuple of lookup values.  For example:"
 msgstr ""
 
-#: library/operator.rst:312
+#: library/operator.rst:324
 msgid "After ``f = itemgetter(2)``, the call ``f(r)`` returns ``r[2]``."
 msgstr ""
 
-#: library/operator.rst:314
+#: library/operator.rst:326
 msgid ""
 "After ``g = itemgetter(2, 5, 3)``, the call ``g(r)`` returns ``(r[2], r[5], "
 "r[3])``."
 msgstr ""
 
-#: library/operator.rst:319
+#: library/operator.rst:331
 msgid ""
 "def itemgetter(*items):\n"
 "    if len(items) == 1:\n"
@@ -306,7 +312,7 @@ msgid ""
 "    return g"
 msgstr ""
 
-#: library/operator.rst:329
+#: library/operator.rst:341
 msgid ""
 "The items can be any type accepted by the "
 "operand's :meth:`~object.__getitem__` method.  Dictionaries accept "
@@ -314,31 +320,31 @@ msgid ""
 "slice:"
 msgstr ""
 
-#: library/operator.rst:343
+#: library/operator.rst:355
 msgid ""
 "Example of using :func:`itemgetter` to retrieve specific fields from a tuple "
 "record:"
 msgstr ""
 
-#: library/operator.rst:356
+#: library/operator.rst:368
 msgid ""
 "Return a callable object that calls the method *name* on its operand.  If "
 "additional arguments and/or keyword arguments are given, they will be given "
 "to the method as well.  For example:"
 msgstr ""
 
-#: library/operator.rst:360
+#: library/operator.rst:372
 msgid ""
 "After ``f = methodcaller('name')``, the call ``f(b)`` returns ``b.name()``."
 msgstr ""
 
-#: library/operator.rst:362
+#: library/operator.rst:374
 msgid ""
 "After ``f = methodcaller('name', 'foo', bar=1)``, the call ``f(b)`` returns "
 "``b.name('foo', bar=1)``."
 msgstr ""
 
-#: library/operator.rst:367
+#: library/operator.rst:379
 msgid ""
 "def methodcaller(name, /, *args, **kwargs):\n"
 "    def caller(obj):\n"
@@ -346,433 +352,449 @@ msgid ""
 "    return caller"
 msgstr ""
 
-#: library/operator.rst:376
+#: library/operator.rst:388
 msgid "Mapping Operators to Functions"
 msgstr ""
 
-#: library/operator.rst:378
+#: library/operator.rst:390
 msgid ""
 "This table shows how abstract operations correspond to operator symbols in "
-"the Python syntax and the functions in the :mod:`operator` module."
+"the Python syntax and the functions in the :mod:`!operator` module."
 msgstr ""
 
-#: library/operator.rst:382
+#: library/operator.rst:394
 msgid "Operation"
 msgstr ""
 
-#: library/operator.rst:382
+#: library/operator.rst:394
 msgid "Syntax"
 msgstr ""
 
-#: library/operator.rst:382
+#: library/operator.rst:394
 msgid "Function"
 msgstr ""
 
-#: library/operator.rst:384
+#: library/operator.rst:396
 msgid "Addition"
 msgstr ""
 
-#: library/operator.rst:384
+#: library/operator.rst:396
 msgid "``a + b``"
 msgstr ""
 
-#: library/operator.rst:384
+#: library/operator.rst:396
 msgid "``add(a, b)``"
 msgstr ""
 
-#: library/operator.rst:386
+#: library/operator.rst:398
 msgid "Concatenation"
 msgstr ""
 
-#: library/operator.rst:386
+#: library/operator.rst:398
 msgid "``seq1 + seq2``"
 msgstr ""
 
-#: library/operator.rst:386
+#: library/operator.rst:398
 msgid "``concat(seq1, seq2)``"
 msgstr ""
 
-#: library/operator.rst:388
+#: library/operator.rst:400
 msgid "Containment Test"
 msgstr ""
 
-#: library/operator.rst:388
+#: library/operator.rst:400
 msgid "``obj in seq``"
 msgstr ""
 
-#: library/operator.rst:388
+#: library/operator.rst:400
 msgid "``contains(seq, obj)``"
 msgstr ""
 
-#: library/operator.rst:392
+#: library/operator.rst:404
 msgid "Division"
 msgstr ""
 
-#: library/operator.rst:390
+#: library/operator.rst:402
 msgid "``a / b``"
 msgstr ""
 
-#: library/operator.rst:390
+#: library/operator.rst:402
 msgid "``truediv(a, b)``"
 msgstr ""
 
-#: library/operator.rst:392
+#: library/operator.rst:404
 msgid "``a // b``"
 msgstr ""
 
-#: library/operator.rst:392
+#: library/operator.rst:404
 msgid "``floordiv(a, b)``"
 msgstr ""
 
-#: library/operator.rst:394
-msgid "Bitwise And"
+#: library/operator.rst:406
+msgid "Bitwise And, or Intersection"
 msgstr ""
 
-#: library/operator.rst:394
+#: library/operator.rst:406
 msgid "``a & b``"
 msgstr ""
 
-#: library/operator.rst:394
+#: library/operator.rst:406
 msgid "``and_(a, b)``"
 msgstr ""
 
-#: library/operator.rst:396
-msgid "Bitwise Exclusive Or"
+#: library/operator.rst:409
+msgid "Bitwise Exclusive Or, or Symmetric Difference"
 msgstr ""
 
-#: library/operator.rst:396
+#: library/operator.rst:409
 msgid "``a ^ b``"
 msgstr ""
 
-#: library/operator.rst:396
+#: library/operator.rst:409
 msgid "``xor(a, b)``"
 msgstr ""
 
-#: library/operator.rst:398
-msgid "Bitwise Inversion"
+#: library/operator.rst:413
+msgid "Bitwise Inversion, or Complement"
 msgstr ""
 
-#: library/operator.rst:398
+#: library/operator.rst:413
 msgid "``~ a``"
 msgstr ""
 
-#: library/operator.rst:398
+#: library/operator.rst:413
 msgid "``invert(a)``"
 msgstr ""
 
-#: library/operator.rst:400
-msgid "Bitwise Or"
+#: library/operator.rst:416
+msgid "Bitwise Or, or Union"
 msgstr ""
 
-#: library/operator.rst:400
+#: library/operator.rst:416
 msgid "``a | b``"
 msgstr ""
 
-#: library/operator.rst:400
+#: library/operator.rst:416
 msgid "``or_(a, b)``"
 msgstr ""
 
-#: library/operator.rst:402
+#: library/operator.rst:419
 msgid "Exponentiation"
 msgstr ""
 
-#: library/operator.rst:402
+#: library/operator.rst:419
 msgid "``a ** b``"
 msgstr ""
 
-#: library/operator.rst:402
+#: library/operator.rst:419
 msgid "``pow(a, b)``"
 msgstr ""
 
-#: library/operator.rst:406
+#: library/operator.rst:423 library/operator.rst:427
 msgid "Identity"
 msgstr ""
 
-#: library/operator.rst:404
+#: library/operator.rst:421
 msgid "``a is b``"
 msgstr ""
 
-#: library/operator.rst:404
+#: library/operator.rst:421
 msgid "``is_(a, b)``"
 msgstr ""
 
-#: library/operator.rst:406
+#: library/operator.rst:423
 msgid "``a is not b``"
 msgstr ""
 
-#: library/operator.rst:406
+#: library/operator.rst:423
 msgid "``is_not(a, b)``"
 msgstr ""
 
-#: library/operator.rst:408
+#: library/operator.rst:425
+msgid "``a is None``"
+msgstr ""
+
+#: library/operator.rst:425
+msgid "``is_none(a)``"
+msgstr ""
+
+#: library/operator.rst:427
+msgid "``a is not None``"
+msgstr ""
+
+#: library/operator.rst:427
+msgid "``is_not_none(a)``"
+msgstr ""
+
+#: library/operator.rst:429
 msgid "Indexed Assignment"
 msgstr ""
 
-#: library/operator.rst:408
+#: library/operator.rst:429
 msgid "``obj[k] = v``"
 msgstr ""
 
-#: library/operator.rst:408
+#: library/operator.rst:429
 msgid "``setitem(obj, k, v)``"
 msgstr ""
 
-#: library/operator.rst:410
+#: library/operator.rst:431
 msgid "Indexed Deletion"
 msgstr ""
 
-#: library/operator.rst:410
+#: library/operator.rst:431
 msgid "``del obj[k]``"
 msgstr ""
 
-#: library/operator.rst:410
+#: library/operator.rst:431
 msgid "``delitem(obj, k)``"
 msgstr ""
 
-#: library/operator.rst:412
+#: library/operator.rst:433
 msgid "Indexing"
 msgstr ""
 
-#: library/operator.rst:412
+#: library/operator.rst:433
 msgid "``obj[k]``"
 msgstr ""
 
-#: library/operator.rst:412
+#: library/operator.rst:433
 msgid "``getitem(obj, k)``"
 msgstr ""
 
-#: library/operator.rst:414
+#: library/operator.rst:435
 msgid "Left Shift"
 msgstr ""
 
-#: library/operator.rst:414
+#: library/operator.rst:435
 msgid "``a << b``"
 msgstr ""
 
-#: library/operator.rst:414
+#: library/operator.rst:435
 msgid "``lshift(a, b)``"
 msgstr ""
 
-#: library/operator.rst:416
+#: library/operator.rst:437
 msgid "Modulo"
 msgstr ""
 
-#: library/operator.rst:416
+#: library/operator.rst:437
 msgid "``a % b``"
 msgstr ""
 
-#: library/operator.rst:416
+#: library/operator.rst:437
 msgid "``mod(a, b)``"
 msgstr ""
 
-#: library/operator.rst:418
+#: library/operator.rst:439
 msgid "Multiplication"
 msgstr ""
 
-#: library/operator.rst:418
+#: library/operator.rst:439
 msgid "``a * b``"
 msgstr ""
 
-#: library/operator.rst:418
+#: library/operator.rst:439
 msgid "``mul(a, b)``"
 msgstr ""
 
-#: library/operator.rst:420
+#: library/operator.rst:441
 msgid "Matrix Multiplication"
 msgstr ""
 
-#: library/operator.rst:420
+#: library/operator.rst:441
 msgid "``a @ b``"
 msgstr ""
 
-#: library/operator.rst:420
+#: library/operator.rst:441
 msgid "``matmul(a, b)``"
 msgstr ""
 
-#: library/operator.rst:422
+#: library/operator.rst:443
 msgid "Negation (Arithmetic)"
 msgstr ""
 
-#: library/operator.rst:422
+#: library/operator.rst:443
 msgid "``- a``"
 msgstr ""
 
-#: library/operator.rst:422
+#: library/operator.rst:443
 msgid "``neg(a)``"
 msgstr ""
 
-#: library/operator.rst:424
+#: library/operator.rst:445
 msgid "Negation (Logical)"
 msgstr ""
 
-#: library/operator.rst:424
+#: library/operator.rst:445
 msgid "``not a``"
 msgstr ""
 
-#: library/operator.rst:424
+#: library/operator.rst:445
 msgid "``not_(a)``"
 msgstr ""
 
-#: library/operator.rst:426
+#: library/operator.rst:447
 msgid "Positive"
 msgstr ""
 
-#: library/operator.rst:426
+#: library/operator.rst:447
 msgid "``+ a``"
 msgstr ""
 
-#: library/operator.rst:426
+#: library/operator.rst:447
 msgid "``pos(a)``"
 msgstr ""
 
-#: library/operator.rst:428
+#: library/operator.rst:449
 msgid "Right Shift"
 msgstr ""
 
-#: library/operator.rst:428
+#: library/operator.rst:449
 msgid "``a >> b``"
 msgstr ""
 
-#: library/operator.rst:428
+#: library/operator.rst:449
 msgid "``rshift(a, b)``"
 msgstr ""
 
-#: library/operator.rst:430
+#: library/operator.rst:451
 msgid "Slice Assignment"
 msgstr ""
 
-#: library/operator.rst:430
+#: library/operator.rst:451
 msgid "``seq[i:j] = values``"
 msgstr ""
 
-#: library/operator.rst:430
+#: library/operator.rst:451
 msgid "``setitem(seq, slice(i, j), values)``"
 msgstr ""
 
-#: library/operator.rst:432
+#: library/operator.rst:453
 msgid "Slice Deletion"
 msgstr ""
 
-#: library/operator.rst:432
+#: library/operator.rst:453
 msgid "``del seq[i:j]``"
 msgstr ""
 
-#: library/operator.rst:432
+#: library/operator.rst:453
 msgid "``delitem(seq, slice(i, j))``"
 msgstr ""
 
-#: library/operator.rst:434
+#: library/operator.rst:455
 msgid "Slicing"
 msgstr ""
 
-#: library/operator.rst:434
+#: library/operator.rst:455
 msgid "``seq[i:j]``"
 msgstr ""
 
-#: library/operator.rst:434
+#: library/operator.rst:455
 msgid "``getitem(seq, slice(i, j))``"
 msgstr ""
 
-#: library/operator.rst:436
+#: library/operator.rst:457
 msgid "String Formatting"
 msgstr ""
 
-#: library/operator.rst:436
+#: library/operator.rst:457
 msgid "``s % obj``"
 msgstr ""
 
-#: library/operator.rst:436
+#: library/operator.rst:457
 msgid "``mod(s, obj)``"
 msgstr ""
 
-#: library/operator.rst:438
+#: library/operator.rst:459
 msgid "Subtraction"
 msgstr ""
 
-#: library/operator.rst:438
+#: library/operator.rst:459
 msgid "``a - b``"
 msgstr ""
 
-#: library/operator.rst:438
+#: library/operator.rst:459
 msgid "``sub(a, b)``"
 msgstr ""
 
-#: library/operator.rst:440
+#: library/operator.rst:461
 msgid "Truth Test"
 msgstr ""
 
-#: library/operator.rst:440
+#: library/operator.rst:461
 msgid "``obj``"
 msgstr ""
 
-#: library/operator.rst:440
+#: library/operator.rst:461
 msgid "``truth(obj)``"
 msgstr ""
 
-#: library/operator.rst:444 library/operator.rst:452
+#: library/operator.rst:465 library/operator.rst:473
 msgid "Ordering"
 msgstr ""
 
-#: library/operator.rst:442
+#: library/operator.rst:463
 msgid "``a < b``"
 msgstr ""
 
-#: library/operator.rst:442
+#: library/operator.rst:463
 msgid "``lt(a, b)``"
 msgstr ""
 
-#: library/operator.rst:444
+#: library/operator.rst:465
 msgid "``a <= b``"
 msgstr ""
 
-#: library/operator.rst:444
+#: library/operator.rst:465
 msgid "``le(a, b)``"
 msgstr ""
 
-#: library/operator.rst:446
+#: library/operator.rst:467
 msgid "Equality"
 msgstr ""
 
-#: library/operator.rst:446
+#: library/operator.rst:467
 msgid "``a == b``"
 msgstr ""
 
-#: library/operator.rst:446
+#: library/operator.rst:467
 msgid "``eq(a, b)``"
 msgstr ""
 
-#: library/operator.rst:448
+#: library/operator.rst:469
 msgid "Difference"
 msgstr ""
 
-#: library/operator.rst:448
+#: library/operator.rst:469
 msgid "``a != b``"
 msgstr ""
 
-#: library/operator.rst:448
+#: library/operator.rst:469
 msgid "``ne(a, b)``"
 msgstr ""
 
-#: library/operator.rst:450
+#: library/operator.rst:471
 msgid "``a >= b``"
 msgstr ""
 
-#: library/operator.rst:450
+#: library/operator.rst:471
 msgid "``ge(a, b)``"
 msgstr ""
 
-#: library/operator.rst:452
+#: library/operator.rst:473
 msgid "``a > b``"
 msgstr ""
 
-#: library/operator.rst:452
+#: library/operator.rst:473
 msgid "``gt(a, b)``"
 msgstr ""
 
-#: library/operator.rst:456
+#: library/operator.rst:477
 msgid "In-place Operators"
 msgstr ""
 
-#: library/operator.rst:458
+#: library/operator.rst:479
 msgid ""
 "Many operations have an \"in-place\" version.  Listed below are functions "
 "providing a more primitive access to in-place operators than the usual "
@@ -782,7 +804,7 @@ msgid ""
 "y``."
 msgstr ""
 
-#: library/operator.rst:465
+#: library/operator.rst:486
 msgid ""
 "In those examples, note that when an in-place method is called, the "
 "computation and assignment are performed in two separate steps.  The in-"
@@ -790,71 +812,71 @@ msgid ""
 "method.  The second step, assignment, is not handled."
 msgstr ""
 
-#: library/operator.rst:470
+#: library/operator.rst:491
 msgid ""
 "For immutable targets such as strings, numbers, and tuples, the updated "
 "value is computed, but not assigned back to the input variable:"
 msgstr ""
 
-#: library/operator.rst:479
+#: library/operator.rst:500
 msgid ""
 "For mutable targets such as lists and dictionaries, the in-place method will "
 "perform the update, so no subsequent assignment is necessary:"
 msgstr ""
 
-#: library/operator.rst:491
+#: library/operator.rst:512
 msgid "``a = iadd(a, b)`` is equivalent to ``a += b``."
 msgstr ""
 
-#: library/operator.rst:497
+#: library/operator.rst:518
 msgid "``a = iand(a, b)`` is equivalent to ``a &= b``."
 msgstr ""
 
-#: library/operator.rst:503
+#: library/operator.rst:524
 msgid ""
 "``a = iconcat(a, b)`` is equivalent to ``a += b`` for *a* and *b* sequences."
 msgstr ""
 
-#: library/operator.rst:509
+#: library/operator.rst:530
 msgid "``a = ifloordiv(a, b)`` is equivalent to ``a //= b``."
 msgstr ""
 
-#: library/operator.rst:515
+#: library/operator.rst:536
 msgid "``a = ilshift(a, b)`` is equivalent to ``a <<= b``."
 msgstr ""
 
-#: library/operator.rst:521
+#: library/operator.rst:542
 msgid "``a = imod(a, b)`` is equivalent to ``a %= b``."
 msgstr ""
 
-#: library/operator.rst:527
+#: library/operator.rst:548
 msgid "``a = imul(a, b)`` is equivalent to ``a *= b``."
 msgstr ""
 
-#: library/operator.rst:533
+#: library/operator.rst:554
 msgid "``a = imatmul(a, b)`` is equivalent to ``a @= b``."
 msgstr ""
 
-#: library/operator.rst:541
+#: library/operator.rst:562
 msgid "``a = ior(a, b)`` is equivalent to ``a |= b``."
 msgstr ""
 
-#: library/operator.rst:547
+#: library/operator.rst:568
 msgid "``a = ipow(a, b)`` is equivalent to ``a **= b``."
 msgstr ""
 
-#: library/operator.rst:553
+#: library/operator.rst:574
 msgid "``a = irshift(a, b)`` is equivalent to ``a >>= b``."
 msgstr ""
 
-#: library/operator.rst:559
+#: library/operator.rst:580
 msgid "``a = isub(a, b)`` is equivalent to ``a -= b``."
 msgstr ""
 
-#: library/operator.rst:565
+#: library/operator.rst:586
 msgid "``a = itruediv(a, b)`` is equivalent to ``a /= b``."
 msgstr ""
 
-#: library/operator.rst:571
+#: library/operator.rst:592
 msgid "``a = ixor(a, b)`` is equivalent to ``a ^= b``."
 msgstr ""

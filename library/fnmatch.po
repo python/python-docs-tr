@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -96,12 +96,12 @@ msgstr ""
 
 #: library/fnmatch.rst:54
 msgid ""
-"Finally, note that :func:`functools.lru_cache` with a *maxsize* of 32768 is "
+"Finally, note that :deco:`functools.lru_cache` with a *maxsize* of 32768 is "
 "used to cache the (typed) compiled regex patterns in the following "
-"functions: :func:`fnmatch`, :func:`fnmatchcase`, :func:`.filter`."
+"functions: :func:`~fnmatch.fnmatch`, :func:`fnmatchcase`, :func:`.filter`, :func:`.filterfalse`."
 msgstr ""
 
-#: library/fnmatch.rst:61
+#: library/fnmatch.rst:62
 msgid ""
 "Test whether the filename string *name* matches the pattern string *pat*, "
 "returning ``True`` or ``False``.  Both parameters are case-normalized "
@@ -110,13 +110,13 @@ msgid ""
 "operating system."
 msgstr ""
 
-#: library/fnmatch.rst:67
+#: library/fnmatch.rst:68
 msgid ""
 "This example will print all file names in the current directory with the "
 "extension ``.txt``::"
 msgstr ""
 
-#: library/fnmatch.rst:70
+#: library/fnmatch.rst:71
 msgid ""
 "import fnmatch\n"
 "import os\n"
@@ -126,35 +126,44 @@ msgid ""
 "        print(file)"
 msgstr ""
 
-#: library/fnmatch.rst:80
+#: library/fnmatch.rst:81
 msgid ""
 "Test whether the filename string *name* matches the pattern string *pat*, "
 "returning ``True`` or ``False``; the comparison is case-sensitive and does "
 "not apply :func:`os.path.normcase`."
 msgstr ""
 
-#: library/fnmatch.rst:87
+#: library/fnmatch.rst:88
 msgid ""
 "Construct a list from those elements of the :term:`iterable` of filename "
 "strings *names* that match the pattern string *pat*. It is the same as ``[n "
 "for n in names if fnmatch(n, pat)]``, but implemented more efficiently."
 msgstr ""
 
-#: library/fnmatch.rst:95
+#: library/fnmatch.rst:96
 msgid ""
-"Return the shell-style pattern *pat* converted to a regular expression for "
-"using with :func:`re.match`. The pattern is expected to be a :class:`str`."
+"Construct a list from those elements of the :term:`iterable` of filename "
+"strings *names* that do not match the pattern string *pat*. It is the same "
+"as ``[n for n in names if not fnmatch(n, pat)]``, but implemented more "
+"efficiently."
 msgstr ""
 
-#: library/fnmatch.rst:98
+#: library/fnmatch.rst:106
+msgid ""
+"Return the shell-style pattern *pat* converted to a regular expression for "
+"using with :func:`re.prefixmatch`. The pattern is expected to be "
+"a :class:`str`."
+msgstr ""
+
+#: library/fnmatch.rst:110
 msgid "Example:"
 msgstr ""
 
-#: library/fnmatch.rst:112
+#: library/fnmatch.rst:124
 msgid "Module :mod:`glob`"
 msgstr ""
 
-#: library/fnmatch.rst:113
+#: library/fnmatch.rst:125
 msgid "Unix shell-style path expansion."
 msgstr ""
 

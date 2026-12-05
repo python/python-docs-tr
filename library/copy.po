@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -38,71 +38,77 @@ msgid "Interface summary:"
 msgstr ""
 
 #: library/copy.rst:22
-msgid "Return a shallow copy of *x*."
+msgid "Return a shallow copy of *obj*."
 msgstr ""
 
 #: library/copy.rst:27
-msgid "Return a deep copy of *x*."
+msgid "Return a deep copy of *obj*."
 msgstr ""
 
 #: library/copy.rst:32
+msgid ""
+"Creates a new object of the same type as *obj*, replacing fields with values "
+"from *changes*."
+msgstr ""
+
+#: library/copy.rst:40
 msgid "Raised for module specific errors."
 msgstr ""
 
-#: library/copy.rst:36
+#: library/copy.rst:44
 msgid ""
 "The difference between shallow and deep copying is only relevant for "
 "compound objects (objects that contain other objects, like lists or class "
 "instances):"
 msgstr ""
 
-#: library/copy.rst:39
+#: library/copy.rst:47
 msgid ""
 "A *shallow copy* constructs a new compound object and then (to the extent "
 "possible) inserts *references* into it to the objects found in the original."
 msgstr ""
 
-#: library/copy.rst:42
+#: library/copy.rst:50
 msgid ""
 "A *deep copy* constructs a new compound object and then, recursively, "
 "inserts *copies* into it of the objects found in the original."
 msgstr ""
 
-#: library/copy.rst:45
+#: library/copy.rst:53
 msgid ""
 "Two problems often exist with deep copy operations that don't exist with "
 "shallow copy operations:"
 msgstr ""
 
-#: library/copy.rst:48
+#: library/copy.rst:56
 msgid ""
 "Recursive objects (compound objects that, directly or indirectly, contain a "
 "reference to themselves) may cause a recursive loop."
 msgstr ""
 
-#: library/copy.rst:51
+#: library/copy.rst:59
 msgid ""
 "Because deep copy copies everything it may copy too much, such as data which "
 "is intended to be shared between copies."
 msgstr ""
 
-#: library/copy.rst:54
+#: library/copy.rst:62
 msgid "The :func:`deepcopy` function avoids these problems by:"
 msgstr ""
 
-#: library/copy.rst:56
+#: library/copy.rst:64
 msgid ""
 "keeping a ``memo`` dictionary of objects already copied during the current "
 "copying pass; and"
 msgstr ""
 
-#: library/copy.rst:59
+#: library/copy.rst:67
 msgid ""
 "letting user-defined classes override the copying operation or the set of "
 "components copied."
 msgstr ""
 
-#: library/copy.rst:62
+#: library/copy.rst:70
 msgid ""
 "This module does not copy types like module, method, stack trace, stack "
 "frame, file, socket, window, or any similar types.  It does \"copy\" "
@@ -111,64 +117,86 @@ msgid ""
 "the :mod:`pickle` module."
 msgstr ""
 
-#: library/copy.rst:67
+#: library/copy.rst:75
 msgid ""
-"Shallow copies of dictionaries can be made using :meth:`dict.copy`, and of "
-"lists by assigning a slice of the entire list, for example, ``copied_list = "
-"original_list[:]``."
+"Shallow copies of many collections can be made using the "
+"corresponding :meth:`!copy` method (such "
+"as :meth:`list.copy`, :meth:`dict.copy` or :meth:`set.copy`), and of "
+"sequences (such as lists or bytearrays) by making a slice of the entire "
+"sequence (``sequence[:]``). However, these methods and slicing can create an "
+"instance of the base type when copying an instance of a subclass, "
+"whereas :func:`copy.copy` normally returns an instance of the same type."
 msgstr ""
 
-#: library/copy.rst:73
+#: library/copy.rst:85
 msgid ""
 "Classes can use the same interfaces to control copying that they use to "
 "control pickling.  See the description of module :mod:`pickle` for "
-"information on these methods.  In fact, the :mod:`copy` module uses the "
+"information on these methods.  In fact, the :mod:`!copy` module uses the "
 "registered pickle functions from the :mod:`copyreg` module."
 msgstr ""
 
-#: library/copy.rst:82
+#: library/copy.rst:96
 msgid ""
 "In order for a class to define its own copy implementation, it can define "
 "special methods :meth:`~object.__copy__` and :meth:`~object.__deepcopy__`."
 msgstr ""
 
-#: library/copy.rst:88
+#: library/copy.rst:102
 msgid ""
 "Called to implement the shallow copy operation; no additional arguments are "
 "passed."
 msgstr ""
 
-#: library/copy.rst:94
+#: library/copy.rst:108
 msgid ""
 "Called to implement the deep copy operation; it is passed one argument, the "
 "*memo* dictionary.  If the ``__deepcopy__`` implementation needs to make a "
-"deep copy of a component, it should call the :func:`deepcopy` function with "
-"the component as first argument and the *memo* dictionary as second "
+"deep copy of a component, it should call the :func:`~copy.deepcopy` function "
+"with the component as first argument and the *memo* dictionary as second "
 "argument. The *memo* dictionary should be treated as an opaque object."
 msgstr ""
 
-#: library/copy.rst:103
+#: library/copy.rst:118
+msgid ""
+"Function :func:`!copy.replace` is more limited than :func:`~copy.copy` "
+"and :func:`~copy.deepcopy`, and only supports named tuples created "
+"by :func:`~collections.namedtuple`, :mod:`dataclasses`, and other classes "
+"which define method :meth:`~object.__replace__`."
+msgstr ""
+
+#: library/copy.rst:126
+msgid ""
+"This method should create a new object of the same type, replacing fields "
+"with values from *changes*."
+msgstr ""
+
+#: library/copy.rst:134
 msgid "Module :mod:`pickle`"
 msgstr ""
 
-#: library/copy.rst:104
+#: library/copy.rst:135
 msgid ""
 "Discussion of the special methods used to support object state retrieval and "
 "restoration."
 msgstr ""
 
-#: library/copy.rst:71
+#: library/copy.rst:83
 msgid "module"
 msgstr ""
 
-#: library/copy.rst:71
+#: library/copy.rst:83
 msgid "pickle"
 msgstr ""
 
-#: library/copy.rst:78
+#: library/copy.rst:90
 msgid "__copy__() (copy protocol)"
 msgstr ""
 
-#: library/copy.rst:78
+#: library/copy.rst:90
 msgid "__deepcopy__() (copy protocol)"
+msgstr ""
+
+#: library/copy.rst:115
+msgid "__replace__() (replace protocol)"
 msgstr ""

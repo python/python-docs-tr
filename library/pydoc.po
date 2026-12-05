@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -20,18 +20,18 @@ msgstr ""
 msgid ":mod:`!pydoc` --- Documentation generator and online help system"
 msgstr ""
 
-#: library/pydoc.rst:10
+#: library/pydoc.rst:7
 msgid "**Source code:** :source:`Lib/pydoc.py`"
 msgstr ""
 
-#: library/pydoc.rst:19
+#: library/pydoc.rst:16
 msgid ""
 "The :mod:`!pydoc` module automatically generates documentation from Python "
 "modules.  The documentation can be presented as pages of text on the "
 "console, served to a web browser, or saved to HTML files."
 msgstr ""
 
-#: library/pydoc.rst:23
+#: library/pydoc.rst:20
 msgid ""
 "For modules, classes, functions and methods, the displayed documentation is "
 "derived from the docstring (i.e. the :attr:`~definition.__doc__` attribute) "
@@ -42,7 +42,7 @@ msgid ""
 "(see :func:`inspect.getcomments`)."
 msgstr ""
 
-#: library/pydoc.rst:30
+#: library/pydoc.rst:27
 msgid ""
 "The built-in function :func:`help` invokes the online help system in the "
 "interactive interpreter, which uses :mod:`!pydoc` to generate its "
@@ -51,11 +51,11 @@ msgid ""
 "a script at the operating system's command prompt. For example, running ::"
 msgstr ""
 
-#: library/pydoc.rst:36
+#: library/pydoc.rst:33
 msgid "python -m pydoc sys"
 msgstr ""
 
-#: library/pydoc.rst:38
+#: library/pydoc.rst:35
 msgid ""
 "at a shell prompt will display documentation on the :mod:`sys` module, in a "
 "style similar to the manual pages shown by the Unix :program:`man` command.  "
@@ -67,7 +67,7 @@ msgid ""
 "file, then documentation is produced for that file."
 msgstr ""
 
-#: library/pydoc.rst:49
+#: library/pydoc.rst:46
 msgid ""
 "In order to find objects and their documentation, :mod:`!pydoc` imports the "
 "module(s) to be documented.  Therefore, any code on module level will be "
@@ -75,7 +75,7 @@ msgid ""
 "only execute code when a file is invoked as a script and not just imported."
 msgstr ""
 
-#: library/pydoc.rst:54
+#: library/pydoc.rst:51
 msgid ""
 "When printing output to the console, :program:`pydoc` attempts to paginate "
 "the output for easier reading.  If either the :envvar:`MANPAGER` or "
@@ -84,14 +84,14 @@ msgid ""
 "used."
 msgstr ""
 
-#: library/pydoc.rst:59
+#: library/pydoc.rst:56
 msgid ""
 "Specifying a ``-w`` flag before the argument will cause HTML documentation "
 "to be written out to a file in the current directory, instead of displaying "
 "text on the console."
 msgstr ""
 
-#: library/pydoc.rst:63
+#: library/pydoc.rst:60
 msgid ""
 "Specifying a ``-k`` flag before the argument will search the synopsis lines "
 "of all available modules for the keyword given as the argument, again in a "
@@ -99,7 +99,7 @@ msgid ""
 "module is the first line of its documentation string."
 msgstr ""
 
-#: library/pydoc.rst:68
+#: library/pydoc.rst:65
 msgid ""
 "You can also use :program:`pydoc` to start an HTTP server on the local "
 "machine that will serve documentation to visiting web "
@@ -109,7 +109,13 @@ msgid ""
 "port number will select an arbitrary unused port."
 msgstr ""
 
-#: library/pydoc.rst:74
+#: library/pydoc.rst:73
+msgid ""
+"The :mod:`!pydoc` HTTP server is intended for local use during development "
+"and is not suitable for production use."
+msgstr ""
+
+#: library/pydoc.rst:76
 msgid ""
 ":program:`python -m pydoc -n <hostname>` will start the server listening at "
 "the given hostname.  By default the hostname is 'localhost' but if you want "
@@ -118,7 +124,7 @@ msgid ""
 "especially useful if you want to run pydoc from within a container."
 msgstr ""
 
-#: library/pydoc.rst:80
+#: library/pydoc.rst:82
 msgid ""
 ":program:`python -m pydoc -b` will start the server and additionally open a "
 "web browser to a module index page.  Each served page has a navigation bar "
@@ -127,7 +133,7 @@ msgid ""
 "*Topics* and *Keywords* pages."
 msgstr ""
 
-#: library/pydoc.rst:86
+#: library/pydoc.rst:88
 msgid ""
 "When :program:`pydoc` generates documentation, it uses the current "
 "environment and path to locate modules.  Thus, invoking :program:`pydoc "
@@ -135,7 +141,7 @@ msgid ""
 "started the Python interpreter and typed ``import spam``."
 msgstr ""
 
-#: library/pydoc.rst:91
+#: library/pydoc.rst:93
 msgid ""
 "Module docs for core modules are assumed to reside in ``https://"
 "docs.python.org/X.Y/library/`` where ``X`` and ``Y`` are the major and minor "
@@ -144,37 +150,37 @@ msgid ""
 "to a local directory containing the Library Reference Manual pages."
 msgstr ""
 
-#: library/pydoc.rst:98
+#: library/pydoc.rst:100
 msgid "Added the ``-b`` option."
 msgstr ""
 
-#: library/pydoc.rst:101
+#: library/pydoc.rst:103
 msgid "The ``-g`` command line option was removed."
 msgstr ""
 
-#: library/pydoc.rst:104
+#: library/pydoc.rst:106
 msgid ""
 ":mod:`!pydoc` now uses :func:`inspect.signature` rather "
 "than :func:`inspect.getfullargspec` to extract signature information from "
 "callables."
 msgstr ""
 
-#: library/pydoc.rst:109
+#: library/pydoc.rst:111
 msgid "Added the ``-n`` option."
 msgstr ""
 
-#: library/pydoc.rst:12
+#: library/pydoc.rst:9
 msgid "documentation"
 msgstr ""
 
-#: library/pydoc.rst:12
+#: library/pydoc.rst:9
 msgid "generation"
 msgstr ""
 
-#: library/pydoc.rst:12
+#: library/pydoc.rst:9
 msgid "online"
 msgstr ""
 
-#: library/pydoc.rst:12
+#: library/pydoc.rst:9
 msgid "help"
 msgstr ""
