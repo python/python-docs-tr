@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -20,24 +20,24 @@ msgstr ""
 msgid ":mod:`!urllib.request` --- Extensible library for opening URLs"
 msgstr ""
 
-#: library/urllib.request.rst:11
+#: library/urllib.request.rst:7
 msgid "**Source code:** :source:`Lib/urllib/request.py`"
 msgstr ""
 
-#: library/urllib.request.rst:15
+#: library/urllib.request.rst:11
 msgid ""
-"The :mod:`urllib.request` module defines functions and classes which help in "
-"opening URLs (mostly HTTP) in a complex world --- basic and digest "
+"The :mod:`!urllib.request` module defines functions and classes which help "
+"in opening URLs (mostly HTTP) in a complex world --- basic and digest "
 "authentication, redirections, cookies and more."
 msgstr ""
 
-#: library/urllib.request.rst:21
+#: library/urllib.request.rst:17
 msgid ""
 "The `Requests package <https://requests.readthedocs.io/en/master/>`_ is "
 "recommended for a higher-level HTTP client interface."
 msgstr ""
 
-#: library/urllib.request.rst:26
+#: library/urllib.request.rst:22
 msgid ""
 "On macOS it is unsafe to use this module in programs using :func:`os.fork` "
 "because the :func:`getproxies` implementation for macOS uses a higher-level "
@@ -51,35 +51,34 @@ msgstr ""
 
 #: includes/wasm-notavail.rst:5
 msgid ""
-"This module does not work or is not available on WebAssembly platforms "
-"``wasm32-emscripten`` and ``wasm32-wasi``. See :ref:`wasm-availability` for "
-"more information."
+"This module does not work or is not available on WebAssembly. See :ref:`wasm-"
+"availability` for more information."
 msgstr ""
 
-#: library/urllib.request.rst:34
-msgid "The :mod:`urllib.request` module defines the following functions:"
+#: library/urllib.request.rst:30
+msgid "The :mod:`!urllib.request` module defines the following functions:"
 msgstr ""
 
-#: library/urllib.request.rst:39
+#: library/urllib.request.rst:35
 msgid ""
 "Open *url*, which can be either a string containing a valid, properly "
 "encoded URL, or a :class:`Request` object."
 msgstr ""
 
-#: library/urllib.request.rst:42
+#: library/urllib.request.rst:38
 msgid ""
 "*data* must be an object specifying additional data to be sent to the "
 "server, or ``None`` if no such data is needed.  See :class:`Request` for "
 "details."
 msgstr ""
 
-#: library/urllib.request.rst:46
+#: library/urllib.request.rst:42
 msgid ""
 "urllib.request module uses HTTP/1.1 and includes ``Connection:close`` header "
 "in its HTTP requests."
 msgstr ""
 
-#: library/urllib.request.rst:49
+#: library/urllib.request.rst:45
 msgid ""
 "The optional *timeout* parameter specifies a timeout in seconds for blocking "
 "operations like the connection attempt (if not specified, the global default "
@@ -87,34 +86,21 @@ msgid ""
 "FTP connections."
 msgstr ""
 
-#: library/urllib.request.rst:54
+#: library/urllib.request.rst:50
 msgid ""
 "If *context* is specified, it must be a :class:`ssl.SSLContext` instance "
 "describing the various SSL options. "
 "See :class:`~http.client.HTTPSConnection` for more details."
 msgstr ""
 
-#: library/urllib.request.rst:58
-msgid ""
-"The optional *cafile* and *capath* parameters specify a set of trusted CA "
-"certificates for HTTPS requests.  *cafile* should point to a single file "
-"containing a bundle of CA certificates, whereas *capath* should point to a "
-"directory of hashed certificate files.  More information can be found "
-"in :meth:`ssl.SSLContext.load_verify_locations`."
-msgstr ""
-
-#: library/urllib.request.rst:64
-msgid "The *cadefault* parameter is ignored."
-msgstr ""
-
-#: library/urllib.request.rst:66
+#: library/urllib.request.rst:54
 msgid ""
 "This function always returns an object which can work as a :term:`context "
 "manager` and has the properties *url*, *headers*, and *status*. "
 "See :class:`urllib.response.addinfourl` for more detail on these properties."
 msgstr ""
 
-#: library/urllib.request.rst:70
+#: library/urllib.request.rst:58
 msgid ""
 "For HTTP and HTTPS URLs, this function returns "
 "a :class:`http.client.HTTPResponse` object slightly modified. In addition to "
@@ -124,25 +110,37 @@ msgid ""
 "specified in the documentation for :class:`~http.client.HTTPResponse`."
 msgstr ""
 
-#: library/urllib.request.rst:78
+#: library/urllib.request.rst:66
 msgid ""
-"For FTP, file, and data URLs and requests explicitly handled by "
-"legacy :class:`URLopener` and :class:`FancyURLopener` classes, this function "
-"returns a :class:`urllib.response.addinfourl` object."
+"For FTP, file, and data URLs, this function returns "
+"a :class:`urllib.response.addinfourl` object."
 msgstr ""
 
-#: library/urllib.request.rst:82
+#: library/urllib.request.rst:69
 msgid "Raises :exc:`~urllib.error.URLError` on protocol errors."
 msgstr ""
 
-#: library/urllib.request.rst:84
+#: library/urllib.request.rst:71
+msgid ""
+"Exceptions raised while reading or parsing an HTTP response are not wrapped "
+"in :exc:`~urllib.error.URLError` and propagate unchanged. These include "
+"subclasses of :exc:`http.client.HTTPException`, such "
+"as :exc:`~http.client.BadStatusLine` for a malformed status line, and "
+"subclasses of :exc:`OSError`, such as :exc:`TimeoutError` if the server does "
+"not respond within *timeout* seconds, "
+"or :exc:`~http.client.RemoteDisconnected` if the server closes the "
+"connection without sending a response.  :exc:`ValueError` is raised if *url* "
+"is not a valid URL."
+msgstr ""
+
+#: library/urllib.request.rst:81
 msgid ""
 "Note that ``None`` may be returned if no handler handles the request (though "
 "the default installed global :class:`OpenerDirector` "
 "uses :class:`UnknownHandler` to ensure this never happens)."
 msgstr ""
 
-#: library/urllib.request.rst:88
+#: library/urllib.request.rst:85
 msgid ""
 "In addition, if proxy settings are detected (for example, when a ``*_proxy`` "
 "environment variable like :envvar:`!http_proxy` is "
@@ -150,7 +148,7 @@ msgid ""
 "are handled through the proxy."
 msgstr ""
 
-#: library/urllib.request.rst:93
+#: library/urllib.request.rst:90
 msgid ""
 "The legacy ``urllib.urlopen`` function from Python 2.6 and earlier has been "
 "discontinued; :func:`urllib.request.urlopen` corresponds to the old "
@@ -159,51 +157,49 @@ msgid ""
 "using :class:`ProxyHandler` objects."
 msgstr ""
 
-#: library/urllib.request.rst:101
+#: library/urllib.request.rst:98
 msgid ""
 "The default opener raises an :ref:`auditing event <auditing>` "
 "``urllib.Request`` with arguments ``fullurl``, ``data``, ``headers``, "
 "``method`` taken from the request object."
 msgstr ""
 
-#: library/urllib.request.rst:105
+#: library/urllib.request.rst:102
 msgid "*cafile* and *capath* were added."
 msgstr ""
 
-#: library/urllib.request.rst:108
+#: library/urllib.request.rst:105
 msgid ""
 "HTTPS virtual hosts are now supported if possible (that is, "
 "if :const:`ssl.HAS_SNI` is true)."
 msgstr ""
 
-#: library/urllib.request.rst:111
+#: library/urllib.request.rst:108
 msgid "*data* can be an iterable object."
 msgstr ""
 
-#: library/urllib.request.rst:113
+#: library/urllib.request.rst:110
 msgid "*cadefault* was added."
 msgstr ""
 
-#: library/urllib.request.rst:116
+#: library/urllib.request.rst:113
 msgid "*context* was added."
 msgstr ""
 
-#: library/urllib.request.rst:119
+#: library/urllib.request.rst:116
 msgid ""
 "HTTPS connection now send an ALPN extension with protocol indicator ``http/"
 "1.1`` when no *context* is given. Custom *context* should set ALPN protocols "
 "with :meth:`~ssl.SSLContext.set_alpn_protocols`."
 msgstr ""
 
-#: library/urllib.request.rst:126
+#: library/urllib.request.rst:121
 msgid ""
-"*cafile*, *capath* and *cadefault* are deprecated in favor of *context*. "
-"Please use :meth:`ssl.SSLContext.load_cert_chain` instead, or "
-"let :func:`ssl.create_default_context` select the system's trusted CA "
-"certificates for you."
+"Remove *cafile*, *capath* and *cadefault* parameters: use the *context* "
+"parameter instead."
 msgstr ""
 
-#: library/urllib.request.rst:134
+#: library/urllib.request.rst:128
 msgid ""
 "Install an :class:`OpenerDirector` instance as the default global opener. "
 "Installing an opener is only necessary if you want urlopen to use that "
@@ -213,7 +209,7 @@ msgid ""
 "will work."
 msgstr ""
 
-#: library/urllib.request.rst:144
+#: library/urllib.request.rst:138
 msgid ""
 "Return an :class:`OpenerDirector` instance, which chains the handlers in the "
 "order given. *handler*\\s can be either instances of :class:`BaseHandler`, "
@@ -225,51 +221,109 @@ msgid ""
 "detected), :class:`UnknownHandler`, :class:`HTTPHandler`, :class:`HTTPDefaultErrorHandler`, :class:`HTTPRedirectHandler`, :class:`FTPHandler`, :class:`FileHandler`, :class:`HTTPErrorProcessor`."
 msgstr ""
 
-#: library/urllib.request.rst:154
+#: library/urllib.request.rst:148
 msgid ""
 "If the Python installation has SSL support (i.e., if the :mod:`ssl` module "
 "can be imported), :class:`HTTPSHandler` will also be added."
 msgstr ""
 
-#: library/urllib.request.rst:157
+#: library/urllib.request.rst:151
 msgid ""
 "A :class:`BaseHandler` subclass may also change its :attr:`handler_order` "
 "attribute to modify its position in the handlers list."
 msgstr ""
 
-#: library/urllib.request.rst:163
+#: library/urllib.request.rst:157
 msgid ""
 "Convert the given local path to a ``file:`` URL. This function "
-"uses :func:`~urllib.parse.quote` function to encode the path. For historical "
-"reasons, the return value omits the ``file:`` scheme prefix. This example "
-"shows the function being used on Windows::"
+"uses :func:`~urllib.parse.quote` function to encode the path."
 msgstr ""
 
-#: library/urllib.request.rst:168
+#: library/urllib.request.rst:160
+msgid ""
+"If *add_scheme* is false (the default), the return value omits the ``file:`` "
+"scheme prefix. Set *add_scheme* to true to return a complete URL."
+msgstr ""
+
+#: library/urllib.request.rst:201
+msgid "This example shows the function being used on Windows::"
+msgstr ""
+
+#: library/urllib.request.rst:165
 msgid ""
 ">>> from urllib.request import pathname2url\n"
 ">>> path = 'C:\\\\Program Files'\n"
-">>> 'file:' + pathname2url(path)\n"
+">>> pathname2url(path, add_scheme=True)\n"
 "'file:///C:/Program%20Files'"
 msgstr ""
 
-#: library/urllib.request.rst:176
+#: library/urllib.request.rst:208
 msgid ""
-"Convert the given ``file:`` URL to a local path. This function "
-"uses :func:`~urllib.parse.unquote` to decode the URL. For historical "
-"reasons, the given value *must* omit the ``file:`` scheme prefix. This "
-"example shows the function being used on Windows::"
+"Windows drive letters are no longer converted to uppercase, and ``:`` "
+"characters not following a drive letter no longer cause an :exc:`OSError` "
+"exception to be raised on Windows."
 msgstr ""
 
-#: library/urllib.request.rst:181
+#: library/urllib.request.rst:175
+msgid ""
+"Paths beginning with a slash are converted to URLs with authority sections. "
+"For example, the path ``/etc/hosts`` is converted to the URL ``///etc/"
+"hosts``."
+msgstr ""
+
+#: library/urllib.request.rst:180
+msgid "The *add_scheme* parameter was added."
+msgstr ""
+
+#: library/urllib.request.rst:186
+msgid ""
+"Convert the given ``file:`` URL to a local path. This function "
+"uses :func:`~urllib.parse.unquote` to decode the URL."
+msgstr ""
+
+#: library/urllib.request.rst:189
+msgid ""
+"If *require_scheme* is false (the default), the given value should omit a "
+"``file:`` scheme prefix. If *require_scheme* is set to true, the given value "
+"should include the prefix; a :exc:`~urllib.error.URLError` is raised if it "
+"doesn't."
+msgstr ""
+
+#: library/urllib.request.rst:194
+msgid ""
+"The URL authority is discarded if it is empty, ``localhost``, or the local "
+"hostname. Otherwise, if *resolve_host* is set to true, the authority is "
+"resolved using :func:`socket.gethostbyname` and discarded if it matches a "
+"local IP address (as per :rfc:`RFC 8089 §3 <8089#section-3>`). If the "
+"authority is still unhandled, then on Windows a UNC path is returned, and on "
+"other platforms a :exc:`~urllib.error.URLError` is raised."
+msgstr ""
+
+#: library/urllib.request.rst:203
 msgid ""
 ">>> from urllib.request import url2pathname\n"
 ">>> url = 'file:///C:/Program%20Files'\n"
-">>> url2pathname(url.removeprefix('file:'))\n"
+">>> url2pathname(url, require_scheme=True)\n"
 "'C:\\\\Program Files'"
 msgstr ""
 
-#: library/urllib.request.rst:188
+#: library/urllib.request.rst:213
+msgid ""
+"The URL authority is discarded if it matches the local hostname. Otherwise, "
+"if the authority isn't empty or ``localhost``, then on Windows a UNC path is "
+"returned (as before), and on other platforms a :exc:`~urllib.error.URLError` "
+"is raised."
+msgstr ""
+
+#: library/urllib.request.rst:219
+msgid "The URL query and fragment components are discarded if present."
+msgstr ""
+
+#: library/urllib.request.rst:222
+msgid "The *require_scheme* and *resolve_host* parameters were added."
+msgstr ""
+
+#: library/urllib.request.rst:228
 msgid ""
 "This helper function returns a dictionary of scheme to proxy server URL "
 "mappings. It scans the environment for variables named ``<scheme>_proxy``, "
@@ -279,7 +333,7 @@ msgid ""
 "uppercase environment variables exist (and disagree), lowercase is preferred."
 msgstr ""
 
-#: library/urllib.request.rst:198
+#: library/urllib.request.rst:238
 msgid ""
 "If the environment variable ``REQUEST_METHOD`` is set, which usually "
 "indicates your script is running in a CGI environment, the environment "
@@ -290,19 +344,19 @@ msgid ""
 "(or at least the ``_proxy`` suffix)."
 msgstr ""
 
-#: library/urllib.request.rst:207
+#: library/urllib.request.rst:247
 msgid "The following classes are provided:"
 msgstr ""
 
-#: library/urllib.request.rst:211
+#: library/urllib.request.rst:251
 msgid "This class is an abstraction of a URL request."
 msgstr ""
 
-#: library/urllib.request.rst:213
+#: library/urllib.request.rst:253
 msgid "*url* should be a string containing a valid, properly encoded URL."
 msgstr ""
 
-#: library/urllib.request.rst:215
+#: library/urllib.request.rst:255
 msgid ""
 "*data* must be an object specifying additional data to send to the server, "
 "or ``None`` if no such data is needed.  Currently HTTP requests are the only "
@@ -315,7 +369,7 @@ msgid ""
 "iterables."
 msgstr ""
 
-#: library/urllib.request.rst:225
+#: library/urllib.request.rst:265
 msgid ""
 "For an HTTP POST request method, *data* should be a buffer in the "
 "standard :mimetype:`application/x-www-form-urlencoded` format.  "
@@ -324,7 +378,7 @@ msgid ""
 "bytes before being used as the *data* parameter."
 msgstr ""
 
-#: library/urllib.request.rst:231
+#: library/urllib.request.rst:271
 msgid ""
 "*headers* should be a dictionary, and will be treated as "
 "if :meth:`add_header` was called with each key and value as arguments. This "
@@ -337,7 +391,7 @@ msgid ""
 "case."
 msgstr ""
 
-#: library/urllib.request.rst:242
+#: library/urllib.request.rst:282
 msgid ""
 "An appropriate ``Content-Type`` header should be included if the *data* "
 "argument is present.  If this header has not been provided and *data* is not "
@@ -345,13 +399,13 @@ msgid ""
 "as a default."
 msgstr ""
 
-#: library/urllib.request.rst:247
+#: library/urllib.request.rst:287
 msgid ""
 "The next two arguments are only of interest for correct handling of third-"
 "party HTTP cookies:"
 msgstr ""
 
-#: library/urllib.request.rst:250
+#: library/urllib.request.rst:290
 msgid ""
 "*origin_req_host* should be the request-host of the origin transaction, as "
 "defined by :rfc:`2965`.  It defaults to "
@@ -361,7 +415,7 @@ msgid ""
 "of the request for the page containing the image."
 msgstr ""
 
-#: library/urllib.request.rst:258
+#: library/urllib.request.rst:298
 msgid ""
 "*unverifiable* should indicate whether the request is unverifiable, as "
 "defined by :rfc:`2965`.  It defaults to ``False``.  An unverifiable request "
@@ -370,7 +424,7 @@ msgid ""
 "option to approve the automatic fetching of the image, this should be true."
 msgstr ""
 
-#: library/urllib.request.rst:265
+#: library/urllib.request.rst:305
 msgid ""
 "*method* should be a string that indicates the HTTP request method that will "
 "be used (e.g. ``'HEAD'``).  If provided, its value is stored in "
@@ -380,7 +434,7 @@ msgid ""
 "the :attr:`~Request.method` attribute in the class itself."
 msgstr ""
 
-#: library/urllib.request.rst:273
+#: library/urllib.request.rst:313
 msgid ""
 "The request will not work as expected if the data object is unable to "
 "deliver its content more than once (e.g. a file or an iterable that can "
@@ -390,49 +444,49 @@ msgid ""
 "library."
 msgstr ""
 
-#: library/urllib.request.rst:280
+#: library/urllib.request.rst:320
 msgid ":attr:`Request.method` argument is added to the Request class."
 msgstr ""
 
-#: library/urllib.request.rst:283
+#: library/urllib.request.rst:323
 msgid "Default :attr:`Request.method` may be indicated at the class level."
 msgstr ""
 
-#: library/urllib.request.rst:286
+#: library/urllib.request.rst:326
 msgid ""
 "Do not raise an error if the ``Content-Length`` has not been provided and "
 "*data* is neither ``None`` nor a bytes object. Fall back to use chunked "
 "transfer encoding instead."
 msgstr ""
 
-#: library/urllib.request.rst:293
+#: library/urllib.request.rst:333
 msgid ""
 "The :class:`OpenerDirector` class opens URLs via :class:`BaseHandler`\\ s "
 "chained together. It manages the chaining of handlers, and recovery from "
 "errors."
 msgstr ""
 
-#: library/urllib.request.rst:299
+#: library/urllib.request.rst:339
 msgid ""
 "This is the base class for all registered handlers --- and handles only the "
 "simple mechanics of registration."
 msgstr ""
 
-#: library/urllib.request.rst:305
+#: library/urllib.request.rst:345
 msgid ""
 "A class which defines a default handler for HTTP error responses; all "
 "responses are turned into :exc:`~urllib.error.HTTPError` exceptions."
 msgstr ""
 
-#: library/urllib.request.rst:311
+#: library/urllib.request.rst:351
 msgid "A class to handle redirections."
 msgstr ""
 
-#: library/urllib.request.rst:316
+#: library/urllib.request.rst:356
 msgid "A class to handle HTTP Cookies."
 msgstr ""
 
-#: library/urllib.request.rst:321
+#: library/urllib.request.rst:361
 msgid ""
 "Cause requests to go through a proxy. If *proxies* is given, it must be a "
 "dictionary mapping protocol names to URLs of proxies. The default is to read "
@@ -443,11 +497,11 @@ msgid ""
 "Configuration Framework."
 msgstr ""
 
-#: library/urllib.request.rst:329
+#: library/urllib.request.rst:369
 msgid "To disable autodetected proxy pass an empty dictionary."
 msgstr ""
 
-#: library/urllib.request.rst:331
+#: library/urllib.request.rst:371
 msgid ""
 "The :envvar:`no_proxy` environment variable can be used to specify hosts "
 "which shouldn't be reached via proxy; if set, it should be a comma-separated "
@@ -455,24 +509,31 @@ msgid ""
 "``cern.ch,ncsa.uiuc.edu,some.host:8080``."
 msgstr ""
 
-#: library/urllib.request.rst:338
+#: library/urllib.request.rst:378
 msgid ""
 "``HTTP_PROXY`` will be ignored if a variable ``REQUEST_METHOD`` is set; see "
 "the documentation on :func:`~urllib.request.getproxies`."
 msgstr ""
 
-#: library/urllib.request.rst:344
+#: library/urllib.request.rst:381
+msgid ""
+"Because *proxies* holds at most one proxy for each protocol, it cannot use a "
+"proxy auto-config (PAC) file, which selects a proxy for each URL.  "
+"See :ref:`this example <urllib-request-pac>` for one way to use a PAC file."
+msgstr ""
+
+#: library/urllib.request.rst:389
 msgid "Keep a database of  ``(realm, uri) -> (user, password)`` mappings."
 msgstr ""
 
-#: library/urllib.request.rst:349
+#: library/urllib.request.rst:394
 msgid ""
 "Keep a database of  ``(realm, uri) -> (user, password)`` mappings. A realm "
 "of ``None`` is considered a catch-all realm, which is searched if no other "
 "realm fits."
 msgstr ""
 
-#: library/urllib.request.rst:356
+#: library/urllib.request.rst:401
 msgid ""
 "A variant of :class:`HTTPPasswordMgrWithDefaultRealm` that also has a "
 "database of ``uri -> is_authenticated`` mappings.  Can be used by a "
@@ -480,7 +541,7 @@ msgid ""
 "immediately instead of waiting for a ``401`` response first."
 msgstr ""
 
-#: library/urllib.request.rst:366
+#: library/urllib.request.rst:411
 msgid ""
 "This is a mixin class that helps with HTTP authentication, both to the "
 "remote host and to a proxy. *password_mgr*, if given, should be something "
@@ -495,15 +556,15 @@ msgid ""
 "not sent, and then if a ``401`` response is received the request is re-sent "
 "with the authentication credentials.  If authentication succeeds, "
 "``update_authenticated`` is called to set ``is_authenticated`` ``True`` for "
-"the URI, so that subsequent requests to the URI or any of its super-URIs "
+"the URI, so that subsequent requests to the URI itself or any path below it "
 "will automatically include the authentication credentials."
 msgstr ""
 
-#: library/urllib.request.rst:383
+#: library/urllib.request.rst:428
 msgid "Added ``is_authenticated`` support."
 msgstr ""
 
-#: library/urllib.request.rst:389
+#: library/urllib.request.rst:434
 msgid ""
 "Handle authentication with the remote host. *password_mgr*, if given, should "
 "be something that is compatible with :class:`HTTPPasswordMgr`; refer to "
@@ -512,7 +573,7 @@ msgid ""
 "presented with a wrong Authentication scheme."
 msgstr ""
 
-#: library/urllib.request.rst:432
+#: library/urllib.request.rst:480
 msgid ""
 "Handle authentication with the proxy. *password_mgr*, if given, should be "
 "something that is compatible with :class:`HTTPPasswordMgr`; refer to "
@@ -520,7 +581,7 @@ msgid ""
 "be supported."
 msgstr ""
 
-#: library/urllib.request.rst:406
+#: library/urllib.request.rst:451
 msgid ""
 "This is a mixin class that helps with HTTP authentication, both to the "
 "remote host and to a proxy. *password_mgr*, if given, should be something "
@@ -529,7 +590,11 @@ msgid ""
 "be supported."
 msgstr ""
 
-#: library/urllib.request.rst:415
+#: library/urllib.request.rst:457
+msgid "Added support for HTTP digest authentication algorithm ``SHA-256``."
+msgstr ""
+
+#: library/urllib.request.rst:463
 msgid ""
 "Handle authentication with the remote host. *password_mgr*, if given, should "
 "be something that is compatible with :class:`HTTPPasswordMgr`; refer to "
@@ -542,108 +607,108 @@ msgid ""
 "Digest or Basic."
 msgstr ""
 
-#: library/urllib.request.rst:425
+#: library/urllib.request.rst:473
 msgid "Raise :exc:`ValueError` on unsupported Authentication Scheme."
 msgstr ""
 
-#: library/urllib.request.rst:440
+#: library/urllib.request.rst:488
 msgid "A class to handle opening of HTTP URLs."
 msgstr ""
 
-#: library/urllib.request.rst:445
+#: library/urllib.request.rst:493
 msgid ""
 "A class to handle opening of HTTPS URLs.  *context* and *check_hostname* "
 "have the same meaning as in :class:`http.client.HTTPSConnection`."
 msgstr ""
 
-#: library/urllib.request.rst:448
+#: library/urllib.request.rst:496
 msgid "*context* and *check_hostname* were added."
 msgstr ""
 
-#: library/urllib.request.rst:454
+#: library/urllib.request.rst:502
 msgid "Open local files."
 msgstr ""
 
-#: library/urllib.request.rst:458
+#: library/urllib.request.rst:506
 msgid "Open data URLs."
 msgstr ""
 
-#: library/urllib.request.rst:464
+#: library/urllib.request.rst:512
 msgid "Open FTP URLs."
 msgstr ""
 
-#: library/urllib.request.rst:469
+#: library/urllib.request.rst:517
 msgid ""
 "Open FTP URLs, keeping a cache of open FTP connections to minimize delays."
 msgstr ""
 
-#: library/urllib.request.rst:474
+#: library/urllib.request.rst:522
 msgid "A catch-all class to handle unknown URLs."
 msgstr ""
 
-#: library/urllib.request.rst:1191
+#: library/urllib.request.rst:1249
 msgid "Process HTTP error responses."
 msgstr ""
 
-#: library/urllib.request.rst:485
+#: library/urllib.request.rst:533
 msgid "Request Objects"
 msgstr ""
 
-#: library/urllib.request.rst:487
+#: library/urllib.request.rst:535
 msgid ""
 "The following methods describe :class:`Request`'s public interface, and so "
 "all may be overridden in subclasses.  It also defines several public "
 "attributes that can be used by clients to inspect the parsed request."
 msgstr ""
 
-#: library/urllib.request.rst:494
+#: library/urllib.request.rst:542
 msgid "The original URL passed to the constructor."
 msgstr ""
 
-#: library/urllib.request.rst:498
+#: library/urllib.request.rst:546
 msgid ""
 "Request.full_url is a property with setter, getter and a deleter. "
 "Getting :attr:`~Request.full_url` returns the original request URL with the "
 "fragment, if it was present."
 msgstr ""
 
-#: library/urllib.request.rst:504
+#: library/urllib.request.rst:552
 msgid "The URI scheme."
 msgstr ""
 
-#: library/urllib.request.rst:508
+#: library/urllib.request.rst:556
 msgid ""
 "The URI authority, typically a host, but may also contain a port separated "
 "by a colon."
 msgstr ""
 
-#: library/urllib.request.rst:513
+#: library/urllib.request.rst:561
 msgid "The original host for the request, without port."
 msgstr ""
 
-#: library/urllib.request.rst:517
+#: library/urllib.request.rst:565
 msgid ""
 "The URI path.  If the :class:`Request` uses a proxy, then selector will be "
 "the full URL that is passed to the proxy."
 msgstr ""
 
-#: library/urllib.request.rst:522
+#: library/urllib.request.rst:570
 msgid "The entity body for the request, or ``None`` if not specified."
 msgstr ""
 
-#: library/urllib.request.rst:524
+#: library/urllib.request.rst:572
 msgid ""
 "Changing value of :attr:`Request.data` now deletes \"Content-Length\" header "
 "if it was previously set or calculated."
 msgstr ""
 
-#: library/urllib.request.rst:530
+#: library/urllib.request.rst:578
 msgid ""
 "boolean, indicates whether the request is unverifiable as defined "
 "by :rfc:`2965`."
 msgstr ""
 
-#: library/urllib.request.rst:535
+#: library/urllib.request.rst:583
 msgid ""
 "The HTTP request method to use.  By default its value is :const:`None`, "
 "which means that :meth:`~Request.get_method` will do its normal computation "
@@ -654,13 +719,13 @@ msgid ""
 "argument."
 msgstr ""
 
-#: library/urllib.request.rst:545
+#: library/urllib.request.rst:593
 msgid ""
 "A default value can now be set in subclasses; previously it could only be "
 "set via the constructor argument."
 msgstr ""
 
-#: library/urllib.request.rst:552
+#: library/urllib.request.rst:600
 msgid ""
 "Return a string indicating the HTTP request method.  "
 "If :attr:`Request.method` is not ``None``, return its value, otherwise "
@@ -668,11 +733,11 @@ msgid ""
 "not. This is only meaningful for HTTP requests."
 msgstr ""
 
-#: library/urllib.request.rst:557
+#: library/urllib.request.rst:605
 msgid "get_method now looks at the value of :attr:`Request.method`."
 msgstr ""
 
-#: library/urllib.request.rst:563
+#: library/urllib.request.rst:611
 msgid ""
 "Add another header to the request.  Headers are currently ignored by all "
 "handlers except HTTP handlers, where they are added to the list of headers "
@@ -684,64 +749,64 @@ msgid ""
 "headers added using this method are also added to redirected requests."
 msgstr ""
 
-#: library/urllib.request.rst:575
+#: library/urllib.request.rst:623
 msgid "Add a header that will not be added to a redirected request."
 msgstr ""
 
-#: library/urllib.request.rst:580
+#: library/urllib.request.rst:628
 msgid ""
 "Return whether the instance has the named header (checks both regular and "
 "unredirected)."
 msgstr ""
 
-#: library/urllib.request.rst:586
+#: library/urllib.request.rst:634
 msgid ""
 "Remove named header from the request instance (both from regular and "
 "unredirected headers)."
 msgstr ""
 
-#: library/urllib.request.rst:594
+#: library/urllib.request.rst:642
 msgid "Return the URL given in the constructor."
 msgstr ""
 
-#: library/urllib.request.rst:598
+#: library/urllib.request.rst:646
 msgid "Returns :attr:`Request.full_url`"
 msgstr ""
 
-#: library/urllib.request.rst:603
+#: library/urllib.request.rst:651
 msgid ""
 "Prepare the request by connecting to a proxy server. The *host* and *type* "
 "will replace those of the instance, and the instance's selector will be the "
 "original URL given in the constructor."
 msgstr ""
 
-#: library/urllib.request.rst:610
+#: library/urllib.request.rst:658
 msgid ""
 "Return the value of the given header. If the header is not present, return "
 "the default value."
 msgstr ""
 
-#: library/urllib.request.rst:616
+#: library/urllib.request.rst:664
 msgid ""
 "Return a list of tuples (header_name, header_value) of the Request headers."
 msgstr ""
 
-#: library/urllib.request.rst:618
+#: library/urllib.request.rst:666
 msgid ""
 "The request methods add_data, has_data, get_data, get_type, get_host, "
 "get_selector, get_origin_req_host and is_unverifiable that were deprecated "
 "since 3.3 have been removed."
 msgstr ""
 
-#: library/urllib.request.rst:627
+#: library/urllib.request.rst:675
 msgid "OpenerDirector Objects"
 msgstr ""
 
-#: library/urllib.request.rst:629
+#: library/urllib.request.rst:677
 msgid ":class:`OpenerDirector` instances have the following methods:"
 msgstr ""
 
-#: library/urllib.request.rst:634
+#: library/urllib.request.rst:682
 msgid ""
 "*handler* should be an instance of :class:`BaseHandler`.  The following "
 "methods are searched, and added to the possible chains (note that HTTP "
@@ -752,53 +817,53 @@ msgid ""
 "example :meth:`http_error_404` would handle HTTP 404 errors."
 msgstr ""
 
-#: library/urllib.request.rst:642
+#: library/urllib.request.rst:690
 msgid ""
 ":meth:`!<protocol>_open` --- signal that the handler knows how to open "
 "*protocol* URLs."
 msgstr ""
 
-#: library/urllib.request.rst:645
+#: library/urllib.request.rst:693
 msgid "See |protocol_open|_ for more information."
 msgstr ""
 
-#: library/urllib.request.rst:647
+#: library/urllib.request.rst:695
 msgid ""
 ":meth:`!http_error_\\<type\\>` --- signal that the handler knows how to "
 "handle HTTP errors with HTTP error code *type*."
 msgstr ""
 
-#: library/urllib.request.rst:650
+#: library/urllib.request.rst:698
 msgid "See |http_error_nnn|_ for more information."
 msgstr ""
 
-#: library/urllib.request.rst:652
+#: library/urllib.request.rst:700
 msgid ""
 ":meth:`!<protocol>_error` --- signal that the handler knows how to handle "
 "errors from (non-\\ ``http``) *protocol*."
 msgstr ""
 
-#: library/urllib.request.rst:655
+#: library/urllib.request.rst:703
 msgid ""
 ":meth:`!<protocol>_request` --- signal that the handler knows how to pre-"
 "process *protocol* requests."
 msgstr ""
 
-#: library/urllib.request.rst:658
+#: library/urllib.request.rst:706
 msgid "See |protocol_request|_ for more information."
 msgstr ""
 
-#: library/urllib.request.rst:660
+#: library/urllib.request.rst:708
 msgid ""
 ":meth:`!<protocol>_response` --- signal that the handler knows how to post-"
 "process *protocol* responses."
 msgstr ""
 
-#: library/urllib.request.rst:663
+#: library/urllib.request.rst:711
 msgid "See |protocol_response|_ for more information."
 msgstr ""
 
-#: library/urllib.request.rst:672
+#: library/urllib.request.rst:720
 msgid ""
 "Open the given *url* (which can be a request object or a string), optionally "
 "passing the given *data*. Arguments, return values and exceptions raised are "
@@ -810,7 +875,7 @@ msgid ""
 "HTTP, HTTPS and FTP connections."
 msgstr ""
 
-#: library/urllib.request.rst:684
+#: library/urllib.request.rst:732
 msgid ""
 "Handle an error of the given protocol.  This will call the registered error "
 "handlers for the given protocol with the given arguments (which are protocol "
@@ -819,28 +884,28 @@ msgid ""
 "http_error_\\<type\\>` methods of the handler classes."
 msgstr ""
 
-#: library/urllib.request.rst:690
+#: library/urllib.request.rst:738
 msgid ""
 "Return values and exceptions raised are the same as those of :func:`urlopen`."
 msgstr ""
 
-#: library/urllib.request.rst:692
+#: library/urllib.request.rst:740
 msgid "OpenerDirector objects open URLs in three stages:"
 msgstr ""
 
-#: library/urllib.request.rst:694
+#: library/urllib.request.rst:742
 msgid ""
 "The order in which these methods are called within each stage is determined "
 "by sorting the handler instances."
 msgstr ""
 
-#: library/urllib.request.rst:697
+#: library/urllib.request.rst:745
 msgid ""
 "Every handler with a method named like :meth:`!<protocol>_request` has that "
 "method called to pre-process the request."
 msgstr ""
 
-#: library/urllib.request.rst:700
+#: library/urllib.request.rst:748
 msgid ""
 "Handlers with a method named like :meth:`!<protocol>_open` are called to "
 "handle the request. This stage ends when a handler either returns a non-"
@@ -849,7 +914,7 @@ msgid ""
 "propagate."
 msgstr ""
 
-#: library/urllib.request.rst:705
+#: library/urllib.request.rst:753
 msgid ""
 "In fact, the above algorithm is first tried for methods "
 "named :meth:`~BaseHandler.default_open`.  If all such methods "
@@ -859,64 +924,64 @@ msgid ""
 "named :meth:`~BaseHandler.unknown_open`."
 msgstr ""
 
-#: library/urllib.request.rst:711
+#: library/urllib.request.rst:759
 msgid ""
 "Note that the implementation of these methods may involve calls of the "
 "parent :class:`OpenerDirector` instance's :meth:`~OpenerDirector.open` "
 "and :meth:`~OpenerDirector.error` methods."
 msgstr ""
 
-#: library/urllib.request.rst:715
+#: library/urllib.request.rst:763
 msgid ""
 "Every handler with a method named like :meth:`!<protocol>_response` has that "
 "method called to post-process the response."
 msgstr ""
 
-#: library/urllib.request.rst:722
+#: library/urllib.request.rst:770
 msgid "BaseHandler Objects"
 msgstr ""
 
-#: library/urllib.request.rst:724
+#: library/urllib.request.rst:772
 msgid ""
 ":class:`BaseHandler` objects provide a couple of methods that are directly "
 "useful, and others that are meant to be used by derived classes.  These are "
 "intended for direct use:"
 msgstr ""
 
-#: library/urllib.request.rst:731
+#: library/urllib.request.rst:779
 msgid "Add a director as parent."
 msgstr ""
 
-#: library/urllib.request.rst:736
+#: library/urllib.request.rst:784
 msgid "Remove any parents."
 msgstr ""
 
-#: library/urllib.request.rst:738
+#: library/urllib.request.rst:786
 msgid ""
 "The following attribute and methods should only be used by classes derived "
 "from :class:`BaseHandler`."
 msgstr ""
 
-#: library/urllib.request.rst:743
+#: library/urllib.request.rst:791
 msgid ""
 "The convention has been adopted that subclasses defining :meth:`!"
 "<protocol>_request` or :meth:`!<protocol>_response` methods are "
 "named :class:`!\\*Processor`; all others are named :class:`!\\*Handler`."
 msgstr ""
 
-#: library/urllib.request.rst:750
+#: library/urllib.request.rst:798
 msgid ""
 "A valid :class:`OpenerDirector`, which can be used to open using a different "
 "protocol, or handle errors."
 msgstr ""
 
-#: library/urllib.request.rst:756
+#: library/urllib.request.rst:804
 msgid ""
 "This method is *not* defined in :class:`BaseHandler`, but subclasses should "
 "define it if they want to catch all URLs."
 msgstr ""
 
-#: library/urllib.request.rst:759
+#: library/urllib.request.rst:807
 msgid ""
 "This method, if implemented, will be called by the "
 "parent :class:`OpenerDirector`.  It should return a file-like object as "
@@ -927,38 +992,38 @@ msgid ""
 "to :exc:`~urllib.error.URLError`)."
 msgstr ""
 
-#: library/urllib.request.rst:766
+#: library/urllib.request.rst:814
 msgid "This method will be called before any protocol-specific open method."
 msgstr ""
 
-#: library/urllib.request.rst:773
+#: library/urllib.request.rst:821
 msgid ""
 "This method is *not* defined in :class:`BaseHandler`, but subclasses should "
 "define it if they want to handle URLs with the given protocol."
 msgstr ""
 
-#: library/urllib.request.rst:776
+#: library/urllib.request.rst:824
 msgid ""
 "This method, if defined, will be called by the "
 "parent :class:`OpenerDirector`. Return values should be the same as "
 "for  :meth:`~BaseHandler.default_open`."
 msgstr ""
 
-#: library/urllib.request.rst:782
+#: library/urllib.request.rst:830
 msgid ""
 "This method is *not* defined in :class:`BaseHandler`, but subclasses should "
 "define it if they want to catch all URLs with no specific registered handler "
 "to open it."
 msgstr ""
 
-#: library/urllib.request.rst:786
+#: library/urllib.request.rst:834
 msgid ""
 "This method, if implemented, will be called by "
 "the :attr:`parent` :class:`OpenerDirector`.  Return values should be the "
 "same as for :meth:`default_open`."
 msgstr ""
 
-#: library/urllib.request.rst:793
+#: library/urllib.request.rst:841
 msgid ""
 "This method is *not* defined in :class:`BaseHandler`, but subclasses should "
 "override it if they intend to provide a catch-all for otherwise unhandled "
@@ -967,57 +1032,74 @@ msgid ""
 "called in other circumstances."
 msgstr ""
 
-#: library/urllib.request.rst:798
+#: library/urllib.request.rst:846
 msgid ""
-"*req* will be a :class:`Request` object, *fp* will be a file-like object "
-"with the HTTP error body, *code* will be the three-digit code of the error, "
-"*msg* will be the user-visible explanation of the code and *hdrs* will be a "
-"mapping object with the headers of the error."
+":class:`OpenerDirector` will call this method with five positional arguments:"
 msgstr ""
 
-#: library/urllib.request.rst:803
+#: library/urllib.request.rst:848
+msgid "a :class:`Request` object,"
+msgstr ""
+
+#: library/urllib.request.rst:849
+msgid "a file-like object with the HTTP error body,"
+msgstr ""
+
+#: library/urllib.request.rst:850
+msgid "the three-digit code of the error, as an integer,"
+msgstr ""
+
+#: library/urllib.request.rst:851
+msgid "the user-visible explanation of the code, as a string, and"
+msgstr ""
+
+#: library/urllib.request.rst:852
+msgid "the headers of the error, as a mapping object."
+msgstr ""
+
+#: library/urllib.request.rst:854
 msgid ""
 "Return values and exceptions raised should be the same as those "
 "of :func:`urlopen`."
 msgstr ""
 
-#: library/urllib.request.rst:810
+#: library/urllib.request.rst:861
 msgid ""
 "*nnn* should be a three-digit HTTP error code.  This method is also not "
 "defined in :class:`BaseHandler`, but will be called, if it exists, on an "
 "instance of a subclass, when an HTTP error with code *nnn* occurs."
 msgstr ""
 
-#: library/urllib.request.rst:814
+#: library/urllib.request.rst:865
 msgid "Subclasses should override this method to handle specific HTTP errors."
 msgstr ""
 
-#: library/urllib.request.rst:816
+#: library/urllib.request.rst:867
 msgid ""
 "Arguments, return values and exceptions raised should be the same as "
 "for :meth:`~BaseHandler.http_error_default`."
 msgstr ""
 
-#: library/urllib.request.rst:824
+#: library/urllib.request.rst:875
 msgid ""
 "This method is *not* defined in :class:`BaseHandler`, but subclasses should "
 "define it if they want to pre-process requests of the given protocol."
 msgstr ""
 
-#: library/urllib.request.rst:827
+#: library/urllib.request.rst:878
 msgid ""
 "This method, if defined, will be called by the "
 "parent :class:`OpenerDirector`. *req* will be a :class:`Request` object. The "
 "return value should be a :class:`Request` object."
 msgstr ""
 
-#: library/urllib.request.rst:836
+#: library/urllib.request.rst:887
 msgid ""
 "This method is *not* defined in :class:`BaseHandler`, but subclasses should "
 "define it if they want to post-process responses of the given protocol."
 msgstr ""
 
-#: library/urllib.request.rst:839
+#: library/urllib.request.rst:890
 msgid ""
 "This method, if defined, will be called by the "
 "parent :class:`OpenerDirector`. *req* will be a :class:`Request` object. "
@@ -1026,25 +1108,25 @@ msgid ""
 "interface as the return value of :func:`urlopen`."
 msgstr ""
 
-#: library/urllib.request.rst:849
+#: library/urllib.request.rst:900
 msgid "HTTPRedirectHandler Objects"
 msgstr ""
 
-#: library/urllib.request.rst:853
+#: library/urllib.request.rst:904
 msgid ""
 "Some HTTP redirections require action from this module's client code.  If "
 "this is the case, :exc:`~urllib.error.HTTPError` is raised.  See :rfc:`2616` "
 "for details of the precise meanings of the various redirection codes."
 msgstr ""
 
-#: library/urllib.request.rst:857
+#: library/urllib.request.rst:908
 msgid ""
 "An :exc:`~urllib.error.HTTPError` exception raised as a security "
 "consideration if the HTTPRedirectHandler is presented with a redirected URL "
 "which is not an HTTP, HTTPS or FTP URL."
 msgstr ""
 
-#: library/urllib.request.rst:864
+#: library/urllib.request.rst:915
 msgid ""
 "Return a :class:`Request` or ``None`` in response to a redirect. This is "
 "called by the default implementations of the :meth:`!http_error_30\\*` "
@@ -1055,7 +1137,7 @@ msgid ""
 "handle this URL, or return ``None`` if you can't but another handler might."
 msgstr ""
 
-#: library/urllib.request.rst:874
+#: library/urllib.request.rst:925
 msgid ""
 "The default implementation of this method does not strictly "
 "follow :rfc:`2616`, which says that 301 and 302 responses to ``POST`` "
@@ -1065,54 +1147,54 @@ msgid ""
 "reproduces this behavior."
 msgstr ""
 
-#: library/urllib.request.rst:883
+#: library/urllib.request.rst:934
 msgid ""
 "Redirect to the ``Location:`` or ``URI:`` URL.  This method is called by the "
 "parent :class:`OpenerDirector` when getting an HTTP 'moved permanently' "
 "response."
 msgstr ""
 
-#: library/urllib.request.rst:889
+#: library/urllib.request.rst:940
 msgid ""
 "The same as :meth:`http_error_301`, but called for the 'found' response."
 msgstr ""
 
-#: library/urllib.request.rst:894
+#: library/urllib.request.rst:945
 msgid ""
 "The same as :meth:`http_error_301`, but called for the 'see other' response."
 msgstr ""
 
-#: library/urllib.request.rst:899
+#: library/urllib.request.rst:950
 msgid ""
 "The same as :meth:`http_error_301`, but called for the 'temporary redirect' "
 "response. It does not allow changing the request method from ``POST`` to "
 "``GET``."
 msgstr ""
 
-#: library/urllib.request.rst:906
+#: library/urllib.request.rst:957
 msgid ""
 "The same as :meth:`http_error_301`, but called for the 'permanent redirect' "
 "response. It does not allow changing the request method from ``POST`` to "
 "``GET``."
 msgstr ""
 
-#: library/urllib.request.rst:916
+#: library/urllib.request.rst:967
 msgid "HTTPCookieProcessor Objects"
 msgstr ""
 
-#: library/urllib.request.rst:918
+#: library/urllib.request.rst:969
 msgid ":class:`HTTPCookieProcessor` instances have one attribute:"
 msgstr ""
 
-#: library/urllib.request.rst:922
+#: library/urllib.request.rst:973
 msgid "The :class:`http.cookiejar.CookieJar` in which cookies are stored."
 msgstr ""
 
-#: library/urllib.request.rst:928
+#: library/urllib.request.rst:979
 msgid "ProxyHandler Objects"
 msgstr ""
 
-#: library/urllib.request.rst:934
+#: library/urllib.request.rst:985
 msgid ""
 "The :class:`ProxyHandler` will have a method :meth:`!<protocol>_open` for "
 "every *protocol* which has a proxy in the *proxies* dictionary given in the "
@@ -1121,56 +1203,55 @@ msgid ""
 "actually execute the protocol."
 msgstr ""
 
-#: library/urllib.request.rst:944
+#: library/urllib.request.rst:995
 msgid "HTTPPasswordMgr Objects"
 msgstr ""
 
-#: library/urllib.request.rst:946
+#: library/urllib.request.rst:997
 msgid ""
 "These methods are available on :class:`HTTPPasswordMgr` "
 "and :class:`HTTPPasswordMgrWithDefaultRealm` objects."
 msgstr ""
 
-#: library/urllib.request.rst:952
+#: library/urllib.request.rst:1003
 msgid ""
 "*uri* can be either a single URI, or a sequence of URIs. *realm*, *user* and "
-"*passwd* must be strings. This causes ``(user, passwd)`` to be used as "
-"authentication tokens when authentication for *realm* and a super-URI of any "
-"of the given URIs is given. If a URI includes a scheme, its credentials only "
-"match authentication URIs with the same scheme or no scheme. A URI without a "
-"scheme matches authentication URIs with any scheme."
+"*passwd* must be strings. The credentials for *realm* apply to any "
+"registered URI and to paths below it. If a URI includes a scheme, its "
+"credentials only match authentication URIs with the same scheme or no "
+"scheme. A URI without a scheme matches authentication URIs with any scheme."
 msgstr ""
 
-#: library/urllib.request.rst:959
+#: library/urllib.request.rst:1009
 msgid ""
 "Authentication credentials for URIs with a scheme are now scoped by that "
 "scheme."
 msgstr ""
 
-#: library/urllib.request.rst:966
+#: library/urllib.request.rst:1016
 msgid ""
 "Get user/password for given realm and URI, if any.  This method will return "
 "``(None, None)`` if there is no matching user/password."
 msgstr ""
 
-#: library/urllib.request.rst:969
+#: library/urllib.request.rst:1019
 msgid ""
 "For :class:`HTTPPasswordMgrWithDefaultRealm` objects, the realm ``None`` "
 "will be searched if the given *realm* has no matching user/password."
 msgstr ""
 
-#: library/urllib.request.rst:976
+#: library/urllib.request.rst:1026
 msgid "HTTPPasswordMgrWithPriorAuth Objects"
 msgstr ""
 
-#: library/urllib.request.rst:978
+#: library/urllib.request.rst:1028
 msgid ""
 "This password manager extends :class:`HTTPPasswordMgrWithDefaultRealm` to "
 "support tracking URIs for which authentication credentials should always be "
 "sent."
 msgstr ""
 
-#: library/urllib.request.rst:985
+#: library/urllib.request.rst:1035
 msgid ""
 "*realm*, *uri*, *user*, *passwd* are as "
 "for :meth:`HTTPPasswordMgr.add_password`.  *is_authenticated* sets the "
@@ -1178,25 +1259,25 @@ msgid ""
 "URIs. If *is_authenticated* is specified as ``True``, *realm* is ignored."
 msgstr ""
 
-#: library/urllib.request.rst:993
+#: library/urllib.request.rst:1043
 msgid "Same as for :class:`HTTPPasswordMgrWithDefaultRealm` objects"
 msgstr ""
 
-#: library/urllib.request.rst:999
+#: library/urllib.request.rst:1049
 msgid ""
 "Update the ``is_authenticated`` flag for the given *uri* or list of URIs."
 msgstr ""
 
-#: library/urllib.request.rst:1005
+#: library/urllib.request.rst:1055
 msgid ""
 "Returns the current state of the ``is_authenticated`` flag for the given URI."
 msgstr ""
 
-#: library/urllib.request.rst:1012
+#: library/urllib.request.rst:1062
 msgid "AbstractBasicAuthHandler Objects"
 msgstr ""
 
-#: library/urllib.request.rst:1017
+#: library/urllib.request.rst:1067
 msgid ""
 "Handle an authentication request by getting a user/password pair, and re-"
 "trying the request.  *authreq* should be the name of the header where the "
@@ -1205,32 +1286,39 @@ msgid ""
 "(failed) :class:`Request` object, and *headers* should be the error headers."
 msgstr ""
 
-#: library/urllib.request.rst:1023
+#: library/urllib.request.rst:1073
+msgid ""
+"*headers* must be a mapping-like object with case-insensitive lookup that "
+"implements the ``get_all()`` method, such as :class:`email.message.Message` "
+"or :class:`wsgiref.headers.Headers`."
+msgstr ""
+
+#: library/urllib.request.rst:1077
 msgid ""
 "*host* is either an authority (e.g. ``\"python.org\"``) or a URL containing "
-"an authority component (e.g. ``\"http://python.org/\"``). In either case, "
+"an authority component (e.g. ``\"https://python.org/\"``). In either case, "
 "the authority must not contain a userinfo component (so, ``\"python.org\"`` "
 "and ``\"python.org:80\"`` are fine, ``\"joe:password@python.org\"`` is not)."
 msgstr ""
 
-#: library/urllib.request.rst:1032
+#: library/urllib.request.rst:1086
 msgid "HTTPBasicAuthHandler Objects"
 msgstr ""
 
-#: library/urllib.request.rst:1037 library/urllib.request.rst:1048
-#: library/urllib.request.rst:1073 library/urllib.request.rst:1084
+#: library/urllib.request.rst:1091 library/urllib.request.rst:1102
+#: library/urllib.request.rst:1130 library/urllib.request.rst:1141
 msgid "Retry the request with authentication information, if available."
 msgstr ""
 
-#: library/urllib.request.rst:1043
+#: library/urllib.request.rst:1097
 msgid "ProxyBasicAuthHandler Objects"
 msgstr ""
 
-#: library/urllib.request.rst:1054
+#: library/urllib.request.rst:1108
 msgid "AbstractDigestAuthHandler Objects"
 msgstr ""
 
-#: library/urllib.request.rst:1059
+#: library/urllib.request.rst:1113
 msgid ""
 "*authreq* should be the name of the header where the information about the "
 "realm is included in the request, *host* should be the host to authenticate "
@@ -1238,55 +1326,61 @@ msgid ""
 "should be the error headers."
 msgstr ""
 
-#: library/urllib.request.rst:1068
+#: library/urllib.request.rst:1118
+msgid ""
+"*headers* must be a mapping-like object with case-insensitive lookup, such "
+"as :class:`email.message.Message` or :class:`wsgiref.headers.Headers`."
+msgstr ""
+
+#: library/urllib.request.rst:1125
 msgid "HTTPDigestAuthHandler Objects"
 msgstr ""
 
-#: library/urllib.request.rst:1079
+#: library/urllib.request.rst:1136
 msgid "ProxyDigestAuthHandler Objects"
 msgstr ""
 
-#: library/urllib.request.rst:1090
+#: library/urllib.request.rst:1147
 msgid "HTTPHandler Objects"
 msgstr ""
 
-#: library/urllib.request.rst:1095
+#: library/urllib.request.rst:1152
 msgid ""
 "Send an HTTP request, which can be either GET or POST, depending on "
-"``req.has_data()``."
+"``req.data``."
 msgstr ""
 
-#: library/urllib.request.rst:1102
+#: library/urllib.request.rst:1159
 msgid "HTTPSHandler Objects"
 msgstr ""
 
-#: library/urllib.request.rst:1107
+#: library/urllib.request.rst:1164
 msgid ""
 "Send an HTTPS request, which can be either GET or POST, depending on "
-"``req.has_data()``."
+"``req.data``."
 msgstr ""
 
-#: library/urllib.request.rst:1114
+#: library/urllib.request.rst:1171
 msgid "FileHandler Objects"
 msgstr ""
 
-#: library/urllib.request.rst:1119
+#: library/urllib.request.rst:1176
 msgid ""
 "Open the file locally, if there is no host name, or the host name is "
 "``'localhost'``."
 msgstr ""
 
-#: library/urllib.request.rst:1122
+#: library/urllib.request.rst:1179
 msgid ""
 "This method is applicable only for local hostnames.  When a remote hostname "
 "is given, a :exc:`~urllib.error.URLError` is raised."
 msgstr ""
 
-#: library/urllib.request.rst:1130
+#: library/urllib.request.rst:1187
 msgid "DataHandler Objects"
 msgstr ""
 
-#: library/urllib.request.rst:1134
+#: library/urllib.request.rst:1191
 msgid ""
 "Read a data URL. This kind of URL contains the content encoded in the URL "
 "itself. The data URL syntax is specified in :rfc:`2397`. This implementation "
@@ -1296,162 +1390,167 @@ msgid ""
 "implementation will raise a :exc:`ValueError` in that case."
 msgstr ""
 
-#: library/urllib.request.rst:1145
+#: library/urllib.request.rst:1202
 msgid "FTPHandler Objects"
 msgstr ""
 
-#: library/urllib.request.rst:1150
+#: library/urllib.request.rst:1207
 msgid ""
-"Open the FTP file indicated by *req*. The login is always done with empty "
-"username and password."
+"Open the FTP file indicated by *req*. The username and password are taken "
+"from the URL, with missing values defaulting to empty strings. "
+"See :meth:`ftplib.FTP.login` for the login defaults."
 msgstr ""
 
-#: library/urllib.request.rst:1157
+#: library/urllib.request.rst:1215
 msgid "CacheFTPHandler Objects"
 msgstr ""
 
-#: library/urllib.request.rst:1159
+#: library/urllib.request.rst:1217
 msgid ""
 ":class:`CacheFTPHandler` objects are :class:`FTPHandler` objects with the "
 "following additional methods:"
 msgstr ""
 
-#: library/urllib.request.rst:1165
+#: library/urllib.request.rst:1223
 msgid "Set timeout of connections to *t* seconds."
 msgstr ""
 
-#: library/urllib.request.rst:1170
+#: library/urllib.request.rst:1228
 msgid "Set maximum number of cached connections to *m*."
 msgstr ""
 
-#: library/urllib.request.rst:1176
+#: library/urllib.request.rst:1234
 msgid "UnknownHandler Objects"
 msgstr ""
 
-#: library/urllib.request.rst:1181
+#: library/urllib.request.rst:1239
 msgid "Raise a :exc:`~urllib.error.URLError` exception."
 msgstr ""
 
-#: library/urllib.request.rst:1187
+#: library/urllib.request.rst:1245
 msgid "HTTPErrorProcessor Objects"
 msgstr ""
 
-#: library/urllib.request.rst:1193
-msgid "For 200 error codes, the response object is returned immediately."
+#: library/urllib.request.rst:1251
+msgid "For 2xx status codes, the response object is returned immediately."
 msgstr ""
 
-#: library/urllib.request.rst:1195
+#: library/urllib.request.rst:1253
 msgid ""
-"For non-200 error codes, this simply passes the job on to the :meth:`!"
+"For other status codes, this simply passes the job on to the :meth:`!"
 "http_error_\\<type\\>` handler methods, via :meth:`OpenerDirector.error`. "
 "Eventually, :class:`HTTPDefaultErrorHandler` will raise "
 "an :exc:`~urllib.error.HTTPError` if no other handler handles the error."
 msgstr ""
 
-#: library/urllib.request.rst:1203
+#: library/urllib.request.rst:1261
 msgid "Process HTTPS error responses."
 msgstr ""
 
-#: library/urllib.request.rst:1205
+#: library/urllib.request.rst:1263
 msgid "The behavior is same as :meth:`http_response`."
 msgstr ""
 
-#: library/urllib.request.rst:1211
+#: library/urllib.request.rst:1269
 msgid "Examples"
 msgstr ""
 
-#: library/urllib.request.rst:1213
+#: library/urllib.request.rst:1271
 msgid ""
 "In addition to the examples below, more examples are given in :ref:`urllib-"
 "howto`."
 msgstr ""
 
-#: library/urllib.request.rst:1216
+#: library/urllib.request.rst:1274
 msgid ""
 "This example gets the python.org main page and displays the first 300 bytes "
 "of it::"
 msgstr ""
 
-#: library/urllib.request.rst:1219
+#: library/urllib.request.rst:1277
 msgid ""
 ">>> import urllib.request\n"
-">>> with urllib.request.urlopen('http://www.python.org/') as f:\n"
-"...     print(f.read(300))\n"
-"...\n"
-"b'<!doctype html>\\n<!--[if lt IE 7]>   <html class=\"no-js ie6 lt-ie7 lt-"
-"ie8 lt-ie9\">   <![endif]-->\\n<!--[if IE 7]>      <html class=\"no-js ie7 "
-"lt-ie8 lt-ie9\">          <![endif]-->\\n<!--[if IE 8]>      <html "
-"class=\"no-js ie8 lt-ie9\">"
+">>> with urllib.request.urlopen('https://www.python.org/') as f:\n"
+"...     # The response may be compressed (for example, 'gzip').\n"
+"...     print(f.headers.get('Content-Encoding'))\n"
+"...     data = f.read()\n"
+"...     if f.headers.get('Content-Encoding') == 'gzip':\n"
+"...         import gzip\n"
+"...         data = gzip.decompress(data)\n"
+"...     print(data[:300].decode('utf-8', errors='replace'))"
 msgstr ""
 
-#: library/urllib.request.rst:1225
+#: library/urllib.request.rst:1287
 msgid ""
-"Note that urlopen returns a bytes object.  This is because there is no way "
-"for urlopen to automatically determine the encoding of the byte stream it "
-"receives from the HTTP server. In general, a program will decode the "
-"returned bytes object to string once it determines or guesses the "
+"Note that calling ``read()`` on the response returned by :func:`urlopen` "
+"returns a :class:`bytes` object.  This is because there is no way "
+"for :func:`urlopen` to automatically determine the encoding of the byte "
+"stream it receives from the HTTP server. In general, a program will decode "
+"the returned bytes object to a string once it determines or guesses the "
 "appropriate encoding."
 msgstr ""
 
-#: library/urllib.request.rst:1231
+#: library/urllib.request.rst:1293
 msgid ""
 "The following HTML spec document, https://html.spec.whatwg.org/#charset, "
 "lists the various ways in which an HTML or an XML document could have "
 "specified its encoding information."
 msgstr ""
 
-#: library/urllib.request.rst:1235
+#: library/urllib.request.rst:1297
 msgid ""
 "For additional information, see the W3C document: https://www.w3.org/"
 "International/questions/qa-html-encoding-declarations."
 msgstr ""
 
-#: library/urllib.request.rst:1237
+#: library/urllib.request.rst:1299
 msgid ""
 "As the python.org website uses *utf-8* encoding as specified in its meta "
 "tag, we will use the same for decoding the bytes object::"
 msgstr ""
 
-#: library/urllib.request.rst:1240
+#: library/urllib.request.rst:1302
 msgid ""
-">>> with urllib.request.urlopen('http://www.python.org/') as f:\n"
-"...     print(f.read(100).decode('utf-8'))\n"
-"...\n"
-"<!doctype html>\n"
-"<!--[if lt IE 7]>   <html class=\"no-js ie6 lt-ie7 lt-ie8 lt-ie9\">   <!"
-"[endif]-->\n"
-"<!-"
+">>> with urllib.request.urlopen('https://www.python.org/') as f:\n"
+"...     # Check for compression and decode appropriately.\n"
+"...     enc = f.headers.get('Content-Encoding')\n"
+"...     data = f.read()\n"
+"...     if enc == 'gzip':\n"
+"...         import gzip\n"
+"...         data = gzip.decompress(data)\n"
+"...     print(data[:100].decode('utf-8', errors='replace'))\n"
+"..."
 msgstr ""
 
-#: library/urllib.request.rst:1247
+#: library/urllib.request.rst:1312
 msgid ""
 "It is also possible to achieve the same result without using "
 "the :term:`context manager` approach::"
 msgstr ""
 
-#: library/urllib.request.rst:1250
+#: library/urllib.request.rst:1315
 msgid ""
 ">>> import urllib.request\n"
-">>> f = urllib.request.urlopen('http://www.python.org/')\n"
+">>> f = urllib.request.urlopen('https://www.python.org/')\n"
 ">>> try:\n"
-"...     print(f.read(100).decode('utf-8'))\n"
+"...     enc = f.headers.get('Content-Encoding')\n"
+"...     data = f.read()\n"
+"...     if enc == 'gzip':\n"
+"...         import gzip\n"
+"...         data = gzip.decompress(data)\n"
+"...     print(data[:100].decode('utf-8', errors='replace'))\n"
 "... finally:\n"
-"...     f.close()\n"
-"...\n"
-"<!doctype html>\n"
-"<!--[if lt IE 7]>   <html class=\"no-js ie6 lt-ie7 lt-ie8 lt-ie9\">   <!"
-"[endif]-->\n"
-"<!--"
+"...     f.close()"
 msgstr ""
 
-#: library/urllib.request.rst:1261
+#: library/urllib.request.rst:1327
 msgid ""
 "In the following example, we are sending a data-stream to the stdin of a CGI "
 "and reading the data it returns to us. Note that this example will only work "
 "when the Python installation supports SSL. ::"
 msgstr ""
 
-#: library/urllib.request.rst:1265
+#: library/urllib.request.rst:1331
 msgid ""
 ">>> import urllib.request\n"
 ">>> req = urllib.request.Request(url='https://localhost/cgi-bin/test.cgi',\n"
@@ -1462,11 +1561,11 @@ msgid ""
 "Got Data: \"This data is passed to stdin of the CGI\""
 msgstr ""
 
-#: library/urllib.request.rst:1273
+#: library/urllib.request.rst:1339
 msgid "The code for the sample CGI used in the above example is::"
 msgstr ""
 
-#: library/urllib.request.rst:1275
+#: library/urllib.request.rst:1341
 msgid ""
 "#!/usr/bin/env python\n"
 "import sys\n"
@@ -1474,11 +1573,11 @@ msgid ""
 "print('Content-type: text/plain\\n\\nGot Data: \"%s\"' % data)"
 msgstr ""
 
-#: library/urllib.request.rst:1280
+#: library/urllib.request.rst:1346
 msgid "Here is an example of doing a ``PUT`` request using :class:`Request`::"
 msgstr ""
 
-#: library/urllib.request.rst:1282
+#: library/urllib.request.rst:1348
 msgid ""
 "import urllib.request\n"
 "DATA = b'some data'\n"
@@ -1490,11 +1589,11 @@ msgid ""
 "print(f.reason)"
 msgstr ""
 
-#: library/urllib.request.rst:1290
+#: library/urllib.request.rst:1356
 msgid "Use of Basic HTTP Authentication::"
 msgstr ""
 
-#: library/urllib.request.rst:1292
+#: library/urllib.request.rst:1358
 msgid ""
 "import urllib.request\n"
 "# Create an OpenerDirector with support for Basic HTTP Authentication...\n"
@@ -1510,7 +1609,7 @@ msgid ""
 "    print(f.read().decode('utf-8'))"
 msgstr ""
 
-#: library/urllib.request.rst:1305
+#: library/urllib.request.rst:1371
 msgid ""
 ":func:`build_opener` provides many handlers by default, including "
 "a :class:`ProxyHandler`.  By default, :class:`ProxyHandler` uses the "
@@ -1519,14 +1618,14 @@ msgid ""
 "variable is read to obtain the HTTP proxy's URL."
 msgstr ""
 
-#: library/urllib.request.rst:1311
+#: library/urllib.request.rst:1377
 msgid ""
 "This example replaces the default :class:`ProxyHandler` with one that uses "
 "programmatically supplied proxy URLs, and adds proxy authorization support "
 "with :class:`ProxyBasicAuthHandler`. ::"
 msgstr ""
 
-#: library/urllib.request.rst:1315
+#: library/urllib.request.rst:1381
 msgid ""
 "proxy_handler = urllib.request.ProxyHandler({'http': 'http://"
 "www.example.com:3128/'})\n"
@@ -1539,32 +1638,86 @@ msgid ""
 "   print(f.read().decode('utf-8'))"
 msgstr ""
 
-#: library/urllib.request.rst:1324
+#: library/urllib.request.rst:1392
+msgid ""
+"Proxy auto-config (PAC) files select a proxy for each URL, so they cannot be "
+"described by the *proxies* mapping that :class:`ProxyHandler` expects.  "
+"The :pypi:`pypac` package finds and evaluates PAC files; its "
+"``ProxyResolver`` can be used to write a handler that consults the PAC file "
+"once per request::"
+msgstr ""
+
+#: library/urllib.request.rst:1397
+msgid ""
+"import urllib.error\n"
+"import urllib.request\n"
+"from pypac import get_pac\n"
+"from pypac.resolver import ProxyResolver\n"
+"\n"
+"class PACProxyHandler(urllib.request.ProxyHandler):\n"
+"\n"
+"    def __init__(self, resolver):\n"
+"        self.resolver = resolver\n"
+"        # An empty mapping suppresses the <protocol>_open methods that\n"
+"        # ProxyHandler would make from a static proxies mapping.\n"
+"        super().__init__({})\n"
+"\n"
+"    def _pac_open(self, req, protocol):\n"
+"        proxy = self.resolver.get_proxy(req.full_url)\n"
+"        if proxy is None:\n"
+"            raise urllib.error.URLError('no proxy available')\n"
+"        if proxy == 'DIRECT':\n"
+"            return None  # continue with the remaining handlers\n"
+"        if proxy.startswith('socks'):\n"
+"            raise urllib.error.URLError('SOCKS proxies are not supported')\n"
+"        return self.proxy_open(req, proxy, protocol)\n"
+"\n"
+"    def http_open(self, req):\n"
+"        return self._pac_open(req, 'http')\n"
+"\n"
+"    def https_open(self, req):\n"
+"        return self._pac_open(req, 'https')\n"
+"\n"
+"opener = "
+"urllib.request.build_opener(PACProxyHandler(ProxyResolver(get_pac())))\n"
+"with opener.open('http://www.example.com/') as f:\n"
+"    print(f.read().decode('utf-8'))"
+msgstr ""
+
+#: library/urllib.request.rst:1430
+msgid ""
+"Note that a PAC file may also select a SOCKS proxy, "
+"which :mod:`urllib.request` cannot use, and that the :envvar:`no_proxy` "
+"environment variable and the operating system's proxy bypass list still "
+"apply to requests the PAC file assigned to a proxy."
+msgstr ""
+
+#: library/urllib.request.rst:1435
 msgid "Adding HTTP headers:"
 msgstr ""
 
-#: library/urllib.request.rst:1326
+#: library/urllib.request.rst:1437
 msgid "Use the *headers* argument to the :class:`Request` constructor, or::"
 msgstr ""
 
-#: library/urllib.request.rst:1328
+#: library/urllib.request.rst:1439
 msgid ""
 "import urllib.request\n"
 "req = urllib.request.Request('http://www.example.com/')\n"
-"req.add_header('Referer', 'http://www.python.org/')\n"
+"req.add_header('Referer', 'https://www.python.org/')\n"
 "# Customize the default User-Agent header value:\n"
 "req.add_header('User-Agent', 'urllib-example/0.1 (Contact: . . .)')\n"
 "with urllib.request.urlopen(req) as f:\n"
 "    print(f.read().decode('utf-8'))"
 msgstr ""
 
-#: library/urllib.request.rst:1337
+#: library/urllib.request.rst:1448
 msgid ""
 ":class:`OpenerDirector` automatically adds a :mailheader:`User-Agent` header "
 "to every :class:`Request`.  To change this::"
 msgstr ""
 
-#: library/urllib.request.rst:1340
+#: library/urllib.request.rst:1451
 msgid ""
 "import urllib.request\n"
 "opener = urllib.request.build_opener()\n"
@@ -1573,7 +1726,7 @@ msgid ""
 "   print(f.read().decode('utf-8'))"
 msgstr ""
 
-#: library/urllib.request.rst:1346
+#: library/urllib.request.rst:1457
 msgid ""
 "Also, remember that a few standard headers (:mailheader:`Content-"
 "Length`, :mailheader:`Content-Type` and :mailheader:`Host`) are added when "
@@ -1581,85 +1734,85 @@ msgid ""
 "(or :meth:`OpenerDirector.open`)."
 msgstr ""
 
-#: library/urllib.request.rst:1353
+#: library/urllib.request.rst:1464
 msgid ""
 "Here is an example session that uses the ``GET`` method to retrieve a URL "
 "containing parameters::"
 msgstr ""
 
-#: library/urllib.request.rst:1356
+#: library/urllib.request.rst:1467
 msgid ""
 ">>> import urllib.request\n"
 ">>> import urllib.parse\n"
 ">>> params = urllib.parse.urlencode({'spam': 1, 'eggs': 2, 'bacon': 0})\n"
-">>> url = \"http://www.musi-cal.com/cgi-bin/query?%s\" % params\n"
+">>> url = \"https://www.python.org/?%s\" % params\n"
 ">>> with urllib.request.urlopen(url) as f:\n"
 "...     print(f.read().decode('utf-8'))\n"
 "..."
 msgstr ""
 
-#: library/urllib.request.rst:1364
+#: library/urllib.request.rst:1475
 msgid ""
 "The following example uses the ``POST`` method instead. Note that params "
 "output from urlencode is encoded to bytes before it is sent to urlopen as "
 "data::"
 msgstr ""
 
-#: library/urllib.request.rst:1367
+#: library/urllib.request.rst:1478
 msgid ""
 ">>> import urllib.request\n"
 ">>> import urllib.parse\n"
 ">>> data = urllib.parse.urlencode({'spam': 1, 'eggs': 2, 'bacon': 0})\n"
 ">>> data = data.encode('ascii')\n"
-">>> with urllib.request.urlopen(\"http://requestb.in/xrbl82xr\", data) as "
-"f:\n"
+">>> with urllib.request.urlopen(\"https://httpbin.org/post\", data) as f:\n"
 "...     print(f.read().decode('utf-8'))\n"
 "..."
 msgstr ""
 
-#: library/urllib.request.rst:1375
+#: library/urllib.request.rst:1486
 msgid ""
 "The following example uses an explicitly specified HTTP proxy, overriding "
 "environment settings::"
 msgstr ""
 
-#: library/urllib.request.rst:1378
+#: library/urllib.request.rst:1489
 msgid ""
 ">>> import urllib.request\n"
-">>> proxies = {'http': 'http://proxy.example.com:8080/'}\n"
-">>> opener = urllib.request.FancyURLopener(proxies)\n"
-">>> with opener.open(\"http://www.python.org\") as f:\n"
+">>> proxies = {'https': 'http://proxy.example.com:8080/'}\n"
+">>> opener = "
+"urllib.request.build_opener(urllib.request.ProxyHandler(proxies))\n"
+">>> with opener.open(\"https://www.python.org\") as f:\n"
 "...     f.read().decode('utf-8')\n"
 "..."
 msgstr ""
 
-#: library/urllib.request.rst:1385
+#: library/urllib.request.rst:1496
 msgid ""
 "The following example uses no proxies at all, overriding environment "
 "settings::"
 msgstr ""
 
-#: library/urllib.request.rst:1387
+#: library/urllib.request.rst:1498
 msgid ""
 ">>> import urllib.request\n"
-">>> opener = urllib.request.FancyURLopener({})\n"
-">>> with opener.open(\"http://www.python.org/\") as f:\n"
+">>> opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))\n"
+">>> with opener.open(\"https://www.python.org/\") as f:\n"
 "...     f.read().decode('utf-8')\n"
 "..."
 msgstr ""
 
-#: library/urllib.request.rst:1395
+#: library/urllib.request.rst:1506
 msgid "Legacy interface"
 msgstr ""
 
-#: library/urllib.request.rst:1397
+#: library/urllib.request.rst:1508
 msgid ""
 "The following functions and classes are ported from the Python 2 module "
 "``urllib`` (as opposed to ``urllib2``).  They might become deprecated at "
 "some point in the future."
 msgstr ""
 
-#: library/urllib.request.rst:1403
+#: library/urllib.request.rst:1514
 msgid ""
 "Copy a network object denoted by a URL to a local file. If the URL points to "
 "a local file, the object will not be copied unless filename is supplied. "
@@ -1669,7 +1822,7 @@ msgid ""
 "(for a remote object). Exceptions are the same as for :func:`urlopen`."
 msgstr ""
 
-#: library/urllib.request.rst:1410
+#: library/urllib.request.rst:1521
 msgid ""
 "The second argument, if present, specifies the file location to copy to (if "
 "absent, the location will be a tempfile with a generated name). The third "
@@ -1681,20 +1834,20 @@ msgid ""
 "file size in response to a retrieval request."
 msgstr ""
 
-#: library/urllib.request.rst:1419
+#: library/urllib.request.rst:1530
 msgid "The following example illustrates the most common usage scenario::"
 msgstr ""
 
-#: library/urllib.request.rst:1421
+#: library/urllib.request.rst:1532
 msgid ""
 ">>> import urllib.request\n"
-">>> local_filename, headers = urllib.request.urlretrieve('http://"
+">>> local_filename, headers = urllib.request.urlretrieve('https://"
 "python.org/')\n"
 ">>> html = open(local_filename)\n"
 ">>> html.close()"
 msgstr ""
 
-#: library/urllib.request.rst:1426
+#: library/urllib.request.rst:1537
 msgid ""
 "If the *url* uses the :file:`http:` scheme identifier, the optional *data* "
 "argument may be given to specify a ``POST`` request (normally the request "
@@ -1703,7 +1856,7 @@ msgid ""
 "the :func:`urllib.parse.urlencode` function."
 msgstr ""
 
-#: library/urllib.request.rst:1432
+#: library/urllib.request.rst:1543
 msgid ""
 ":func:`urlretrieve` will raise :exc:`~urllib.error.ContentTooShortError` "
 "when it detects that the amount of data available  was less than the "
@@ -1711,217 +1864,66 @@ msgid ""
 "This can occur, for example, when the  download is interrupted."
 msgstr ""
 
-#: library/urllib.request.rst:1437
+#: library/urllib.request.rst:1548
 msgid ""
 "The *Content-Length* is treated as a lower bound: if there's more data  to "
 "read, urlretrieve reads more data, but if less data is available,  it raises "
 "the exception."
 msgstr ""
 
-#: library/urllib.request.rst:1441
+#: library/urllib.request.rst:1552
 msgid ""
 "You can still retrieve the downloaded data in this case, it is stored in "
 "the :attr:`!content` attribute of the exception instance."
 msgstr ""
 
-#: library/urllib.request.rst:1444
+#: library/urllib.request.rst:1555
 msgid ""
 "If no *Content-Length* header was supplied, urlretrieve can not check the "
 "size of the data it has downloaded, and just returns it.  In this case you "
 "just have to assume that the download was successful."
 msgstr ""
 
-#: library/urllib.request.rst:1450
+#: library/urllib.request.rst:1561
 msgid ""
 "Cleans up temporary files that may have been left behind by previous calls "
-"to :func:`urlretrieve`."
+"to :func:`urlretrieve`.  It also resets the default global opener installed "
+"by :func:`install_opener`."
 msgstr ""
 
-#: library/urllib.request.rst:1457
-msgid ""
-"Base class for opening and reading URLs.  Unless you need to support opening "
-"objects using schemes other than :file:`http:`, :file:`ftp:`, "
-"or :file:`file:`, you probably want to use :class:`FancyURLopener`."
+#: library/urllib.request.rst:1567
+msgid ":mod:`!urllib.request` Restrictions"
 msgstr ""
 
-#: library/urllib.request.rst:1461
-msgid ""
-"By default, the :class:`URLopener` class sends a :mailheader:`User-Agent` "
-"header of ``urllib/VVV``, where *VVV* is the :mod:`urllib` version number. "
-"Applications can define their own :mailheader:`User-Agent` header by "
-"subclassing :class:`URLopener` or :class:`FancyURLopener` and setting the "
-"class attribute :attr:`version` to an appropriate string value in the "
-"subclass definition."
-msgstr ""
-
-#: library/urllib.request.rst:1467
-msgid ""
-"The optional *proxies* parameter should be a dictionary mapping scheme names "
-"to proxy URLs, where an empty dictionary turns proxies off completely.  Its "
-"default value is ``None``, in which case environmental proxy settings will "
-"be used if present, as discussed in the definition of :func:`urlopen`, above."
-msgstr ""
-
-#: library/urllib.request.rst:1472
-msgid ""
-"Additional keyword parameters, collected in *x509*, may be used for "
-"authentication of the client when using the :file:`https:` scheme.  The "
-"keywords *key_file* and *cert_file* are supported to provide an  SSL key and "
-"certificate; both are needed to support client authentication."
-msgstr ""
-
-#: library/urllib.request.rst:1477
-msgid ""
-":class:`URLopener` objects will raise an :exc:`OSError` exception if the "
-"server returns an error code."
-msgstr ""
-
-#: library/urllib.request.rst:1482
-msgid ""
-"Open *fullurl* using the appropriate protocol.  This method sets up cache "
-"and proxy information, then calls the appropriate open method with its input "
-"arguments.  If the scheme is not recognized, :meth:`open_unknown` is called. "
-"The *data* argument has the same meaning as the *data* argument "
-"of :func:`urlopen`."
-msgstr ""
-
-#: library/urllib.request.rst:1488
-msgid "This method always quotes *fullurl* using :func:`~urllib.parse.quote`."
-msgstr ""
-
-#: library/urllib.request.rst:1492
-msgid "Overridable interface to open unknown URL types."
-msgstr ""
-
-#: library/urllib.request.rst:1497
-msgid ""
-"Retrieves the contents of *url* and places it in *filename*.  The return "
-"value is a tuple consisting of a local filename and either "
-"an :class:`email.message.Message` object containing the response headers "
-"(for remote URLs) or ``None`` (for local URLs).  The caller must then open "
-"and read the contents of *filename*.  If *filename* is not given and the URL "
-"refers to a local file, the input filename is returned.  If the URL is non-"
-"local and *filename* is not given, the filename is the output "
-"of :func:`tempfile.mktemp` with a suffix that matches the suffix of the last "
-"path component of the input URL.  If *reporthook* is given, it must be a "
-"function accepting three numeric parameters: A chunk number, the maximum "
-"size chunks are read in and the total size of the download (-1 if unknown).  "
-"It will be called once at the start and after each chunk of data is read "
-"from the network.  *reporthook* is ignored for local URLs."
-msgstr ""
-
-#: library/urllib.request.rst:1510
-msgid ""
-"If the *url* uses the :file:`http:` scheme identifier, the optional *data* "
-"argument may be given to specify a ``POST`` request (normally the request "
-"type is ``GET``).  The *data* argument must in "
-"standard :mimetype:`application/x-www-form-urlencoded` format; see "
-"the :func:`urllib.parse.urlencode` function."
-msgstr ""
-
-#: library/urllib.request.rst:1519
-msgid ""
-"Variable that specifies the user agent of the opener object.  To "
-"get :mod:`urllib` to tell servers that it is a particular user agent, set "
-"this in a subclass as a class variable or in the constructor before calling "
-"the base constructor."
-msgstr ""
-
-#: library/urllib.request.rst:1529
-msgid ""
-":class:`FancyURLopener` subclasses :class:`URLopener` providing default "
-"handling for the following HTTP response codes: 301, 302, 303, 307 and 401.  "
-"For the 30x response codes listed above, the :mailheader:`Location` header "
-"is used to fetch the actual URL.  For 401 response codes (authentication "
-"required), basic HTTP authentication is performed.  For the 30x response "
-"codes, recursion is bounded by the value of the *maxtries* attribute, which "
-"defaults to 10."
-msgstr ""
-
-#: library/urllib.request.rst:1536
-msgid ""
-"For all other response codes, the "
-"method :meth:`~BaseHandler.http_error_default` is called which you can "
-"override in subclasses to handle the error appropriately."
-msgstr ""
-
-#: library/urllib.request.rst:1541
-msgid ""
-"According to the letter of :rfc:`2616`, 301 and 302 responses to POST "
-"requests must not be automatically redirected without confirmation by the "
-"user.  In reality, browsers do allow automatic redirection of these "
-"responses, changing the POST to a GET, and :mod:`urllib` reproduces this "
-"behaviour."
-msgstr ""
-
-#: library/urllib.request.rst:1546
-msgid ""
-"The parameters to the constructor are the same as those "
-"for :class:`URLopener`."
-msgstr ""
-
-#: library/urllib.request.rst:1550
-msgid ""
-"When performing basic authentication, a :class:`FancyURLopener` instance "
-"calls its :meth:`prompt_user_passwd` method.  The default implementation "
-"asks the users for the required information on the controlling terminal.  A "
-"subclass may override this method to support more appropriate behavior if "
-"needed."
-msgstr ""
-
-#: library/urllib.request.rst:1555
-msgid ""
-"The :class:`FancyURLopener` class offers one additional method that should "
-"be overloaded to provide the appropriate behavior:"
-msgstr ""
-
-#: library/urllib.request.rst:1560
-msgid ""
-"Return information needed to authenticate the user at the given host in the "
-"specified security realm.  The return value should be a tuple, ``(user, "
-"password)``, which can be used for basic authentication."
-msgstr ""
-
-#: library/urllib.request.rst:1564
-msgid ""
-"The implementation prompts for this information on the terminal; an "
-"application should override this method to use an appropriate interaction "
-"model in the local environment."
-msgstr ""
-
-#: library/urllib.request.rst:1570
-msgid ":mod:`urllib.request` Restrictions"
-msgstr ""
-
-#: library/urllib.request.rst:1576
+#: library/urllib.request.rst:1573
 msgid ""
 "Currently, only the following protocols are supported: HTTP (versions 0.9 "
 "and 1.0), FTP, local files, and data URLs."
 msgstr ""
 
-#: library/urllib.request.rst:1579
+#: library/urllib.request.rst:1576
 msgid "Added support for data URLs."
 msgstr ""
 
-#: library/urllib.request.rst:1581
+#: library/urllib.request.rst:1578
 msgid ""
 "The caching feature of :func:`urlretrieve` has been disabled until someone "
 "finds the time to hack proper processing of Expiration time headers."
 msgstr ""
 
-#: library/urllib.request.rst:1584
+#: library/urllib.request.rst:1581
 msgid ""
 "There should be a function to query whether a particular URL is in the cache."
 msgstr ""
 
-#: library/urllib.request.rst:1586
+#: library/urllib.request.rst:1583
 msgid ""
 "For backward compatibility, if a URL appears to point to a local file but "
 "the file can't be opened, the URL is re-interpreted using the FTP protocol.  "
 "This can sometimes cause confusing error messages."
 msgstr ""
 
-#: library/urllib.request.rst:1590
+#: library/urllib.request.rst:1587
 msgid ""
 "The :func:`urlopen` and :func:`urlretrieve` functions can cause arbitrarily "
 "long delays while waiting for a network connection to be set up.  This means "
@@ -1929,7 +1931,7 @@ msgid ""
 "functions without using threads."
 msgstr ""
 
-#: library/urllib.request.rst:1599
+#: library/urllib.request.rst:1596
 msgid ""
 "The data returned by :func:`urlopen` or :func:`urlretrieve` is the raw data "
 "returned by the server.  This may be binary data (such as an image), plain "
@@ -1939,7 +1941,7 @@ msgid ""
 "can use the module :mod:`html.parser` to parse it."
 msgstr ""
 
-#: library/urllib.request.rst:1608
+#: library/urllib.request.rst:1605
 msgid ""
 "The code handling the FTP protocol cannot differentiate between a file and a "
 "directory.  This can lead to unexpected behavior when attempting to read a "
@@ -1953,63 +1955,62 @@ msgid ""
 "permissions make it inaccessible; the FTP code will try to read it, fail "
 "with a 550 error, and then perform a directory listing for the unreadable "
 "file. If fine-grained control is needed, consider using the :mod:`ftplib` "
-"module, subclassing :class:`FancyURLopener`, or changing *_urlopener* to "
-"meet your needs."
+"module."
 msgstr ""
 
-#: library/urllib.request.rst:1625
-msgid ":mod:`urllib.response` --- Response classes used by urllib"
+#: library/urllib.request.rst:1621
+msgid ":mod:`!urllib.response` --- Response classes used by urllib"
 msgstr ""
 
-#: library/urllib.request.rst:1630
+#: library/urllib.request.rst:1626
 msgid ""
-"The :mod:`urllib.response` module defines functions and classes which define "
-"a minimal file-like interface, including ``read()`` and ``readline()``. "
-"Functions defined by this module are used internally by "
-"the :mod:`urllib.request` module. The typical response object is "
+"The :mod:`!urllib.response` module defines functions and classes which "
+"define a minimal file-like interface, including ``read()`` and "
+"``readline()``. Functions defined by this module are used internally by "
+"the :mod:`!urllib.request` module. The typical response object is "
 "a :class:`urllib.response.addinfourl` instance:"
 msgstr ""
 
-#: library/urllib.request.rst:1639
+#: library/urllib.request.rst:1635
 msgid ""
 "URL of the resource retrieved, commonly used to determine if a redirect was "
 "followed."
 msgstr ""
 
-#: library/urllib.request.rst:1643
+#: library/urllib.request.rst:1639
 msgid ""
 "Returns the headers of the response in the form of "
-"an :class:`~email.message.EmailMessage` instance."
+"an :class:`~email.message.Message` instance."
 msgstr ""
 
-#: library/urllib.request.rst:1649
+#: library/urllib.request.rst:1646
 msgid "Status code returned by server."
 msgstr ""
 
-#: library/urllib.request.rst:1653
+#: library/urllib.request.rst:1650
 msgid "Deprecated in favor of :attr:`~addinfourl.url`."
 msgstr ""
 
-#: library/urllib.request.rst:1658
+#: library/urllib.request.rst:1655
 msgid "Deprecated in favor of :attr:`~addinfourl.headers`."
 msgstr ""
 
-#: library/urllib.request.rst:1663 library/urllib.request.rst:1668
+#: library/urllib.request.rst:1660 library/urllib.request.rst:1665
 msgid "Deprecated in favor of :attr:`~addinfourl.status`."
 msgstr ""
 
-#: library/urllib.request.rst:1572 library/urllib.request.rst:1595
+#: library/urllib.request.rst:1569 library/urllib.request.rst:1592
 msgid "HTTP"
 msgstr ""
 
-#: library/urllib.request.rst:1572 library/urllib.request.rst:1595
+#: library/urllib.request.rst:1569 library/urllib.request.rst:1592
 msgid "protocol"
 msgstr ""
 
-#: library/urllib.request.rst:1572 library/urllib.request.rst:1606
+#: library/urllib.request.rst:1569 library/urllib.request.rst:1603
 msgid "FTP"
 msgstr ""
 
-#: library/urllib.request.rst:1595
+#: library/urllib.request.rst:1592
 msgid "HTML"
 msgstr ""

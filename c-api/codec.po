@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -26,8 +26,9 @@ msgstr ""
 
 #: c-api/codec.rst:10
 msgid ""
-"As side effect, this tries to load the :mod:`!encodings` package, if not yet "
-"done, to make sure that it is always first in the list of search functions."
+"As a side effect, this tries to load the :mod:`!encodings` package, if not "
+"yet done, to make sure that it is always first in the list of search "
+"functions."
 msgstr ""
 
 #: c-api/codec.rst:15
@@ -64,7 +65,7 @@ msgid ""
 "*object* is passed through the decoder function found for the given "
 "*encoding* using the error handling method defined by *errors*.  *errors* "
 "may be ``NULL`` to use the default method defined for the codec.  Raises "
-"a :exc:`LookupError` if no encoder can be found."
+"a :exc:`LookupError` if no decoder can be found."
 msgstr ""
 
 #: c-api/codec.rst:46
@@ -76,7 +77,7 @@ msgid ""
 "In the following functions, the *encoding* string is looked up converted to "
 "all lower-case characters, which makes encodings looked up through this "
 "mechanism effectively case-insensitive.  If no codec is found, "
-"a :exc:`KeyError` is set and ``NULL`` returned."
+"a :exc:`LookupError` is set and ``NULL`` returned."
 msgstr ""
 
 #: c-api/codec.rst:55
@@ -169,4 +170,14 @@ msgstr ""
 
 #: c-api/codec.rst:129
 msgid "Replace the unicode encode error with ``\\N{...}`` escapes."
+msgstr ""
+
+#: c-api/codec.rst:135
+msgid "Codec utility variables"
+msgstr ""
+
+#: c-api/codec.rst:139
+msgid ""
+"A string constant containing the lowercase hexadecimal digits: "
+"``\"0123456789abcdef\"``."
 msgstr ""

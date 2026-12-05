@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -20,54 +20,54 @@ msgstr ""
 msgid ":mod:`!tty` --- Terminal control functions"
 msgstr ""
 
-#: library/tty.rst:11
+#: library/tty.rst:7
 msgid "**Source code:** :source:`Lib/tty.py`"
 msgstr ""
 
-#: library/tty.rst:15
+#: library/tty.rst:11
 msgid ""
-"The :mod:`tty` module defines functions for putting the tty into cbreak and "
+"The :mod:`!tty` module defines functions for putting the tty into cbreak and "
 "raw modes."
 msgstr ""
 
-#: library/tty.rst:18
+#: library/tty.rst:14
 msgid "Availability"
 msgstr ""
 
-#: library/tty.rst:20
+#: library/tty.rst:16
 msgid ""
 "Because it requires the :mod:`termios` module, it will work only on Unix."
 msgstr ""
 
-#: library/tty.rst:22
-msgid "The :mod:`tty` module defines the following functions:"
+#: library/tty.rst:18
+msgid "The :mod:`!tty` module defines the following functions:"
 msgstr ""
 
-#: library/tty.rst:27
+#: library/tty.rst:23
 msgid ""
 "Convert the tty attribute list *mode*, which is a list like the one returned "
 "by :func:`termios.tcgetattr`, to that of a tty in raw mode."
 msgstr ""
 
-#: library/tty.rst:35
+#: library/tty.rst:31
 msgid ""
 "Convert the tty attribute list *mode*, which is a list like the one returned "
 "by :func:`termios.tcgetattr`, to that of a tty in cbreak mode."
 msgstr ""
 
-#: library/tty.rst:38
+#: library/tty.rst:34
 msgid ""
 "This clears the ``ECHO`` and ``ICANON`` local mode flags in *mode* as well "
 "as setting the minimum input to 1 byte with no delay."
 msgstr ""
 
-#: library/tty.rst:43
+#: library/tty.rst:39
 msgid ""
 "The ``ICRNL`` flag is no longer cleared. This matches Linux and macOS ``stty "
 "cbreak`` behavior and what :func:`setcbreak` historically did."
 msgstr ""
 
-#: library/tty.rst:50
+#: library/tty.rst:46
 msgid ""
 "Change the mode of the file descriptor *fd* to raw. If *when* is omitted, it "
 "defaults to :const:`termios.TCSAFLUSH`, and is passed "
@@ -75,12 +75,12 @@ msgid ""
 "is saved before setting *fd* to raw mode; this value is returned."
 msgstr ""
 
-#: library/tty.rst:69
+#: library/tty.rst:65
 msgid ""
 "The return value is now the original tty attributes, instead of ``None``."
 msgstr ""
 
-#: library/tty.rst:61
+#: library/tty.rst:57
 msgid ""
 "Change the mode of file descriptor *fd* to cbreak. If *when* is omitted, it "
 "defaults to :const:`termios.TCSAFLUSH`, and is passed "
@@ -88,23 +88,23 @@ msgid ""
 "is saved before setting *fd* to cbreak mode; this value is returned."
 msgstr ""
 
-#: library/tty.rst:66
+#: library/tty.rst:62
 msgid ""
 "This clears the ``ECHO`` and ``ICANON`` local mode flags as well as setting "
 "the minimum input to 1 byte with no delay."
 msgstr ""
 
-#: library/tty.rst:72
+#: library/tty.rst:68
 msgid ""
 "The ``ICRNL`` flag is no longer cleared. This restores the behavior of "
 "Python 3.11 and earlier as well as matching what Linux, macOS, & BSDs "
 "describe in their ``stty(1)`` man pages regarding cbreak mode."
 msgstr ""
 
-#: library/tty.rst:80
+#: library/tty.rst:76
 msgid "Module :mod:`termios`"
 msgstr ""
 
-#: library/tty.rst:81
+#: library/tty.rst:77
 msgid "Low-level terminal control interface."
 msgstr ""

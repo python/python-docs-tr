@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -20,18 +20,18 @@ msgstr ""
 msgid ":mod:`!webbrowser` --- Convenient web-browser controller"
 msgstr ""
 
-#: library/webbrowser.rst:10
+#: library/webbrowser.rst:7
 msgid "**Source code:** :source:`Lib/webbrowser.py`"
 msgstr ""
 
-#: library/webbrowser.rst:14
+#: library/webbrowser.rst:11
 msgid ""
-"The :mod:`webbrowser` module provides a high-level interface to allow "
+"The :mod:`!webbrowser` module provides a high-level interface to allow "
 "displaying web-based documents to users. Under most circumstances, simply "
 "calling the :func:`.open` function from this module will do the right thing."
 msgstr ""
 
-#: library/webbrowser.rst:18
+#: library/webbrowser.rst:15
 msgid ""
 "Under Unix, graphical browsers are preferred under X11, but text-mode "
 "browsers will be used if graphical browsers are not available or an X11 "
@@ -39,17 +39,26 @@ msgid ""
 "process will block until the user exits the browser."
 msgstr ""
 
-#: library/webbrowser.rst:23
+#: library/webbrowser.rst:20
 msgid ""
 "If the environment variable :envvar:`BROWSER` exists, it is interpreted as "
 "the :data:`os.pathsep`-separated list of browsers to try ahead of the "
 "platform defaults.  When the value of a list part contains the string "
 "``%s``, then it is interpreted as a literal browser command line to be used "
-"with the argument URL substituted for ``%s``; if the part does not contain "
-"``%s``, it is simply interpreted as the name of the browser to launch. [1]_"
+"with the argument URL substituted for ``%s``; if the value is a single word "
+"that refers to one of the already registered browsers this browser is added "
+"to the front of the search list; if the part does not contain ``%s``, it is "
+"simply interpreted as the name of the browser to launch. [1]_"
 msgstr ""
 
-#: library/webbrowser.rst:30
+#: library/webbrowser.rst:31
+msgid ""
+"The :envvar:`BROWSER` variable can now also be used to reorder the list of "
+"platform defaults. This is particularly useful on macOS where the platform "
+"defaults do not refer to command-line tools on :envvar:`PATH`."
+msgstr ""
+
+#: library/webbrowser.rst:36
 msgid ""
 "For non-Unix platforms, or when a remote browser is available on Unix, the "
 "controlling process will not wait for the user to finish with the browser, "
@@ -58,53 +67,60 @@ msgid ""
 "launch a new browser and wait."
 msgstr ""
 
-#: library/webbrowser.rst:38
+#: library/webbrowser.rst:42
+msgid ""
+"On iOS, the :envvar:`BROWSER` environment variable, as well as any arguments "
+"controlling autoraise, browser preference, and new tab/window creation will "
+"be ignored. Web pages will *always* be opened in the user's preferred "
+"browser, in a new tab, with the browser being brought to the foreground. The "
+"use of the :mod:`!webbrowser` module on iOS requires the :mod:`ctypes` "
+"module. If :mod:`ctypes` isn't available, calls to :func:`.open` will fail."
+msgstr ""
+
+#: library/webbrowser.rst:52
+msgid "Command-line interface"
+msgstr ""
+
+#: library/webbrowser.rst:56
 msgid ""
 "The script :program:`webbrowser` can be used as a command-line interface for "
 "the module. It accepts a URL as the argument. It accepts the following "
 "optional parameters:"
 msgstr ""
 
-#: library/webbrowser.rst:44
+#: library/webbrowser.rst:62
 msgid "Opens the URL in a new browser window, if possible."
 msgstr ""
 
-#: library/webbrowser.rst:48
+#: library/webbrowser.rst:66
 msgid "Opens the URL in a new browser tab."
 msgstr ""
 
-#: library/webbrowser.rst:50
+#: library/webbrowser.rst:68
 msgid "The options are, naturally, mutually exclusive.  Usage example:"
 msgstr ""
 
-#: library/webbrowser.rst:52
+#: library/webbrowser.rst:70
 msgid "python -m webbrowser -t \"https://www.python.org\""
 msgstr ""
 
-#: includes/wasm-notavail.rst:3
+#: library/webbrowser.rst:74
 msgid "Availability"
 msgstr ""
 
-#: includes/wasm-notavail.rst:5
-msgid ""
-"This module does not work or is not available on WebAssembly platforms "
-"``wasm32-emscripten`` and ``wasm32-wasi``. See :ref:`wasm-availability` for "
-"more information."
-msgstr ""
-
-#: library/webbrowser.rst:58
+#: library/webbrowser.rst:76
 msgid "The following exception is defined:"
 msgstr ""
 
-#: library/webbrowser.rst:63
+#: library/webbrowser.rst:81
 msgid "Exception raised when a browser control error occurs."
 msgstr ""
 
-#: library/webbrowser.rst:65
+#: library/webbrowser.rst:83
 msgid "The following functions are defined:"
 msgstr ""
 
-#: library/webbrowser.rst:70
+#: library/webbrowser.rst:88
 msgid ""
 "Display *url* using the default browser. If *new* is 0, the *url* is opened "
 "in the same browser window if possible.  If *new* is 1, a new browser window "
@@ -114,44 +130,44 @@ msgid ""
 "the setting of this variable)."
 msgstr ""
 
-#: library/webbrowser.rst:91 library/webbrowser.rst:99
+#: library/webbrowser.rst:109 library/webbrowser.rst:117
 msgid ""
 "Returns ``True`` if a browser was successfully launched, ``False`` otherwise."
 msgstr ""
 
-#: library/webbrowser.rst:79
+#: library/webbrowser.rst:97
 msgid ""
 "Note that on some platforms, trying to open a filename using this function, "
 "may work and start the operating system's associated program.  However, this "
 "is neither supported nor portable."
 msgstr ""
 
-#: library/webbrowser.rst:83
+#: library/webbrowser.rst:101
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``webbrowser.open`` with argument "
 "``url``."
 msgstr ""
 
-#: library/webbrowser.rst:88
+#: library/webbrowser.rst:106
 msgid ""
 "Open *url* in a new window of the default browser, if possible, otherwise, "
 "open *url* in the only browser window."
 msgstr ""
 
-#: library/webbrowser.rst:96
+#: library/webbrowser.rst:114
 msgid ""
 "Open *url* in a new page (\"tab\") of the default browser, if possible, "
 "otherwise equivalent to :func:`open_new`."
 msgstr ""
 
-#: library/webbrowser.rst:104
+#: library/webbrowser.rst:122
 msgid ""
 "Return a controller object for the browser type *using*.  If *using* is "
 "``None``, return a controller for a default browser appropriate to the "
 "caller's environment."
 msgstr ""
 
-#: library/webbrowser.rst:111
+#: library/webbrowser.rst:129
 msgid ""
 "Register the browser type *name*.  Once a browser type is registered, "
 "the :func:`get` function can return a controller for that browser type.  If "
@@ -160,7 +176,7 @@ msgid ""
 "provided, *constructor* will never be called, and may be ``None``."
 msgstr ""
 
-#: library/webbrowser.rst:117
+#: library/webbrowser.rst:135
 msgid ""
 "Setting *preferred* to ``True`` makes this browser a preferred result for "
 "a :func:`get` call with no argument.  Otherwise, this entry point is only "
@@ -169,215 +185,258 @@ msgid ""
 "declare."
 msgstr ""
 
-#: library/webbrowser.rst:123
+#: library/webbrowser.rst:141
 msgid "*preferred* keyword-only parameter was added."
 msgstr ""
 
-#: library/webbrowser.rst:126
+#: library/webbrowser.rst:144
 msgid ""
 "A number of browser types are predefined.  This table gives the type names "
 "that may be passed to the :func:`get` function and the corresponding "
 "instantiations for the controller classes, all defined in this module."
 msgstr ""
 
-#: library/webbrowser.rst:131
+#: library/webbrowser.rst:149
 msgid "Type Name"
 msgstr ""
 
-#: library/webbrowser.rst:131
+#: library/webbrowser.rst:149
 msgid "Class Name"
 msgstr ""
 
-#: library/webbrowser.rst:131
+#: library/webbrowser.rst:149
 msgid "Notes"
 msgstr ""
 
-#: library/webbrowser.rst:133
+#: library/webbrowser.rst:151
 msgid "``'mozilla'``"
 msgstr ""
 
-#: library/webbrowser.rst:135
-msgid ":class:`Mozilla('mozilla')`"
+#: library/webbrowser.rst:153
+msgid "``Mozilla('mozilla')``"
 msgstr ""
 
-#: library/webbrowser.rst:135
+#: library/webbrowser.rst:181
 msgid "``'firefox'``"
 msgstr ""
 
-#: library/webbrowser.rst:137
+#: library/webbrowser.rst:155
 msgid "``'epiphany'``"
 msgstr ""
 
-#: library/webbrowser.rst:137
-msgid ":class:`Epiphany('epiphany')`"
+#: library/webbrowser.rst:155
+msgid "``Epiphany('epiphany')``"
 msgstr ""
 
-#: library/webbrowser.rst:139
+#: library/webbrowser.rst:157
 msgid "``'kfmclient'``"
 msgstr ""
 
-#: library/webbrowser.rst:141 library/webbrowser.rst:143
-msgid ":class:`Konqueror()`"
+#: library/webbrowser.rst:159 library/webbrowser.rst:161
+msgid "``Konqueror()``"
 msgstr ""
 
-#: library/webbrowser.rst:141 library/webbrowser.rst:143
+#: library/webbrowser.rst:159 library/webbrowser.rst:161
 msgid "\\(1)"
 msgstr ""
 
-#: library/webbrowser.rst:141
+#: library/webbrowser.rst:159
 msgid "``'konqueror'``"
 msgstr ""
 
-#: library/webbrowser.rst:143
+#: library/webbrowser.rst:161
 msgid "``'kfm'``"
 msgstr ""
 
-#: library/webbrowser.rst:145
+#: library/webbrowser.rst:163
 msgid "``'opera'``"
 msgstr ""
 
-#: library/webbrowser.rst:145
-msgid ":class:`Opera()`"
+#: library/webbrowser.rst:163
+msgid "``Opera()``"
 msgstr ""
 
-#: library/webbrowser.rst:147
+#: library/webbrowser.rst:165
 msgid "``'links'``"
 msgstr ""
 
-#: library/webbrowser.rst:147
-msgid ":class:`GenericBrowser('links')`"
+#: library/webbrowser.rst:165
+msgid "``GenericBrowser('links')``"
 msgstr ""
 
-#: library/webbrowser.rst:149
+#: library/webbrowser.rst:167
 msgid "``'elinks'``"
 msgstr ""
 
-#: library/webbrowser.rst:149
-msgid ":class:`Elinks('elinks')`"
+#: library/webbrowser.rst:167
+msgid "``Elinks('elinks')``"
 msgstr ""
 
-#: library/webbrowser.rst:151
+#: library/webbrowser.rst:169
 msgid "``'lynx'``"
 msgstr ""
 
-#: library/webbrowser.rst:151
-msgid ":class:`GenericBrowser('lynx')`"
+#: library/webbrowser.rst:169
+msgid "``GenericBrowser('lynx')``"
 msgstr ""
 
-#: library/webbrowser.rst:153
+#: library/webbrowser.rst:171
 msgid "``'w3m'``"
 msgstr ""
 
-#: library/webbrowser.rst:153
-msgid ":class:`GenericBrowser('w3m')`"
-msgstr ""
-
-#: library/webbrowser.rst:155
-msgid "``'windows-default'``"
-msgstr ""
-
-#: library/webbrowser.rst:155
-msgid ":class:`WindowsDefault`"
-msgstr ""
-
-#: library/webbrowser.rst:155
-msgid "\\(2)"
-msgstr ""
-
-#: library/webbrowser.rst:157
-msgid "``'macosx'``"
-msgstr ""
-
-#: library/webbrowser.rst:157
-msgid ":class:`MacOSXOSAScript('default')`"
-msgstr ""
-
-#: library/webbrowser.rst:159
-msgid "\\(3)"
-msgstr ""
-
-#: library/webbrowser.rst:159
-msgid "``'safari'``"
-msgstr ""
-
-#: library/webbrowser.rst:159
-msgid ":class:`MacOSXOSAScript('safari')`"
-msgstr ""
-
-#: library/webbrowser.rst:161
-msgid "``'google-chrome'``"
-msgstr ""
-
-#: library/webbrowser.rst:161
-msgid ":class:`Chrome('google-chrome')`"
-msgstr ""
-
-#: library/webbrowser.rst:163
-msgid "``'chrome'``"
-msgstr ""
-
-#: library/webbrowser.rst:163
-msgid ":class:`Chrome('chrome')`"
-msgstr ""
-
-#: library/webbrowser.rst:165
-msgid "``'chromium'``"
-msgstr ""
-
-#: library/webbrowser.rst:165
-msgid ":class:`Chromium('chromium')`"
-msgstr ""
-
-#: library/webbrowser.rst:167
-msgid "``'chromium-browser'``"
-msgstr ""
-
-#: library/webbrowser.rst:167
-msgid ":class:`Chromium('chromium-browser')`"
-msgstr ""
-
-#: library/webbrowser.rst:170
-msgid "Notes:"
+#: library/webbrowser.rst:171
+msgid "``GenericBrowser('w3m')``"
 msgstr ""
 
 #: library/webbrowser.rst:173
+msgid "``'windows-default'``"
+msgstr ""
+
+#: library/webbrowser.rst:173
+msgid "``WindowsDefault``"
+msgstr ""
+
+#: library/webbrowser.rst:173
+msgid "\\(2)"
+msgstr ""
+
+#: library/webbrowser.rst:175
+msgid "``'macos'``"
+msgstr ""
+
+#: library/webbrowser.rst:175
+msgid "``MacOS('default')``"
+msgstr ""
+
+#: library/webbrowser.rst:177 library/webbrowser.rst:181
+msgid "\\(3)"
+msgstr ""
+
+#: library/webbrowser.rst:177
+msgid "``'safari'``"
+msgstr ""
+
+#: library/webbrowser.rst:177
+msgid "``MacOS('safari')``"
+msgstr ""
+
+#: library/webbrowser.rst:179
+msgid "``'chrome'``"
+msgstr ""
+
+#: library/webbrowser.rst:179
+msgid "``MacOS('google chrome')``"
+msgstr ""
+
+#: library/webbrowser.rst:181
+msgid "``MacOS('firefox')``"
+msgstr ""
+
+#: library/webbrowser.rst:183
+msgid "``'google-chrome'``"
+msgstr ""
+
+#: library/webbrowser.rst:183
+msgid "``Chrome('google-chrome')``"
+msgstr ""
+
+#: library/webbrowser.rst:185
+msgid "``'chromium'``"
+msgstr ""
+
+#: library/webbrowser.rst:185
+msgid "``Chromium('chromium')``"
+msgstr ""
+
+#: library/webbrowser.rst:187
+msgid "``'chromium-browser'``"
+msgstr ""
+
+#: library/webbrowser.rst:187
+msgid "``Chromium('chromium-browser')``"
+msgstr ""
+
+#: library/webbrowser.rst:189
+msgid "``'iosbrowser'``"
+msgstr ""
+
+#: library/webbrowser.rst:189
+msgid "``IOSBrowser``"
+msgstr ""
+
+#: library/webbrowser.rst:189
+msgid "\\(4)"
+msgstr ""
+
+#: library/webbrowser.rst:192
+msgid "Notes:"
+msgstr ""
+
+#: library/webbrowser.rst:195
 msgid ""
 "\"Konqueror\" is the file manager for the KDE desktop environment for Unix, "
 "and only makes sense to use if KDE is running.  Some way of reliably "
-"detecting KDE would be nice; the :envvar:`KDEDIR` variable is not "
+"detecting KDE would be nice; the :envvar:`!KDEDIR` variable is not "
 "sufficient.  Note also that the name \"kfm\" is used even when using "
 "the :program:`konqueror` command with KDE 2 --- the implementation selects "
 "the best strategy for running Konqueror."
 msgstr ""
 
-#: library/webbrowser.rst:180
+#: library/webbrowser.rst:202
 msgid "Only on Windows platforms."
 msgstr ""
 
-#: library/webbrowser.rst:183
-msgid "Only on macOS platform."
+#: library/webbrowser.rst:205
+msgid "Only on macOS."
 msgstr ""
 
-#: library/webbrowser.rst:185
+#: library/webbrowser.rst:208
+msgid "Only on iOS."
+msgstr ""
+
+#: library/webbrowser.rst:210
+msgid ""
+"A new :class:`!MacOSXOSAScript` class has been added and is used on Mac "
+"instead of the previous :class:`!MacOSX` class. This adds support for "
+"opening browsers not currently set as the OS default."
+msgstr ""
+
+#: library/webbrowser.rst:215
 msgid "Support for Chrome/Chromium has been added."
 msgstr ""
 
-#: library/webbrowser.rst:188
+#: library/webbrowser.rst:218
 msgid ""
 "Support for several obsolete browsers has been removed. Removed browsers "
 "include Grail, Mosaic, Netscape, Galeon, Skipstone, Iceape, and Firefox "
 "versions 35 and below."
 msgstr ""
 
-#: library/webbrowser.rst:193
-msgid ":class:`MacOSX` is deprecated, use :class:`MacOSXOSAScript` instead."
+#: library/webbrowser.rst:223
+msgid "Support for iOS has been added."
 msgstr ""
 
-#: library/webbrowser.rst:196
+#: library/webbrowser.rst:226
+msgid ""
+":class:`!MacOS` has been added as a replacement for :class:`!"
+"MacOSXOSAScript`, opening browsers via :program:`/usr/bin/open` instead "
+"of :program:`osascript`."
+msgstr ""
+
+#: library/webbrowser.rst:230
+msgid ""
+":class:`!MacOSXOSAScript` is deprecated in favour of :class:`!MacOS`. "
+"Using :program:`/usr/bin/open` instead of :program:`osascript` is a security "
+"and usability improvement: :program:`osascript` may be blocked on managed "
+"systems due to its abuse potential as a general-purpose scripting "
+"interpreter."
+msgstr ""
+
+#: library/webbrowser.rst:237
 msgid "Here are some simple examples::"
 msgstr ""
 
-#: library/webbrowser.rst:198
+#: library/webbrowser.rst:239
 msgid ""
 "url = 'https://docs.python.org/'\n"
 "\n"
@@ -388,45 +447,45 @@ msgid ""
 "webbrowser.open_new(url)"
 msgstr ""
 
-#: library/webbrowser.rst:210
-msgid "Browser Controller Objects"
+#: library/webbrowser.rst:251
+msgid "Browser controller objects"
 msgstr ""
 
-#: library/webbrowser.rst:212
+#: library/webbrowser.rst:253
 msgid ""
-"Browser controllers provide these methods which parallel three of the module-"
-"level convenience functions:"
+"Browser controllers provide the :attr:`~controller.name` attribute, and the "
+"following three methods which parallel module-level convenience functions:"
 msgstr ""
 
-#: library/webbrowser.rst:218
+#: library/webbrowser.rst:259
 msgid "System-dependent name for the browser."
 msgstr ""
 
-#: library/webbrowser.rst:223
+#: library/webbrowser.rst:264
 msgid ""
 "Display *url* using the browser handled by this controller. If *new* is 1, a "
 "new browser window is opened if possible. If *new* is 2, a new browser page "
 "(\"tab\") is opened if possible."
 msgstr ""
 
-#: library/webbrowser.rst:230
+#: library/webbrowser.rst:271
 msgid ""
 "Open *url* in a new window of the browser handled by this controller, if "
 "possible, otherwise, open *url* in the only browser window.  "
 "Alias :func:`open_new`."
 msgstr ""
 
-#: library/webbrowser.rst:237
+#: library/webbrowser.rst:278
 msgid ""
 "Open *url* in a new page (\"tab\") of the browser handled by this "
 "controller, if possible, otherwise equivalent to :func:`open_new`."
 msgstr ""
 
-#: library/webbrowser.rst:242
+#: library/webbrowser.rst:283
 msgid "Footnotes"
 msgstr ""
 
-#: library/webbrowser.rst:243
+#: library/webbrowser.rst:284
 msgid ""
 "Executables named here without a full path will be searched in the "
 "directories given in the :envvar:`PATH` environment variable."

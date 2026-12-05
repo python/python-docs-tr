@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -20,18 +20,19 @@ msgstr ""
 msgid ":mod:`!tkinter.messagebox` --- Tkinter message prompts"
 msgstr ""
 
-#: library/tkinter.messagebox.rst:8
+#: library/tkinter.messagebox.rst:7
 msgid "**Source code:** :source:`Lib/tkinter/messagebox.py`"
 msgstr ""
 
-#: library/tkinter.messagebox.rst:12
+#: library/tkinter.messagebox.rst:11
 msgid ""
-"The :mod:`tkinter.messagebox` module provides a template base class as well "
+"The :mod:`!tkinter.messagebox` module provides a template base class as well "
 "as a variety of convenience methods for commonly used configurations. The "
-"message boxes are modal and will return a subset of (``True``, ``False``, "
-"``None``, :data:`OK`, :data:`CANCEL`, :data:`YES`, :data:`NO`) based on the "
-"user's selection. Common message box styles and layouts include but are not "
-"limited to:"
+"message boxes are modal: each blocks until the user responds, then returns a "
+"value that depends on the function. The ``show*`` functions "
+"and :meth:`Message.show` return the symbolic name of the button the user "
+"pressed, as a string (such as :data:`OK` or :data:`YES`). Common message box "
+"styles and layouts include but are not limited to:"
 msgstr ""
 
 #: library/tkinter.messagebox.rst:23
@@ -131,115 +132,119 @@ msgid ""
 msgstr ""
 
 #: library/tkinter.messagebox.rst:72
+msgid "Tk 8.6 added the *command* option."
+msgstr ""
+
+#: library/tkinter.messagebox.rst:76
 msgid ""
 "Display a message window and wait for the user to select one of the buttons. "
 "Then return the symbolic name of the selected button. Keyword arguments can "
 "override options specified in the constructor."
 msgstr ""
 
-#: library/tkinter.messagebox.rst:76
+#: library/tkinter.messagebox.rst:80
 msgid "**Information message box**"
 msgstr ""
 
-#: library/tkinter.messagebox.rst:80
+#: library/tkinter.messagebox.rst:84
 msgid ""
 "Creates and displays an information message box with the specified title and "
 "message."
 msgstr ""
 
-#: library/tkinter.messagebox.rst:83
+#: library/tkinter.messagebox.rst:87
 msgid "**Warning message boxes**"
 msgstr ""
 
-#: library/tkinter.messagebox.rst:87
+#: library/tkinter.messagebox.rst:91
 msgid ""
 "Creates and displays a warning message box with the specified title and "
 "message."
 msgstr ""
 
-#: library/tkinter.messagebox.rst:92
+#: library/tkinter.messagebox.rst:96
 msgid ""
 "Creates and displays an error message box with the specified title and "
 "message."
 msgstr ""
 
-#: library/tkinter.messagebox.rst:95
+#: library/tkinter.messagebox.rst:99
 msgid "**Question message boxes**"
 msgstr ""
 
-#: library/tkinter.messagebox.rst:99
+#: library/tkinter.messagebox.rst:103
 msgid ""
 "Ask a question. By default shows buttons :data:`YES` and :data:`NO`. Returns "
 "the symbolic name of the selected button."
 msgstr ""
 
-#: library/tkinter.messagebox.rst:104
+#: library/tkinter.messagebox.rst:108
 msgid ""
 "Ask if operation should proceed. Shows buttons :data:`OK` "
 "and :data:`CANCEL`. Returns ``True`` if the answer is ok and ``False`` "
 "otherwise."
 msgstr ""
 
-#: library/tkinter.messagebox.rst:109
+#: library/tkinter.messagebox.rst:113
 msgid ""
 "Ask if operation should be retried. Shows buttons :data:`RETRY` "
-"and :data:`CANCEL`. Return ``True`` if the answer is yes and ``False`` "
+"and :data:`CANCEL`. Return ``True`` if the answer is retry and ``False`` "
 "otherwise."
 msgstr ""
 
-#: library/tkinter.messagebox.rst:114
+#: library/tkinter.messagebox.rst:118
 msgid ""
 "Ask a question. Shows buttons :data:`YES` and :data:`NO`. Returns ``True`` "
 "if the answer is yes and ``False`` otherwise."
 msgstr ""
 
-#: library/tkinter.messagebox.rst:119
+#: library/tkinter.messagebox.rst:123
 msgid ""
 "Ask a question. Shows buttons :data:`YES`, :data:`NO` and :data:`CANCEL`. "
 "Return ``True`` if the answer is yes, ``None`` if cancelled, and ``False`` "
 "otherwise."
 msgstr ""
 
-#: library/tkinter.messagebox.rst:126
+#: library/tkinter.messagebox.rst:130
 msgid "Symbolic names of buttons:"
 msgstr ""
 
-#: library/tkinter.messagebox.rst:145
+#: library/tkinter.messagebox.rst:149
 msgid "Predefined sets of buttons:"
 msgstr ""
 
-#: library/tkinter.messagebox.rst:150
+#: library/tkinter.messagebox.rst:154
 msgid ""
 "Displays three buttons whose symbolic names are :data:`ABORT`, :data:`RETRY` "
 "and :data:`IGNORE`."
 msgstr ""
 
-#: library/tkinter.messagebox.rst:157
+#: library/tkinter.messagebox.rst:161
 msgid "Displays one button whose symbolic name is :data:`OK`."
 msgstr ""
 
-#: library/tkinter.messagebox.rst:162
+#: library/tkinter.messagebox.rst:166
 msgid ""
 "Displays two buttons whose symbolic names are :data:`OK` and :data:`CANCEL`."
 msgstr ""
 
-#: library/tkinter.messagebox.rst:168
+#: library/tkinter.messagebox.rst:172
 msgid ""
 "Displays two buttons whose symbolic names are :data:`RETRY` "
 "and :data:`CANCEL`."
 msgstr ""
 
-#: library/tkinter.messagebox.rst:174
+#: library/tkinter.messagebox.rst:178
 msgid ""
 "Displays two buttons whose symbolic names are :data:`YES` and :data:`NO`."
 msgstr ""
 
-#: library/tkinter.messagebox.rst:180
+#: library/tkinter.messagebox.rst:184
 msgid ""
 "Displays three buttons whose symbolic names are :data:`YES`, :data:`NO` "
 "and :data:`CANCEL`."
 msgstr ""
 
-#: library/tkinter.messagebox.rst:185
+#: library/tkinter.messagebox.rst:189
 msgid "Icon images:"
 msgstr ""

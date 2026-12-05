@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -417,8 +417,8 @@ msgstr ""
 
 #: whatsnew/3.2.rst:315
 msgid ""
-"Imported modules now have a :attr:`~module.__cached__` attribute which "
-"stores the name of the actual file that was imported:"
+"Imported modules now have a ``__cached__`` attribute which stores the name "
+"of the actual file that was imported:"
 msgstr ""
 
 #: whatsnew/3.2.rst:322
@@ -613,8 +613,8 @@ msgid ""
 "string formatting with any of Python's many dictionary-like objects such "
 "as :class:`~collections.defaultdict`, :class:`~shelve.Shelf`, :class:`~configparser.ConfigParser`, "
 "or :mod:`dbm`.  It is also useful with custom :class:`dict` subclasses that "
-"normalize keys before look-up or that supply a :meth:`__missing__` method "
-"for unknown keys::"
+"normalize keys before look-up or that supply a :meth:`~object.__missing__` "
+"method for unknown keys::"
 msgstr ""
 
 #: whatsnew/3.2.rst:463
@@ -898,7 +898,7 @@ msgstr ""
 #: whatsnew/3.2.rst:664
 msgid ""
 "The biggest news for Python 3.2 is that the :mod:`email` "
-"package, :mod:`mailbox` module, and :mod:`nntplib` modules now work "
+"package, :mod:`mailbox` module, and :mod:`!nntplib` modules now work "
 "correctly with the bytes/text model in Python 3.  For the first time, there "
 "is correct handling of messages with mixed encodings."
 msgstr ""
@@ -1082,7 +1082,7 @@ msgstr ""
 #: whatsnew/3.2.rst:758
 msgid ""
 "The :mod:`functools` module includes a new decorator for caching function "
-"calls.  :func:`functools.lru_cache` can save repeated queries to an external "
+"calls.  :deco:`functools.lru_cache` can save repeated queries to an external "
 "resource whenever the results are expected to be the same."
 msgstr ""
 
@@ -1115,7 +1115,7 @@ msgstr ""
 
 #: whatsnew/3.2.rst:792
 msgid ""
-"The :func:`functools.wraps` decorator now adds a :attr:`__wrapped__` "
+"The :deco:`functools.wraps` decorator now adds a :attr:`__wrapped__` "
 "attribute pointing to the original callable function.  This allows wrapped "
 "functions to be introspected.  It also "
 "copies :attr:`~function.__annotations__` if defined.  And now it also "
@@ -1138,14 +1138,14 @@ msgstr ""
 #: whatsnew/3.2.rst:807
 msgid ""
 "To help write classes with rich comparison methods, a new "
-"decorator :func:`functools.total_ordering` will use existing equality and "
+"decorator :deco:`functools.total_ordering` will use existing equality and "
 "inequality methods to fill in the remaining methods."
 msgstr ""
 
 #: whatsnew/3.2.rst:811
 msgid ""
 "For example, supplying *__eq__* and *__lt__* will "
-"enable :func:`~functools.total_ordering` to fill-in *__le__*, *__gt__* and "
+"enable :deco:`~functools.total_ordering` to fill-in *__le__*, *__gt__* and "
 "*__ge__*::"
 msgstr ""
 
@@ -1370,13 +1370,13 @@ msgstr ""
 
 #: whatsnew/3.2.rst:995
 msgid ""
-">>> from datetime import datetime, timezone\n"
+">>> import datetime as dt\n"
 "\n"
-">>> datetime.now(timezone.utc)\n"
+">>> dt.datetime.now(dt.timezone.utc)\n"
 "datetime.datetime(2010, 12, 8, 21, 4, 2, 923754, "
 "tzinfo=datetime.timezone.utc)\n"
 "\n"
-">>> datetime.strptime(\"01/01/2000 12:00 +0000\", \"%m/%d/%Y %H:%M %z\")\n"
+">>> dt.datetime.strptime(\"01/01/2000 12:00 +0000\", \"%m/%d/%Y %H:%M %z\")\n"
 "datetime.datetime(2000, 1, 1, 12, 0, tzinfo=datetime.timezone.utc)"
 msgstr ""
 
@@ -1505,14 +1505,14 @@ msgstr ""
 
 #: whatsnew/3.2.rst:1100
 msgid ""
-"The :mod:`abc` module now supports :func:`~abc.abstractclassmethod` "
-"and :func:`~abc.abstractstaticmethod`."
+"The :mod:`abc` module now supports :deco:`~abc.abstractclassmethod` "
+"and :deco:`~abc.abstractstaticmethod`."
 msgstr ""
 
 #: whatsnew/3.2.rst:1103
 msgid ""
 "These tools make it possible to define an :term:`abstract base class` that "
-"requires a particular :func:`classmethod` or :func:`staticmethod` to be "
+"requires a particular :deco:`classmethod` or :deco:`staticmethod` to be "
 "implemented::"
 msgstr ""
 
@@ -1587,7 +1587,7 @@ msgstr ""
 #: whatsnew/3.2.rst:1157
 msgid ""
 "To help write such :meth:`~object.__repr__` methods, the :mod:`reprlib` "
-"module has a new decorator, :func:`~reprlib.recursive_repr`, for detecting "
+"module has a new decorator, :deco:`~reprlib.recursive_repr`, for detecting "
 "recursive calls to :meth:`!__repr__` and substituting a placeholder string "
 "instead::"
 msgstr ""
@@ -1724,7 +1724,7 @@ msgstr ""
 #: whatsnew/3.2.rst:1243
 msgid ""
 "As a convenience, this new functionality is used "
-"by :func:`~contextlib.contextmanager` so that no extra effort is needed to "
+"by :deco:`~contextlib.contextmanager` so that no extra effort is needed to "
 "support both roles."
 msgstr ""
 
@@ -1743,7 +1743,7 @@ msgid ""
 "For example, it is sometimes useful to wrap functions or groups of "
 "statements with a logger that can track the time of entry and time of exit.  "
 "Rather than writing both a function decorator and a context manager for the "
-"task, the :func:`~contextlib.contextmanager` provides both capabilities in a "
+"task, the :deco:`~contextlib.contextmanager` provides both capabilities in a "
 "single definition::"
 msgstr ""
 
@@ -1889,9 +1889,9 @@ msgstr ""
 msgid ""
 ">>> from ftplib import FTP\n"
 ">>> with FTP(\"ftp1.at.proftpd.org\") as ftp:\n"
-"        ftp.login()\n"
-"        ftp.dir()\n"
-"\n"
+"...     ftp.login()\n"
+"...     ftp.dir()\n"
+"...\n"
 "'230 Anonymous login ok, restrictions apply.'\n"
 "dr-xr-xr-x   9 ftp      ftp           154 May  6 10:43 .\n"
 "dr-xr-xr-x   9 ftp      ftp           154 May  6 10:43 ..\n"
@@ -2225,8 +2225,8 @@ msgstr ""
 
 #: whatsnew/3.2.rst:1599
 msgid ""
-"The :attr:`!sqlite3.Connection.in_transit` attribute is true if there is an "
-"active transaction for uncommitted changes."
+"The :attr:`sqlite3.Connection.in_transaction` attribute is true if there is "
+"an active transaction for uncommitted changes."
 msgstr ""
 
 #: whatsnew/3.2.rst:1602
@@ -2353,7 +2353,7 @@ msgstr ""
 
 #: whatsnew/3.2.rst:1680
 msgid ""
-"The :mod:`nntplib` module has a revamped implementation with better bytes "
+"The :mod:`!nntplib` module has a revamped implementation with better bytes "
 "and text semantics as well as more practical APIs.  These improvements break "
 "compatibility with the nntplib version in Python 3.1, which was partly "
 "dysfunctional in itself."
@@ -2361,9 +2361,9 @@ msgstr ""
 
 #: whatsnew/3.2.rst:1685
 msgid ""
-"Support for secure connections through both implicit "
-"(using :class:`nntplib.NNTP_SSL`) and explicit "
-"(using :meth:`nntplib.NNTP.starttls`) TLS has also been added."
+"Support for secure connections through both implicit (using :class:`!"
+"nntplib.NNTP_SSL`) and explicit (using :meth:`!nntplib.NNTP.starttls`) TLS "
+"has also been added."
 msgstr ""
 
 #: whatsnew/3.2.rst:1689
@@ -3891,7 +3891,7 @@ msgstr ""
 
 #: whatsnew/3.2.rst:2647
 msgid ""
-"The :mod:`nntplib` module was reworked extensively, meaning that its APIs "
+"The :mod:`!nntplib` module was reworked extensively, meaning that its APIs "
 "are often incompatible with the 3.1 APIs."
 msgstr ""
 
@@ -4004,9 +4004,9 @@ msgstr ""
 
 #: whatsnew/3.2.rst:2711
 msgid ""
-"The :class:`xml.etree.ElementTree` class now raises "
-"an :exc:`xml.etree.ElementTree.ParseError` when a parse fails. Previously it "
-"raised an :exc:`xml.parsers.expat.ExpatError`."
+"The :class:`xml.etree.ElementTree <xml.etree.ElementTree.ElementTree>` class "
+"now raises an :exc:`xml.etree.ElementTree.ParseError` when a parse fails. "
+"Previously it raised an :exc:`xml.parsers.expat.ExpatError`."
 msgstr ""
 
 #: whatsnew/3.2.rst:2715

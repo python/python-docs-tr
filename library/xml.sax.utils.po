@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -20,22 +20,22 @@ msgstr ""
 msgid ":mod:`!xml.sax.saxutils` --- SAX Utilities"
 msgstr ""
 
-#: library/xml.sax.utils.rst:10
+#: library/xml.sax.utils.rst:7
 msgid "**Source code:** :source:`Lib/xml/sax/saxutils.py`"
 msgstr ""
 
-#: library/xml.sax.utils.rst:14
+#: library/xml.sax.utils.rst:11
 msgid ""
-"The module :mod:`xml.sax.saxutils` contains a number of classes and "
+"The module :mod:`!xml.sax.saxutils` contains a number of classes and "
 "functions that are commonly useful when creating SAX applications, either in "
 "direct use, or as base classes."
 msgstr ""
 
-#: library/xml.sax.utils.rst:21
+#: library/xml.sax.utils.rst:18
 msgid "Escape ``'&'``, ``'<'``, and ``'>'`` in a string of data."
 msgstr ""
 
-#: library/xml.sax.utils.rst:23
+#: library/xml.sax.utils.rst:20
 msgid ""
 "You can escape other strings of data by passing a dictionary as the optional "
 "*entities* parameter.  The keys and values must all be strings; each key "
@@ -43,27 +43,27 @@ msgid ""
 "``'<'`` and ``'>'`` are always escaped, even if *entities* is provided."
 msgstr ""
 
-#: library/xml.sax.utils.rst:30
+#: library/xml.sax.utils.rst:27
 msgid ""
 "This function should only be used to escape characters that can't be used "
 "directly in XML. Do not use this function as a general string translation "
 "function."
 msgstr ""
 
-#: library/xml.sax.utils.rst:36
+#: library/xml.sax.utils.rst:33
 msgid "Unescape ``'&amp;'``, ``'&lt;'``, and ``'&gt;'`` in a string of data."
 msgstr ""
 
-#: library/xml.sax.utils.rst:38
+#: library/xml.sax.utils.rst:35
 msgid ""
 "You can unescape other strings of data by passing a dictionary as the "
 "optional *entities* parameter.  The keys and values must all be strings; "
-"each key will be replaced with its corresponding value.  ``'&amp'``, "
+"each key will be replaced with its corresponding value.  ``'&amp;'``, "
 "``'&lt;'``, and ``'&gt;'`` are always unescaped, even if *entities* is "
 "provided."
 msgstr ""
 
-#: library/xml.sax.utils.rst:46
+#: library/xml.sax.utils.rst:43
 msgid ""
 "Similar to :func:`escape`, but also prepares *data* to be used as an "
 "attribute value.  The return value is a quoted version of *data* with any "
@@ -75,19 +75,19 @@ msgid ""
 "directly as an attribute value::"
 msgstr ""
 
-#: library/xml.sax.utils.rst:55
+#: library/xml.sax.utils.rst:52
 msgid ""
 ">>> print(\"<element attr=%s>\" % quoteattr(\"ab ' cd \\\" ef\"))\n"
 "<element attr=\"ab ' cd &quot; ef\">"
 msgstr ""
 
-#: library/xml.sax.utils.rst:58
+#: library/xml.sax.utils.rst:55
 msgid ""
 "This function is useful when generating attribute values for HTML or any "
 "SGML using the reference concrete syntax."
 msgstr ""
 
-#: library/xml.sax.utils.rst:64
+#: library/xml.sax.utils.rst:61
 msgid ""
 "This class implements the :class:`~xml.sax.handler.ContentHandler` interface "
 "by writing SAX events back into an XML document. In other words, using "
@@ -100,11 +100,11 @@ msgid ""
 "a single self-closed tag."
 msgstr ""
 
-#: library/xml.sax.utils.rst:74
+#: library/xml.sax.utils.rst:71
 msgid "Added the *short_empty_elements* parameter."
 msgstr ""
 
-#: library/xml.sax.utils.rst:80
+#: library/xml.sax.utils.rst:77
 msgid ""
 "This class is designed to sit between "
 "an :class:`~xml.sax.xmlreader.XMLReader` and the client application's event "
@@ -114,7 +114,15 @@ msgid ""
 "they pass through."
 msgstr ""
 
-#: library/xml.sax.utils.rst:90
+#: library/xml.sax.utils.rst:86
+msgid "Return the parent reader, or ``None`` if it is not set."
+msgstr ""
+
+#: library/xml.sax.utils.rst:91
+msgid "Set the parent reader, which the events are read from."
+msgstr ""
+
+#: library/xml.sax.utils.rst:96
 msgid ""
 "This function takes an input source and an optional base URL and returns a "
 "fully resolved :class:`~xml.sax.xmlreader.InputSource` object ready for "

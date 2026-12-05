@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -20,7 +20,7 @@ msgstr ""
 msgid ":mod:`!contextvars` --- Context Variables"
 msgstr ""
 
-#: library/contextvars.rst:11
+#: library/contextvars.rst:9
 msgid ""
 "This module provides APIs to manage, store, and access context-local state.  "
 "The :class:`~contextvars.ContextVar` class is used to declare and work with "
@@ -29,42 +29,42 @@ msgid ""
 "context in asynchronous frameworks."
 msgstr ""
 
-#: library/contextvars.rst:17
+#: library/contextvars.rst:15
 msgid ""
 "Context managers that have state should use Context Variables instead "
 "of :func:`threading.local` to prevent their state from bleeding to other "
 "code unexpectedly, when used in concurrent code."
 msgstr ""
 
-#: library/contextvars.rst:21
+#: library/contextvars.rst:19
 msgid "See also :pep:`567` for additional details."
 msgstr ""
 
-#: library/contextvars.rst:27
+#: library/contextvars.rst:25
 msgid "Context Variables"
 msgstr ""
 
-#: library/contextvars.rst:31
+#: library/contextvars.rst:29
 msgid "This class is used to declare a new Context Variable, e.g.::"
 msgstr ""
 
-#: library/contextvars.rst:33
+#: library/contextvars.rst:31
 msgid "var: ContextVar[int] = ContextVar('var', default=42)"
 msgstr ""
 
-#: library/contextvars.rst:35
+#: library/contextvars.rst:33
 msgid ""
 "The required *name* parameter is used for introspection and debug purposes."
 msgstr ""
 
-#: library/contextvars.rst:38
+#: library/contextvars.rst:36
 msgid ""
 "The optional keyword-only *default* parameter is returned "
 "by :meth:`ContextVar.get` when no value for the variable is found in the "
 "current context."
 msgstr ""
 
-#: library/contextvars.rst:42
+#: library/contextvars.rst:40
 msgid ""
 "**Important:** Context Variables should be created at the top module level "
 "and never in closures.  :class:`Context` objects hold strong references to "
@@ -72,62 +72,105 @@ msgid ""
 "garbage collected."
 msgstr ""
 
-#: library/contextvars.rst:49
+#: library/contextvars.rst:45
+msgid ""
+":class:`!ContextVar`\\s are :ref:`generic <generics>` over the type of their "
+"contained value."
+msgstr ""
+
+#: library/contextvars.rst:50
 msgid "The name of the variable.  This is a read-only property."
 msgstr ""
 
-#: library/contextvars.rst:55
+#: library/contextvars.rst:56
 msgid "Return a value for the context variable for the current context."
 msgstr ""
 
-#: library/contextvars.rst:57
+#: library/contextvars.rst:58
 msgid ""
 "If there is no value for the variable in the current context, the method "
 "will:"
 msgstr ""
 
-#: library/contextvars.rst:60
+#: library/contextvars.rst:61
 msgid ""
 "return the value of the *default* argument of the method, if provided; or"
 msgstr ""
 
-#: library/contextvars.rst:63
+#: library/contextvars.rst:64
 msgid ""
 "return the default value for the context variable, if it was created with "
 "one; or"
 msgstr ""
 
-#: library/contextvars.rst:66
+#: library/contextvars.rst:67
 msgid "raise a :exc:`LookupError`."
 msgstr ""
 
-#: library/contextvars.rst:70
+#: library/contextvars.rst:71
 msgid ""
 "Call to set a new value for the context variable in the current context."
 msgstr ""
 
-#: library/contextvars.rst:73
+#: library/contextvars.rst:74
 msgid ""
 "The required *value* argument is the new value for the context variable."
 msgstr ""
 
-#: library/contextvars.rst:76
+#: library/contextvars.rst:77
 msgid ""
 "Returns a :class:`~contextvars.Token` object that can be used to restore the "
 "variable to its previous value via the :meth:`ContextVar.reset` method."
 msgstr ""
 
-#: library/contextvars.rst:82
+#: library/contextvars.rst:81
+msgid ""
+"For convenience, the token object can be used as a context manager to avoid "
+"calling :meth:`ContextVar.reset` manually::"
+msgstr ""
+
+#: library/contextvars.rst:84
+msgid ""
+"var = ContextVar('var', default='default value')\n"
+"\n"
+"with var.set('new value'):\n"
+"    assert var.get() == 'new value'\n"
+"\n"
+"assert var.get() == 'default value'"
+msgstr ""
+
+#: library/contextvars.rst:91
+msgid "It is a shorthand for::"
+msgstr ""
+
+#: library/contextvars.rst:93
+msgid ""
+"var = ContextVar('var', default='default value')\n"
+"\n"
+"token = var.set('new value')\n"
+"try:\n"
+"    assert var.get() == 'new value'\n"
+"finally:\n"
+"    var.reset(token)\n"
+"\n"
+"assert var.get() == 'default value'"
+msgstr ""
+
+#: library/contextvars.rst:105
+msgid "Added support for using tokens as context managers."
+msgstr ""
+
+#: library/contextvars.rst:109
 msgid ""
 "Reset the context variable to the value it had before "
 "the :meth:`ContextVar.set` that created the *token* was used."
 msgstr ""
 
-#: library/contextvars.rst:85
+#: library/contextvars.rst:112
 msgid "For example::"
 msgstr ""
 
-#: library/contextvars.rst:87
+#: library/contextvars.rst:114
 msgid ""
 "var = ContextVar('var')\n"
 "\n"
@@ -139,108 +182,174 @@ msgid ""
 "# var.get() would raise a LookupError."
 msgstr ""
 
-#: library/contextvars.rst:99
+#: library/contextvars.rst:123
+msgid "The same *token* cannot be used twice."
+msgstr ""
+
+#: library/contextvars.rst:128
 msgid ""
 "*Token* objects are returned by the :meth:`ContextVar.set` method. They can "
 "be passed to the :meth:`ContextVar.reset` method to revert the value of the "
-"variable to what it was before the corresponding *set*."
+"variable to what it was before the corresponding *set*. A single token "
+"cannot reset a context variable more than once."
 msgstr ""
 
-#: library/contextvars.rst:106
+#: library/contextvars.rst:133
+msgid ""
+"Tokens support the :ref:`context manager protocol <context-managers>` to "
+"automatically reset context variables. See :meth:`ContextVar.set`."
+msgstr ""
+
+#: library/contextvars.rst:136
+msgid ""
+"Tokens are :ref:`generic <generics>` over the same type as "
+"the :class:`ContextVar` which created them."
+msgstr ""
+
+#: library/contextvars.rst:141
+msgid "Added support for usage as a context manager."
+msgstr ""
+
+#: library/contextvars.rst:145
 msgid ""
 "A read-only property.  Points to the :class:`ContextVar` object that created "
 "the token."
 msgstr ""
 
-#: library/contextvars.rst:111
+#: library/contextvars.rst:150
 msgid ""
 "A read-only property.  Set to the value the variable had before "
 "the :meth:`ContextVar.set` method call that created the token. It points "
 "to :attr:`Token.MISSING` if the variable was not set before the call."
 msgstr ""
 
-#: library/contextvars.rst:118
+#: library/contextvars.rst:157
 msgid "A marker object used by :attr:`Token.old_value`."
 msgstr ""
 
-#: library/contextvars.rst:122
+#: library/contextvars.rst:161
 msgid "Manual Context Management"
 msgstr ""
 
-#: library/contextvars.rst:126
+#: library/contextvars.rst:165
 msgid "Returns a copy of the current :class:`~contextvars.Context` object."
 msgstr ""
 
-#: library/contextvars.rst:128
+#: library/contextvars.rst:167
 msgid ""
 "The following snippet gets a copy of the current context and prints all "
 "variables and their values that are set in it::"
 msgstr ""
 
-#: library/contextvars.rst:131
+#: library/contextvars.rst:170
 msgid ""
 "ctx: Context = copy_context()\n"
 "print(list(ctx.items()))"
 msgstr ""
 
-#: library/contextvars.rst:134
+#: library/contextvars.rst:173
 msgid ""
 "The function has an *O*\\ (1) complexity, i.e. works equally fast for "
 "contexts with a few context variables and for contexts that have a lot of "
 "them."
 msgstr ""
 
-#: library/contextvars.rst:141
+#: library/contextvars.rst:180
 msgid "A mapping of :class:`ContextVars <ContextVar>` to their values."
 msgstr ""
 
-#: library/contextvars.rst:143
+#: library/contextvars.rst:182
 msgid ""
 "``Context()`` creates an empty context with no values in it. To get a copy "
 "of the current context use the :func:`~contextvars.copy_context` function."
 msgstr ""
 
-#: library/contextvars.rst:147
+#: library/contextvars.rst:186
 msgid ""
-"Every thread will have a different top-level :class:`~contextvars.Context` "
-"object. This means that a :class:`ContextVar` object behaves in a similar "
-"fashion to :func:`threading.local` when values are assigned in different "
-"threads."
+"Each thread has its own effective stack of :class:`!Context` objects.  "
+"The :term:`current context` is the :class:`!Context` object at the top of "
+"the current thread's stack.  All :class:`!Context` objects in the stacks are "
+"considered to be *entered*."
 msgstr ""
 
-#: library/contextvars.rst:152
+#: library/contextvars.rst:191
+msgid ""
+"*Entering* a context, which can be done by calling its :meth:`~Context.run` "
+"method, makes the context the current context by pushing it onto the top of "
+"the current thread's context stack."
+msgstr ""
+
+#: library/contextvars.rst:195
+msgid ""
+"*Exiting* from the current context, which can be done by returning from the "
+"callback passed to the :meth:`~Context.run` method, restores the current "
+"context to what it was before the context was entered by popping the context "
+"off the top of the context stack."
+msgstr ""
+
+#: library/contextvars.rst:200
+msgid ""
+"Since each thread has its own context stack, :class:`ContextVar` objects "
+"behave in a similar fashion to :func:`threading.local` when values are "
+"assigned in different threads."
+msgstr ""
+
+#: library/contextvars.rst:204
+msgid ""
+"Attempting to enter an already entered context, including contexts entered "
+"in other threads, raises a :exc:`RuntimeError`."
+msgstr ""
+
+#: library/contextvars.rst:207
+msgid "After exiting a context, it can later be re-entered (from any thread)."
+msgstr ""
+
+#: library/contextvars.rst:209
+msgid ""
+"Any changes to :class:`ContextVar` values via the :meth:`ContextVar.set` "
+"method are recorded in the current context.  The :meth:`ContextVar.get` "
+"method returns the value associated with the current context.  Exiting a "
+"context effectively reverts any changes made to context variables while the "
+"context was entered (if needed, the values can be restored by re-entering "
+"the context)."
+msgstr ""
+
+#: library/contextvars.rst:216
 msgid "Context implements the :class:`collections.abc.Mapping` interface."
 msgstr ""
 
-#: library/contextvars.rst:156
+#: library/contextvars.rst:220
 msgid ""
-"Execute ``callable(*args, **kwargs)`` code in the context object the *run* "
-"method is called on.  Return the result of the execution or propagate an "
-"exception if one occurred."
+"Enters the Context, executes ``callable(*args, **kwargs)``, then exits the "
+"Context.  Returns *callable*'s return value, or propagates an exception if "
+"one occurred."
 msgstr ""
 
-#: library/contextvars.rst:160
-msgid ""
-"Any changes to any context variables that *callable* makes will be contained "
-"in the context object::"
+#: library/contextvars.rst:224
+msgid "Example:"
 msgstr ""
 
-#: library/contextvars.rst:163
+#: library/contextvars.rst:226
 msgid ""
-"var = ContextVar('var')\n"
+"import contextvars\n"
+"\n"
+"var = contextvars.ContextVar('var')\n"
 "var.set('spam')\n"
+"print(var.get())  # 'spam'\n"
+"\n"
+"ctx = contextvars.copy_context()\n"
 "\n"
 "def main():\n"
 "    # 'var' was set to 'spam' before\n"
 "    # calling 'copy_context()' and 'ctx.run(main)', so:\n"
-"    # var.get() == ctx[var] == 'spam'\n"
+"    print(var.get())  # 'spam'\n"
+"    print(ctx[var])  # 'spam'\n"
 "\n"
 "    var.set('ham')\n"
 "\n"
 "    # Now, after setting 'var' to 'ham':\n"
-"    # var.get() == ctx[var] == 'ham'\n"
-"\n"
-"ctx = copy_context()\n"
+"    print(var.get())  # 'ham'\n"
+"    print(ctx[var])  # 'ham'\n"
 "\n"
 "# Any changes that the 'main' function makes to 'var'\n"
 "# will be contained in 'ctx'.\n"
@@ -248,67 +357,61 @@ msgid ""
 "\n"
 "# The 'main()' function was run in the 'ctx' context,\n"
 "# so changes to 'var' are contained in it:\n"
-"# ctx[var] == 'ham'\n"
+"print(ctx[var])  # 'ham'\n"
 "\n"
 "# However, outside of 'ctx', 'var' is still set to 'spam':\n"
-"# var.get() == 'spam'"
+"print(var.get())  # 'spam'"
 msgstr ""
 
-#: library/contextvars.rst:189
-msgid ""
-"The method raises a :exc:`RuntimeError` when called on the same context "
-"object from more than one OS thread, or when called recursively."
-msgstr ""
-
-#: library/contextvars.rst:195
+#: library/contextvars.rst:272
 msgid "Return a shallow copy of the context object."
 msgstr ""
 
-#: library/contextvars.rst:199
+#: library/contextvars.rst:276
 msgid ""
 "Return ``True`` if the *context* has a value for *var* set; return ``False`` "
 "otherwise."
 msgstr ""
 
-#: library/contextvars.rst:204
+#: library/contextvars.rst:281
 msgid ""
 "Return the value of the *var* :class:`ContextVar` variable. If the variable "
 "is not set in the context object, a :exc:`KeyError` is raised."
 msgstr ""
 
-#: library/contextvars.rst:210
+#: library/contextvars.rst:287
 msgid ""
 "Return the value for *var* if *var* has the value in the context object.  "
 "Return *default* otherwise.  If *default* is not given, return ``None``."
 msgstr ""
 
-#: library/contextvars.rst:216
+#: library/contextvars.rst:293
 msgid "Return an iterator over the variables stored in the context object."
 msgstr ""
 
-#: library/contextvars.rst:221
+#: library/contextvars.rst:298
 msgid "Return the number of variables set in the context object."
 msgstr ""
 
-#: library/contextvars.rst:225
+#: library/contextvars.rst:302
 msgid "Return a list of all variables in the context object."
 msgstr ""
 
-#: library/contextvars.rst:229
+#: library/contextvars.rst:306
 msgid "Return a list of all variables' values in the context object."
 msgstr ""
 
-#: library/contextvars.rst:234
+#: library/contextvars.rst:311
 msgid ""
 "Return a list of 2-tuples containing all variables and their values in the "
 "context object."
 msgstr ""
 
-#: library/contextvars.rst:239
+#: library/contextvars.rst:316
 msgid "asyncio support"
 msgstr ""
 
-#: library/contextvars.rst:241
+#: library/contextvars.rst:318
 msgid ""
 "Context variables are natively supported in :mod:`asyncio` and are ready to "
 "be used without any extra configuration.  For example, here is a simple echo "
@@ -316,7 +419,7 @@ msgid ""
 "available in the Task that handles that client::"
 msgstr ""
 
-#: library/contextvars.rst:247
+#: library/contextvars.rst:324
 msgid ""
 "import asyncio\n"
 "import contextvars\n"
@@ -334,7 +437,7 @@ msgid ""
 "    addr = writer.transport.get_extra_info('socket').getpeername()\n"
 "    client_addr_var.set(addr)\n"
 "\n"
-"    # In any code that we call is now possible to get\n"
+"    # In any code that we call, it is now possible to get the\n"
 "    # client's address by calling 'client_addr_var.get()'.\n"
 "\n"
 "    while True:\n"

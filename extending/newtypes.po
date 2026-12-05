@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -90,11 +90,11 @@ msgid ""
 "    iternextfunc tp_iternext;\n"
 "\n"
 "    /* Attribute descriptor and subclassing stuff */\n"
-"    struct PyMethodDef *tp_methods;\n"
-"    struct PyMemberDef *tp_members;\n"
-"    struct PyGetSetDef *tp_getset;\n"
+"    PyMethodDef *tp_methods;\n"
+"    PyMemberDef *tp_members;\n"
+"    PyGetSetDef *tp_getset;\n"
 "    // Strong reference on a heap type, borrowed reference on a static type\n"
-"    struct _typeobject *tp_base;\n"
+"    PyTypeObject *tp_base;\n"
 "    PyObject *tp_dict;\n"
 "    descrgetfunc tp_descr_get;\n"
 "    descrsetfunc tp_descr_set;\n"
@@ -106,12 +106,14 @@ msgid ""
 "    inquiry tp_is_gc; /* For PyObject_IS_GC */\n"
 "    PyObject *tp_bases;\n"
 "    PyObject *tp_mro; /* method resolution order */\n"
-"    PyObject *tp_cache;\n"
-"    PyObject *tp_subclasses;\n"
-"    PyObject *tp_weaklist;\n"
+"    PyObject *tp_cache; /* no longer used */\n"
+"    void *tp_subclasses;  /* for static builtin types this is an index */\n"
+"    PyObject *tp_weaklist; /* not used for static builtin types */\n"
 "    destructor tp_del;\n"
 "\n"
-"    /* Type attribute cache version tag. Added in version 2.6 */\n"
+"    /* Type attribute cache version tag. Added in version 2.6.\n"
+"     * If zero, the cache is invalid and must be initialized.\n"
+"     */\n"
 "    unsigned int tp_version_tag;\n"
 "\n"
 "    destructor tp_finalize;\n"
@@ -119,17 +121,24 @@ msgid ""
 "\n"
 "    /* bitset of which type-watchers care about this type */\n"
 "    unsigned char tp_watched;\n"
+"\n"
+"    /* Number of tp_version_tag values used.\n"
+"     * Set to _Py_ATTR_CACHE_UNUSED if the attribute cache is\n"
+"     * disabled for this type (e.g. due to custom MRO entries).\n"
+"     * Otherwise, limited to MAX_VERSIONS_PER_CLASS (defined elsewhere).\n"
+"     */\n"
+"    uint16_t tp_versions_used;\n"
 "} PyTypeObject;\n"
 msgstr ""
 
-#: extending/newtypes.rst:20
+#: extending/newtypes.rst:21
 msgid ""
 "Now that's a *lot* of methods.  Don't worry too much though -- if you have a "
 "type you want to define, the chances are very good that you will only "
 "implement a handful of these."
 msgstr ""
 
-#: extending/newtypes.rst:24
+#: extending/newtypes.rst:25
 msgid ""
 "As you probably expect by now, we're going to go over this and give more "
 "information about the various handlers.  We won't go in the order they are "
@@ -139,22 +148,22 @@ msgid ""
 "new type. ::"
 msgstr ""
 
-#: extending/newtypes.rst:31
+#: extending/newtypes.rst:32
 msgid "const char *tp_name; /* For printing */"
 msgstr ""
 
-#: extending/newtypes.rst:33
+#: extending/newtypes.rst:34
 msgid ""
 "The name of the type -- as mentioned in the previous chapter, this will "
 "appear in various places, almost entirely for diagnostic purposes. Try to "
 "choose something that will be helpful in such a situation! ::"
 msgstr ""
 
-#: extending/newtypes.rst:37
+#: extending/newtypes.rst:38
 msgid "Py_ssize_t tp_basicsize, tp_itemsize; /* For allocation */"
 msgstr ""
 
-#: extending/newtypes.rst:39
+#: extending/newtypes.rst:40
 msgid ""
 "These fields tell the runtime how much memory to allocate when new objects "
 "of this type are created.  Python has some built-in support for variable "
@@ -163,31 +172,31 @@ msgid ""
 "dealt with later. ::"
 msgstr ""
 
-#: extending/newtypes.rst:44
+#: extending/newtypes.rst:45
 msgid "const char *tp_doc;"
 msgstr ""
 
-#: extending/newtypes.rst:46
+#: extending/newtypes.rst:47
 msgid ""
 "Here you can put a string (or its address) that you want returned when the "
 "Python script references ``obj.__doc__`` to retrieve the doc string."
 msgstr ""
 
-#: extending/newtypes.rst:49
+#: extending/newtypes.rst:50
 msgid ""
 "Now we come to the basic type methods -- the ones most extension types will "
 "implement."
 msgstr ""
 
-#: extending/newtypes.rst:54
+#: extending/newtypes.rst:55
 msgid "Finalization and De-allocation"
 msgstr ""
 
-#: extending/newtypes.rst:64
+#: extending/newtypes.rst:65
 msgid "destructor tp_dealloc;"
 msgstr ""
 
-#: extending/newtypes.rst:66
+#: extending/newtypes.rst:67
 msgid ""
 "This function is called when the reference count of the instance of your "
 "type is reduced to zero and the Python interpreter wants to reclaim it.  If "
@@ -196,35 +205,37 @@ msgid ""
 "of this function::"
 msgstr ""
 
-#: extending/newtypes.rst:72
+#: extending/newtypes.rst:73
 msgid ""
 "static void\n"
-"newdatatype_dealloc(newdatatypeobject *obj)\n"
+"newdatatype_dealloc(PyObject *op)\n"
 "{\n"
-"    free(obj->obj_UnderlyingDatatypePtr);\n"
-"    Py_TYPE(obj)->tp_free((PyObject *)obj);\n"
+"    newdatatypeobject *self = (newdatatypeobject *) op;\n"
+"    free(self->obj_UnderlyingDatatypePtr);\n"
+"    Py_TYPE(self)->tp_free(self);\n"
 "}"
 msgstr ""
 
-#: extending/newtypes.rst:79
+#: extending/newtypes.rst:81
 msgid ""
 "If your type supports garbage collection, the destructor should "
 "call :c:func:`PyObject_GC_UnTrack` before clearing any member fields::"
 msgstr ""
 
-#: extending/newtypes.rst:82
+#: extending/newtypes.rst:84
 msgid ""
 "static void\n"
-"newdatatype_dealloc(newdatatypeobject *obj)\n"
+"newdatatype_dealloc(PyObject *op)\n"
 "{\n"
-"    PyObject_GC_UnTrack(obj);\n"
-"    Py_CLEAR(obj->other_obj);\n"
+"    newdatatypeobject *self = (newdatatypeobject *) op;\n"
+"    PyObject_GC_UnTrack(op);\n"
+"    Py_CLEAR(self->other_obj);\n"
 "    ...\n"
-"    Py_TYPE(obj)->tp_free((PyObject *)obj);\n"
+"    Py_TYPE(self)->tp_free(self);\n"
 "}"
 msgstr ""
 
-#: extending/newtypes.rst:95
+#: extending/newtypes.rst:98
 msgid ""
 "One important requirement of the deallocator function is that it leaves any "
 "pending exceptions alone.  This is important since deallocators are "
@@ -239,7 +250,7 @@ msgid ""
 "the :c:func:`PyErr_Fetch` and :c:func:`PyErr_Restore` functions::"
 msgstr ""
 
-#: extending/newtypes.rst:107
+#: extending/newtypes.rst:110
 msgid ""
 "static void\n"
 "my_dealloc(PyObject *obj)\n"
@@ -254,21 +265,23 @@ msgid ""
 "        PyErr_Fetch(&err_type, &err_value, &err_traceback);\n"
 "\n"
 "        cbresult = PyObject_CallNoArgs(self->my_callback);\n"
-"        if (cbresult == NULL)\n"
-"            PyErr_WriteUnraisable(self->my_callback);\n"
-"        else\n"
+"        if (cbresult == NULL) {\n"
+"           PyErr_WriteUnraisable(self->my_callback);\n"
+"        }\n"
+"        else {\n"
 "            Py_DECREF(cbresult);\n"
+"        }\n"
 "\n"
 "        /* This restores the saved exception state */\n"
 "        PyErr_Restore(err_type, err_value, err_traceback);\n"
 "\n"
 "        Py_DECREF(self->my_callback);\n"
 "    }\n"
-"    Py_TYPE(obj)->tp_free((PyObject*)self);\n"
+"    Py_TYPE(self)->tp_free(self);\n"
 "}"
 msgstr ""
 
-#: extending/newtypes.rst:134
+#: extending/newtypes.rst:139
 msgid ""
 "There are limitations to what you can safely do in a deallocator function. "
 "First, if your type supports garbage collection "
@@ -283,22 +296,22 @@ msgid ""
 "and a crash."
 msgstr ""
 
-#: extending/newtypes.rst:143
+#: extending/newtypes.rst:148
 msgid ""
 "Starting with Python 3.4, it is recommended not to put any complex "
 "finalization code in :c:member:`~PyTypeObject.tp_dealloc`, and instead use "
 "the new :c:member:`~PyTypeObject.tp_finalize` type method."
 msgstr ""
 
-#: extending/newtypes.rst:148
+#: extending/newtypes.rst:153
 msgid ":pep:`442` explains the new finalization scheme."
 msgstr ""
 
-#: extending/newtypes.rst:155
+#: extending/newtypes.rst:160
 msgid "Object Presentation"
 msgstr ""
 
-#: extending/newtypes.rst:157
+#: extending/newtypes.rst:162
 msgid ""
 "In Python, there are two ways to generate a textual representation of an "
 "object: the :func:`repr` function, and the :func:`str` function.  "
@@ -306,30 +319,31 @@ msgid ""
 "both optional."
 msgstr ""
 
-#: extending/newtypes.rst:163
+#: extending/newtypes.rst:168
 msgid ""
 "reprfunc tp_repr;\n"
 "reprfunc tp_str;"
 msgstr ""
 
-#: extending/newtypes.rst:166
+#: extending/newtypes.rst:171
 msgid ""
 "The :c:member:`~PyTypeObject.tp_repr` handler should return a string object "
 "containing a representation of the instance for which it is called.  Here is "
 "a simple example::"
 msgstr ""
 
-#: extending/newtypes.rst:170
+#: extending/newtypes.rst:175
 msgid ""
 "static PyObject *\n"
-"newdatatype_repr(newdatatypeobject *obj)\n"
+"newdatatype_repr(PyObject *op)\n"
 "{\n"
+"    newdatatypeobject *self = (newdatatypeobject *) op;\n"
 "    return PyUnicode_FromFormat(\"Repr-ified_newdatatype{{size:%d}}\",\n"
-"                                obj->obj_UnderlyingDatatypePtr->size);\n"
+"                                self->obj_UnderlyingDatatypePtr->size);\n"
 "}"
 msgstr ""
 
-#: extending/newtypes.rst:177
+#: extending/newtypes.rst:183
 msgid ""
 "If no :c:member:`~PyTypeObject.tp_repr` handler is specified, the "
 "interpreter will supply a representation that uses the "
@@ -337,7 +351,7 @@ msgid ""
 "for the object."
 msgstr ""
 
-#: extending/newtypes.rst:181
+#: extending/newtypes.rst:187
 msgid ""
 "The :c:member:`~PyTypeObject.tp_str` handler is to :func:`str` what "
 "the :c:member:`~PyTypeObject.tp_repr` handler described above is "
@@ -348,25 +362,26 @@ msgid ""
 "specified, the :c:member:`~PyTypeObject.tp_repr` handler is used instead."
 msgstr ""
 
-#: extending/newtypes.rst:188
+#: extending/newtypes.rst:194
 msgid "Here is a simple example::"
 msgstr ""
 
-#: extending/newtypes.rst:190
+#: extending/newtypes.rst:196
 msgid ""
 "static PyObject *\n"
-"newdatatype_str(newdatatypeobject *obj)\n"
+"newdatatype_str(PyObject *op)\n"
 "{\n"
+"    newdatatypeobject *self = (newdatatypeobject *) op;\n"
 "    return PyUnicode_FromFormat(\"Stringified_newdatatype{{size:%d}}\",\n"
-"                                obj->obj_UnderlyingDatatypePtr->size);\n"
+"                                self->obj_UnderlyingDatatypePtr->size);\n"
 "}"
 msgstr ""
 
-#: extending/newtypes.rst:200
+#: extending/newtypes.rst:207
 msgid "Attribute Management"
 msgstr ""
 
-#: extending/newtypes.rst:202
+#: extending/newtypes.rst:209
 msgid ""
 "For every object which can support attributes, the corresponding type must "
 "provide the functions that control how the attributes are resolved.  There "
@@ -376,7 +391,7 @@ msgid ""
 "handler is ``NULL``."
 msgstr ""
 
-#: extending/newtypes.rst:208
+#: extending/newtypes.rst:215
 msgid ""
 "Python supports two pairs of attribute handlers; a type that supports "
 "attributes only needs to implement the functions for one pair.  The "
@@ -386,7 +401,7 @@ msgid ""
 "convenience. ::"
 msgstr ""
 
-#: extending/newtypes.rst:214
+#: extending/newtypes.rst:221
 msgid ""
 "getattrfunc  tp_getattr;        /* char * version */\n"
 "setattrfunc  tp_setattr;\n"
@@ -395,7 +410,7 @@ msgid ""
 "setattrofunc tp_setattro;"
 msgstr ""
 
-#: extending/newtypes.rst:220
+#: extending/newtypes.rst:227
 msgid ""
 "If accessing attributes of an object is always a simple operation (this will "
 "be explained shortly), there are generic implementations which can be used "
@@ -406,35 +421,35 @@ msgid ""
 "mechanism that is available."
 msgstr ""
 
-#: extending/newtypes.rst:231
+#: extending/newtypes.rst:238
 msgid "Generic Attribute Management"
 msgstr ""
 
-#: extending/newtypes.rst:233
+#: extending/newtypes.rst:240
 msgid ""
 "Most extension types only use *simple* attributes.  So, what makes the "
 "attributes simple?  There are only a couple of conditions that must be met:"
 msgstr ""
 
-#: extending/newtypes.rst:236
+#: extending/newtypes.rst:243
 msgid ""
 "The name of the attributes must be known when :c:func:`PyType_Ready` is "
 "called."
 msgstr ""
 
-#: extending/newtypes.rst:239
+#: extending/newtypes.rst:246
 msgid ""
 "No special processing is needed to record that an attribute was looked up or "
 "set, nor do actions need to be taken based on the value."
 msgstr ""
 
-#: extending/newtypes.rst:242
+#: extending/newtypes.rst:249
 msgid ""
 "Note that this list does not place any restrictions on the values of the "
 "attributes, when the values are computed, or how relevant data is stored."
 msgstr ""
 
-#: extending/newtypes.rst:245
+#: extending/newtypes.rst:252
 msgid ""
 "When :c:func:`PyType_Ready` is called, it uses three tables referenced by "
 "the type object to create :term:`descriptor`\\s which are placed in the "
@@ -447,25 +462,25 @@ msgid ""
 "the base type to handle attributes."
 msgstr ""
 
-#: extending/newtypes.rst:253
+#: extending/newtypes.rst:260
 msgid "The tables are declared as three fields of the type object::"
 msgstr ""
 
-#: extending/newtypes.rst:255
+#: extending/newtypes.rst:262
 msgid ""
 "struct PyMethodDef *tp_methods;\n"
 "struct PyMemberDef *tp_members;\n"
 "struct PyGetSetDef *tp_getset;"
 msgstr ""
 
-#: extending/newtypes.rst:259
+#: extending/newtypes.rst:266
 msgid ""
 "If :c:member:`~PyTypeObject.tp_methods` is not ``NULL``, it must refer to an "
 "array of :c:type:`PyMethodDef` structures.  Each entry in the table is an "
 "instance of this structure::"
 msgstr ""
 
-#: extending/newtypes.rst:263
+#: extending/newtypes.rst:270
 msgid ""
 "typedef struct PyMethodDef {\n"
 "    const char  *ml_name;       /* method name */\n"
@@ -475,7 +490,7 @@ msgid ""
 "} PyMethodDef;"
 msgstr ""
 
-#: extending/newtypes.rst:270
+#: extending/newtypes.rst:277
 msgid ""
 "One entry should be defined for each method provided by the type; no entries "
 "are needed for methods inherited from a base type.  One additional entry is "
@@ -483,7 +498,7 @@ msgid ""
 "The :c:member:`~PyMethodDef.ml_name` field of the sentinel must be ``NULL``."
 msgstr ""
 
-#: extending/newtypes.rst:275
+#: extending/newtypes.rst:282
 msgid ""
 "The second table is used to define attributes which map directly to data "
 "stored in the instance.  A variety of primitive C types are supported, and "
@@ -491,18 +506,18 @@ msgid ""
 "defined as::"
 msgstr ""
 
-#: extending/newtypes.rst:279
+#: extending/newtypes.rst:286
 msgid ""
 "typedef struct PyMemberDef {\n"
 "    const char *name;\n"
 "    int         type;\n"
-"    int         offset;\n"
+"    Py_ssize_t  offset;\n"
 "    int         flags;\n"
 "    const char *doc;\n"
 "} PyMemberDef;"
 msgstr ""
 
-#: extending/newtypes.rst:287
+#: extending/newtypes.rst:294
 msgid ""
 "For each entry in the table, a :term:`descriptor` will be constructed and "
 "added to the type which will be able to extract a value from the instance "
@@ -514,7 +529,7 @@ msgid ""
 "to :c:macro:`Py_READONLY` to prevent Python code from setting it."
 msgstr ""
 
-#: extending/newtypes.rst:295
+#: extending/newtypes.rst:302
 msgid ""
 "An interesting advantage of using the :c:member:`~PyTypeObject.tp_members` "
 "table to build descriptors that are used at runtime is that any attribute "
@@ -524,17 +539,17 @@ msgid ""
 "its :attr:`~type.__doc__` attribute."
 msgstr ""
 
-#: extending/newtypes.rst:301
+#: extending/newtypes.rst:308
 msgid ""
 "As with the :c:member:`~PyTypeObject.tp_methods` table, a sentinel entry "
-"with a :c:member:`~PyMethodDef.ml_name` value of ``NULL`` is required."
+"with a :c:member:`~PyMemberDef.name` value of ``NULL`` is required."
 msgstr ""
 
-#: extending/newtypes.rst:315
+#: extending/newtypes.rst:322
 msgid "Type-specific Attribute Management"
 msgstr ""
 
-#: extending/newtypes.rst:317
+#: extending/newtypes.rst:324
 msgid ""
 "For simplicity, only the :c:expr:`char\\*` version will be demonstrated "
 "here; the type of the name parameter is the only difference between "
@@ -545,35 +560,35 @@ msgid ""
 "functionality, you'll understand what needs to be done."
 msgstr ""
 
-#: extending/newtypes.rst:325
+#: extending/newtypes.rst:332
 msgid ""
 "The :c:member:`~PyTypeObject.tp_getattr` handler is called when the object "
 "requires an attribute look-up.  It is called in the same situations where "
 "the :meth:`~object.__getattr__` method of a class would be called."
 msgstr ""
 
-#: extending/newtypes.rst:329
+#: extending/newtypes.rst:336
 msgid "Here is an example::"
 msgstr ""
 
-#: extending/newtypes.rst:331
+#: extending/newtypes.rst:338
 msgid ""
 "static PyObject *\n"
-"newdatatype_getattr(newdatatypeobject *obj, char *name)\n"
+"newdatatype_getattr(PyObject *op, char *name)\n"
 "{\n"
-"    if (strcmp(name, \"data\") == 0)\n"
-"    {\n"
-"        return PyLong_FromLong(obj->data);\n"
+"    newdatatypeobject *self = (newdatatypeobject *) op;\n"
+"    if (strcmp(name, \"data\") == 0) {\n"
+"        return PyLong_FromLong(self->data);\n"
 "    }\n"
 "\n"
 "    PyErr_Format(PyExc_AttributeError,\n"
 "                 \"'%.100s' object has no attribute '%.400s'\",\n"
-"                 Py_TYPE(obj)->tp_name, name);\n"
+"                 Py_TYPE(self)->tp_name, name);\n"
 "    return NULL;\n"
 "}"
 msgstr ""
 
-#: extending/newtypes.rst:345
+#: extending/newtypes.rst:352
 msgid ""
 "The :c:member:`~PyTypeObject.tp_setattr` handler is called when "
 "the :meth:`~object.__setattr__` or :meth:`~object.__delattr__` method of a "
@@ -584,25 +599,25 @@ msgid ""
 "``NULL``. ::"
 msgstr ""
 
-#: extending/newtypes.rst:351
+#: extending/newtypes.rst:358
 msgid ""
 "static int\n"
-"newdatatype_setattr(newdatatypeobject *obj, char *name, PyObject *v)\n"
+"newdatatype_setattr(PyObject *op, char *name, PyObject *v)\n"
 "{\n"
 "    PyErr_Format(PyExc_RuntimeError, \"Read-only attribute: %s\", name);\n"
 "    return -1;\n"
 "}"
 msgstr ""
 
-#: extending/newtypes.rst:359
+#: extending/newtypes.rst:366
 msgid "Object Comparison"
 msgstr ""
 
-#: extending/newtypes.rst:363
+#: extending/newtypes.rst:370
 msgid "richcmpfunc tp_richcompare;"
 msgstr ""
 
-#: extending/newtypes.rst:365
+#: extending/newtypes.rst:372
 msgid ""
 "The :c:member:`~PyTypeObject.tp_richcompare` handler is called when "
 "comparisons are needed.  It is analogous to the :ref:`rich comparison "
@@ -610,7 +625,7 @@ msgid ""
 "by :c:func:`PyObject_RichCompare` and :c:func:`PyObject_RichCompareBool`."
 msgstr ""
 
-#: extending/newtypes.rst:370
+#: extending/newtypes.rst:377
 msgid ""
 "This function is called with two Python objects and the operator as "
 "arguments, where the operator is one of ``Py_EQ``, ``Py_NE``, ``Py_LE``, "
@@ -621,18 +636,19 @@ msgid ""
 "should be tried, or ``NULL`` if an exception was set."
 msgstr ""
 
-#: extending/newtypes.rst:378
+#: extending/newtypes.rst:385
 msgid ""
 "Here is a sample implementation, for a datatype that is considered equal if "
 "the size of an internal pointer is equal::"
 msgstr ""
 
-#: extending/newtypes.rst:381
+#: extending/newtypes.rst:388
 msgid ""
 "static PyObject *\n"
-"newdatatype_richcmp(newdatatypeobject *obj1, newdatatypeobject *obj2, int "
-"op)\n"
+"newdatatype_richcmp(PyObject *lhs, PyObject *rhs, int op)\n"
 "{\n"
+"    newdatatypeobject *obj1 = (newdatatypeobject *) lhs;\n"
+"    newdatatypeobject *obj2 = (newdatatypeobject *) rhs;\n"
 "    PyObject *result;\n"
 "    int c, size1, size2;\n"
 "\n"
@@ -651,22 +667,21 @@ msgid ""
 "    case Py_GE: c = size1 >= size2; break;\n"
 "    }\n"
 "    result = c ? Py_True : Py_False;\n"
-"    Py_INCREF(result);\n"
-"    return result;\n"
+"    return Py_NewRef(result);\n"
 " }"
 msgstr ""
 
-#: extending/newtypes.rst:408
+#: extending/newtypes.rst:416
 msgid "Abstract Protocol Support"
 msgstr ""
 
-#: extending/newtypes.rst:410
+#: extending/newtypes.rst:418
 msgid ""
 "Python supports a variety of *abstract* 'protocols;' the specific interfaces "
 "provided to use these interfaces are documented in :ref:`abstract`."
 msgstr ""
 
-#: extending/newtypes.rst:414
+#: extending/newtypes.rst:422
 msgid ""
 "A number of these abstract interfaces were defined early in the development "
 "of the Python implementation.  In particular, the number, mapping, and "
@@ -681,14 +696,14 @@ msgid ""
 "slot, but a slot may still be unfilled.) ::"
 msgstr ""
 
-#: extending/newtypes.rst:425
+#: extending/newtypes.rst:433
 msgid ""
 "PyNumberMethods   *tp_as_number;\n"
 "PySequenceMethods *tp_as_sequence;\n"
 "PyMappingMethods  *tp_as_mapping;"
 msgstr ""
 
-#: extending/newtypes.rst:429
+#: extending/newtypes.rst:437
 msgid ""
 "If you wish your object to be able to act like a number, a sequence, or a "
 "mapping object, then you place the address of a structure that implements "
@@ -699,42 +714,44 @@ msgid ""
 "distribution. ::"
 msgstr ""
 
-#: extending/newtypes.rst:436
+#: extending/newtypes.rst:444
 msgid "hashfunc tp_hash;"
 msgstr ""
 
-#: extending/newtypes.rst:438
+#: extending/newtypes.rst:446
 msgid ""
 "This function, if you choose to provide it, should return a hash number for "
 "an instance of your data type. Here is a simple example::"
 msgstr ""
 
-#: extending/newtypes.rst:441
+#: extending/newtypes.rst:449
 msgid ""
 "static Py_hash_t\n"
-"newdatatype_hash(newdatatypeobject *obj)\n"
+"newdatatype_hash(PyObject *op)\n"
 "{\n"
+"    newdatatypeobject *self = (newdatatypeobject *) op;\n"
 "    Py_hash_t result;\n"
-"    result = obj->some_size + 32767 * obj->some_number;\n"
-"    if (result == -1)\n"
-"       result = -2;\n"
+"    result = self->some_size + 32767 * self->some_number;\n"
+"    if (result == -1) {\n"
+"        result = -2;\n"
+"    }\n"
 "    return result;\n"
 "}"
 msgstr ""
 
-#: extending/newtypes.rst:451
+#: extending/newtypes.rst:461
 msgid ""
-":c:type:`!Py_hash_t` is a signed integer type with a platform-varying width. "
+":c:type:`Py_hash_t` is a signed integer type with a platform-varying width. "
 "Returning ``-1`` from :c:member:`~PyTypeObject.tp_hash` indicates an error, "
 "which is why you should be careful to avoid returning it when hash "
 "computation is successful, as seen above."
 msgstr ""
 
-#: extending/newtypes.rst:458
+#: extending/newtypes.rst:468
 msgid "ternaryfunc tp_call;"
 msgstr ""
 
-#: extending/newtypes.rst:460
+#: extending/newtypes.rst:470
 msgid ""
 "This function is called when an instance of your data type is \"called\", "
 "for example, if ``obj1`` is an instance of your data type and the Python "
@@ -742,23 +759,23 @@ msgid ""
 "handler is invoked."
 msgstr ""
 
-#: extending/newtypes.rst:464
+#: extending/newtypes.rst:474
 msgid "This function takes three arguments:"
 msgstr ""
 
-#: extending/newtypes.rst:466
+#: extending/newtypes.rst:476
 msgid ""
 "*self* is the instance of the data type which is the subject of the call. If "
 "the call is ``obj1('hello')``, then *self* is ``obj1``."
 msgstr ""
 
-#: extending/newtypes.rst:469
+#: extending/newtypes.rst:479
 msgid ""
 "*args* is a tuple containing the arguments to the call.  You can "
 "use :c:func:`PyArg_ParseTuple` to extract the arguments."
 msgstr ""
 
-#: extending/newtypes.rst:472
+#: extending/newtypes.rst:482
 msgid ""
 "*kwds* is a dictionary of keyword arguments that were passed. If this is non-"
 "``NULL`` and you support keyword arguments, "
@@ -768,15 +785,16 @@ msgid ""
 "supported."
 msgstr ""
 
-#: extending/newtypes.rst:478
+#: extending/newtypes.rst:488
 msgid "Here is a toy ``tp_call`` implementation::"
 msgstr ""
 
-#: extending/newtypes.rst:480
+#: extending/newtypes.rst:490
 msgid ""
 "static PyObject *\n"
-"newdatatype_call(newdatatypeobject *obj, PyObject *args, PyObject *kwds)\n"
+"newdatatype_call(PyObject *op, PyObject *args, PyObject *kwds)\n"
 "{\n"
+"    newdatatypeobject *self = (newdatatypeobject *) op;\n"
 "    PyObject *result;\n"
 "    const char *arg1;\n"
 "    const char *arg2;\n"
@@ -787,20 +805,20 @@ msgid ""
 "    }\n"
 "    result = PyUnicode_FromFormat(\n"
 "        \"Returning -- value: [%d] arg1: [%s] arg2: [%s] arg3: [%s]\\n\",\n"
-"        obj->obj_UnderlyingDatatypePtr->size,\n"
+"        self->obj_UnderlyingDatatypePtr->size,\n"
 "        arg1, arg2, arg3);\n"
 "    return result;\n"
 "}"
 msgstr ""
 
-#: extending/newtypes.rst:500
+#: extending/newtypes.rst:511
 msgid ""
 "/* Iterators */\n"
 "getiterfunc tp_iter;\n"
 "iternextfunc tp_iternext;"
 msgstr ""
 
-#: extending/newtypes.rst:504
+#: extending/newtypes.rst:515
 msgid ""
 "These functions provide support for the iterator protocol.  Both handlers "
 "take exactly one parameter, the instance for which they are being called, "
@@ -811,7 +829,7 @@ msgid ""
 "Python :meth:`~iterator.__next__` method."
 msgstr ""
 
-#: extending/newtypes.rst:511
+#: extending/newtypes.rst:522
 msgid ""
 "Any :term:`iterable` object must implement "
 "the :c:member:`~PyTypeObject.tp_iter` handler, which must return "
@@ -819,14 +837,14 @@ msgid ""
 "classes:"
 msgstr ""
 
-#: extending/newtypes.rst:515
+#: extending/newtypes.rst:526
 msgid ""
 "For collections (such as lists and tuples) which can support multiple "
 "independent iterators, a new iterator should be created and returned by each "
 "call to :c:member:`~PyTypeObject.tp_iter`."
 msgstr ""
 
-#: extending/newtypes.rst:518
+#: extending/newtypes.rst:529
 msgid ""
 "Objects which can only be iterated over once (usually due to side effects of "
 "iteration, such as file objects) can "
@@ -835,7 +853,7 @@ msgid ""
 "the :c:member:`~PyTypeObject.tp_iternext`  handler."
 msgstr ""
 
-#: extending/newtypes.rst:523
+#: extending/newtypes.rst:534
 msgid ""
 "Any :term:`iterator` object should implement "
 "both :c:member:`~PyTypeObject.tp_iter` "
@@ -852,22 +870,22 @@ msgid ""
 "and return ``NULL``."
 msgstr ""
 
-#: extending/newtypes.rst:539
+#: extending/newtypes.rst:550
 msgid "Weak Reference Support"
 msgstr ""
 
-#: extending/newtypes.rst:541
+#: extending/newtypes.rst:552
 msgid ""
 "One of the goals of Python's weak reference implementation is to allow any "
 "type to participate in the weak reference mechanism without incurring the "
 "overhead on performance-critical objects (such as numbers)."
 msgstr ""
 
-#: extending/newtypes.rst:546
+#: extending/newtypes.rst:557
 msgid "Documentation for the :mod:`weakref` module."
 msgstr ""
 
-#: extending/newtypes.rst:548
+#: extending/newtypes.rst:559
 msgid ""
 "For an object to be weakly referenceable, the extension type must set the "
 "``Py_TPFLAGS_MANAGED_WEAKREF`` bit of the :c:member:`~PyTypeObject.tp_flags` "
@@ -875,12 +893,16 @@ msgid ""
 "be left as zero."
 msgstr ""
 
-#: extending/newtypes.rst:553
+#: extending/newtypes.rst:564
+msgid "If this flag is set, :c:macro:`Py_TPFLAGS_HAVE_GC` should also be set."
+msgstr ""
+
+#: extending/newtypes.rst:566
 msgid ""
 "Concretely, here is how the statically declared type object would look::"
 msgstr ""
 
-#: extending/newtypes.rst:555
+#: extending/newtypes.rst:568
 msgid ""
 "static PyTypeObject TrivialType = {\n"
 "    PyVarObject_HEAD_INIT(NULL, 0)\n"
@@ -889,29 +911,29 @@ msgid ""
 "};"
 msgstr ""
 
-#: extending/newtypes.rst:562
+#: extending/newtypes.rst:575
 msgid ""
 "The only further addition is that ``tp_dealloc`` needs to clear any weak "
 "references (by calling :c:func:`PyObject_ClearWeakRefs`)::"
 msgstr ""
 
-#: extending/newtypes.rst:565
+#: extending/newtypes.rst:578
 msgid ""
 "static void\n"
-"Trivial_dealloc(TrivialObject *self)\n"
+"Trivial_dealloc(PyObject *op)\n"
 "{\n"
 "    /* Clear weakrefs first before calling any destructors */\n"
-"    PyObject_ClearWeakRefs((PyObject *) self);\n"
+"    PyObject_ClearWeakRefs(op);\n"
 "    /* ... remainder of destruction code omitted for brevity ... */\n"
-"    Py_TYPE(self)->tp_free((PyObject *) self);\n"
+"    Py_TYPE(op)->tp_free(op);\n"
 "}"
 msgstr ""
 
-#: extending/newtypes.rst:576
+#: extending/newtypes.rst:589
 msgid "More Suggestions"
 msgstr ""
 
-#: extending/newtypes.rst:578
+#: extending/newtypes.rst:591
 msgid ""
 "In order to learn how to implement any specific method for your new data "
 "type, get the :term:`CPython` source code.  Go to the :file:`Objects` "
@@ -920,14 +942,14 @@ msgid ""
 "function you want to implement."
 msgstr ""
 
-#: extending/newtypes.rst:584
+#: extending/newtypes.rst:597
 msgid ""
 "When you need to verify that an object is a concrete instance of the type "
 "you are implementing, use the :c:func:`PyObject_TypeCheck` function.  A "
 "sample of its use might be something like the following::"
 msgstr ""
 
-#: extending/newtypes.rst:588
+#: extending/newtypes.rst:601
 msgid ""
 "if (!PyObject_TypeCheck(some_object, &MyType)) {\n"
 "    PyErr_SetString(PyExc_TypeError, \"arg #1 not a mything\");\n"
@@ -935,63 +957,63 @@ msgid ""
 "}"
 msgstr ""
 
-#: extending/newtypes.rst:594
+#: extending/newtypes.rst:607
 msgid "Download CPython source releases."
 msgstr ""
 
-#: extending/newtypes.rst:595
+#: extending/newtypes.rst:608
 msgid "https://www.python.org/downloads/source/"
 msgstr ""
 
-#: extending/newtypes.rst:597
+#: extending/newtypes.rst:610
 msgid ""
 "The CPython project on GitHub, where the CPython source code is developed."
 msgstr ""
 
-#: extending/newtypes.rst:598
+#: extending/newtypes.rst:611
 msgid "https://github.com/python/cpython"
 msgstr ""
 
-#: extending/newtypes.rst:56
+#: extending/newtypes.rst:57
 msgid "object"
 msgstr ""
 
-#: extending/newtypes.rst:56
+#: extending/newtypes.rst:57
 msgid "deallocation"
 msgstr ""
 
-#: extending/newtypes.rst:56
+#: extending/newtypes.rst:57
 msgid "deallocation, object"
 msgstr ""
 
-#: extending/newtypes.rst:56
+#: extending/newtypes.rst:57
 msgid "finalization"
 msgstr ""
 
-#: extending/newtypes.rst:56
+#: extending/newtypes.rst:57
 msgid "finalization, of objects"
 msgstr ""
 
-#: extending/newtypes.rst:91
+#: extending/newtypes.rst:94
 msgid "PyErr_Fetch (C function)"
 msgstr ""
 
-#: extending/newtypes.rst:91
+#: extending/newtypes.rst:94
 msgid "PyErr_Restore (C function)"
 msgstr ""
 
-#: extending/newtypes.rst:150
+#: extending/newtypes.rst:155
 msgid "string"
 msgstr ""
 
-#: extending/newtypes.rst:150
+#: extending/newtypes.rst:155
 msgid "object representation"
 msgstr ""
 
-#: extending/newtypes.rst:150
+#: extending/newtypes.rst:155
 msgid "built-in function"
 msgstr ""
 
-#: extending/newtypes.rst:150
+#: extending/newtypes.rst:155
 msgid "repr"
 msgstr ""

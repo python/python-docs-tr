@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: 2022-12-28 23:02+0300\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -189,22 +189,31 @@ msgid ""
 msgstr ""
 
 #: tutorial/venv.rst:91
+msgid ""
+"Note that the activated virtual environment does not alter the "
+"``PYTHONPATH`` variable in any way. This may lead to unexpected results if "
+"the path includes references to code which is incompatible with the Python "
+"version the virtual environment is using. The best practice is to ``unset "
+"PYTHONPATH`` in bash or the equivalent for the shell you are using."
+msgstr ""
+
+#: tutorial/venv.rst:96
 msgid "To deactivate a virtual environment, type::"
 msgstr "Bir sanal ortamı devre dışı bırakmak için şunu yazın::"
 
-#: tutorial/venv.rst:93
+#: tutorial/venv.rst:98
 msgid "deactivate"
 msgstr ""
 
-#: tutorial/venv.rst:95
+#: tutorial/venv.rst:100
 msgid "into the terminal."
 msgstr "terminalin içine."
 
-#: tutorial/venv.rst:98
+#: tutorial/venv.rst:103
 msgid "Managing Packages with pip"
 msgstr "Paketleri pip ile Yönetme"
 
-#: tutorial/venv.rst:100
+#: tutorial/venv.rst:105
 msgid ""
 "You can install, upgrade, and remove packages using a program "
 "called :program:`pip`.  By default ``pip`` will install packages from the "
@@ -216,7 +225,7 @@ msgstr ""
 "Paket Dizini <https://pypi.org>`_ 'nden paketler yükler.  Python Paket "
 "Dizini'ne web tarayıcınızdan giderek göz atabilirsiniz."
 
-#: tutorial/venv.rst:105
+#: tutorial/venv.rst:110
 msgid ""
 "``pip`` has a number of subcommands: \"install\", \"uninstall\", \"freeze\", "
 "etc.  (Consult the :ref:`installing-index` guide for complete documentation "
@@ -226,13 +235,13 @@ msgstr ""
 "(kaldır), \"freeze\" (dondur), vb.  (``pip`` için eksiksiz dokümantasyon "
 "için :ref:`installing-index` rehberine bakın.)"
 
-#: tutorial/venv.rst:109
+#: tutorial/venv.rst:114
 msgid ""
 "You can install the latest version of a package by specifying a package's "
 "name:"
 msgstr "Paketin adını belirterek paketin en son sürümünü yükleyebilirsiniz:"
 
-#: tutorial/venv.rst:111
+#: tutorial/venv.rst:116
 msgid ""
 "(tutorial-env) $ python -m pip install novas\n"
 "Collecting novas\n"
@@ -242,7 +251,7 @@ msgid ""
 "Successfully installed novas-3.1.1.3"
 msgstr ""
 
-#: tutorial/venv.rst:120
+#: tutorial/venv.rst:125
 msgid ""
 "You can also install a specific version of a package by giving the package "
 "name  followed by ``==`` and the version number:"
@@ -250,7 +259,7 @@ msgstr ""
 "Paketin belirli bir sürümünü, paket adını ve ardından ``==`` ve sürüm "
 "numarasını vererek de yükleyebilirsiniz:"
 
-#: tutorial/venv.rst:123
+#: tutorial/venv.rst:128
 msgid ""
 "(tutorial-env) $ python -m pip install requests==2.6.0\n"
 "Collecting requests==2.6.0\n"
@@ -259,7 +268,7 @@ msgid ""
 "Successfully installed requests-2.6.0"
 msgstr ""
 
-#: tutorial/venv.rst:131
+#: tutorial/venv.rst:136
 msgid ""
 "If you re-run this command, ``pip`` will notice that the requested version "
 "is already installed and do nothing.  You can supply a different version "
@@ -271,7 +280,7 @@ msgstr ""
 "sürüm numarası sağlayabilir veya paketi en son sürüme yükseltmek için "
 "``python -m pip install --upgrade`` komutunu çalıştırabilirsiniz:"
 
-#: tutorial/venv.rst:136
+#: tutorial/venv.rst:141
 msgid ""
 "(tutorial-env) $ python -m pip install --upgrade requests\n"
 "Collecting requests\n"
@@ -282,7 +291,7 @@ msgid ""
 "Successfully installed requests-2.7.0"
 msgstr ""
 
-#: tutorial/venv.rst:146
+#: tutorial/venv.rst:151
 msgid ""
 "``python -m pip uninstall`` followed by one or more package names will "
 "remove the packages from the virtual environment."
@@ -290,14 +299,14 @@ msgstr ""
 "``python -m pip uninstall`` ve ardından gelen bir veya daha fazla paket adı, "
 "paketleri sanal ortamdan kaldıracaktır."
 
-#: tutorial/venv.rst:149
+#: tutorial/venv.rst:154
 msgid ""
 "``python -m pip show`` will display information about a particular package:"
 msgstr ""
 "``python -m pip show`` belirli bir paket hakkındaki bilgileri "
 "görüntüleyecektir:"
 
-#: tutorial/venv.rst:151
+#: tutorial/venv.rst:156
 msgid ""
 "(tutorial-env) $ python -m pip show requests\n"
 "---\n"
@@ -313,14 +322,14 @@ msgid ""
 "Requires:"
 msgstr ""
 
-#: tutorial/venv.rst:166
+#: tutorial/venv.rst:171
 msgid ""
 "``python -m pip list`` will display all of the packages installed in the "
 "virtual environment:"
 msgstr ""
 "``python -m pip list`` sanal ortamda yüklü olan tüm paketleri gösterecektir:"
 
-#: tutorial/venv.rst:169
+#: tutorial/venv.rst:174
 msgid ""
 "(tutorial-env) $ python -m pip list\n"
 "novas (3.1.1.3)\n"
@@ -330,7 +339,7 @@ msgid ""
 "setuptools (16.0)"
 msgstr ""
 
-#: tutorial/venv.rst:178
+#: tutorial/venv.rst:183
 msgid ""
 "``python -m pip freeze`` will produce a similar list of the installed "
 "packages, but the output uses the format that ``python -m pip install`` "
@@ -341,7 +350,7 @@ msgstr ""
 "ancak çıktı ``python -m pip install``'ın beklediği biçimi kullanır. Genel "
 "bir kullanım bu listeyi bir ``requirements.txt`` dosyasına koymaktır:"
 
-#: tutorial/venv.rst:182
+#: tutorial/venv.rst:187
 msgid ""
 "(tutorial-env) $ python -m pip freeze > requirements.txt\n"
 "(tutorial-env) $ cat requirements.txt\n"
@@ -350,7 +359,7 @@ msgid ""
 "requests==2.7.0"
 msgstr ""
 
-#: tutorial/venv.rst:190
+#: tutorial/venv.rst:195
 msgid ""
 "The ``requirements.txt`` can then be committed to version control and "
 "shipped as part of an application.  Users can then install all the necessary "
@@ -360,7 +369,7 @@ msgstr ""
 "uygulamanın parçası olarak gönderilebilir.  Kullanıcılar daha sonra gerekli "
 "tüm paketleri ``install -r`` ile yükleyebilir:"
 
-#: tutorial/venv.rst:194
+#: tutorial/venv.rst:199
 msgid ""
 "(tutorial-env) $ python -m pip install -r requirements.txt\n"
 "Collecting novas==3.1.1.3 (from -r requirements.txt (line 1))\n"
@@ -374,7 +383,7 @@ msgid ""
 "Successfully installed novas-3.1.1.3 numpy-1.9.2 requests-2.7.0"
 msgstr ""
 
-#: tutorial/venv.rst:207
+#: tutorial/venv.rst:212
 #, fuzzy
 msgid ""
 "``pip`` has many more options.  Consult the :ref:`installing-index` guide "

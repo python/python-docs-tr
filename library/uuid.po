@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -17,19 +17,21 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #: library/uuid.rst:2
-msgid ":mod:`!uuid` --- UUID objects according to :rfc:`4122`"
+msgid ":mod:`!uuid` --- UUID objects according to :rfc:`9562`"
 msgstr ""
 
-#: library/uuid.rst:9
+#: library/uuid.rst:7
 msgid "**Source code:** :source:`Lib/uuid.py`"
 msgstr ""
 
-#: library/uuid.rst:13
+#: library/uuid.rst:11
 msgid ""
 "This module provides immutable :class:`UUID` objects (the :class:`UUID` "
-"class) and the "
-"functions :func:`uuid1`, :func:`uuid3`, :func:`uuid4`, :func:`uuid5` for "
-"generating version 1, 3, 4, and 5 UUIDs as specified in :rfc:`4122`."
+"class) and :ref:`functions <uuid-factory-functions>` for generating UUIDs "
+"corresponding to a specific UUID version as specified in :rfc:`9562` (which "
+"supersedes :rfc:`4122`), for example, :func:`uuid1` for UUID version "
+"1, :func:`uuid3` for UUID version 3, and so on. Note that UUID version 2 is "
+"deliberately omitted as it is outside the scope of the RFC."
 msgstr ""
 
 #: library/uuid.rst:17
@@ -66,17 +68,18 @@ msgstr ""
 
 #: library/uuid.rst:47
 msgid ""
-"Create a UUID from either a string of 32 hexadecimal digits, a string of 16 "
-"bytes in big-endian order as the *bytes* argument, a string of 16 bytes in "
-"little-endian order as the *bytes_le* argument, a tuple of six integers (32-"
-"bit *time_low*, 16-bit *time_mid*, 16-bit *time_hi_version*, 8-bit "
-"*clock_seq_hi_variant*, 8-bit *clock_seq_low*, 48-bit *node*) as the "
-"*fields* argument, or a single 128-bit integer as the *int* argument. When a "
-"string of hex digits is given, curly braces, hyphens, and a URN prefix are "
-"all optional.  For example, these expressions all yield the same UUID::"
+"Create a UUID from either a string of 32 hexadecimal digits, a 16-"
+"byte :class:`bytes` object in big-endian order as the *bytes* argument, a 16-"
+"byte :class:`bytes` object in little-endian order as the *bytes_le* "
+"argument, a tuple of six integers (32-bit *time_low*, 16-bit *time_mid*, 16-"
+"bit *time_hi_version*, 8-bit *clock_seq_hi_variant*, 8-bit *clock_seq_low*, "
+"48-bit *node*) as the *fields* argument, or a single 128-bit integer as the "
+"*int* argument. When a string of hex digits is given, curly braces, hyphens, "
+"and a URN prefix are all optional.  For example, these expressions all yield "
+"the same UUID::"
 msgstr ""
 
-#: library/uuid.rst:57
+#: library/uuid.rst:58
 msgid ""
 "UUID('{12345678-1234-5678-1234-567812345678}')\n"
 "UUID('12345678123456781234567812345678')\n"
@@ -88,95 +91,98 @@ msgid ""
 "UUID(int=0x12345678123456781234567812345678)"
 msgstr ""
 
-#: library/uuid.rst:66
+#: library/uuid.rst:67
 msgid ""
 "Exactly one of *hex*, *bytes*, *bytes_le*, *fields*, or *int* must be given. "
 "The *version* argument is optional; if given, the resulting UUID will have "
-"its variant and version number set according to :rfc:`4122`, overriding bits "
+"its variant and version number set according to :rfc:`9562`, overriding bits "
 "in the given *hex*, *bytes*, *bytes_le*, *fields*, or *int*."
 msgstr ""
 
-#: library/uuid.rst:71
+#: library/uuid.rst:72
 msgid ""
 "Comparison of UUID objects are made by way of comparing "
 "their :attr:`UUID.int` attributes.  Comparison with a non-UUID object raises "
 "a :exc:`TypeError`."
 msgstr ""
 
-#: library/uuid.rst:75
+#: library/uuid.rst:76
 msgid ""
 "``str(uuid)`` returns a string in the form "
 "``12345678-1234-5678-1234-567812345678`` where the 32 hexadecimal digits "
 "represent the UUID."
 msgstr ""
 
-#: library/uuid.rst:79
+#: library/uuid.rst:80
 msgid ":class:`UUID` instances have these read-only attributes:"
 msgstr ""
 
-#: library/uuid.rst:83
+#: library/uuid.rst:84
 msgid ""
-"The UUID as a 16-byte string (containing the six integer fields in big-"
-"endian byte order)."
+"The UUID as a 16-byte :class:`bytes` object (containing the six integer "
+"fields in big-endian byte order)."
 msgstr ""
 
-#: library/uuid.rst:89
+#: library/uuid.rst:90
 msgid ""
-"The UUID as a 16-byte string (with *time_low*, *time_mid*, and "
-"*time_hi_version* in little-endian byte order)."
+"The UUID as a 16-byte :class:`bytes` object (with *time_low*, *time_mid*, "
+"and *time_hi_version* in little-endian byte order)."
 msgstr ""
 
-#: library/uuid.rst:95
+#: library/uuid.rst:96
 msgid ""
 "A tuple of the six integer fields of the UUID, which are also available as "
 "six individual attributes and two derived attributes:"
 msgstr ""
 
-#: library/uuid.rst:100
+#: library/uuid.rst:101
 msgid "Field"
 msgstr ""
 
-#: library/uuid.rst:101
+#: library/uuid.rst:102
 msgid "Meaning"
 msgstr ""
 
-#: library/uuid.rst:104
-msgid "The first 32 bits of the UUID."
+#: library/uuid.rst:105
+msgid "The first 32 bits of the UUID. Only relevant to version 1."
 msgstr ""
 
-#: library/uuid.rst:110
-msgid "The next 16 bits of the UUID."
+#: library/uuid.rst:111
+msgid "The next 16 bits of the UUID. Only relevant to version 1."
 msgstr ""
 
-#: library/uuid.rst:116
-msgid "The next 8 bits of the UUID."
+#: library/uuid.rst:117
+msgid "The next 8 bits of the UUID. Only relevant to versions 1 and 6."
 msgstr ""
 
-#: library/uuid.rst:119
-msgid "The last 48 bits of the UUID."
+#: library/uuid.rst:120
+msgid "The last 48 bits of the UUID. Only relevant to version 1."
 msgstr ""
 
-#: library/uuid.rst:122
-msgid "The 60-bit timestamp."
+#: library/uuid.rst:123
+msgid ""
+"The 60-bit timestamp as a count of 100-nanosecond intervals since Gregorian "
+"epoch (1582-10-15 00:00:00) for versions 1 and 6, or the 48-bit timestamp in "
+"milliseconds since Unix epoch (1970-01-01 00:00:00) for version 7."
 msgstr ""
 
-#: library/uuid.rst:125
-msgid "The 14-bit sequence number."
+#: library/uuid.rst:129
+msgid "The 14-bit sequence number. Only relevant to versions 1 and 6."
 msgstr ""
 
-#: library/uuid.rst:130
+#: library/uuid.rst:134
 msgid "The UUID as a 32-character lowercase hexadecimal string."
 msgstr ""
 
-#: library/uuid.rst:135
+#: library/uuid.rst:139
 msgid "The UUID as a 128-bit integer."
 msgstr ""
 
-#: library/uuid.rst:140
-msgid "The UUID as a URN as specified in :rfc:`4122`."
+#: library/uuid.rst:144
+msgid "The UUID as a URN as specified in :rfc:`9562`."
 msgstr ""
 
-#: library/uuid.rst:145
+#: library/uuid.rst:149
 msgid ""
 "The UUID variant, which determines the internal layout of the UUID. This "
 "will be one of the "
@@ -184,23 +190,27 @@ msgid ""
 "or :const:`RESERVED_FUTURE`."
 msgstr ""
 
-#: library/uuid.rst:152
+#: library/uuid.rst:156
 msgid ""
-"The UUID version number (1 through 5, meaningful only when the variant "
+"The UUID version number (1 through 8, meaningful only when the variant "
 "is :const:`RFC_4122`)."
 msgstr ""
 
-#: library/uuid.rst:157
+#: library/uuid.rst:159
+msgid "Added UUID versions 6, 7 and 8."
+msgstr ""
+
+#: library/uuid.rst:165
 msgid ""
 "An enumeration of :class:`SafeUUID` which indicates whether the platform "
 "generated the UUID in a multiprocessing-safe way."
 msgstr ""
 
-#: library/uuid.rst:162
-msgid "The :mod:`uuid` module defines the following functions:"
+#: library/uuid.rst:170
+msgid "The :mod:`!uuid` module defines the following functions:"
 msgstr ""
 
-#: library/uuid.rst:167
+#: library/uuid.rst:175
 msgid ""
 "Get the hardware address as a 48-bit positive integer.  The first time this "
 "runs, it may launch a separate program, which could be quite slow.  If all "
@@ -213,126 +223,208 @@ msgid ""
 "locally administered MAC addresses, but with no other ordering guarantees."
 msgstr ""
 
-#: library/uuid.rst:177
+#: library/uuid.rst:185
 msgid ""
 "Universally administered MAC addresses are preferred over locally "
 "administered MAC addresses, since the former are guaranteed to be globally "
 "unique, while the latter are not."
 msgstr ""
 
-#: library/uuid.rst:185
+#: library/uuid.rst:195
 msgid ""
-"Generate a UUID from a host ID, sequence number, and the current time. If "
-"*node* is not given, :func:`getnode` is used to obtain the hardware address. "
-"If *clock_seq* is given, it is used as the sequence number; otherwise a "
-"random 14-bit sequence number is chosen."
+"Generate a UUID from a host ID, sequence number, and the current time "
+"according to :rfc:`RFC 9562, §5.1 <9562#section-5.1>`."
 msgstr ""
 
-#: library/uuid.rst:193
+#: library/uuid.rst:235
+msgid ""
+"When *node* is not specified, :func:`getnode` is used to obtain the hardware "
+"address as a 48-bit positive integer. When a sequence number *clock_seq* is "
+"not specified, a pseudo-random 14-bit positive integer is generated."
+msgstr ""
+
+#: library/uuid.rst:239
+msgid ""
+"If *node* or *clock_seq* exceed their expected bit count, only their least "
+"significant bits are kept."
+msgstr ""
+
+#: library/uuid.rst:208
 msgid ""
 "Generate a UUID based on the MD5 hash of a namespace identifier (which is a "
 "UUID) and a name (which is a :class:`bytes` object or a string that will be "
-"encoded using UTF-8)."
-msgstr ""
-
-#: library/uuid.rst:200
-msgid "Generate a random UUID."
-msgstr ""
-
-#: library/uuid.rst:205
-msgid ""
-"Generate a UUID based on the SHA-1 hash of a namespace identifier (which is "
-"a UUID) and a name (which is a :class:`bytes` object or a string that will "
-"be encoded using UTF-8)."
-msgstr ""
-
-#: library/uuid.rst:210
-msgid ""
-"The :mod:`uuid` module defines the following namespace identifiers for use "
-"with :func:`uuid3` or :func:`uuid5`."
+"encoded using UTF-8) according to :rfc:`RFC 9562, §5.3 <9562#section-5.3>`."
 msgstr ""
 
 #: library/uuid.rst:216
+msgid ""
+"Generate a random UUID in a cryptographically-secure method according "
+"to :rfc:`RFC 9562, §5.4 <9562#section-5.4>`."
+msgstr ""
+
+#: library/uuid.rst:222
+msgid ""
+"Generate a UUID based on the SHA-1 hash of a namespace identifier (which is "
+"a UUID) and a name (which is a :class:`bytes` object or a string that will "
+"be encoded using UTF-8) according to :rfc:`RFC 9562, §5.5 "
+"<9562#section-5.5>`."
+msgstr ""
+
+#: library/uuid.rst:230
+msgid ""
+"Generate a UUID from a sequence number and the current time according "
+"to :rfc:`RFC 9562, §5.6 <9562#section-5.6>`."
+msgstr ""
+
+#: library/uuid.rst:233
+msgid "This is an alternative to :func:`uuid1` to improve database locality."
+msgstr ""
+
+#: library/uuid.rst:247
+msgid ""
+"Generate a time-based UUID according to :rfc:`RFC 9562, §5.7 "
+"<9562#section-5.7>`."
+msgstr ""
+
+#: library/uuid.rst:250
+msgid ""
+"For portability across platforms lacking sub-millisecond precision, UUIDs "
+"produced by this function embed a 48-bit timestamp and use a 42-bit counter "
+"to guarantee monotonicity within a millisecond."
+msgstr ""
+
+#: library/uuid.rst:259
+msgid ""
+"Generate a pseudo-random UUID according to :rfc:`RFC 9562, §5.8 "
+"<9562#section-5.8>`."
+msgstr ""
+
+#: library/uuid.rst:262
+msgid ""
+"When specified, the parameters *a*, *b* and *c* are expected to be positive "
+"integers of 48, 12 and 62 bits respectively. If they exceed their expected "
+"bit count, only their least significant bits are kept; non-specified "
+"arguments are substituted for a pseudo-random integer of appropriate size."
+msgstr ""
+
+#: library/uuid.rst:268
+msgid ""
+"By default, *a*, *b* and *c* are not generated by a cryptographically secure "
+"pseudo-random number generator (CSPRNG). Use :func:`uuid4` when a UUID needs "
+"to be used in a security-sensitive context."
+msgstr ""
+
+#: library/uuid.rst:275
+msgid ""
+"The :mod:`!uuid` module defines the following namespace identifiers for use "
+"with :func:`uuid3` or :func:`uuid5`."
+msgstr ""
+
+#: library/uuid.rst:281
 msgid ""
 "When this namespace is specified, the *name* string is a fully qualified "
 "domain name."
 msgstr ""
 
-#: library/uuid.rst:222
+#: library/uuid.rst:287
 msgid "When this namespace is specified, the *name* string is a URL."
 msgstr ""
 
-#: library/uuid.rst:227
+#: library/uuid.rst:292
 msgid "When this namespace is specified, the *name* string is an ISO OID."
 msgstr ""
 
-#: library/uuid.rst:232
+#: library/uuid.rst:297
 msgid ""
 "When this namespace is specified, the *name* string is an X.500 DN in DER or "
 "a text output format."
 msgstr ""
 
-#: library/uuid.rst:235
+#: library/uuid.rst:300
 msgid ""
-"The :mod:`uuid` module defines the following constants for the possible "
+"The :mod:`!uuid` module defines the following constants for the possible "
 "values of the :attr:`~UUID.variant` attribute:"
 msgstr ""
 
-#: library/uuid.rst:241
+#: library/uuid.rst:306
 msgid "Reserved for NCS compatibility."
 msgstr ""
 
-#: library/uuid.rst:246
-msgid "Specifies the UUID layout given in :rfc:`4122`."
+#: library/uuid.rst:311
+msgid ""
+"Specifies the UUID layout given in :rfc:`4122`. This constant is kept for "
+"backward compatibility even though :rfc:`4122` has been superseded "
+"by :rfc:`9562`."
 msgstr ""
 
-#: library/uuid.rst:251
+#: library/uuid.rst:318
 msgid "Reserved for Microsoft compatibility."
 msgstr ""
 
-#: library/uuid.rst:256
+#: library/uuid.rst:323
 msgid "Reserved for future definition."
 msgstr ""
 
-#: library/uuid.rst:261
-msgid ":rfc:`4122` - A Universally Unique IDentifier (UUID) URN Namespace"
+#: library/uuid.rst:326
+msgid "The :mod:`!uuid` module defines the special Nil and Max UUID values:"
 msgstr ""
 
-#: library/uuid.rst:262
+#: library/uuid.rst:331
+msgid ""
+"A special form of UUID that is specified to have all 128 bits set to zero "
+"according to :rfc:`RFC 9562, §5.9 <9562#section-5.9>`."
+msgstr ""
+
+#: library/uuid.rst:339
+msgid ""
+"A special form of UUID that is specified to have all 128 bits set to one "
+"according to :rfc:`RFC 9562, §5.10 <9562#section-5.10>`."
+msgstr ""
+
+#: library/uuid.rst:347
+msgid ":rfc:`9562` - A Universally Unique IDentifier (UUID) URN Namespace"
+msgstr ""
+
+#: library/uuid.rst:348
 msgid ""
 "This specification defines a Uniform Resource Name namespace for UUIDs, the "
 "internal format of UUIDs, and methods of generating UUIDs."
 msgstr ""
 
-#: library/uuid.rst:269
+#: library/uuid.rst:355
 msgid "Command-Line Usage"
 msgstr ""
 
-#: library/uuid.rst:273
+#: library/uuid.rst:359
 msgid ""
-"The :mod:`uuid` module can be executed as a script from the command line."
+"The :mod:`!uuid` module can be executed as a script from the command line."
 msgstr ""
 
-#: library/uuid.rst:275
+#: library/uuid.rst:361
 msgid ""
-"python -m uuid [-h] [-u {uuid1,uuid3,uuid4,uuid5}] [-n NAMESPACE] [-N NAME]"
+"python -m uuid [-h] [-u {uuid1,uuid3,uuid4,uuid5,uuid6,uuid7,uuid8}] [-n "
+"NAMESPACE] [-N NAME]"
 msgstr ""
 
-#: library/uuid.rst:279
+#: library/uuid.rst:365
 msgid "The following options are accepted:"
 msgstr ""
 
-#: library/uuid.rst:285
+#: library/uuid.rst:371
 msgid "Show the help message and exit."
 msgstr ""
 
-#: library/uuid.rst:290
+#: library/uuid.rst:376
 msgid ""
 "Specify the function name to use to generate the uuid. By "
 "default :func:`uuid4` is used."
 msgstr ""
 
-#: library/uuid.rst:296
+#: library/uuid.rst:379
+msgid "Allow generating UUID versions 6, 7 and 8."
+msgstr ""
+
+#: library/uuid.rst:385
 msgid ""
 "The namespace is a ``UUID``, or ``@ns`` where ``ns`` is a well-known "
 "predefined UUID addressed by namespace name. Such as ``@dns``, ``@url``, "
@@ -340,21 +432,25 @@ msgid ""
 "functions."
 msgstr ""
 
-#: library/uuid.rst:303
+#: library/uuid.rst:392
 msgid ""
 "The name used as part of generating the uuid. Only required "
 "for :func:`uuid3` / :func:`uuid5` functions."
 msgstr ""
 
-#: library/uuid.rst:310
+#: library/uuid.rst:398
+msgid "Generate *num* fresh UUIDs."
+msgstr ""
+
+#: library/uuid.rst:406
 msgid "Example"
 msgstr ""
 
-#: library/uuid.rst:312
-msgid "Here are some examples of typical usage of the :mod:`uuid` module::"
+#: library/uuid.rst:408
+msgid "Here are some examples of typical usage of the :mod:`!uuid` module::"
 msgstr ""
 
-#: library/uuid.rst:314
+#: library/uuid.rst:410
 msgid ""
 ">>> import uuid\n"
 "\n"
@@ -385,29 +481,58 @@ msgid ""
 ">>> x.bytes\n"
 "b'\\x00\\x01\\x02\\x03\\x04\\x05\\x06\\x07\\x08\\t\\n\\x0b\\x0c\\r\\x0e\\x0f'\n"
 "\n"
-">>> # make a UUID from a 16-byte string\n"
+">>> # make a UUID from a 16-byte bytes object\n"
 ">>> uuid.UUID(bytes=x.bytes)\n"
-"UUID('00010203-0405-0607-0809-0a0b0c0d0e0f')"
+"UUID('00010203-0405-0607-0809-0a0b0c0d0e0f')\n"
+"\n"
+">>> # get the Nil UUID\n"
+">>> uuid.NIL\n"
+"UUID('00000000-0000-0000-0000-000000000000')\n"
+"\n"
+">>> # get the Max UUID\n"
+">>> uuid.MAX\n"
+"UUID('ffffffff-ffff-ffff-ffff-ffffffffffff')\n"
+"\n"
+">>> # same as UUIDv1 but with fields reordered to improve DB locality\n"
+">>> uuid.uuid6()\n"
+"UUID('1f0799c0-98b9-62db-92c6-a0d365b91053')\n"
+"\n"
+">>> # get UUIDv7 creation (local) time as a timestamp in milliseconds\n"
+">>> u = uuid.uuid7()\n"
+">>> u.time\n"
+"1743936859822\n"
+"\n"
+">>> # get UUIDv7 creation (local) time as a datetime object\n"
+">>> import datetime as dt\n"
+">>> dt.datetime.fromtimestamp(u.time / 1000)\n"
+"datetime.datetime(...)\n"
+"\n"
+">>> # make a UUID with custom blocks\n"
+">>> uuid.uuid8(0x12345678, 0x9abcdef0, 0x11223344)\n"
+"UUID('00001234-5678-8ef0-8000-000011223344')"
 msgstr ""
 
-#: library/uuid.rst:351
+#: library/uuid.rst:473
 msgid "Command-Line Example"
 msgstr ""
 
-#: library/uuid.rst:353
+#: library/uuid.rst:475
 msgid ""
-"Here are some examples of typical usage of the :mod:`uuid` command line "
+"Here are some examples of typical usage of the :mod:`!uuid` command-line "
 "interface:"
 msgstr ""
 
-#: library/uuid.rst:355
+#: library/uuid.rst:477
 msgid ""
-"# generate a random uuid - by default uuid4() is used\n"
+"# generate a random UUID - by default uuid4() is used\n"
 "$ python -m uuid\n"
 "\n"
-"# generate a uuid using uuid1()\n"
+"# generate a UUID using uuid1()\n"
 "$ python -m uuid -u uuid1\n"
 "\n"
-"# generate a uuid using uuid5\n"
-"$ python -m uuid -u uuid5 -n @url -N example.com"
+"# generate a UUID using uuid5\n"
+"$ python -m uuid -u uuid5 -n @url -N example.com\n"
+"\n"
+"# generate 42 random UUIDs\n"
+"$ python -m uuid -C 42"
 msgstr ""

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-06-01 00:16+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -20,65 +20,66 @@ msgstr ""
 msgid ":mod:`!tkinter.dnd` --- Drag and drop support"
 msgstr ""
 
-#: library/tkinter.dnd.rst:8
+#: library/tkinter.dnd.rst:7
 msgid "**Source code:** :source:`Lib/tkinter/dnd.py`"
 msgstr ""
 
-#: library/tkinter.dnd.rst:12
+#: library/tkinter.dnd.rst:11
 msgid ""
 "This is experimental and due to be deprecated when it is replaced with the "
 "Tk DND."
 msgstr ""
 
-#: library/tkinter.dnd.rst:15
+#: library/tkinter.dnd.rst:14
 msgid ""
-"The :mod:`tkinter.dnd` module provides drag-and-drop support for objects "
+"The :mod:`!tkinter.dnd` module provides drag-and-drop support for objects "
 "within a single application, within the same window or between windows. To "
 "enable an object to be dragged, you must create an event binding for it that "
 "starts the drag-and-drop process. Typically, you bind a ButtonPress event to "
 "a callback function that you write (see :ref:`Bindings-and-Events`). The "
-"function should call :func:`dnd_start`, where 'source' is the object to be "
-"dragged, and 'event' is the event that invoked the call (the argument to "
+"function should call :func:`dnd_start`, where *source* is the object to be "
+"dragged, and *event* is the event that invoked the call (the argument to "
 "your callback function)."
 msgstr ""
 
-#: library/tkinter.dnd.rst:23
+#: library/tkinter.dnd.rst:22
 msgid "Selection of a target object occurs as follows:"
 msgstr ""
 
-#: library/tkinter.dnd.rst:25
-msgid "Top-down search of area under mouse for target widget"
+#: library/tkinter.dnd.rst:24
+msgid "Top-down search of the area under the mouse for a target widget:"
+msgstr ""
+
+#: library/tkinter.dnd.rst:26
+msgid "the target widget should have a callable *dnd_accept* attribute;"
 msgstr ""
 
 #: library/tkinter.dnd.rst:27
-msgid "Target widget should have a callable *dnd_accept* attribute"
-msgstr ""
-
-#: library/tkinter.dnd.rst:28
 msgid ""
-"If *dnd_accept* is not present or returns ``None``, search moves to parent "
-"widget"
+"if *dnd_accept* is not present or returns ``None``, the search moves to the "
+"parent widget;"
 msgstr ""
 
 #: library/tkinter.dnd.rst:29
-msgid "If no target widget is found, then the target object is ``None``"
+msgid "if no target widget is found, the target object is ``None``."
 msgstr ""
 
 #: library/tkinter.dnd.rst:31
-msgid "Call to *<old_target>.dnd_leave(source, event)*"
+msgid "Call to ``<old_target>.dnd_leave(source, event)``."
 msgstr ""
 
 #: library/tkinter.dnd.rst:32
-msgid "Call to *<new_target>.dnd_enter(source, event)*"
+msgid "Call to ``<new_target>.dnd_enter(source, event)``."
 msgstr ""
 
 #: library/tkinter.dnd.rst:33
-msgid "Call to *<target>.dnd_commit(source, event)* to notify of drop"
+msgid "Call to ``<target>.dnd_commit(source, event)`` to notify of the drop."
 msgstr ""
 
 #: library/tkinter.dnd.rst:34
 msgid ""
-"Call to *<source>.dnd_end(target, event)* to signal end of drag-and-drop"
+"Call to ``<source>.dnd_end(target, event)`` to signal the end of drag-and-"
+"drop."
 msgstr ""
 
 #: library/tkinter.dnd.rst:39
@@ -96,17 +97,20 @@ msgid "Execute end of drag-and-drop functions."
 msgstr ""
 
 #: library/tkinter.dnd.rst:52
-msgid "Inspect area below mouse for target objects while drag is performed."
+msgid "Inspect area below mouse for target objects while a drag is performed."
 msgstr ""
 
-#: library/tkinter.dnd.rst:56
+#: library/tkinter.dnd.rst:57
 msgid "Signal end of drag when the release pattern is triggered."
 msgstr ""
 
-#: library/tkinter.dnd.rst:60
-msgid "Factory function for drag-and-drop process."
+#: library/tkinter.dnd.rst:61
+msgid ""
+"Factory function for the drag-and-drop process. Return "
+"the :class:`DndHandler` instance managing the drag, or ``None`` if a drag "
+"could not be started."
 msgstr ""
 
-#: library/tkinter.dnd.rst:64
+#: library/tkinter.dnd.rst:67
 msgid ":ref:`Bindings-and-Events`"
 msgstr ""

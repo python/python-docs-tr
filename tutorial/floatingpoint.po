@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: 2022-12-28 22:25+0300\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -22,7 +22,7 @@ msgstr ""
 msgid "Floating-Point Arithmetic:  Issues and Limitations"
 msgstr "Kayan Nokta Aritmetiği: Sorunlar ve Sınırlamalar"
 
-#: tutorial/floatingpoint.rst:16
+#: tutorial/floatingpoint.rst:12
 #, fuzzy
 msgid ""
 "Floating-point numbers are represented in computer hardware as base 2 "
@@ -39,7 +39,7 @@ msgstr ""
 "sahiptir, tek gerçek fark, birincisinin 10 tabanlı kesirli gösterimde ve "
 "ikincisinin 2 tabanlı olarak yazılmasıdır."
 
-#: tutorial/floatingpoint.rst:23
+#: tutorial/floatingpoint.rst:19
 msgid ""
 "Unfortunately, most decimal fractions cannot be represented exactly as "
 "binary fractions.  A consequence is that, in general, the decimal floating-"
@@ -51,7 +51,7 @@ msgstr ""
 "kayan noktalı sayılar, makinede gerçekte depolanan ikili kayan noktalı "
 "sayılar tarafından yalnızca yaklaşık olarak gösterilir."
 
-#: tutorial/floatingpoint.rst:28
+#: tutorial/floatingpoint.rst:24
 msgid ""
 "The problem is easier to understand at first in base 10.  Consider the "
 "fraction 1/3.  You can approximate that as a base 10 fraction::"
@@ -60,23 +60,23 @@ msgstr ""
 "düşünün.  Bunu 10 tabanında bir kesir olarak yaklaşık olarak "
 "hesaplayabilirsiniz::"
 
-#: tutorial/floatingpoint.rst:31
+#: tutorial/floatingpoint.rst:27
 msgid "0.3"
 msgstr ""
 
-#: tutorial/floatingpoint.rst:37
+#: tutorial/floatingpoint.rst:33
 msgid "or, better, ::"
 msgstr "ya da daha iyisi ::"
 
-#: tutorial/floatingpoint.rst:35
+#: tutorial/floatingpoint.rst:31
 msgid "0.33"
 msgstr ""
 
-#: tutorial/floatingpoint.rst:39
+#: tutorial/floatingpoint.rst:35
 msgid "0.333"
 msgstr ""
 
-#: tutorial/floatingpoint.rst:41
+#: tutorial/floatingpoint.rst:37
 msgid ""
 "and so on.  No matter how many digits you're willing to write down, the "
 "result will never be exactly 1/3, but will be an increasingly better "
@@ -86,7 +86,7 @@ msgstr ""
 "tam olarak 1/3 olmayacak, ancak 1/3'ün giderek daha iyi bir yaklaşımı "
 "olacaktır."
 
-#: tutorial/floatingpoint.rst:45
+#: tutorial/floatingpoint.rst:41
 msgid ""
 "In the same way, no matter how many base 2 digits you're willing to use, the "
 "decimal value 0.1 cannot be represented exactly as a base 2 fraction.  In "
@@ -96,11 +96,11 @@ msgstr ""
 "ondalık değeri tam olarak 2 tabanı kesri olarak gösterilemez.  Taban 2'de "
 "1/10 sonsuza kadar tekrar eden bir kesirdir ::"
 
-#: tutorial/floatingpoint.rst:49
+#: tutorial/floatingpoint.rst:45
 msgid "0.0001100110011001100110011001100110011001100110011..."
 msgstr ""
 
-#: tutorial/floatingpoint.rst:51
+#: tutorial/floatingpoint.rst:47
 msgid ""
 "Stop at any finite number of bits, and you get an approximation.  On most "
 "machines today, floats are approximated using a binary fraction with the "
@@ -116,7 +116,7 @@ msgstr ""
 "gerçek değerine yakın ancak tam olarak eşit olmayan ``3602879701896397 / 2 "
 "** 55`` şeklindedir."
 
-#: tutorial/floatingpoint.rst:58
+#: tutorial/floatingpoint.rst:54
 #, fuzzy
 msgid ""
 "Many users are not aware of the approximation because of the way values are "
@@ -131,13 +131,13 @@ msgstr ""
 "makinede, Python 0.1 için saklanan ikili yaklaşımın gerçek ondalık değerini "
 "yazdıracak olsaydı, ::"
 
-#: tutorial/floatingpoint.rst:64
+#: tutorial/floatingpoint.rst:60
 msgid ""
 ">>> 0.1\n"
 "0.1000000000000000055511151231257827021181583404541015625"
 msgstr ""
 
-#: tutorial/floatingpoint.rst:67
+#: tutorial/floatingpoint.rst:63
 #, fuzzy
 msgid ""
 "That is more digits than most people find useful, so Python keeps the number "
@@ -147,13 +147,13 @@ msgstr ""
 "Dolayısıyla, Python sayıları yuvarlayarak basamak sayısını kontrol "
 "edilebilir seviyede tutar ::"
 
-#: tutorial/floatingpoint.rst:70
+#: tutorial/floatingpoint.rst:66
 msgid ""
 ">>> 1 / 10\n"
 "0.1"
 msgstr ""
 
-#: tutorial/floatingpoint.rst:75
+#: tutorial/floatingpoint.rst:71
 msgid ""
 "Just remember, even though the printed result looks like the exact value of "
 "1/10, the actual stored value is the nearest representable binary fraction."
@@ -161,7 +161,7 @@ msgstr ""
 "Unutmayın, yazdırılan sonuç 1/10'un tam değeri gibi görünse de, saklanan "
 "gerçek değer temsil edilebilir olan en yakın ikili kesirdir."
 
-#: tutorial/floatingpoint.rst:78
+#: tutorial/floatingpoint.rst:74
 msgid ""
 "Interestingly, there are many different decimal numbers that share the same "
 "nearest approximate binary fraction.  For example, the numbers ``0.1`` and "
@@ -178,7 +178,7 @@ msgstr ""
 "değerlerin tümü aynı yaklaşımı paylaştığından, ``eval(repr(x)) == x`` "
 "değişmezi korunarak bunlardan herhangi biri görüntülenebilir."
 
-#: tutorial/floatingpoint.rst:86
+#: tutorial/floatingpoint.rst:82
 msgid ""
 "Historically, the Python prompt and built-in :func:`repr` function would "
 "choose the one with 17 significant digits, ``0.10000000000000001``.   "
@@ -190,7 +190,7 @@ msgstr ""
 "itibaren, Python (çoğu sistemde) artık bunlardan en kısa olanı seçebilmekte "
 "ve basitçe ``0.1`` 'i görüntüleyebilmektedir."
 
-#: tutorial/floatingpoint.rst:91
+#: tutorial/floatingpoint.rst:87
 #, fuzzy
 msgid ""
 "Note that this is in the very nature of binary floating point: this is not a "
@@ -204,7 +204,7 @@ msgstr ""
 "noktalı aritmetiğini destekleyen tüm dillerde aynı şeyi göreceksiniz (bazı "
 "diller varsayılan olarak veya tüm çıktı modlarında farkı *göstermeyebilir*)."
 
-#: tutorial/floatingpoint.rst:97
+#: tutorial/floatingpoint.rst:93
 #, fuzzy
 msgid ""
 "For more pleasant output, you may wish to use string formatting to produce a "
@@ -213,7 +213,7 @@ msgstr ""
 "Daha hoş bir çıktı için, sınırlı sayıda anlamlı hane üretmek üzere dize "
 "biçimlendirmesini kullanmak isteyebilirsiniz::"
 
-#: tutorial/floatingpoint.rst:100
+#: tutorial/floatingpoint.rst:96
 msgid ""
 ">>> format(math.pi, '.12g')  # give 12 significant digits\n"
 "'3.14159265359'\n"
@@ -225,7 +225,7 @@ msgid ""
 "'3.141592653589793'"
 msgstr ""
 
-#: tutorial/floatingpoint.rst:111
+#: tutorial/floatingpoint.rst:107
 msgid ""
 "It's important to realize that this is, in a real sense, an illusion: you're "
 "simply rounding the *display* of the true machine value."
@@ -233,7 +233,7 @@ msgstr ""
 "Bunun gerçek anlamda bir yanılsama olduğunun farkına varmak önemlidir: "
 "gerçek makine değerinin *görüntüsünü* yuvarlıyorsunuz."
 
-#: tutorial/floatingpoint.rst:114
+#: tutorial/floatingpoint.rst:110
 #, fuzzy
 msgid ""
 "One illusion may beget another.  For example, since 0.1 is not exactly 1/10, "
@@ -242,13 +242,13 @@ msgstr ""
 "Bir yanılsama diğerini doğurabilir.  Örneğin, 0,1 tam olarak 1/10 "
 "olmadığından, 0,1'in üç değerini toplamak da tam olarak 0,3 vermeyebilir::"
 
-#: tutorial/floatingpoint.rst:117
+#: tutorial/floatingpoint.rst:113
 msgid ""
 ">>> 0.1 + 0.1 + 0.1 == 0.3\n"
 "False"
 msgstr ""
 
-#: tutorial/floatingpoint.rst:122
+#: tutorial/floatingpoint.rst:118
 #, fuzzy
 msgid ""
 "Also, since the 0.1 cannot get any closer to the exact value of 1/10 and 0.3 "
@@ -259,13 +259,13 @@ msgstr ""
 "yaklaşamayacağından, :func:`round` fonksiyonu ile ön yuvarlama yapmak "
 "yardımcı olamaz::"
 
-#: tutorial/floatingpoint.rst:126
+#: tutorial/floatingpoint.rst:122
 msgid ""
 ">>> round(0.1, 1) + round(0.1, 1) + round(0.1, 1) == round(0.3, 1)\n"
 "False"
 msgstr ""
 
-#: tutorial/floatingpoint.rst:131
+#: tutorial/floatingpoint.rst:127
 #, fuzzy
 msgid ""
 "Though the numbers cannot be made closer to their intended exact values, "
@@ -275,25 +275,25 @@ msgstr ""
 "kesin olmayan değerlere sahip sonuçların birbiriyle karşılaştırılabilir hale "
 "gelmesi için sonradan yuvarlama yapmaya yarayabilir::"
 
-#: tutorial/floatingpoint.rst:134
+#: tutorial/floatingpoint.rst:130
 msgid ""
 ">>> math.isclose(0.1 + 0.1 + 0.1, 0.3)\n"
 "True"
 msgstr ""
 
-#: tutorial/floatingpoint.rst:139
+#: tutorial/floatingpoint.rst:135
 msgid ""
 "Alternatively, the :func:`round` function can be used to compare rough "
 "approximations:"
 msgstr ""
 
-#: tutorial/floatingpoint.rst:142
+#: tutorial/floatingpoint.rst:138
 msgid ""
 ">>> round(math.pi, ndigits=2) == round(22 / 7, ndigits=2)\n"
 "True"
 msgstr ""
 
-#: tutorial/floatingpoint.rst:147
+#: tutorial/floatingpoint.rst:143
 #, fuzzy
 msgid ""
 "Binary floating-point arithmetic holds many surprises like this.  The "
@@ -311,7 +311,7 @@ msgstr ""
 "`The Perils of Floating Point <https://www.lahey.com/float.htm>`_ bölümüne "
 "bakınız."
 
-#: tutorial/floatingpoint.rst:156
+#: tutorial/floatingpoint.rst:152
 #, fuzzy
 msgid ""
 "As that says near the end, \"there are no easy answers.\"  Still, don't be "
@@ -330,7 +330,7 @@ msgstr ""
 "işleminin yeni bir yuvarlama hatasına maruz kalabileceğini aklınızda "
 "bulundurmanız gerekir."
 
-#: tutorial/floatingpoint.rst:163
+#: tutorial/floatingpoint.rst:159
 msgid ""
 "While pathological cases do exist, for most casual use of floating-point "
 "arithmetic you'll see the result you expect in the end if you simply round "
@@ -345,7 +345,7 @@ msgstr ""
 "için :ref:`formatstrings` içindeki :meth:`str.format` yönteminin biçim "
 "belirleyicilerine bakın."
 
-#: tutorial/floatingpoint.rst:169
+#: tutorial/floatingpoint.rst:165
 msgid ""
 "For use cases which require exact decimal representation, try using "
 "the :mod:`decimal` module which implements decimal arithmetic suitable for "
@@ -355,7 +355,7 @@ msgstr ""
 "yüksek hassasiyetli uygulamalar için uygun ondalık aritmetiği "
 "uygulayan :mod:`decimal` modülünü kullanmayı deneyin."
 
-#: tutorial/floatingpoint.rst:173
+#: tutorial/floatingpoint.rst:169
 msgid ""
 "Another form of exact arithmetic is supported by the :mod:`fractions` module "
 "which implements arithmetic based on rational numbers (so the numbers like "
@@ -365,7 +365,7 @@ msgstr ""
 "uygulayan :mod:`fractions` modülü tarafından desteklenir (böylece 1/3 gibi "
 "sayılar tam olarak temsil edilebilir)."
 
-#: tutorial/floatingpoint.rst:177
+#: tutorial/floatingpoint.rst:173
 #, fuzzy
 msgid ""
 "If you are a heavy user of floating-point operations you should take a look "
@@ -377,7 +377,7 @@ msgstr ""
 "SciPy projesi tarafından sağlanan matematiksel ve istatistiksel işlemler "
 "için olan birçok pakete göz atmalısınız. <https://scipy.org> adresine bakın."
 
-#: tutorial/floatingpoint.rst:181
+#: tutorial/floatingpoint.rst:177
 #, fuzzy
 msgid ""
 "Python provides tools that may help on those rare occasions when you really "
@@ -390,14 +390,14 @@ msgstr ""
 "sağlar.  :meth:`float.as_integer_ratio` metodu bir kayan noktanın değerini "
 "kesir olarak ifade eder::"
 
-#: tutorial/floatingpoint.rst:186
+#: tutorial/floatingpoint.rst:182
 msgid ""
 ">>> x = 3.14159\n"
 ">>> x.as_integer_ratio()\n"
 "(3537115888337719, 1125899906842624)"
 msgstr ""
 
-#: tutorial/floatingpoint.rst:192
+#: tutorial/floatingpoint.rst:188
 #, fuzzy
 msgid ""
 "Since the ratio is exact, it can be used to losslessly recreate the original "
@@ -406,13 +406,13 @@ msgstr ""
 "Oran tam olduğundan, orijinal değeri kayıpsız olarak yeniden oluşturmak için "
 "kullanılabilir::"
 
-#: tutorial/floatingpoint.rst:195
+#: tutorial/floatingpoint.rst:191
 msgid ""
 ">>> x == 3537115888337719 / 1125899906842624\n"
 "True"
 msgstr ""
 
-#: tutorial/floatingpoint.rst:200
+#: tutorial/floatingpoint.rst:196
 #, fuzzy
 msgid ""
 "The :meth:`float.hex` method expresses a float in hexadecimal (base 16), "
@@ -422,13 +422,13 @@ msgstr ""
 "olarak ifade eder ve yine bilgisayarınız tarafından depolanan tam değeri "
 "verir::"
 
-#: tutorial/floatingpoint.rst:203
+#: tutorial/floatingpoint.rst:199
 msgid ""
 ">>> x.hex()\n"
 "'0x1.921f9f01b866ep+1'"
 msgstr ""
 
-#: tutorial/floatingpoint.rst:208
+#: tutorial/floatingpoint.rst:204
 #, fuzzy
 msgid ""
 "This precise hexadecimal representation can be used to reconstruct the float "
@@ -437,13 +437,13 @@ msgstr ""
 "Bu hassas onaltılık gösterim, float değerini tam olarak yeniden oluşturmak "
 "için kullanılabilir::"
 
-#: tutorial/floatingpoint.rst:211
+#: tutorial/floatingpoint.rst:207
 msgid ""
 ">>> x == float.fromhex('0x1.921f9f01b866ep+1')\n"
 "True"
 msgstr ""
 
-#: tutorial/floatingpoint.rst:216
+#: tutorial/floatingpoint.rst:212
 msgid ""
 "Since the representation is exact, it is useful for reliably porting values "
 "across different versions of Python (platform independence) and exchanging "
@@ -455,7 +455,7 @@ msgstr ""
 "destekleyen diğer dillerle (Java ve C99 gibi) veri alışverişi yapmak için "
 "kullanışlıdır."
 
-#: tutorial/floatingpoint.rst:220
+#: tutorial/floatingpoint.rst:216
 #, fuzzy
 msgid ""
 "Another helpful tool is the :func:`sum` function which helps mitigate loss-"
@@ -470,7 +470,7 @@ msgstr ""
 "yaratabilir, böylece hatalar nihai toplamı etkileyecek noktaya kadar "
 "birikmez:"
 
-#: tutorial/floatingpoint.rst:226
+#: tutorial/floatingpoint.rst:222
 msgid ""
 ">>> 0.1 + 0.1 + 0.1 + 0.1 + 0.1 + 0.1 + 0.1 + 0.1 + 0.1 + 0.1 == 1.0\n"
 "False\n"
@@ -478,7 +478,7 @@ msgid ""
 "True"
 msgstr ""
 
-#: tutorial/floatingpoint.rst:233
+#: tutorial/floatingpoint.rst:229
 msgid ""
 "The :func:`math.fsum` goes further and tracks all of the \"lost digits\" as "
 "values are added onto a running total so that the result has only a single "
@@ -487,7 +487,7 @@ msgid ""
 "leaving a final sum near zero:"
 msgstr ""
 
-#: tutorial/floatingpoint.rst:239
+#: tutorial/floatingpoint.rst:235
 msgid ""
 ">>> arr = [-0.10430216751806065, -266310978.67179024, 143401161448607.16,\n"
 "...        -143401161400469.7, 266262841.31058735, -0.003244936839808227]\n"
@@ -508,11 +508,11 @@ msgid ""
 "-0.0051575902860057365"
 msgstr ""
 
-#: tutorial/floatingpoint.rst:260
+#: tutorial/floatingpoint.rst:256
 msgid "Representation Error"
 msgstr "Temsil Hatası"
 
-#: tutorial/floatingpoint.rst:262
+#: tutorial/floatingpoint.rst:258
 msgid ""
 "This section explains the \"0.1\" example in detail, and shows how you can "
 "perform an exact analysis of cases like this yourself.  Basic familiarity "
@@ -522,7 +522,7 @@ msgstr ""
 "tam analizini kendiniz nasıl yapabileceğinizi göstermektedir.  İkili kayan "
 "nokta gösterimine temel düzeyde aşina olunduğu varsayılmaktadır."
 
-#: tutorial/floatingpoint.rst:266
+#: tutorial/floatingpoint.rst:262
 msgid ""
 ":dfn:`Representation error` refers to the fact that some (most, actually) "
 "decimal fractions cannot be represented exactly as binary (base 2) "
@@ -535,7 +535,7 @@ msgstr ""
 "Bu, Python'un (veya Perl, C, C++, Java, Fortran ve diğerlerinin) genellikle "
 "beklediğiniz tam ondalık sayıyı göstermemesinin başlıca nedenidir."
 
-#: tutorial/floatingpoint.rst:271
+#: tutorial/floatingpoint.rst:267
 #, fuzzy
 msgid ""
 "Why is that?  1/10 is not exactly representable as a binary fraction.  Since "
@@ -554,19 +554,19 @@ msgstr ""
 "formundaki en yakın kesre dönüştürmeye çalışır, burada *J* tam olarak 53 bit "
 "içeren bir tamsayıdır.  Yeniden Yazma ::"
 
-#: tutorial/floatingpoint.rst:280
+#: tutorial/floatingpoint.rst:276
 msgid "1 / 10 ~= J / (2**N)"
 msgstr ""
 
-#: tutorial/floatingpoint.rst:282
+#: tutorial/floatingpoint.rst:278
 msgid "as ::"
 msgstr "şu şekilde ::"
 
-#: tutorial/floatingpoint.rst:284
+#: tutorial/floatingpoint.rst:280
 msgid "J ~= 2**N / 10"
 msgstr ""
 
-#: tutorial/floatingpoint.rst:286
+#: tutorial/floatingpoint.rst:282
 #, fuzzy
 msgid ""
 "and recalling that *J* has exactly 53 bits (is ``>= 2**52`` but ``< "
@@ -575,13 +575,13 @@ msgstr ""
 "ve *J*'nin tam olarak 53 bit olduğunu hatırlarsak (``>= 2**52`` ama ``< "
 "2**53``), *N* için en iyi değer 56:'dır:"
 
-#: tutorial/floatingpoint.rst:289
+#: tutorial/floatingpoint.rst:285
 msgid ""
 ">>> 2**52 <=  2**56 // 10  < 2**53\n"
 "True"
 msgstr ""
 
-#: tutorial/floatingpoint.rst:294
+#: tutorial/floatingpoint.rst:290
 #, fuzzy
 msgid ""
 "That is, 56 is the only value for *N* that leaves *J* with exactly 53 bits.  "
@@ -590,14 +590,14 @@ msgstr ""
 "Yani, *N* için *J*'ye tam olarak 53 bit bırakan tek değer 56'dır.  O halde "
 "*J* için mümkün olan en iyi değer, bu bölümün yuvarlanmış halidir::"
 
-#: tutorial/floatingpoint.rst:297
+#: tutorial/floatingpoint.rst:293
 msgid ""
 ">>> q, r = divmod(2**56, 10)\n"
 ">>> r\n"
 "6"
 msgstr ""
 
-#: tutorial/floatingpoint.rst:303
+#: tutorial/floatingpoint.rst:299
 #, fuzzy
 msgid ""
 "Since the remainder is more than half of 10, the best approximation is "
@@ -606,13 +606,13 @@ msgstr ""
 "Kalanın değeri 10'un yarısından fazla olduğu için, en iyi yaklaşım yukarı "
 "yuvarlama ile elde edilir::"
 
-#: tutorial/floatingpoint.rst:306
+#: tutorial/floatingpoint.rst:302
 msgid ""
 ">>> q+1\n"
 "7205759403792794"
 msgstr ""
 
-#: tutorial/floatingpoint.rst:313
+#: tutorial/floatingpoint.rst:309
 #, fuzzy
 msgid ""
 "Therefore the best possible approximation to 1/10 in IEEE 754 double "
@@ -620,20 +620,20 @@ msgid ""
 msgstr ""
 "Bu nedenle 754 çift duyarlılıkta, 1/10'a mümkün olan en iyi yaklaşım şudur ::"
 
-#: tutorial/floatingpoint.rst:316
+#: tutorial/floatingpoint.rst:312
 msgid "7205759403792794 / 2 ** 56"
 msgstr ""
 
-#: tutorial/floatingpoint.rst:318
+#: tutorial/floatingpoint.rst:314
 msgid ""
 "Dividing both the numerator and denominator by two reduces the fraction to::"
 msgstr "Hem pay hem de paydayı ikiye böldüğünüzde kesir şuna indirgenir::"
 
-#: tutorial/floatingpoint.rst:320
+#: tutorial/floatingpoint.rst:316
 msgid "3602879701896397 / 2 ** 55"
 msgstr ""
 
-#: tutorial/floatingpoint.rst:322
+#: tutorial/floatingpoint.rst:318
 msgid ""
 "Note that since we rounded up, this is actually a little bit larger than "
 "1/10; if we had not rounded up, the quotient would have been a little bit "
@@ -643,7 +643,7 @@ msgstr ""
 "olduğuna dikkat edin; yukarı yuvarlamamış olsaydık, bölüm 1/10'dan biraz "
 "daha küçük olurdu.  Ancak hiçbir durumda *tam olarak* 1/10 olamaz!"
 
-#: tutorial/floatingpoint.rst:326
+#: tutorial/floatingpoint.rst:322
 #, fuzzy
 msgid ""
 "So the computer never \"sees\" 1/10:  what it sees is the exact fraction "
@@ -652,13 +652,13 @@ msgstr ""
 "Yani bilgisayar asla 1/10'u \"görmez\": gördüğü şey yukarıda verilen tam "
 "kesirdir, alabileceği en iyi 754 çift yaklaşımıdır::"
 
-#: tutorial/floatingpoint.rst:329
+#: tutorial/floatingpoint.rst:325
 msgid ""
 ">>> 0.1 * 2 ** 55\n"
 "3602879701896397.0"
 msgstr ""
 
-#: tutorial/floatingpoint.rst:334
+#: tutorial/floatingpoint.rst:330
 #, fuzzy
 msgid ""
 "If we multiply that fraction by 10\\*\\*55, we can see the value out to 55 "
@@ -667,13 +667,13 @@ msgstr ""
 "Bu kesri 10\\*\\*55 ile çarparsak, değeri 55 ondalık basamağa kadar "
 "görebiliriz::"
 
-#: tutorial/floatingpoint.rst:337
+#: tutorial/floatingpoint.rst:333
 msgid ""
 ">>> 3602879701896397 * 10 ** 55 // 2 ** 55\n"
 "1000000000000000055511151231257827021181583404541015625"
 msgstr ""
 
-#: tutorial/floatingpoint.rst:342
+#: tutorial/floatingpoint.rst:338
 #, fuzzy
 msgid ""
 "meaning that the exact number stored in the computer is equal to the decimal "
@@ -686,20 +686,20 @@ msgstr ""
 "olduğu anlamına gelir. Python’un eski sürümleri dahil olmak üzere çoğu dil, "
 "tam kesri göstermek yerine sonucu 17 anlamlı basamağa yuvarlar::"
 
-#: tutorial/floatingpoint.rst:347
+#: tutorial/floatingpoint.rst:343
 msgid ""
 ">>> format(0.1, '.17f')\n"
 "'0.10000000000000001'"
 msgstr ""
 
-#: tutorial/floatingpoint.rst:352
+#: tutorial/floatingpoint.rst:348
 #, fuzzy
 msgid ""
 "The :mod:`fractions` and :mod:`decimal` modules make these calculations easy:"
 msgstr ""
 ":mod:`fractions` ve :mod:`decimal` modülleri bu hesaplamaları kolaylaştırır::"
 
-#: tutorial/floatingpoint.rst:355
+#: tutorial/floatingpoint.rst:351
 msgid ""
 ">>> from decimal import Decimal\n"
 ">>> from fractions import Fraction\n"

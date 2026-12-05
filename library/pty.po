@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-11-01 00:21+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -20,33 +20,33 @@ msgstr ""
 msgid ":mod:`!pty` --- Pseudo-terminal utilities"
 msgstr ""
 
-#: library/pty.rst:11
+#: library/pty.rst:7
 msgid "**Source code:** :source:`Lib/pty.py`"
 msgstr ""
 
-#: library/pty.rst:15
+#: library/pty.rst:11
 msgid ""
-"The :mod:`pty` module defines operations for handling the pseudo-terminal "
+"The :mod:`!pty` module defines operations for handling the pseudo-terminal "
 "concept: starting another process and being able to write to and read from "
 "its controlling terminal programmatically."
 msgstr ""
 
-#: library/pty.rst:19
+#: library/pty.rst:15
 msgid "Availability"
 msgstr ""
 
-#: library/pty.rst:21
+#: library/pty.rst:17
 msgid ""
 "Pseudo-terminal handling is highly platform dependent. This code is mainly "
 "tested on Linux, FreeBSD, and macOS (it is supposed to work on other POSIX "
 "platforms but it's not been thoroughly tested)."
 msgstr ""
 
-#: library/pty.rst:25
-msgid "The :mod:`pty` module defines the following functions:"
+#: library/pty.rst:21
+msgid "The :mod:`!pty` module defines the following functions:"
 msgstr ""
 
-#: library/pty.rst:30
+#: library/pty.rst:26
 msgid ""
 "Fork. Connect the child's controlling terminal to a pseudo-terminal. Return "
 "value is ``(pid, fd)``. Note that the child  gets *pid* 0, and the *fd* is "
@@ -55,20 +55,29 @@ msgid ""
 "the child's standard input and output)."
 msgstr ""
 
-#: library/pty.rst:36
+#: library/pty.rst:32
+msgid ""
+"The returned file descriptor *fd* is :ref:`non-inheritable <fd_inheritance>`."
+msgstr ""
+
+#: library/pty.rst:34
 msgid ""
 "On macOS the use of this function is unsafe when mixed with using higher-"
 "level system APIs, and that includes using :mod:`urllib.request`."
 msgstr ""
 
-#: library/pty.rst:42
+#: library/pty.rst:37
+msgid "The returned file descriptor is now made non-inheritable."
+msgstr ""
+
+#: library/pty.rst:43
 msgid ""
 "Open a new pseudo-terminal pair, using :func:`os.openpty` if possible, or "
 "emulation code for generic Unix systems. Return a pair of file descriptors "
 "``(master, slave)``, for the master and the slave end, respectively."
 msgstr ""
 
-#: library/pty.rst:49
+#: library/pty.rst:50
 msgid ""
 "Spawn a process, and connect its controlling terminal with the current "
 "process's standard io. This is often used to baffle programs which insist on "
@@ -77,14 +86,14 @@ msgid ""
 "will return."
 msgstr ""
 
-#: library/pty.rst:55
+#: library/pty.rst:56
 msgid ""
 "A loop copies STDIN of the current process to the child and data received "
 "from the child to STDOUT of the current process. It is not signaled to the "
 "child if STDIN of the current process closes down."
 msgstr ""
 
-#: library/pty.rst:59
+#: library/pty.rst:60
 msgid ""
 "The functions *master_read* and *stdin_read* are passed a file descriptor "
 "which they should read from, and they should always return a byte string. In "
@@ -92,7 +101,7 @@ msgid ""
 "array should be returned to signal end of file."
 msgstr ""
 
-#: library/pty.rst:64
+#: library/pty.rst:65
 msgid ""
 "The default implementation for both functions will read and return up to "
 "1024 bytes each time the function is called. The *master_read* callback is "
@@ -101,7 +110,7 @@ msgid ""
 "the parent process's standard input."
 msgstr ""
 
-#: library/pty.rst:70
+#: library/pty.rst:71
 msgid ""
 "Returning an empty byte string from either callback is interpreted as an end-"
 "of-file (EOF) condition, and that callback will not be called after that. If "
@@ -111,41 +120,41 @@ msgid ""
 "signals EOF the same behavior results (on linux at least)."
 msgstr ""
 
-#: library/pty.rst:77
+#: library/pty.rst:78
 msgid ""
 "Return the exit status value from :func:`os.waitpid` on the child process."
 msgstr ""
 
-#: library/pty.rst:79
+#: library/pty.rst:80
 msgid ""
 ":func:`os.waitstatus_to_exitcode` can be used to convert the exit status "
 "into an exit code."
 msgstr ""
 
-#: library/pty.rst:82
+#: library/pty.rst:83
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``pty.spawn`` with argument "
 "``argv``."
 msgstr ""
 
-#: library/pty.rst:84
+#: library/pty.rst:85
 msgid ""
 ":func:`spawn` now returns the status value from :func:`os.waitpid` on the "
 "child process."
 msgstr ""
 
-#: library/pty.rst:89
+#: library/pty.rst:90
 msgid "Example"
 msgstr ""
 
-#: library/pty.rst:93
+#: library/pty.rst:92
 msgid ""
 "The following program acts like the Unix command :manpage:`script(1)`, using "
 "a pseudo-terminal to record all input and output of a terminal session in a "
 "\"typescript\". ::"
 msgstr ""
 
-#: library/pty.rst:97
+#: library/pty.rst:96
 msgid ""
 "import argparse\n"
 "import os\n"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -20,34 +20,34 @@ msgstr ""
 msgid ":mod:`!platform` ---  Access to underlying platform's identifying data"
 msgstr ""
 
-#: library/platform.rst:10
+#: library/platform.rst:7
 msgid "**Source code:** :source:`Lib/platform.py`"
 msgstr ""
 
-#: library/platform.rst:16
+#: library/platform.rst:13
 msgid ""
 "Specific platforms listed alphabetically, with Linux included in the Unix "
 "section."
 msgstr ""
 
-#: library/platform.rst:21
-msgid "Cross Platform"
+#: library/platform.rst:18
+msgid "Cross platform"
 msgstr ""
 
-#: library/platform.rst:26
+#: library/platform.rst:23
 msgid ""
 "Queries the given executable (defaults to the Python interpreter binary) for "
 "various architecture information."
 msgstr ""
 
-#: library/platform.rst:29
+#: library/platform.rst:26
 msgid ""
 "Returns a tuple ``(bits, linkage)`` which contain information about the bit "
 "architecture and the linkage format used for the executable. Both values are "
 "returned as strings."
 msgstr ""
 
-#: library/platform.rst:33
+#: library/platform.rst:30
 msgid ""
 "Values that cannot be determined are returned as given by the parameter "
 "presets. If bits is given as ``''``, the ``sizeof(pointer)`` (or "
@@ -55,7 +55,7 @@ msgid ""
 "supported pointer size."
 msgstr ""
 
-#: library/platform.rst:38
+#: library/platform.rst:35
 msgid ""
 "The function relies on the system's :file:`file` command to do the actual "
 "work. This is available on most if not all Unix  platforms and some non-Unix "
@@ -63,47 +63,53 @@ msgid ""
 "Reasonable defaults are used when the above needs are not met."
 msgstr ""
 
-#: library/platform.rst:45
+#: library/platform.rst:42
 msgid ""
 "On macOS (and perhaps other platforms), executable files may be universal "
 "files containing multiple architectures."
 msgstr ""
 
-#: library/platform.rst:48
+#: library/platform.rst:45
 msgid ""
 "To get at the \"64-bitness\" of the current interpreter, it is more reliable "
 "to query the :data:`sys.maxsize` attribute::"
 msgstr ""
 
-#: library/platform.rst:51
+#: library/platform.rst:48
 msgid "is_64bits = sys.maxsize > 2**32"
 msgstr ""
 
-#: library/platform.rst:56
+#: library/platform.rst:53
 msgid ""
 "Returns the machine type, e.g. ``'AMD64'``. An empty string is returned if "
 "the value cannot be determined."
 msgstr ""
 
-#: library/platform.rst:62
+#: library/platform.rst:56
+msgid ""
+"The output is platform-dependent and may differ in casing and naming "
+"conventions."
+msgstr ""
+
+#: library/platform.rst:61
 msgid ""
 "Returns the computer's network name (may not be fully qualified!). An empty "
 "string is returned if the value cannot be determined."
 msgstr ""
 
-#: library/platform.rst:68
+#: library/platform.rst:67
 msgid ""
 "Returns a single string identifying the underlying platform with as much "
 "useful information as possible."
 msgstr ""
 
-#: library/platform.rst:71
+#: library/platform.rst:70
 msgid ""
 "The output is intended to be *human readable* rather than machine parseable. "
 "It may look different on different platforms and this is intended."
 msgstr ""
 
-#: library/platform.rst:74
+#: library/platform.rst:73
 msgid ""
 "If *aliased* is true, the function will use aliases for various platforms "
 "that report system names which differ from their common names, for example "
@@ -111,101 +117,114 @@ msgid ""
 "used to implement this."
 msgstr ""
 
-#: library/platform.rst:79
+#: library/platform.rst:78
 msgid ""
 "Setting *terse* to true causes the function to return only the absolute "
 "minimum information needed to identify the platform."
 msgstr ""
 
-#: library/platform.rst:82
+#: library/platform.rst:81
 msgid ""
 "On macOS, the function now uses :func:`mac_ver`, if it returns a non-empty "
 "release string, to get the macOS version rather than the darwin version."
 msgstr ""
 
-#: library/platform.rst:90
+#: library/platform.rst:89
 msgid "Returns the (real) processor name, e.g. ``'amdk6'``."
 msgstr ""
 
-#: library/platform.rst:92
+#: library/platform.rst:91
 msgid ""
 "An empty string is returned if the value cannot be determined. Note that "
 "many platforms do not provide this information or simply return the same "
 "value as for :func:`machine`.  NetBSD does this."
 msgstr ""
 
-#: library/platform.rst:99
+#: library/platform.rst:98
 msgid ""
 "Returns a tuple ``(buildno, builddate)`` stating the Python build number and "
 "date as strings."
 msgstr ""
 
-#: library/platform.rst:105
+#: library/platform.rst:104
 msgid "Returns a string identifying the compiler used for compiling Python."
 msgstr ""
 
-#: library/platform.rst:110
+#: library/platform.rst:109
 msgid "Returns a string identifying the Python implementation SCM branch."
 msgstr ""
 
-#: library/platform.rst:115
+#: library/platform.rst:114
 msgid ""
 "Returns a string identifying the Python implementation. Possible return "
 "values are: 'CPython', 'IronPython', 'Jython', 'PyPy'."
 msgstr ""
 
-#: library/platform.rst:121
+#: library/platform.rst:120
 msgid "Returns a string identifying the Python implementation SCM revision."
 msgstr ""
 
-#: library/platform.rst:126
+#: library/platform.rst:125
 msgid "Returns the Python version as string ``'major.minor.patchlevel'``."
 msgstr ""
 
-#: library/platform.rst:128
+#: library/platform.rst:127
 msgid ""
 "Note that unlike the Python ``sys.version``, the returned value will always "
 "include the patchlevel (it defaults to 0)."
 msgstr ""
 
-#: library/platform.rst:134
+#: library/platform.rst:133
 msgid ""
 "Returns the Python version as tuple ``(major, minor, patchlevel)`` of "
 "strings."
 msgstr ""
 
-#: library/platform.rst:136
+#: library/platform.rst:135
 msgid ""
 "Note that unlike the Python ``sys.version``, the returned value will always "
 "include the patchlevel (it defaults to ``'0'``)."
 msgstr ""
 
-#: library/platform.rst:142
+#: library/platform.rst:141
 msgid ""
 "Returns the system's release, e.g. ``'2.2.0'`` or ``'NT'``. An empty string "
 "is returned if the value cannot be determined."
 msgstr ""
 
-#: library/platform.rst:148
+#: library/platform.rst:144
+msgid ""
+"On iOS and Android, this is the user-facing OS release. To obtain the Darwin "
+"or Linux kernel release, use :func:`os.uname`."
+msgstr ""
+
+#: library/platform.rst:149
 msgid ""
 "Returns the system/OS name, such as ``'Linux'``, ``'Darwin'``, ``'Java'``, "
 "``'Windows'``. An empty string is returned if the value cannot be determined."
 msgstr ""
 
-#: library/platform.rst:154
+#: library/platform.rst:152
+msgid ""
+"On iOS and Android, this returns the user-facing OS name (i.e, ``'iOS``, "
+"``'iPadOS'`` or ``'Android'``). To obtain the kernel name (``'Darwin'`` or "
+"``'Linux'``), use :func:`os.uname`."
+msgstr ""
+
+#: library/platform.rst:158
 msgid ""
 "Returns ``(system, release, version)`` aliased to common marketing names "
 "used for some systems.  It also does some reordering of the information in "
 "some cases where it would otherwise cause confusion."
 msgstr ""
 
-#: library/platform.rst:161
+#: library/platform.rst:165
 msgid ""
 "Returns the system's release version, e.g. ``'#3 on degas'``. An empty "
 "string is returned if the value cannot be determined."
 msgstr ""
 
-#: library/platform.rst:167
+#: library/platform.rst:170
 msgid ""
 "Fairly portable uname interface. Returns a :func:`~collections.namedtuple` "
 "containing six "
@@ -213,50 +232,41 @@ msgid ""
 "and :attr:`processor`."
 msgstr ""
 
-#: library/platform.rst:171
+#: library/platform.rst:174
 msgid ":attr:`processor` is resolved late, on demand."
 msgstr ""
 
-#: library/platform.rst:173
+#: library/platform.rst:176
 msgid ""
 "Note: the first two attribute names differ from the names presented "
-"by :func:`os.uname`, where they are named :attr:`sysname` "
-"and :attr:`nodename`."
+"by :func:`os.uname`, where they are named :attr:`!sysname` and :attr:`!"
+"nodename`."
 msgstr ""
 
-#: library/platform.rst:177
+#: library/platform.rst:180
 msgid "Entries which cannot be determined are set to ``''``."
 msgstr ""
 
-#: library/platform.rst:179
+#: library/platform.rst:182
 msgid "Result changed from a tuple to a :func:`~collections.namedtuple`."
 msgstr ""
 
-#: library/platform.rst:182
+#: library/platform.rst:185
 msgid ":attr:`processor` is resolved late instead of immediately."
 msgstr ""
 
-#: library/platform.rst:187
-msgid "Java Platform"
-msgstr ""
-
-#: library/platform.rst:192
-msgid "Version interface for Jython."
-msgstr ""
-
-#: library/platform.rst:194
+#: library/platform.rst:190
 msgid ""
-"Returns a tuple ``(release, vendor, vminfo, osinfo)`` with *vminfo* being a "
-"tuple ``(vm_name, vm_release, vm_vendor)`` and *osinfo* being a tuple "
-"``(os_name, os_version, os_arch)``. Values which cannot be determined are "
-"set to the defaults given as parameters (which all default to ``''``)."
+"Clear out the internal cache of information, such as the :func:`uname`. This "
+"is typically useful when the platform's :func:`node` is changed by an "
+"external process and one needs to retrieve the updated value."
 msgstr ""
 
-#: library/platform.rst:201
-msgid "Windows Platform"
+#: library/platform.rst:198
+msgid "Windows platform"
 msgstr ""
 
-#: library/platform.rst:206
+#: library/platform.rst:203
 msgid ""
 "Get additional version information from the Windows Registry and return a "
 "tuple ``(release, version, csd, ptype)`` referring to OS release, version "
@@ -265,7 +275,7 @@ msgid ""
 "parameters (which all default to an empty string)."
 msgstr ""
 
-#: library/platform.rst:212
+#: library/platform.rst:209
 msgid ""
 "As a hint: *ptype* is ``'Uniprocessor Free'`` on single processor NT "
 "machines and ``'Multiprocessor Free'`` on multi processor machines. The "
@@ -274,7 +284,7 @@ msgid ""
 "i.e. code that checks arguments, ranges, etc."
 msgstr ""
 
-#: library/platform.rst:220
+#: library/platform.rst:217
 msgid ""
 "Returns a string representing the current Windows edition, or ``None`` if "
 "the value cannot be determined.  Possible values include but are not limited "
@@ -282,34 +292,70 @@ msgid ""
 "``'nanoserver'``."
 msgstr ""
 
-#: library/platform.rst:228
+#: library/platform.rst:225
 msgid ""
 "Return ``True`` if the Windows edition returned by :func:`win32_edition` is "
 "recognized as an IoT edition."
 msgstr ""
 
-#: library/platform.rst:235
-msgid "macOS Platform"
+#: library/platform.rst:232
+msgid "macOS platform"
 msgstr ""
 
-#: library/platform.rst:240
+#: library/platform.rst:236
 msgid ""
 "Get macOS version information and return it as tuple ``(release, "
 "versioninfo, machine)`` with *versioninfo* being a tuple ``(version, "
 "dev_stage, non_release_version)``."
 msgstr ""
 
-#: library/platform.rst:244
+#: library/platform.rst:240
 msgid ""
 "Entries which cannot be determined are set to ``''``.  All tuple entries are "
 "strings."
 msgstr ""
 
-#: library/platform.rst:249
-msgid "Unix Platforms"
+#: library/platform.rst:244
+msgid "iOS platform"
+msgstr ""
+
+#: library/platform.rst:248
+msgid ""
+"Get iOS version information and return it as "
+"a :func:`~collections.namedtuple` with the following attributes:"
+msgstr ""
+
+#: library/platform.rst:251
+msgid "``system`` is the OS name; either ``'iOS'`` or ``'iPadOS'``."
+msgstr ""
+
+#: library/platform.rst:252
+msgid "``release`` is the iOS version number as a string (e.g., ``'17.2'``)."
 msgstr ""
 
 #: library/platform.rst:253
+msgid ""
+"``model`` is the device model identifier; this will be a string like "
+"``'iPhone13,2'`` for a physical device, or ``'iPhone'`` on a simulator."
+msgstr ""
+
+#: library/platform.rst:255
+msgid ""
+"``is_simulator`` is a boolean describing if the app is running on a "
+"simulator or a physical device."
+msgstr ""
+
+#: library/platform.rst:258
+msgid ""
+"Entries which cannot be determined are set to the defaults given as "
+"parameters."
+msgstr ""
+
+#: library/platform.rst:263
+msgid "Unix platforms"
+msgstr ""
+
+#: library/platform.rst:267
 msgid ""
 "Tries to determine the libc version against which the file executable "
 "(defaults to the Python interpreter) is linked.  Returns a tuple of strings "
@@ -317,22 +363,22 @@ msgid ""
 "fails."
 msgstr ""
 
-#: library/platform.rst:257
+#: library/platform.rst:271
 msgid ""
 "Note that this function has intimate knowledge of how different libc "
 "versions add symbols to the executable is probably only usable for "
 "executables compiled using :program:`gcc`."
 msgstr ""
 
-#: library/platform.rst:261
+#: library/platform.rst:275
 msgid "The file is read and scanned in chunks of *chunksize* bytes."
 msgstr ""
 
-#: library/platform.rst:265
-msgid "Linux Platforms"
+#: library/platform.rst:279
+msgid "Linux platforms"
 msgstr ""
 
-#: library/platform.rst:269
+#: library/platform.rst:283
 msgid ""
 "Get operating system identification from ``os-release`` file and return it "
 "as a dict. The ``os-release`` file is a `freedesktop.org standard <https://"
@@ -341,13 +387,13 @@ msgid ""
 "based distributions."
 msgstr ""
 
-#: library/platform.rst:275
+#: library/platform.rst:289
 msgid ""
 "Raises :exc:`OSError` or subclass when neither ``/etc/os-release`` nor ``/"
 "usr/lib/os-release`` can be read."
 msgstr ""
 
-#: library/platform.rst:278
+#: library/platform.rst:292
 msgid ""
 "On success, the function returns a dictionary where keys and values are "
 "strings. Values have their special characters like ``\"`` and ``$`` "
@@ -356,7 +402,7 @@ msgid ""
 "may include additional fields."
 msgstr ""
 
-#: library/platform.rst:284
+#: library/platform.rst:298
 msgid ""
 "Note that fields like ``NAME``, ``VERSION``, and ``VARIANT`` are strings "
 "suitable for presentation to users. Programs should use fields like ``ID``, "
@@ -364,11 +410,11 @@ msgid ""
 "distributions."
 msgstr ""
 
-#: library/platform.rst:289
+#: library/platform.rst:303
 msgid "Example::"
 msgstr ""
 
-#: library/platform.rst:291
+#: library/platform.rst:305
 msgid ""
 "def get_like_distro():\n"
 "    info = platform.freedesktop_os_release()\n"
@@ -377,4 +423,94 @@ msgid ""
 "        # ids are space separated and ordered by precedence\n"
 "        ids.extend(info[\"ID_LIKE\"].split())\n"
 "    return ids"
+msgstr ""
+
+#: library/platform.rst:317
+msgid "Android platform"
+msgstr ""
+
+#: library/platform.rst:322
+msgid ""
+"Get Android device information. Returns a :func:`~collections.namedtuple` "
+"with the following attributes. Values which cannot be determined are set to "
+"the defaults given as parameters."
+msgstr ""
+
+#: library/platform.rst:326
+msgid "``release`` - Android version, as a string (e.g. ``\"14\"``)."
+msgstr ""
+
+#: library/platform.rst:328
+msgid ""
+"``api_level`` - Major component of the API level, as an integer (e.g. ``34`` "
+"for Android 14). To get the API level which Python was built against, "
+"see :func:`sys.getandroidapilevel`."
+msgstr ""
+
+#: library/platform.rst:332
+msgid ""
+"``manufacturer`` - `Manufacturer name <https://developer.android.com/"
+"reference/android/os/Build#MANUFACTURER>`__."
+msgstr ""
+
+#: library/platform.rst:335
+msgid ""
+"``model`` - `Model name <https://developer.android.com/reference/android/os/"
+"Build#MODEL>`__ – typically the marketing name or model number."
+msgstr ""
+
+#: library/platform.rst:339
+msgid ""
+"``device`` - `Device name <https://developer.android.com/reference/android/"
+"os/Build#DEVICE>`__ – typically the model number or a codename."
+msgstr ""
+
+#: library/platform.rst:343
+msgid ""
+"``is_emulator`` - ``True`` if the device is an emulator; ``False`` if it's a "
+"physical device."
+msgstr ""
+
+#: library/platform.rst:346
+msgid ""
+"Google maintains a `list of known model and device names <https://"
+"storage.googleapis.com/play_public/supported_devices.html>`__."
+msgstr ""
+
+#: library/platform.rst:354
+msgid "Command-line usage"
+msgstr ""
+
+#: library/platform.rst:356
+msgid ""
+":mod:`!platform` can also be invoked directly using the :option:`-m` switch "
+"of the interpreter::"
+msgstr ""
+
+#: library/platform.rst:359
+msgid "python -m platform [--terse] [--nonaliased] [{nonaliased,terse} ...]"
+msgstr ""
+
+#: library/platform.rst:361
+msgid "The following options are accepted:"
+msgstr ""
+
+#: library/platform.rst:367
+msgid ""
+"Print terse information about the platform. This is equivalent to "
+"calling :func:`platform.platform` with the *terse* argument set to ``True``."
+msgstr ""
+
+#: library/platform.rst:372
+msgid ""
+"Print platform information without system/OS name aliasing. This is "
+"equivalent to calling :func:`platform.platform` with the *aliased* argument "
+"set to ``True``."
+msgstr ""
+
+#: library/platform.rst:376
+msgid ""
+"You can also pass one or more positional arguments (``terse``, "
+"``nonaliased``) to explicitly control the output format. These behave "
+"similarly to their corresponding options."
 msgstr ""

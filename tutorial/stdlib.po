@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: 2022-12-28 22:49+0300\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -18,11 +18,13 @@ msgstr ""
 "X-Generator: Poedit 3.0.1\n"
 
 #: tutorial/stdlib.rst:5
-msgid "Brief Tour of the Standard Library"
+#, fuzzy
+msgid "Brief tour of the standard library"
 msgstr "Standart Kütüphanenin Özeti"
 
 #: tutorial/stdlib.rst:11
-msgid "Operating System Interface"
+#, fuzzy
+msgid "Operating system interface"
 msgstr "İşletim Sistemi Arayüzü"
 
 #: tutorial/stdlib.rst:13
@@ -37,7 +39,7 @@ msgstr ""
 msgid ""
 ">>> import os\n"
 ">>> os.getcwd()      # Return the current working directory\n"
-"'C:\\\\Python312'\n"
+"'C:\\\\Python315'\n"
 ">>> os.chdir('/server/accesslogs')   # Change current working directory\n"
 ">>> os.system('mkdir today')   # Run the command mkdir in the system shell\n"
 "0"
@@ -72,9 +74,10 @@ msgid ""
 msgstr ""
 
 #: tutorial/stdlib.rst:38
+#, fuzzy
 msgid ""
 "For daily file and directory management tasks, the :mod:`shutil` module "
-"provides a higher level interface that is easier to use::"
+"provides a higher-level interface that is easier to use::"
 msgstr ""
 "Günlük dosya ve dizin yönetimi görevleri için :mod:`shutil` modülü kullanımı "
 "daha kolay olan daha yüksek düzeyli (higher level) bir arayüz sağlar::"
@@ -89,7 +92,8 @@ msgid ""
 msgstr ""
 
 #: tutorial/stdlib.rst:51
-msgid "File Wildcards"
+#, fuzzy
+msgid "File wildcards"
 msgstr "Dosya Joker Karakterleri"
 
 #: tutorial/stdlib.rst:53
@@ -108,13 +112,14 @@ msgid ""
 msgstr ""
 
 #: tutorial/stdlib.rst:64
-msgid "Command Line Arguments"
+#, fuzzy
+msgid "Command-line arguments"
 msgstr "Komut Satırı Argümanları"
 
 #: tutorial/stdlib.rst:66
 #, fuzzy
 msgid ""
-"Common utility scripts often need to process command line arguments. These "
+"Common utility scripts often need to process command-line arguments. These "
 "arguments are stored in the :mod:`sys` module's *argv* attribute as a list.  "
 "For instance, let's take the following :file:`demo.py` file::"
 msgstr ""
@@ -141,9 +146,10 @@ msgid "['demo.py', 'one', 'two', 'three']"
 msgstr ""
 
 #: tutorial/stdlib.rst:79
+#, fuzzy
 msgid ""
 "The :mod:`argparse` module provides a more sophisticated mechanism to "
-"process command line arguments.  The following script extracts one or more "
+"process command-line arguments.  The following script extracts one or more "
 "filenames and an optional number of lines to be displayed::"
 msgstr ""
 ":mod:`argparse` modülü, komut satırı argümanlarını işlemek için daha "
@@ -174,7 +180,8 @@ msgstr ""
 "``args.filenames`` ögesini ``['alpha.txt', 'beta.txt']`` olarak ayarlar."
 
 #: tutorial/stdlib.rst:101
-msgid "Error Output Redirection and Program Termination"
+#, fuzzy
+msgid "Error output redirection and program termination"
 msgstr "Hata Çıktısının Yeniden Yönlendirilmesi ve Programın Sonlandırılması"
 
 #: tutorial/stdlib.rst:103
@@ -201,7 +208,8 @@ msgstr ""
 "kullanın."
 
 #: tutorial/stdlib.rst:116
-msgid "String Pattern Matching"
+#, fuzzy
+msgid "String pattern matching"
 msgstr "String Örüntü Eşlemesi"
 
 #: tutorial/stdlib.rst:118
@@ -270,7 +278,7 @@ msgid ""
 "'apple'\n"
 ">>> random.sample(range(100), 10)   # sampling without replacement\n"
 "[30, 83, 16, 4, 8, 81, 41, 50, 18, 33]\n"
-">>> random.random()    # random float\n"
+">>> random.random()    # random float from the interval [0.0, 1.0)\n"
 "0.17970987693706186\n"
 ">>> random.randrange(6)    # random integer chosen from range(6)\n"
 "4"
@@ -305,7 +313,8 @@ msgstr ""
 "içerir."
 
 #: tutorial/stdlib.rst:179
-msgid "Internet Access"
+#, fuzzy
+msgid "Internet access"
 msgstr "İnternet Erişimi"
 
 #: tutorial/stdlib.rst:181
@@ -321,14 +330,13 @@ msgstr ""
 #: tutorial/stdlib.rst:185
 msgid ""
 ">>> from urllib.request import urlopen\n"
-">>> with urlopen('http://worldtimeapi.org/api/timezone/etc/UTC.txt') as "
-"response:\n"
+">>> with urlopen('https://docs.python.org/3/') as response:\n"
 "...     for line in response:\n"
 "...         line = line.decode()             # Convert bytes to a str\n"
-"...         if line.startswith('datetime'):\n"
+"...         if 'updated' in line:\n"
 "...             print(line.rstrip())         # Remove trailing newline\n"
 "...\n"
-"datetime: 2022-01-01T01:36:47.689215+00:00\n"
+"      Last updated on Nov 11, 2025 (20:11 UTC).\n"
 "\n"
 ">>> import smtplib\n"
 ">>> server = smtplib.SMTP('localhost')\n"
@@ -348,7 +356,8 @@ msgstr ""
 "unutmayın.)"
 
 #: tutorial/stdlib.rst:210
-msgid "Dates and Times"
+#, fuzzy
+msgid "Dates and times"
 msgstr "Tarihler ve Saatler"
 
 #: tutorial/stdlib.rst:212
@@ -368,22 +377,23 @@ msgstr ""
 #: tutorial/stdlib.rst:218
 msgid ""
 ">>> # dates are easily constructed and formatted\n"
-">>> from datetime import date\n"
-">>> now = date.today()\n"
+">>> import datetime as dt\n"
+">>> now = dt.date.today()\n"
 ">>> now\n"
 "datetime.date(2003, 12, 2)\n"
 ">>> now.strftime(\"%m-%d-%y. %d %b %Y is a %A on the %d day of %B.\")\n"
 "'12-02-03. 02 Dec 2003 is a Tuesday on the 02 day of December.'\n"
 "\n"
 ">>> # dates support calendar arithmetic\n"
-">>> birthday = date(1964, 7, 31)\n"
+">>> birthday = dt.date(1964, 7, 31)\n"
 ">>> age = now - birthday\n"
 ">>> age.days\n"
 "14368"
 msgstr ""
 
 #: tutorial/stdlib.rst:236
-msgid "Data Compression"
+#, fuzzy
+msgid "Data compression"
 msgstr "Veri Sıkıştırma"
 
 #: tutorial/stdlib.rst:238
@@ -413,7 +423,8 @@ msgid ""
 msgstr ""
 
 #: tutorial/stdlib.rst:258
-msgid "Performance Measurement"
+#, fuzzy
+msgid "Performance measurement"
 msgstr "Performans Ölçümü"
 
 #: tutorial/stdlib.rst:260
@@ -457,7 +468,8 @@ msgstr ""
 "kritik bölümleri tanımlamak için araçlar sağlar."
 
 #: tutorial/stdlib.rst:282
-msgid "Quality Control"
+#, fuzzy
+msgid "Quality control"
 msgstr "Kalite Kontrolü"
 
 #: tutorial/stdlib.rst:284
@@ -526,7 +538,8 @@ msgid ""
 msgstr ""
 
 #: tutorial/stdlib.rst:328
-msgid "Batteries Included"
+#, fuzzy
+msgid "Batteries included"
 msgstr "Bataryalar Dahildir"
 
 #: tutorial/stdlib.rst:330
@@ -549,9 +562,10 @@ msgstr ""
 "adlarına rağmen, XML'nin doğrudan bilgisine veya işlenmesine gerek yoktur."
 
 #: tutorial/stdlib.rst:337
+#, fuzzy
 msgid ""
 "The :mod:`email` package is a library for managing email messages, including "
-"MIME and other :rfc:`2822`-based message documents. Unlike :mod:`smtplib` "
+"MIME and other :rfc:`5322`-based message documents. Unlike :mod:`smtplib` "
 "and :mod:`poplib` which actually send and receive messages, the email "
 "package has a complete toolset for building or decoding complex message "
 "structures (including attachments) and for implementing internet encoding "

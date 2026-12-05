@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -20,15 +20,15 @@ msgstr ""
 msgid ":mod:`!collections.abc` --- Abstract Base Classes for Containers"
 msgstr ""
 
-#: library/collections.abc.rst:10
+#: library/collections.abc.rst:7
 msgid "Formerly, this module was part of the :mod:`collections` module."
 msgstr ""
 
-#: library/collections.abc.rst:13
+#: library/collections.abc.rst:10
 msgid "**Source code:** :source:`Lib/_collections_abc.py`"
 msgstr ""
 
-#: library/collections.abc.rst:23
+#: library/collections.abc.rst:20
 msgid ""
 "This module provides :term:`abstract base classes <abstract base class>` "
 "that can be used to test whether a class provides a particular interface; "
@@ -36,13 +36,13 @@ msgid ""
 "a :term:`mapping`."
 msgstr ""
 
-#: library/collections.abc.rst:27
+#: library/collections.abc.rst:24
 msgid ""
 "An :func:`issubclass` or :func:`isinstance` test for an interface works in "
 "one of three ways."
 msgstr ""
 
-#: library/collections.abc.rst:30
+#: library/collections.abc.rst:27
 msgid ""
 "A newly written class can inherit directly from one of the abstract base "
 "classes.  The class must supply the required abstract methods.  The "
@@ -50,7 +50,7 @@ msgid ""
 "desired.  Other methods may be added as needed:"
 msgstr ""
 
-#: library/collections.abc.rst:35
+#: library/collections.abc.rst:32
 msgid ""
 "class C(Sequence):                      # Direct inheritance\n"
 "    def __init__(self): ...             # Extra method not required by the "
@@ -60,7 +60,7 @@ msgid ""
 "    def count(self, value): ...         # Optionally override a mixin method"
 msgstr ""
 
-#: library/collections.abc.rst:43
+#: library/collections.abc.rst:40
 msgid ""
 ">>> issubclass(C, Sequence)\n"
 "True\n"
@@ -68,7 +68,7 @@ msgid ""
 "True"
 msgstr ""
 
-#: library/collections.abc.rst:50
+#: library/collections.abc.rst:47
 msgid ""
 "Existing classes and built-in classes can be registered as \"virtual "
 "subclasses\" of the ABCs.  Those classes should define the full API "
@@ -78,7 +78,7 @@ msgid ""
 "rule is for methods that are automatically inferred from the rest of the API:"
 msgstr ""
 
-#: library/collections.abc.rst:58
+#: library/collections.abc.rst:55
 msgid ""
 "class D:                                 # No inheritance\n"
 "    def __init__(self): ...              # Extra method not required by the "
@@ -91,7 +91,7 @@ msgid ""
 "Sequence.register(D)                     # Register instead of inherit"
 msgstr ""
 
-#: library/collections.abc.rst:69
+#: library/collections.abc.rst:66
 msgid ""
 ">>> issubclass(D, Sequence)\n"
 "True\n"
@@ -99,7 +99,7 @@ msgid ""
 "True"
 msgstr ""
 
-#: library/collections.abc.rst:76
+#: library/collections.abc.rst:73
 msgid ""
 "In this example, class :class:`!D` does not need to define ``__contains__``, "
 "``__iter__``, and ``__reversed__`` because the :ref:`in-operator "
@@ -108,20 +108,20 @@ msgid ""
 "``__getitem__`` and ``__len__``."
 msgstr ""
 
-#: library/collections.abc.rst:82
+#: library/collections.abc.rst:79
 msgid ""
 "Some simple interfaces are directly recognizable by the presence of the "
 "required methods (unless those methods have been set to :const:`None`):"
 msgstr ""
 
-#: library/collections.abc.rst:85
+#: library/collections.abc.rst:82
 msgid ""
 "class E:\n"
 "    def __iter__(self): ...\n"
 "    def __next__(self): ..."
 msgstr ""
 
-#: library/collections.abc.rst:91
+#: library/collections.abc.rst:88
 msgid ""
 ">>> issubclass(E, Iterable)\n"
 "True\n"
@@ -129,7 +129,7 @@ msgid ""
 "True"
 msgstr ""
 
-#: library/collections.abc.rst:98
+#: library/collections.abc.rst:95
 msgid ""
 "Complex interfaces do not support this last technique because an interface "
 "is more than just the presence of method names.  Interfaces specify "
@@ -139,80 +139,81 @@ msgid ""
 "insufficient for distinguishing a :class:`Sequence` from a :class:`Mapping`."
 msgstr ""
 
-#: library/collections.abc.rst:106
+#: library/collections.abc.rst:103
 msgid ""
 "These abstract classes now support ``[]``. See :ref:`types-genericalias` "
 "and :pep:`585`."
 msgstr ""
 
-#: library/collections.abc.rst:113
+#: library/collections.abc.rst:110
 msgid "Collections Abstract Base Classes"
 msgstr ""
 
-#: library/collections.abc.rst:115
+#: library/collections.abc.rst:112
 msgid ""
 "The collections module offers the following :term:`ABCs <abstract base "
-"class>`:"
+"class>`, where the \"Abstract Methods\" column lists all required abstract "
+"methods, including those inherited from parent classes:"
 msgstr ""
 
-#: library/collections.abc.rst:120
+#: library/collections.abc.rst:119
 msgid "ABC"
 msgstr ""
 
-#: library/collections.abc.rst:120
+#: library/collections.abc.rst:119
 msgid "Inherits from"
 msgstr ""
 
-#: library/collections.abc.rst:120
+#: library/collections.abc.rst:119
 msgid "Abstract Methods"
 msgstr ""
 
-#: library/collections.abc.rst:120
+#: library/collections.abc.rst:119
 msgid "Mixin Methods"
 msgstr ""
 
-#: library/collections.abc.rst:122
+#: library/collections.abc.rst:121
 msgid ":class:`Container` [1]_"
 msgstr ""
 
-#: library/collections.abc.rst:122
+#: library/collections.abc.rst:121
 msgid "``__contains__``"
 msgstr ""
 
-#: library/collections.abc.rst:123
+#: library/collections.abc.rst:122
 msgid ":class:`Hashable` [1]_"
 msgstr ""
 
-#: library/collections.abc.rst:123
+#: library/collections.abc.rst:122
 msgid "``__hash__``"
 msgstr ""
 
-#: library/collections.abc.rst:124
+#: library/collections.abc.rst:123
 msgid ":class:`Iterable` [1]_ [2]_"
 msgstr ""
 
-#: library/collections.abc.rst:124 library/collections.abc.rst:125
+#: library/collections.abc.rst:123 library/collections.abc.rst:124
 msgid "``__iter__``"
 msgstr ""
 
-#: library/collections.abc.rst:125
+#: library/collections.abc.rst:124
 msgid ":class:`Iterator` [1]_"
 msgstr ""
 
-#: library/collections.abc.rst:125 library/collections.abc.rst:126
+#: library/collections.abc.rst:124 library/collections.abc.rst:125
 msgid ":class:`Iterable`"
 msgstr ""
 
-#: library/collections.abc.rst:125
+#: library/collections.abc.rst:124
 msgid "``__next__``"
 msgstr ""
 
-#: library/collections.abc.rst:126
+#: library/collections.abc.rst:125
 msgid ":class:`Reversible` [1]_"
 msgstr ""
 
-#: library/collections.abc.rst:126
-msgid "``__reversed__``"
+#: library/collections.abc.rst:125
+msgid "``__iter__``, ``__reversed__``"
 msgstr ""
 
 #: library/collections.abc.rst:127
@@ -223,7 +224,7 @@ msgstr ""
 msgid ":class:`Iterator`"
 msgstr ""
 
-#: library/collections.abc.rst:127 library/collections.abc.rst:176
+#: library/collections.abc.rst:127
 msgid "``send``, ``throw``"
 msgstr ""
 
@@ -412,58 +413,62 @@ msgid ":class:`Awaitable`"
 msgstr ""
 
 #: library/collections.abc.rst:176
+msgid "``__await__``, ``send``, ``throw``"
+msgstr ""
+
+#: library/collections.abc.rst:176
 msgid "``close``"
 msgstr ""
 
-#: library/collections.abc.rst:177
+#: library/collections.abc.rst:178
 msgid ":class:`AsyncIterable` [1]_"
 msgstr ""
 
-#: library/collections.abc.rst:177 library/collections.abc.rst:178
+#: library/collections.abc.rst:178 library/collections.abc.rst:179
 msgid "``__aiter__``"
 msgstr ""
 
-#: library/collections.abc.rst:178
+#: library/collections.abc.rst:179
 msgid ":class:`AsyncIterator` [1]_"
 msgstr ""
 
-#: library/collections.abc.rst:178
+#: library/collections.abc.rst:179
 msgid ":class:`AsyncIterable`"
 msgstr ""
 
-#: library/collections.abc.rst:178
+#: library/collections.abc.rst:179
 msgid "``__anext__``"
 msgstr ""
 
-#: library/collections.abc.rst:179
+#: library/collections.abc.rst:180
 msgid ":class:`AsyncGenerator` [1]_"
 msgstr ""
 
-#: library/collections.abc.rst:179
+#: library/collections.abc.rst:180
 msgid ":class:`AsyncIterator`"
 msgstr ""
 
-#: library/collections.abc.rst:179
+#: library/collections.abc.rst:180
 msgid "``asend``, ``athrow``"
 msgstr ""
 
-#: library/collections.abc.rst:179
+#: library/collections.abc.rst:180
 msgid "``aclose``, ``__aiter__``, ``__anext__``"
 msgstr ""
 
-#: library/collections.abc.rst:180
+#: library/collections.abc.rst:181
 msgid ":class:`Buffer` [1]_"
 msgstr ""
 
-#: library/collections.abc.rst:180
+#: library/collections.abc.rst:181
 msgid "``__buffer__``"
 msgstr ""
 
-#: library/collections.abc.rst:185
+#: library/collections.abc.rst:186
 msgid "Footnotes"
 msgstr ""
 
-#: library/collections.abc.rst:186
+#: library/collections.abc.rst:187
 msgid ""
 "These ABCs override :meth:`~abc.ABCMeta.__subclasshook__` to support testing "
 "an interface by verifying the required methods are present and have not been "
@@ -471,7 +476,7 @@ msgid ""
 "interfaces require registration or direct subclassing."
 msgstr ""
 
-#: library/collections.abc.rst:192
+#: library/collections.abc.rst:193
 msgid ""
 "Checking ``isinstance(obj, Iterable)`` detects classes that are registered "
 "as :class:`Iterable` or that have an :meth:`~container.__iter__` method, but "
@@ -480,37 +485,37 @@ msgid ""
 "is :term:`iterable` is to call ``iter(obj)``."
 msgstr ""
 
-#: library/collections.abc.rst:200
+#: library/collections.abc.rst:201
 msgid "Collections Abstract Base Classes -- Detailed Descriptions"
 msgstr ""
 
-#: library/collections.abc.rst:205
+#: library/collections.abc.rst:206
 msgid "ABC for classes that provide the :meth:`~object.__contains__` method."
 msgstr ""
 
-#: library/collections.abc.rst:209
+#: library/collections.abc.rst:210
 msgid "ABC for classes that provide the :meth:`~object.__hash__` method."
 msgstr ""
 
-#: library/collections.abc.rst:213
+#: library/collections.abc.rst:214
 msgid "ABC for classes that provide the :meth:`~object.__len__` method."
 msgstr ""
 
-#: library/collections.abc.rst:217
+#: library/collections.abc.rst:218
 msgid "ABC for classes that provide the :meth:`~object.__call__` method."
 msgstr ""
 
-#: library/collections.abc.rst:219
+#: library/collections.abc.rst:220
 msgid ""
 "See :ref:`annotating-callables` for details on how to use :class:`!Callable` "
 "in type annotations."
 msgstr ""
 
-#: library/collections.abc.rst:224
+#: library/collections.abc.rst:225
 msgid "ABC for classes that provide the :meth:`~container.__iter__` method."
 msgstr ""
 
-#: library/collections.abc.rst:226
+#: library/collections.abc.rst:227
 msgid ""
 "Checking ``isinstance(obj, Iterable)`` detects classes that are registered "
 "as :class:`Iterable` or that have an :meth:`~container.__iter__` method, but "
@@ -519,24 +524,24 @@ msgid ""
 "is :term:`iterable` is to call ``iter(obj)``."
 msgstr ""
 
-#: library/collections.abc.rst:235
+#: library/collections.abc.rst:236
 msgid "ABC for sized iterable container classes."
 msgstr ""
 
-#: library/collections.abc.rst:241
+#: library/collections.abc.rst:242
 msgid ""
 "ABC for classes that provide the :meth:`~iterator.__iter__` "
 "and :meth:`~iterator.__next__` methods.  See also the definition "
 "of :term:`iterator`."
 msgstr ""
 
-#: library/collections.abc.rst:247
+#: library/collections.abc.rst:248
 msgid ""
 "ABC for iterable classes that also provide the :meth:`~object.__reversed__` "
 "method."
 msgstr ""
 
-#: library/collections.abc.rst:254
+#: library/collections.abc.rst:255
 msgid ""
 "ABC for :term:`generator` classes that implement the protocol defined "
 "in :pep:`342` that extends :term:`iterators <iterator>` with "
@@ -544,21 +549,21 @@ msgid ""
 "and :meth:`~generator.close` methods."
 msgstr ""
 
-#: library/collections.abc.rst:259
+#: library/collections.abc.rst:260
 msgid ""
 "See :ref:`annotating-generators-and-coroutines` for details on "
 "using :class:`!Generator` in type annotations."
 msgstr ""
 
-#: library/collections.abc.rst:268
+#: library/collections.abc.rst:269
 msgid "ABCs for read-only and mutable :term:`sequences <sequence>`."
 msgstr ""
 
-#: library/collections.abc.rst:270
+#: library/collections.abc.rst:271
 msgid ""
 "Implementation note: Some of the mixin methods, such "
-"as :meth:`~container.__iter__`, :meth:`~object.__reversed__` "
-"and :meth:`index`, make repeated calls to the "
+"as :meth:`~container.__iter__`, :meth:`~object.__reversed__`, "
+"and :meth:`~sequence.index` make repeated calls to the "
 "underlying :meth:`~object.__getitem__` method. Consequently, "
 "if :meth:`~object.__getitem__` is implemented with constant access speed, "
 "the mixin methods will have linear performance; however, if the underlying "
@@ -566,53 +571,89 @@ msgid ""
 "quadratic performance and will likely need to be overridden."
 msgstr ""
 
-#: library/collections.abc.rst:279
-msgid "The index() method added support for *stop* and *start* arguments."
-msgstr ""
-
 #: library/collections.abc.rst:283
-msgid ""
-"The :class:`ByteString` ABC has been deprecated. For use in typing, prefer a "
-"union, like ``bytes | bytearray``, or :class:`collections.abc.Buffer`. For "
-"use as an ABC, prefer :class:`Sequence` or :class:`collections.abc.Buffer`."
+msgid "Return first index of *value*."
 msgstr ""
 
-#: library/collections.abc.rst:292
+#: library/collections.abc.rst:285
+msgid "Raises :exc:`ValueError` if the value is not present."
+msgstr ""
+
+#: library/collections.abc.rst:287
+msgid ""
+"Supporting the *start* and *stop* arguments is optional, but recommended."
+msgstr ""
+
+#: library/collections.abc.rst:289
+msgid ""
+"The :meth:`~sequence.index` method gained support for the *stop* and *start* "
+"arguments."
+msgstr ""
+
+#: library/collections.abc.rst:293
+msgid "The :class:`ByteString` ABC has been deprecated."
+msgstr ""
+
+#: library/collections.abc.rst:296
+msgid ""
+"Use ``isinstance(obj, collections.abc.Buffer)`` to test if ``obj`` "
+"implements the :ref:`buffer protocol <bufferobjects>` at runtime. For use in "
+"type annotations, either use :class:`Buffer` or a union that explicitly "
+"specifies the types your code supports (e.g., ``bytes | bytearray | "
+"memoryview``)."
+msgstr ""
+
+#: library/collections.abc.rst:302
+msgid ""
+":class:`!ByteString` was originally intended to be an abstract class that "
+"would serve as a supertype of both :class:`bytes` and :class:`bytearray`. "
+"However, since the ABC never had any methods, knowing that an object was an "
+"instance of :class:`!ByteString` never actually told you anything useful "
+"about the object. Other common buffer types such as :class:`memoryview` were "
+"also never understood as subtypes of :class:`!ByteString` (either at runtime "
+"or by static type checkers)."
+msgstr ""
+
+#: library/collections.abc.rst:310
+msgid "See :pep:`PEP 688 <688#current-options>` for more details."
+msgstr ""
+
+#: library/collections.abc.rst:315
 msgid "ABCs for read-only and mutable :ref:`sets <types-set>`."
 msgstr ""
 
-#: library/collections.abc.rst:297
+#: library/collections.abc.rst:320
 msgid "ABCs for read-only and mutable :term:`mappings <mapping>`."
 msgstr ""
 
-#: library/collections.abc.rst:304
+#: library/collections.abc.rst:327
 msgid ""
 "ABCs for mapping, items, keys, and values :term:`views <dictionary view>`."
 msgstr ""
 
-#: library/collections.abc.rst:308
+#: library/collections.abc.rst:331
 msgid ""
 "ABC for :term:`awaitable` objects, which can be used in :keyword:`await` "
 "expressions.  Custom implementations must provide "
 "the :meth:`~object.__await__` method."
 msgstr ""
 
-#: library/collections.abc.rst:312
+#: library/collections.abc.rst:335
 msgid ""
 ":term:`Coroutine <coroutine>` objects and instances of "
 "the :class:`~collections.abc.Coroutine` ABC are all instances of this ABC."
 msgstr ""
 
-#: library/collections.abc.rst:316
+#: library/collections.abc.rst:339
 msgid ""
 "In CPython, generator-based coroutines (:term:`generators <generator>` "
-"decorated with :func:`@types.coroutine <types.coroutine>`) are *awaitables*, "
-"even though they do not have an :meth:`~object.__await__` method. Using "
-"``isinstance(gencoro, Awaitable)`` for them will return ``False``. "
-"Use :func:`inspect.isawaitable` to detect them."
+"decorated with :deco:`types.coroutine`) are *awaitables*, even though they "
+"do not have an :meth:`~object.__await__` method. Using ``isinstance(gencoro, "
+"Awaitable)`` for them will return ``False``. Use :func:`inspect.isawaitable` "
+"to detect them."
 msgstr ""
 
-#: library/collections.abc.rst:326
+#: library/collections.abc.rst:349
 msgid ""
 "ABC for :term:`coroutine` compatible classes.  These implement the following "
 "methods, defined in :ref:`coroutine-"
@@ -622,70 +663,70 @@ msgid ""
 "also instances of :class:`Awaitable`."
 msgstr ""
 
-#: library/collections.abc.rst:334
+#: library/collections.abc.rst:357
 msgid ""
 "In CPython, generator-based coroutines (:term:`generators <generator>` "
-"decorated with :func:`@types.coroutine <types.coroutine>`) are *awaitables*, "
-"even though they do not have an :meth:`~object.__await__` method. Using "
-"``isinstance(gencoro, Coroutine)`` for them will return ``False``. "
-"Use :func:`inspect.isawaitable` to detect them."
+"decorated with :deco:`types.coroutine`) are *awaitables*, even though they "
+"do not have an :meth:`~object.__await__` method. Using ``isinstance(gencoro, "
+"Coroutine)`` for them will return ``False``. Use :func:`inspect.isawaitable` "
+"to detect them."
 msgstr ""
 
-#: library/collections.abc.rst:340
+#: library/collections.abc.rst:363
 msgid ""
 "See :ref:`annotating-generators-and-coroutines` for details on "
 "using :class:`!Coroutine` in type annotations. The variance and order of "
 "type parameters correspond to those of :class:`Generator`."
 msgstr ""
 
-#: library/collections.abc.rst:349
+#: library/collections.abc.rst:372
 msgid ""
 "ABC for classes that provide an ``__aiter__`` method.  See also the "
 "definition of :term:`asynchronous iterable`."
 msgstr ""
 
-#: library/collections.abc.rst:356
+#: library/collections.abc.rst:379
 msgid ""
 "ABC for classes that provide ``__aiter__`` and ``__anext__`` methods.  See "
 "also the definition of :term:`asynchronous iterator`."
 msgstr ""
 
-#: library/collections.abc.rst:363
+#: library/collections.abc.rst:386
 msgid ""
 "ABC for :term:`asynchronous generator` classes that implement the protocol "
 "defined in :pep:`525` and :pep:`492`."
 msgstr ""
 
-#: library/collections.abc.rst:366
+#: library/collections.abc.rst:389
 msgid ""
 "See :ref:`annotating-generators-and-coroutines` for details on "
 "using :class:`!AsyncGenerator` in type annotations."
 msgstr ""
 
-#: library/collections.abc.rst:373
+#: library/collections.abc.rst:396
 msgid ""
 "ABC for classes that provide the :meth:`~object.__buffer__` method, "
 "implementing the :ref:`buffer protocol <bufferobjects>`. See :pep:`688`."
 msgstr ""
 
-#: library/collections.abc.rst:379
+#: library/collections.abc.rst:402
 msgid "Examples and Recipes"
 msgstr ""
 
-#: library/collections.abc.rst:381
+#: library/collections.abc.rst:404
 msgid ""
 "ABCs allow us to ask classes or instances if they provide particular "
 "functionality, for example::"
 msgstr ""
 
-#: library/collections.abc.rst:384
+#: library/collections.abc.rst:407
 msgid ""
 "size = None\n"
 "if isinstance(myvar, collections.abc.Sized):\n"
 "    size = len(myvar)"
 msgstr ""
 
-#: library/collections.abc.rst:388
+#: library/collections.abc.rst:411
 msgid ""
 "Several of the ABCs are also useful as mixins that make it easier to develop "
 "classes supporting container APIs.  For example, to write a class supporting "
@@ -696,7 +737,7 @@ msgid ""
 "as :meth:`!__and__` and :meth:`~frozenset.isdisjoint`::"
 msgstr ""
 
-#: library/collections.abc.rst:395
+#: library/collections.abc.rst:418
 msgid ""
 "class ListBasedSet(collections.abc.Set):\n"
 "    ''' Alternate set implementation favoring space over speed\n"
@@ -722,11 +763,11 @@ msgid ""
 "automatically"
 msgstr ""
 
-#: library/collections.abc.rst:417
+#: library/collections.abc.rst:440
 msgid "Notes on using :class:`Set` and :class:`MutableSet` as a mixin:"
 msgstr ""
 
-#: library/collections.abc.rst:420
+#: library/collections.abc.rst:443
 msgid ""
 "Since some set operations create new sets, the default mixin methods need a "
 "way to create new instances from an :term:`iterable`. The class constructor "
@@ -739,28 +780,28 @@ msgid ""
 "an iterable argument."
 msgstr ""
 
-#: library/collections.abc.rst:431
+#: library/collections.abc.rst:454
 msgid ""
 "To override the comparisons (presumably for speed, as the semantics are "
 "fixed), redefine :meth:`~object.__le__` and :meth:`~object.__ge__`, then the "
 "other operations will automatically follow suit."
 msgstr ""
 
-#: library/collections.abc.rst:437
+#: library/collections.abc.rst:460
 msgid ""
 "The :class:`Set` mixin provides a :meth:`!_hash` method to compute a hash "
 "value for the set; however, :meth:`~object.__hash__` is not defined because "
 "not all sets are :term:`hashable` or immutable.  To add set hashability "
-"using mixins, inherit from both :meth:`Set` and :meth:`Hashable`, then "
+"using mixins, inherit from both :class:`Set` and :class:`Hashable`, then "
 "define ``__hash__ = Set._hash``."
 msgstr ""
 
-#: library/collections.abc.rst:445
+#: library/collections.abc.rst:468
 msgid ""
 "`OrderedSet recipe <https://code.activestate.com/recipes/576694/>`_ for an "
 "example built on :class:`MutableSet`."
 msgstr ""
 
-#: library/collections.abc.rst:448
+#: library/collections.abc.rst:471
 msgid "For more about ABCs, see the :mod:`abc` module and :pep:`3119`."
 msgstr ""

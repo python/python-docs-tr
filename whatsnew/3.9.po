@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: 2023-03-01 11:48+0300\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -117,7 +117,7 @@ msgstr "çöp toplama, dirilen nesnelerde engellemez;"
 #: whatsnew/3.9.rst:84
 #, fuzzy
 msgid ""
-"a number of Python modules (:mod:`!_abc`, :mod:`audioop`, :mod:`!"
+"a number of Python modules (:mod:`!_abc`, :mod:`!audioop`, :mod:`!"
 "_bz2`, :mod:`!_codecs`, :mod:`!_contextvars`, :mod:`!_crypt`, :mod:`!"
 "_functools`, :mod:`!_json`, :mod:`!"
 "_locale`, :mod:`math`, :mod:`operator`, :mod:`resource`, :mod:`time`, :mod:`!"
@@ -130,9 +130,8 @@ msgstr ""
 #: whatsnew/3.9.rst:89
 #, fuzzy
 msgid ""
-"a number of standard library modules "
-"(:mod:`audioop`, :mod:`ast`, :mod:`grp`, :mod:`!"
-"_hashlib`, :mod:`pwd`, :mod:`!"
+"a number of standard library modules (:mod:`!"
+"audioop`, :mod:`ast`, :mod:`grp`, :mod:`!_hashlib`, :mod:`pwd`, :mod:`!"
 "_posixsubprocess`, :mod:`random`, :mod:`select`, :mod:`struct`, :mod:`termios`, :mod:`zlib`) "
 "are now using the stable ABI defined by PEP 384."
 msgstr ""
@@ -245,7 +244,7 @@ msgstr ""
 "Not: Python'un bu sürümünde önceden var olan bazı kullanımdan kaldırmalar da "
 "kaldırılmıştır. :ref:`removed-in-python-39` bölümüne bakınız."
 
-#: whatsnew/3.9.rst:1271
+#: whatsnew/3.9.rst:1272
 msgid "New Features"
 msgstr "Yeni Özellikler"
 
@@ -545,21 +544,21 @@ msgstr ""
 #: whatsnew/3.9.rst:284
 msgid ""
 ">>> from zoneinfo import ZoneInfo\n"
-">>> from datetime import datetime, timedelta\n"
+">>> import datetime as dt\n"
 "\n"
 ">>> # Daylight saving time\n"
-">>> dt = datetime(2020, 10, 31, 12, tzinfo=ZoneInfo(\"America/"
+">>> when = dt.datetime(2020, 10, 31, 12, tzinfo=ZoneInfo(\"America/"
 "Los_Angeles\"))\n"
-">>> print(dt)\n"
+">>> print(when)\n"
 "2020-10-31 12:00:00-07:00\n"
-">>> dt.tzname()\n"
+">>> when.tzname()\n"
 "'PDT'\n"
 "\n"
 ">>> # Standard time\n"
-">>> dt += timedelta(days=7)\n"
-">>> print(dt)\n"
+">>> when += dt.timedelta(days=7)\n"
+">>> print(when)\n"
 "2020-11-07 12:00:00-08:00\n"
-">>> print(dt.tzname())\n"
+">>> print(when.tzname())\n"
 "PST"
 msgstr ""
 
@@ -675,8 +674,9 @@ msgstr ""
 "katılmıştır.)"
 
 #: whatsnew/3.9.rst:355
+#, fuzzy
 msgid ""
-"Added :class:`asyncio.PidfdChildWatcher`, a Linux-specific child watcher "
+"Added :class:`!asyncio.PidfdChildWatcher`, a Linux-specific child watcher "
 "implementation that polls process file descriptors. (:issue:`38692`)"
 msgstr ""
 "İşlem dosyası tanımlayıcılarını yoklayan, Linux'a özgü bir çocuk izleyici "
@@ -844,8 +844,8 @@ msgstr "fcntl"
 #: whatsnew/3.9.rst:426
 #, fuzzy
 msgid ""
-"Added constants :const:`~fcntl.F_OFD_GETLK`, :const:`~fcntl.F_OFD_SETLK` "
-"and :const:`~fcntl.F_OFD_SETLKW`. (Contributed by Donghee Na "
+"Added constants :const:`!fcntl.F_OFD_GETLK`, :const:`!fcntl.F_OFD_SETLK` "
+"and :const:`!fcntl.F_OFD_SETLKW`. (Contributed by Donghee Na "
 "in :issue:`38602`.)"
 msgstr ""
 ":data:`~fcntl.F_OFD_GETLK`, :data:`~fcntl.F_OFD_SETLK` "
@@ -1202,10 +1202,9 @@ msgstr "nntplib"
 #: whatsnew/3.9.rst:585
 #, fuzzy
 msgid ""
-":class:`~nntplib.NNTP` and :class:`~nntplib.NNTP_SSL` now raise "
-"a :class:`ValueError` if the given timeout for their constructor is zero to "
-"prevent the creation of a non-blocking socket. (Contributed by Donghee Na "
-"in :issue:`39259`.)"
+":class:`!NNTP` and :class:`!NNTP_SSL` now raise a :class:`ValueError` if the "
+"given timeout for their constructor is zero to prevent the creation of a non-"
+"blocking socket. (Contributed by Donghee Na in :issue:`39259`.)"
 msgstr ""
 ":class:`~nntplib.NNTP` ve :class:`~nntplib.NNTP_SSL` artık "
 "bir :class:`ValueError` oluşturucuları için verilen zaman aşımı sıfır ise "
@@ -1337,8 +1336,9 @@ msgid "random"
 msgstr "random"
 
 #: whatsnew/3.9.rst:647
+#, fuzzy
 msgid ""
-"Added a new :attr:`random.Random.randbytes` method: generate random bytes. "
+"Added a new :meth:`random.Random.randbytes` method: generate random bytes. "
 "(Contributed by Victor Stinner in :issue:`40286`.)"
 msgstr ""
 "Yeni bir :attr:`random.Random.randbytes` yöntemi eklendi: rastgele baytlar "
@@ -1482,7 +1482,7 @@ msgstr ""
 "kod parçalarının zirvesini ölçmek için :func:`tracemalloc.reset_peak` "
 "eklendi. (Huon Wilson tarafından :issue:`40630` 'da katılmıştır.)"
 
-#: whatsnew/3.9.rst:1493
+#: whatsnew/3.9.rst:1494
 msgid "typing"
 msgstr "typing"
 
@@ -1632,8 +1632,9 @@ msgstr ""
 "katkılarıyla.)"
 
 #: whatsnew/3.9.rst:779
+#, fuzzy
 msgid ""
-"Optimized :func:`~set.difference_update` for the case when the other set is "
+"Optimized :meth:`!set.difference_update` for the case when the other set is "
 "much larger than the base set. (Suggested by Evgeny Kapun with code "
 "contributed by Michele Orrù in :issue:`8425`.)"
 msgstr ""
@@ -1988,13 +1989,14 @@ msgstr ""
 "tarafından :issue:`35800` 'de katılmıştır.)"
 
 #: whatsnew/3.9.rst:935
+#, fuzzy
 msgid ""
-"The :mod:`lib2to3` module now emits a :exc:`PendingDeprecationWarning`. "
+"The :mod:`!lib2to3` module now emits a :exc:`PendingDeprecationWarning`. "
 "Python 3.9 switched to a PEG parser (see :pep:`617`), and Python 3.10 may "
 "include new language syntax that is not parsable by lib2to3's LL(1) parser. "
-"The ``lib2to3`` module may be removed from the standard library in a future "
-"Python version. Consider third-party alternatives such as `LibCST`_ or "
-"`parso`_. (Contributed by Carl Meyer in :issue:`40360`.)"
+"The :mod:`!lib2to3` module may be removed from the standard library in a "
+"future Python version. Consider third-party alternatives such as `LibCST`_ "
+"or `parso`_. (Contributed by Carl Meyer in :issue:`40360`.)"
 msgstr ""
 ":mod:`lib2to3` modülü artık bir :exc:`PendingDeprecationWarning` yayar. "
 "Python 3.9, bir PEG ayrıştırıcısına geçti (bkz. :pep:`617`) ve Python 3.10, "
@@ -2012,7 +2014,7 @@ msgstr ""
 ":func:`random.shuffle` öğesinin *random* parametresi kullanımdan kaldırıldı. "
 "(Katkı:Raymond Hettinger tarafından :issue:`40465`)"
 
-#: whatsnew/3.9.rst:1407
+#: whatsnew/3.9.rst:1408
 msgid "Removed"
 msgstr "Kaldırılanlar"
 
@@ -2025,11 +2027,11 @@ msgstr ":data:`unittest.mock.__version__` adresindeki hatalı sürüm kaldırıl
 #: whatsnew/3.9.rst:956
 #, fuzzy
 msgid ""
-":class:`nntplib.NNTP`: ``xpath()`` and ``xgtitle()`` methods have been "
+":class:`!nntplib.NNTP`: ``xpath()`` and ``xgtitle()`` methods have been "
 "removed. These methods are deprecated since Python 3.3. Generally, these "
 "extensions are not supported or not enabled by NNTP server administrators. "
-"For ``xgtitle()``, please use :meth:`nntplib.NNTP.descriptions` "
-"or :meth:`nntplib.NNTP.description` instead. (Contributed by Donghee Na "
+"For ``xgtitle()``, please use :meth:`!nntplib.NNTP.descriptions` or :meth:`!"
+"nntplib.NNTP.description` instead. (Contributed by Donghee Na "
 "in :issue:`39366`.)"
 msgstr ""
 ":class:`nntplib.NNTP`: ``xpath()`` ve ``xgtitle()`` yöntemleri kaldırıldı. "
@@ -2213,11 +2215,12 @@ msgstr ""
 "Naoki'nin katkılarıyla :issue:`39377`)"
 
 #: whatsnew/3.9.rst:1034
+#, fuzzy
 msgid ""
-"``with (await asyncio.lock):`` and ``with (yield from asyncio.lock):`` "
-"statements are not longer supported, use ``async with lock`` instead.  The "
-"same is correct for ``asyncio.Condition`` and ``asyncio.Semaphore``. "
-"(Contributed by Andrew Svetlov in :issue:`34793`.)"
+"``with (await lock):`` and ``with (yield from lock):`` statements are no "
+"longer supported, use ``async with lock`` instead.  The same is correct for "
+"``asyncio.Condition`` and ``asyncio.Semaphore``. (Contributed by Andrew "
+"Svetlov in :issue:`34793`.)"
 msgstr ""
 "``with (awat asyncio.lock):`` ve ``with (get from asyncio.lock):`` ifadeleri "
 "artık desteklenmemektedir, bunun yerine ``async with lock`` kullanın. Aynı "
@@ -2286,7 +2289,7 @@ msgstr ""
 "karakter referanslarını karşılık gelen unicode karakterlere dönüştürmek için "
 "kullanılmalıdır."
 
-#: whatsnew/3.9.rst:1333
+#: whatsnew/3.9.rst:1334
 msgid "Porting to Python 3.9"
 msgstr "Python 3.9'a Taşıma"
 
@@ -2502,7 +2505,8 @@ msgstr ""
 #: whatsnew/3.9.rst:1161
 msgid ""
 "int\n"
-"foo_traverse(foo_struct *self, visitproc visit, void *arg) {\n"
+"foo_traverse(PyObject *self, visitproc visit, void *arg)\n"
+"{\n"
 "// Rest of the traverse function\n"
 "#if PY_VERSION_HEX >= 0x03090000\n"
 "    // This was not needed before Python 3.9 (Python issue 35810 and 40217)\n"
@@ -2511,7 +2515,7 @@ msgid ""
 "}"
 msgstr ""
 
-#: whatsnew/3.9.rst:1172
+#: whatsnew/3.9.rst:1173
 msgid ""
 "If your traverse function delegates to ``tp_traverse`` of its base class (or "
 "another type), ensure that ``Py_TYPE(self)`` is visited only once. Note that "
@@ -2523,19 +2527,19 @@ msgstr ""
 "edildiğinden emin olun. Yalnızca :ref:`heap type <heap-types>` 'ın "
 "``tp_traverse`` içindeki tipi ziyaret etmesinin beklendiğini unutmayın."
 
-#: whatsnew/3.9.rst:1177
+#: whatsnew/3.9.rst:1178
 msgid "For example, if your ``tp_traverse`` function includes:"
 msgstr "Örneğin, ``tp_traverse`` işleviniz aşağıdakileri içeriyorsa:"
 
-#: whatsnew/3.9.rst:1179
+#: whatsnew/3.9.rst:1180
 msgid "base->tp_traverse(self, visit, arg)"
 msgstr ""
 
-#: whatsnew/3.9.rst:1183
+#: whatsnew/3.9.rst:1184
 msgid "then add:"
 msgstr "then add:"
 
-#: whatsnew/3.9.rst:1185
+#: whatsnew/3.9.rst:1186
 msgid ""
 "#if PY_VERSION_HEX >= 0x03090000\n"
 "    // This was not needed before Python 3.9 (bpo-35810 and bpo-40217)\n"
@@ -2547,11 +2551,11 @@ msgid ""
 "#else"
 msgstr ""
 
-#: whatsnew/3.9.rst:1196
+#: whatsnew/3.9.rst:1197
 msgid "(See :issue:`35810` and :issue:`40217` for more information.)"
 msgstr "(Daha fazla bilgi için bkz. :issue:`35810` ve :issue:`40217`.)"
 
-#: whatsnew/3.9.rst:1198
+#: whatsnew/3.9.rst:1199
 msgid ""
 "The functions ``PyEval_CallObject``, ``PyEval_CallFunction``, "
 "``PyEval_CallMethod`` and ``PyEval_CallObjectWithKeywords`` are deprecated. "
@@ -2563,13 +2567,14 @@ msgstr ""
 "Bunun yerine :c:func:`PyObject_Call` ve türevlerini kullanın. (Daha fazla "
 "ayrıntı için :issue:`29548` konusuna bakın.)"
 
-#: whatsnew/3.9.rst:1204
+#: whatsnew/3.9.rst:1205
 msgid "CPython bytecode changes"
 msgstr "CPython bayt kodu değişiklikleri"
 
-#: whatsnew/3.9.rst:1206
+#: whatsnew/3.9.rst:1207
+#, fuzzy
 msgid ""
-"The :opcode:`LOAD_ASSERTION_ERROR` opcode was added for handling "
+"The :opcode:`!LOAD_ASSERTION_ERROR` opcode was added for handling "
 "the :keyword:`assert` statement. Previously, the assert statement would not "
 "work correctly if the :exc:`AssertionError` exception was being shadowed. "
 "(Contributed by Zackery Spytz in :issue:`34880`.)"
@@ -2579,39 +2584,39 @@ msgstr ""
 "gölgeleniyorsa, iddia ifadesi düzgün çalışmıyordu. ( :issue:`34880` içinde "
 "Zackery Spytz tarafından katılmıştır.)"
 
-#: whatsnew/3.9.rst:1211
+#: whatsnew/3.9.rst:1212
 msgid ""
 "The :opcode:`COMPARE_OP` opcode was split into four distinct instructions:"
 msgstr ":opcode:`COMPARE_OP` işlem kodu dört farklı talimata bölünmüştür:"
 
-#: whatsnew/3.9.rst:1213
+#: whatsnew/3.9.rst:1214
 msgid "``COMPARE_OP`` for rich comparisons"
 msgstr "Zengin karşılaştırmalar için ``COMPARE_OP``"
 
-#: whatsnew/3.9.rst:1214
+#: whatsnew/3.9.rst:1215
 msgid "``IS_OP`` for 'is' and 'is not' tests"
 msgstr "'-dir' ve 'değildir' testleri için ``IS_OP``"
 
-#: whatsnew/3.9.rst:1215
+#: whatsnew/3.9.rst:1216
 msgid "``CONTAINS_OP`` for 'in' and 'not in' tests"
 msgstr "``İçeride`` ve ``içeride değil`` testleri için ``CONTAINS_OP``"
 
-#: whatsnew/3.9.rst:1216
+#: whatsnew/3.9.rst:1217
 msgid ""
 "``JUMP_IF_NOT_EXC_MATCH`` for checking exceptions in 'try-except' statements."
 msgstr ""
 "'try-except' ifadelerindeki istisnaları kontrol etmek için "
 "``JUMP_IF_NOT_EXC_MATCH``."
 
-#: whatsnew/3.9.rst:1219
+#: whatsnew/3.9.rst:1220
 msgid "(Contributed by Mark Shannon in :issue:`39156`.)"
 msgstr "(Mark Shannon tarafından :issue:`39156` 'da katılmıştır.)"
 
-#: whatsnew/3.9.rst:1223
+#: whatsnew/3.9.rst:1224
 msgid "Build Changes"
 msgstr "Yapı Değişiklikleri"
 
-#: whatsnew/3.9.rst:1225
+#: whatsnew/3.9.rst:1226
 #, fuzzy
 msgid ""
 "Added ``--with-platlibdir`` option to the ``configure`` script: name of the "
@@ -2626,7 +2631,7 @@ msgstr ""
 "bakın. (Jan Matějek, Matěj Cepl, Charalampos Stratakis ve Victor Stinner'ın "
 "katkılarıyla :issue:`1294959`.)"
 
-#: whatsnew/3.9.rst:1231
+#: whatsnew/3.9.rst:1232
 msgid ""
 "The ``COUNT_ALLOCS`` special build macro has been removed. (Contributed by "
 "Victor Stinner in :issue:`39489`.)"
@@ -2634,7 +2639,7 @@ msgstr ""
 "``COUNT_ALLOCS`` özel yapı makrosu kaldırıldı. (Victor Stinner "
 "tarafından :issue:`39489` 'da katılmıştır.)"
 
-#: whatsnew/3.9.rst:1234
+#: whatsnew/3.9.rst:1235
 #, fuzzy
 msgid ""
 "On non-Windows platforms, the :c:func:`!setenv` and :c:func:`!unsetenv` "
@@ -2645,7 +2650,7 @@ msgstr ""
 "artık :c:func:`setenv` ve :c:func:`unsetenv` işlevleri gereklidir. (Victor "
 "Stinner tarafından :issue:`39395` 'de katılmıştır.)"
 
-#: whatsnew/3.9.rst:1238
+#: whatsnew/3.9.rst:1239
 msgid ""
 "On non-Windows platforms, creating ``bdist_wininst`` installers is now "
 "officially unsupported.  (See :issue:`10945` for more details.)"
@@ -2654,7 +2659,7 @@ msgstr ""
 "artık resmi olarak desteklenmemektedir. (Daha fazla ayrıntı için "
 "bkz. :issue:`10945`.)"
 
-#: whatsnew/3.9.rst:1241
+#: whatsnew/3.9.rst:1242
 msgid ""
 "When building Python on macOS from source, ``_tkinter`` now links with non-"
 "system Tcl and Tk frameworks if they are installed in ``/Library/"
@@ -2672,7 +2677,7 @@ msgstr ""
 "de ``--with-tcltk-includes`` ve ``--with-tcltk-libs`` ile geçersiz "
 "kılınabilir. ( :issue:`34956` içinde Ned Deily tarafından katılmıştır.)"
 
-#: whatsnew/3.9.rst:1250
+#: whatsnew/3.9.rst:1251
 msgid ""
 "Python can now be built for Windows 10 ARM64. (Contributed by Steve Dower "
 "in :issue:`33125`.)"
@@ -2680,7 +2685,7 @@ msgstr ""
 "Python can now be built for Windows 10 ARM64. (Contributed by Steve Dower "
 "in :issue:`33125`.)"
 
-#: whatsnew/3.9.rst:1253
+#: whatsnew/3.9.rst:1254
 msgid ""
 "Some individual tests are now skipped when ``--pgo`` is used.  The tests in "
 "question increased the PGO task time significantly and likely didn't help "
@@ -2709,11 +2714,11 @@ msgstr ""
 "çalıştırmalıdır. (Daha fazla ayrıntı için bkz. :issue:`36044` "
 "ve :issue:`37707`.)"
 
-#: whatsnew/3.9.rst:1268
+#: whatsnew/3.9.rst:1269
 msgid "C API Changes"
 msgstr "C API'sindeki değişiklikler"
 
-#: whatsnew/3.9.rst:1273
+#: whatsnew/3.9.rst:1274
 #, fuzzy
 msgid ""
 ":pep:`573`: Added :c:func:`PyType_FromModuleAndSpec` to associate a module "
@@ -2729,7 +2734,7 @@ msgstr ""
 "ve :c:data:`METH_METHOD`. ( :issue:`38787` içinde Marcel Plch ve Petr "
 "Viktorin tarafından katılmıştır.)"
 
-#: whatsnew/3.9.rst:1280
+#: whatsnew/3.9.rst:1281
 msgid ""
 "Added :c:func:`PyFrame_GetCode` function: get a frame code. "
 "Added :c:func:`PyFrame_GetBack` function: get the frame next outer frame. "
@@ -2739,7 +2744,7 @@ msgstr ""
 "alın. :c:func:`PyFrame_GetBack` işlevi eklendi: sonraki dış çerçeveyi alın. "
 "(Victor Stinner tarafından :issue:`40421` 'de katılmıştır.)"
 
-#: whatsnew/3.9.rst:1284
+#: whatsnew/3.9.rst:1285
 msgid ""
 "Added :c:func:`PyFrame_GetLineNumber` to the limited C API. (Contributed by "
 "Victor Stinner in :issue:`40421`.)"
@@ -2747,7 +2752,7 @@ msgstr ""
 "Sınırlı C API'sine :c:func:`PyFrame_GetLineNumber` eklendi. (Victor Stinner "
 "tarafından :issue:`40421` 'de katılmıştır.)"
 
-#: whatsnew/3.9.rst:1287
+#: whatsnew/3.9.rst:1288
 msgid ""
 "Added :c:func:`PyThreadState_GetInterpreter` "
 "and :c:func:`PyInterpreterState_Get` functions to get the interpreter. "
@@ -2763,7 +2768,7 @@ msgstr ""
 "parçacığı durumunun benzersiz tanımlayıcısını alın. (Victor Stinner "
 "tarafından :issue:`39947` 'de katılmıştır.)"
 
-#: whatsnew/3.9.rst:1295
+#: whatsnew/3.9.rst:1296
 msgid ""
 "Added a new public :c:func:`PyObject_CallNoArgs` function to the C API, "
 "which calls a callable Python object without any arguments. It is the most "
@@ -2776,13 +2781,13 @@ msgstr ""
 "etkili yolu budur. (Victor Stinner tarafından :issue:`37194` 'de "
 "katılmıştır.)"
 
-#: whatsnew/3.9.rst:1418
+#: whatsnew/3.9.rst:1419
 msgid "Changes in the limited C API (if ``Py_LIMITED_API`` macro is defined):"
 msgstr ""
 "Sınırlı C API'sindeki değişiklikler (eğer ``Py_LIMITED_API`` makrosu "
 "tanımlanmışsa):"
 
-#: whatsnew/3.9.rst:1302
+#: whatsnew/3.9.rst:1303
 msgid ""
 "Provide :c:func:`Py_EnterRecursiveCall` and :c:func:`Py_LeaveRecursiveCall` "
 "as regular functions for the limited API. Previously, there were defined as "
@@ -2796,7 +2801,7 @@ msgstr ""
 "alanına erişemeyen sınırlı C API'si ile derlenmiyordu (sınırlı C API'sinde "
 "yapı opaktır)."
 
-#: whatsnew/3.9.rst:1308
+#: whatsnew/3.9.rst:1309
 msgid ""
 "``PyObject_INIT()`` and ``PyObject_INIT_VAR()`` become regular \"opaque\" "
 "function to hide implementation details."
@@ -2804,12 +2809,12 @@ msgstr ""
 "``PyObject_INIT()`` ve ``PyObject_INIT_VAR()``, uygulama ayrıntılarını "
 "gizlemek için normal \"opak\" fonksiyon haline gelir."
 
-#: whatsnew/3.9.rst:1445
+#: whatsnew/3.9.rst:1446
 msgid "(Contributed by Victor Stinner in :issue:`38644` and :issue:`39542`.)"
 msgstr ""
 "(Victor Stinner tarafından :issue:`38644` ve :issue:`39542` 'de katılmıştır.)"
 
-#: whatsnew/3.9.rst:1313
+#: whatsnew/3.9.rst:1314
 #, fuzzy
 msgid ""
 "The :c:func:`PyModule_AddType` function is added to help adding a type to a "
@@ -2818,7 +2823,7 @@ msgstr ""
 "Bir modüle tür eklenmesine yardımcı olmak için :c:func:`PyModule_AddType` "
 "fonkisoynu eklenir. (Dong-hee Na tarafından :issue:`40024` 'de katılmıştır.)"
 
-#: whatsnew/3.9.rst:1317
+#: whatsnew/3.9.rst:1318
 msgid ""
 "Added the functions :c:func:`PyObject_GC_IsTracked` "
 "and :c:func:`PyObject_GC_IsFinalized` to the public API to allow to query if "
@@ -2832,7 +2837,7 @@ msgstr ""
 "sonlandırılıp sonlandırılmadığını sorgulamaya izin vermek için eklendi. "
 "(Pablo Galindo Salgado tarafından :issue:`40241` 'de katılmıştır.)"
 
-#: whatsnew/3.9.rst:1323
+#: whatsnew/3.9.rst:1324
 #, fuzzy
 msgid ""
 "Added :c:func:`!_PyObject_FunctionStr` to get a user-friendly string "
@@ -2843,7 +2848,7 @@ msgstr ""
 "için :c:func:`_PyObject_FunctionStr` eklendi. (Yama, Jeroen Demeyer "
 "tarafından :issue:`37645` içinde.)"
 
-#: whatsnew/3.9.rst:1327
+#: whatsnew/3.9.rst:1328
 msgid ""
 "Added :c:func:`PyObject_CallOneArg` for calling an object with one "
 "positional argument (Patch by Jeroen Demeyer in :issue:`37483`.)"
@@ -2852,7 +2857,7 @@ msgstr ""
 "için :c:func:`PyObject_CallOneArg` eklendi (Yama Jeroen Demeyer "
 "tarafından :issue:`37483` içinde.)"
 
-#: whatsnew/3.9.rst:1335
+#: whatsnew/3.9.rst:1336
 msgid ""
 "``PyInterpreterState.eval_frame`` (:pep:`523`) now requires a new mandatory "
 "*tstate* parameter (``PyThreadState*``). (Contributed by Victor Stinner "
@@ -2862,7 +2867,7 @@ msgstr ""
 "*tstate* parametresi (``PyThreadState*``) gerektiriyor. (Victor Stinner "
 "tarafından :issue:`38500` 'de katılmıştır.)"
 
-#: whatsnew/3.9.rst:1339
+#: whatsnew/3.9.rst:1340
 msgid ""
 "Extension "
 "modules: :c:member:`~PyModuleDef.m_traverse`, :c:member:`~PyModuleDef.m_clear` "
@@ -2883,14 +2888,14 @@ msgstr ""
 "işlevler :c:member:`~PyModuleDef.m_size` 0'dan büyükse ve modül durumu "
 "( :c:func:`PyModule_GetState` tarafından döndürülen) ``NULL`` ise çağrılmaz."
 
-#: whatsnew/3.9.rst:1348
+#: whatsnew/3.9.rst:1349
 msgid ""
 "Extension modules without module state (``m_size <= 0``) are not affected."
 msgstr ""
 "Modül durumuna sahip olmayan genişletme modülleri (``m_size <= 0``) "
 "etkilenmez."
 
-#: whatsnew/3.9.rst:1350
+#: whatsnew/3.9.rst:1351
 msgid ""
 "If :c:func:`Py_AddPendingCall` is called in a subinterpreter, the function "
 "is now scheduled to be called from the subinterpreter, rather than being "
@@ -2903,7 +2908,7 @@ msgstr ""
 "listesine sahiptir. (Victor Stinner tarafından :issue:`39984`'de "
 "katılmıştır.)"
 
-#: whatsnew/3.9.rst:1356
+#: whatsnew/3.9.rst:1357
 msgid ""
 "The Windows registry is no longer used to initialize :data:`sys.path` when "
 "the ``-E`` option is used (if :c:member:`PyConfig.use_environment` is set to "
@@ -2916,7 +2921,7 @@ msgstr ""
 "Python'u Windows'a yerleştirirken önemlidir. ( :issue:`8901` içinde Zackery "
 "Spytz tarafından katılmıştır.)"
 
-#: whatsnew/3.9.rst:1361
+#: whatsnew/3.9.rst:1362
 msgid ""
 "The global variable :c:data:`PyStructSequence_UnnamedField` is now a "
 "constant and refers to a constant string. (Contributed by Serhiy Storchaka "
@@ -2926,7 +2931,7 @@ msgstr ""
 "ve sabit bir dizeye başvurur. ( :issue:`38650` içinde Serhiy Storchaka "
 "tarafından katılmıştır.)"
 
-#: whatsnew/3.9.rst:1365
+#: whatsnew/3.9.rst:1366
 #, fuzzy
 msgid ""
 "The :c:type:`!PyGC_Head` structure is now opaque. It is only defined in the "
@@ -2937,7 +2942,7 @@ msgstr ""
 "(``pycore_gc.h``) tanımlanır. (Victor Stinner tarafından :issue:`40241` 'de "
 "katılmıştır.)"
 
-#: whatsnew/3.9.rst:1369
+#: whatsnew/3.9.rst:1370
 #, fuzzy
 msgid ""
 "The ``Py_UNICODE_COPY``, ``Py_UNICODE_FILL``, "
@@ -2954,7 +2959,7 @@ msgstr ""
 "beri :pep:`393` tarafından kullanımdan kaldırılmıştır. (Inada Naoki "
 "tarafından :issue:`36346` 'da katılmıştır.)"
 
-#: whatsnew/3.9.rst:1376
+#: whatsnew/3.9.rst:1377
 msgid ""
 "The :c:func:`Py_FatalError` function is replaced with a macro which logs "
 "automatically the name of the current function, unless the "
@@ -2966,7 +2971,7 @@ msgstr ""
 "makro ile değiştirilir. (Victor Stinner tarafından :issue:`39882` 'de "
 "katılmıştır.)"
 
-#: whatsnew/3.9.rst:1381
+#: whatsnew/3.9.rst:1382
 msgid ""
 "The vectorcall protocol now requires that the caller passes only strings as "
 "keyword names. (See :issue:`37540` for more information.)"
@@ -2975,17 +2980,17 @@ msgstr ""
 "yalnızca dizeleri iletmesini gerektirir. (Daha fazla bilgi için "
 "bkz. :issue:`37540`.)"
 
-#: whatsnew/3.9.rst:1384
+#: whatsnew/3.9.rst:1385
 msgid ""
 "Implementation details of a number of macros and functions are now hidden:"
 msgstr ""
 "Bir dizi makro ve fonksiyonların uygulama ayrıntıları artık gizlenmiştir:"
 
-#: whatsnew/3.9.rst:1386
+#: whatsnew/3.9.rst:1387
 msgid ":c:func:`PyObject_IS_GC` macro was converted to a function."
 msgstr ":c:func:`PyObject_IS_GC` makrosu bir fonksiyona dönüştürüldü."
 
-#: whatsnew/3.9.rst:1388
+#: whatsnew/3.9.rst:1389
 #, fuzzy
 msgid ""
 "The :c:func:`!PyObject_NEW` macro becomes an alias to "
@@ -2998,7 +3003,7 @@ msgstr ""
 "makrosunun takma adı olur . Artık :c:member:`PyTypeObject.tp_basicsize` "
 "üyesine doğrudan erişemezler."
 
-#: whatsnew/3.9.rst:1393
+#: whatsnew/3.9.rst:1394
 #, fuzzy
 msgid ""
 ":c:func:`!PyObject_GET_WEAKREFS_LISTPTR` macro was converted to a function: "
@@ -3008,7 +3013,7 @@ msgstr ""
 ":c:func:`PyObject_GET_WEAKREFS_LISTPTR` makrosu bir işleve dönüştürüldü: "
 "makro doğrudan :c:member:`PyTypeObject.tp_weaklistoffset` üyesine erişti."
 
-#: whatsnew/3.9.rst:1397
+#: whatsnew/3.9.rst:1398
 msgid ""
 ":c:func:`PyObject_CheckBuffer` macro was converted to a function: the macro "
 "accessed directly the :c:member:`PyTypeObject.tp_as_buffer` member."
@@ -3016,7 +3021,7 @@ msgstr ""
 ":c:func:`PyObject_CheckBuffer` makrosu bir fonksiyona dönüştürüldü: "
 "makro :c:member:`PyTypeObject.tp_as_buffer` üyesine doğrudan erişti."
 
-#: whatsnew/3.9.rst:1400
+#: whatsnew/3.9.rst:1401
 msgid ""
 ":c:func:`PyIndex_Check` is now always declared as an opaque function to hide "
 "implementation details: removed the ``PyIndex_Check()`` macro. The macro "
@@ -3027,11 +3032,11 @@ msgstr ""
 "kaldırıldı. Makro, :c:member:`PyTypeObject.tp_as_number` üyesine doğrudan "
 "erişti."
 
-#: whatsnew/3.9.rst:1404
+#: whatsnew/3.9.rst:1405
 msgid "(See :issue:`40170` for more details.)"
 msgstr "(Daha fazla ayrıntı için bkz. :issue:`40170`.)"
 
-#: whatsnew/3.9.rst:1409
+#: whatsnew/3.9.rst:1410
 msgid ""
 "Excluded ``PyFPE_START_PROTECT()`` and ``PyFPE_END_PROTECT()`` macros of "
 "``pyfpe.h`` from the limited C API. (Contributed by Victor Stinner "
@@ -3041,7 +3046,7 @@ msgstr ""
 "makroları sınırlı C API'sinden hariç tutuldu. (Victor Stinner "
 "tarafından :issue:`38835` 'de katılmıştır.)"
 
-#: whatsnew/3.9.rst:1413
+#: whatsnew/3.9.rst:1414
 msgid ""
 "The ``tp_print`` slot of :ref:`PyTypeObject <type-structs>` has been "
 "removed. It was used for printing objects to files in Python 2.7 and before. "
@@ -3053,11 +3058,11 @@ msgstr ""
 "Python 3.0'dan beri göz ardı edildi ve kullanılmadı. ( :issue:`36974` içinde "
 "Jeroen Demeyer tarafından katılmıştır.)"
 
-#: whatsnew/3.9.rst:1420
+#: whatsnew/3.9.rst:1421
 msgid "Excluded the following functions from the limited C API:"
 msgstr "Aşağıdaki fonksiyonlar sınırlı C API'sinden çıkarıldı:"
 
-#: whatsnew/3.9.rst:1422
+#: whatsnew/3.9.rst:1423
 msgid ""
 "``PyThreadState_DeleteCurrent()`` (Contributed by Joannah Nanjekye "
 "in :issue:`37878`.)"
@@ -3065,79 +3070,79 @@ msgstr ""
 "``PyThreadState_DeleteCurrent()`` (Joannah Nanjekye "
 "tarafından :issue:`37878` 'de katılmıştır.)"
 
-#: whatsnew/3.9.rst:1424
+#: whatsnew/3.9.rst:1425
 msgid "``_Py_CheckRecursionLimit``"
 msgstr "``_Py_CheckRecursionLimit``"
 
-#: whatsnew/3.9.rst:1425
+#: whatsnew/3.9.rst:1426
 msgid "``_Py_NewReference()``"
 msgstr "``_Py_NewReference()``"
 
-#: whatsnew/3.9.rst:1426
+#: whatsnew/3.9.rst:1427
 msgid "``_Py_ForgetReference()``"
 msgstr "``_Py_ForgetReference()``"
 
-#: whatsnew/3.9.rst:1427
+#: whatsnew/3.9.rst:1428
 msgid "``_PyTraceMalloc_NewReference()``"
 msgstr "``_PyTraceMalloc_NewReference()``"
 
-#: whatsnew/3.9.rst:1428
+#: whatsnew/3.9.rst:1429
 msgid "``_Py_GetRefTotal()``"
 msgstr "``_Py_GetRefTotal()``"
 
-#: whatsnew/3.9.rst:1429
+#: whatsnew/3.9.rst:1430
 msgid "The trashcan mechanism which never worked in the limited C API."
 msgstr "Sınırlı C API'sinde hiçbir zaman çalışmayan çöp tenekesi mekanizması."
 
-#: whatsnew/3.9.rst:1430
+#: whatsnew/3.9.rst:1431
 msgid "``PyTrash_UNWIND_LEVEL``"
 msgstr "``PyTrash_UNWIND_LEVEL``"
 
-#: whatsnew/3.9.rst:1431
+#: whatsnew/3.9.rst:1432
 msgid "``Py_TRASHCAN_BEGIN_CONDITION``"
 msgstr "``Py_TRASHCAN_BEGIN_CONDITION``"
 
-#: whatsnew/3.9.rst:1432
+#: whatsnew/3.9.rst:1433
 msgid "``Py_TRASHCAN_BEGIN``"
 msgstr "``Py_TRASHCAN_BEGIN``"
 
-#: whatsnew/3.9.rst:1433
+#: whatsnew/3.9.rst:1434
 msgid "``Py_TRASHCAN_END``"
 msgstr "``Py_TRASHCAN_END``"
 
-#: whatsnew/3.9.rst:1434
+#: whatsnew/3.9.rst:1435
 msgid "``Py_TRASHCAN_SAFE_BEGIN``"
 msgstr "``Py_TRASHCAN_SAFE_BEGIN``"
 
-#: whatsnew/3.9.rst:1435
+#: whatsnew/3.9.rst:1436
 msgid "``Py_TRASHCAN_SAFE_END``"
 msgstr "``Py_TRASHCAN_SAFE_END``"
 
-#: whatsnew/3.9.rst:1437
+#: whatsnew/3.9.rst:1438
 msgid "Moved following functions and definitions to the internal C API:"
 msgstr "Aşağıdaki fonksiyonlar ve tanımlar dahili C API'sine taşındı:"
 
-#: whatsnew/3.9.rst:1439
+#: whatsnew/3.9.rst:1440
 msgid "``_PyDebug_PrintTotalRefs()``"
 msgstr "``_PyDebug_PrintTotalRefs()``"
 
-#: whatsnew/3.9.rst:1440
+#: whatsnew/3.9.rst:1441
 msgid "``_Py_PrintReferences()``"
 msgstr "``_Py_PrintReferences()``"
 
-#: whatsnew/3.9.rst:1441
+#: whatsnew/3.9.rst:1442
 msgid "``_Py_PrintReferenceAddresses()``"
 msgstr "``_Py_PrintReferenceAddresses()``"
 
-#: whatsnew/3.9.rst:1442
+#: whatsnew/3.9.rst:1443
 msgid "``_Py_tracemalloc_config``"
 msgstr "``_Py_tracemalloc_config``"
 
-#: whatsnew/3.9.rst:1443
+#: whatsnew/3.9.rst:1444
 msgid "``_Py_AddToAllObjects()`` (specific to ``Py_TRACE_REFS`` build)"
 msgstr "``_Py_AddToAllObjects()`` (``Py_TRACE_REFS`` yapısına özel)"
 
-#: whatsnew/3.9.rst:1447
+#: whatsnew/3.9.rst:1448
 msgid ""
 "Removed ``_PyRuntime.getframe`` hook and removed ``_PyThreadState_GetFrame`` "
 "macro which was an alias to ``_PyRuntime.getframe``. They were only exposed "
@@ -3150,7 +3155,7 @@ msgstr ""
 "``PyThreadFrameGetter`` türü kaldırıldı. (Victor Stinner "
 "tarafından :issue:`39946` 'da katılmıştır.)"
 
-#: whatsnew/3.9.rst:1452
+#: whatsnew/3.9.rst:1453
 msgid ""
 "Removed the following functions from the C API. Call :c:func:`PyGC_Collect` "
 "explicitly to clear all free lists. (Contributed by Inada Naoki and Victor "
@@ -3161,31 +3166,31 @@ msgstr ""
 "Stinner tarafından :issue:`37340` , :issue:`38896` ve :issue:`40428` 'de "
 "katkıda bulunmuştur.)"
 
-#: whatsnew/3.9.rst:1457
+#: whatsnew/3.9.rst:1458
 msgid "``PyAsyncGen_ClearFreeLists()``"
 msgstr "``PyAsyncGen_ClearFreeLists()``"
 
-#: whatsnew/3.9.rst:1458
+#: whatsnew/3.9.rst:1459
 msgid "``PyContext_ClearFreeList()``"
 msgstr "``PyContext_ClearFreeList()``"
 
-#: whatsnew/3.9.rst:1459
+#: whatsnew/3.9.rst:1460
 msgid "``PyDict_ClearFreeList()``"
 msgstr "``PyDict_ClearFreeList()``"
 
-#: whatsnew/3.9.rst:1460
+#: whatsnew/3.9.rst:1461
 msgid "``PyFloat_ClearFreeList()``"
 msgstr "``PyFloat_ClearFreeList()``"
 
-#: whatsnew/3.9.rst:1461
+#: whatsnew/3.9.rst:1462
 msgid "``PyFrame_ClearFreeList()``"
 msgstr "``PyFrame_ClearFreeList()``"
 
-#: whatsnew/3.9.rst:1462
+#: whatsnew/3.9.rst:1463
 msgid "``PyList_ClearFreeList()``"
 msgstr "``PyList_ClearFreeList()``"
 
-#: whatsnew/3.9.rst:1463
+#: whatsnew/3.9.rst:1464
 msgid ""
 "``PyMethod_ClearFreeList()`` and ``PyCFunction_ClearFreeList()``: the free "
 "lists of bound method objects have been removed."
@@ -3193,16 +3198,16 @@ msgstr ""
 "``PyMethod_ClearFreeList()`` ve ``PyCFunction_ClearFreeList()``: bağlı "
 "yöntem nesnelerinin serbest listeleri kaldırıldı."
 
-#: whatsnew/3.9.rst:1465
+#: whatsnew/3.9.rst:1466
 msgid ""
 "``PySet_ClearFreeList()``: the set free list has been removed in Python 3.4."
 msgstr "``PySet_ClearFreeList()``: Python 3.4'te setsiz liste kaldırıldı."
 
-#: whatsnew/3.9.rst:1467
+#: whatsnew/3.9.rst:1468
 msgid "``PyTuple_ClearFreeList()``"
 msgstr "``PyTuple_ClearFreeList()``"
 
-#: whatsnew/3.9.rst:1468
+#: whatsnew/3.9.rst:1469
 msgid ""
 "``PyUnicode_ClearFreeList()``: the Unicode free list has been removed in "
 "Python 3.3."
@@ -3210,7 +3215,7 @@ msgstr ""
 "``PyUnicode_ClearFreeList()``: Unicode ücretsiz listesi Python 3.3'te "
 "kaldırılmıştır."
 
-#: whatsnew/3.9.rst:1471
+#: whatsnew/3.9.rst:1472
 msgid ""
 "Removed ``_PyUnicode_ClearStaticStrings()`` function. (Contributed by Victor "
 "Stinner in :issue:`39465`.)"
@@ -3218,7 +3223,7 @@ msgstr ""
 "``_PyUnicode_ClearStaticStrings()`` fonksiyonu kaldırıldı. (Victor Stinner "
 "tarafından :issue:`39465` 'de katılmıştır.)"
 
-#: whatsnew/3.9.rst:1474
+#: whatsnew/3.9.rst:1475
 msgid ""
 "Removed ``Py_UNICODE_MATCH``. It has been deprecated by :pep:`393`, and "
 "broken since Python 3.3. The :c:func:`PyUnicode_Tailmatch` function can be "
@@ -3229,7 +3234,7 @@ msgstr ""
 "yerine :c:func:`PyUnicode_Tailmatch` fonksiyonu kullanılabilir. (Inada Naoki "
 "tarafından :issue:`36346` 'da katılmıştır.)"
 
-#: whatsnew/3.9.rst:1479
+#: whatsnew/3.9.rst:1480
 msgid ""
 "Cleaned header files of interfaces defined but with no implementation. The "
 "public API symbols being removed are: "
@@ -3251,11 +3256,11 @@ msgstr ""
 "``PyNoArgsFunction``. ( :issue:`39372` içinde Pablo Galindo Salgado "
 "tarafından sağlanmıştır.)"
 
-#: whatsnew/3.9.rst:1490
+#: whatsnew/3.9.rst:1491
 msgid "Notable changes in Python 3.9.1"
 msgstr "Python 3.9.1'deki önemli değişiklikler"
 
-#: whatsnew/3.9.rst:1495
+#: whatsnew/3.9.rst:1496
 msgid ""
 "The behavior of :class:`typing.Literal` was changed to conform "
 "with :pep:`586` and to match the behavior of static type checkers specified "
@@ -3265,18 +3270,18 @@ msgstr ""
 "belirtilen statik tip denetleyicilerin davranışıyla eşleşecek şekilde "
 "değiştirildi."
 
-#: whatsnew/3.9.rst:1498
+#: whatsnew/3.9.rst:1499
 msgid "``Literal`` now de-duplicates parameters."
 msgstr "``Literal`` artık parametrelerin yinelemelerini kaldırıyor."
 
-#: whatsnew/3.9.rst:1499
+#: whatsnew/3.9.rst:1500
 msgid ""
 "Equality comparisons between ``Literal`` objects are now order independent."
 msgstr ""
 "``Literal`` nesneleri arasındaki eşitlik karşılaştırmaları artık sıradan "
 "bağımsızdır."
 
-#: whatsnew/3.9.rst:1500
+#: whatsnew/3.9.rst:1501
 msgid ""
 "``Literal`` comparisons now respect types.  For example, ``Literal[0] == "
 "Literal[False]`` previously evaluated to ``True``.  It is now ``False``.  To "
@@ -3288,7 +3293,7 @@ msgstr ""
 "Artık ``False``. Bu değişikliği desteklemek için dahili olarak kullanılan "
 "tür önbelleği artık farklılaşan türleri desteklemektedir."
 
-#: whatsnew/3.9.rst:1504
+#: whatsnew/3.9.rst:1505
 msgid ""
 "``Literal`` objects will now raise a :exc:`TypeError` exception during "
 "equality comparisons if any of their parameters are not :term:`hashable`. "
@@ -3300,7 +3305,7 @@ msgstr ""
 "istisnası oluşturacak. Değişken parametrelerle ``Literal`` tanımlamanın bir "
 "hata atmayacağına dikkat edin::"
 
-#: whatsnew/3.9.rst:1509
+#: whatsnew/3.9.rst:1510
 msgid ""
 ">>> from typing import Literal\n"
 ">>> Literal[{0}]\n"
@@ -3310,15 +3315,15 @@ msgid ""
 "TypeError: unhashable type: 'set'"
 msgstr ""
 
-#: whatsnew/3.9.rst:1516
+#: whatsnew/3.9.rst:1517
 msgid "(Contributed by Yurii Karabas in :issue:`42345`.)"
 msgstr "( :issue:`42345` sayısında Yurii Karabas tarafından katılmıştır.)"
 
-#: whatsnew/3.9.rst:1519
+#: whatsnew/3.9.rst:1520
 msgid "macOS 11.0 (Big Sur) and Apple Silicon Mac support"
 msgstr "macOS 11.0 (Big Sur) ve Apple Silicon Mac desteği"
 
-#: whatsnew/3.9.rst:1521
+#: whatsnew/3.9.rst:1522
 msgid ""
 "As of 3.9.1, Python now fully supports building and running on macOS 11.0 "
 "(Big Sur) and on Apple Silicon Macs (based on the ``ARM64`` architecture). A "
@@ -3340,21 +3345,21 @@ msgstr ""
 "fonksiyonları ve seçenekleri koşullu olarak kullanılabilir hale getirilir "
 "(\"weaklinking\" )."
 
-#: whatsnew/3.9.rst:1530
+#: whatsnew/3.9.rst:1531
 msgid "(Contributed by Ronald Oussoren and Lawrence D'Anna in :issue:`41100`.)"
 msgstr ""
 "( :issue:`41100` içinde Ronald Oussoren ve Lawrence D'Anna tarafından "
 "katılmıştır.)"
 
-#: whatsnew/3.9.rst:1533
+#: whatsnew/3.9.rst:1534
 msgid "Notable changes in Python 3.9.2"
 msgstr "Python 3.9.2'deki önemli değişiklikler"
 
-#: whatsnew/3.9.rst:1536
+#: whatsnew/3.9.rst:1537
 msgid "collections.abc"
 msgstr "collections.abc"
 
-#: whatsnew/3.9.rst:1538
+#: whatsnew/3.9.rst:1539
 msgid ""
 ":class:`collections.abc.Callable` generic now flattens type parameters, "
 "similar to what :data:`typing.Callable` currently does.  This means that "
@@ -3384,18 +3389,19 @@ msgstr ""
 "bu :exc:`DeprecationWarning` bir :exc:`TypeError` olacaktır. "
 "( :issue:`42195` içinde Ken Jin tarafından katılmıştır.)"
 
-#: whatsnew/3.9.rst:1577
+#: whatsnew/3.9.rst:1578
 msgid "urllib.parse"
 msgstr "urllib.parse"
 
-#: whatsnew/3.9.rst:1554
+#: whatsnew/3.9.rst:1555
+#, fuzzy
 msgid ""
 "Earlier Python versions allowed using both ``;`` and ``&`` as query "
 "parameter separators in :func:`urllib.parse.parse_qs` "
 "and :func:`urllib.parse.parse_qsl`.  Due to security concerns, and to "
 "conform with newer W3C recommendations, this has been changed to allow only "
 "a single separator key, with ``&`` as the default.  This change also "
-"affects :func:`cgi.parse` and :func:`cgi.parse_multipart` as they use the "
+"affects :func:`!cgi.parse` and :func:`!cgi.parse_multipart` as they use the "
 "affected functions internally. For more details, please see their respective "
 "documentation. (Contributed by Adam Goldschmidt, Senthil Kumaran and Ken Jin "
 "in :issue:`42967`.)"
@@ -3410,12 +3416,12 @@ msgstr ""
 "etkiler. Daha fazla ayrıntı için lütfen ilgili belgelere bakın. (Adam "
 "Goldschmidt, Senthil Kumaran ve Ken Jin'in katkılarıyla :issue:`42967`.)"
 
-#: whatsnew/3.9.rst:1565
+#: whatsnew/3.9.rst:1566
 #, fuzzy
 msgid "Notable changes in Python 3.9.3"
 msgstr "Python 3.9.1'deki önemli değişiklikler"
 
-#: whatsnew/3.9.rst:1567
+#: whatsnew/3.9.rst:1568
 msgid ""
 "A security fix alters the :class:`ftplib.FTP` behavior to not trust the IPv4 "
 "address sent from the remote server when setting up a passive data channel.  "
@@ -3424,12 +3430,12 @@ msgid ""
 "instance to ``True``.  (See :gh:`87451`)"
 msgstr ""
 
-#: whatsnew/3.9.rst:1574
+#: whatsnew/3.9.rst:1575
 #, fuzzy
 msgid "Notable changes in Python 3.9.5"
 msgstr "Python 3.9.1'deki önemli değişiklikler"
 
-#: whatsnew/3.9.rst:1579
+#: whatsnew/3.9.rst:1580
 msgid ""
 "The presence of newline or tab characters in parts of a URL allows for some "
 "forms of attacks. Following the WHATWG specification that "
@@ -3440,12 +3446,12 @@ msgid ""
 "(See :gh:`88048`)"
 msgstr ""
 
-#: whatsnew/3.9.rst:1587
+#: whatsnew/3.9.rst:1588
 #, fuzzy
 msgid "Notable security feature in 3.9.14"
 msgstr "Python 3.9.1'deki önemli değişiklikler"
 
-#: whatsnew/3.9.rst:1589
+#: whatsnew/3.9.rst:1590
 msgid ""
 "Converting between :class:`int` and :class:`str` in bases other than 2 "
 "(binary), 4, 8 (octal), 16 (hexadecimal), or 32 such as base 10 (decimal) "
@@ -3458,16 +3464,16 @@ msgid ""
 "digits in string form."
 msgstr ""
 
-#: whatsnew/3.9.rst:1600
+#: whatsnew/3.9.rst:1601
 #, fuzzy
 msgid "Notable changes in 3.9.17"
 msgstr "Python 3.9.1'deki önemli değişiklikler"
 
-#: whatsnew/3.9.rst:1603
+#: whatsnew/3.9.rst:1604
 msgid "tarfile"
 msgstr ""
 
-#: whatsnew/3.9.rst:1605
+#: whatsnew/3.9.rst:1606
 msgid ""
 "The extraction methods in :mod:`tarfile`, and :func:`shutil.unpack_archive`, "
 "have a new a *filter* argument that allows limiting tar features than may be "

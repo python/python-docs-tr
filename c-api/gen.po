@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:28+0000\n"
+"POT-Creation-Date: 2026-12-05 17:37+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: TURKISH <python.docs.tr@gmail.com>\n"
@@ -23,9 +23,8 @@ msgstr ""
 #: c-api/gen.rst:8
 msgid ""
 "Generator objects are what Python uses to implement generator iterators. "
-"They are normally created by iterating over a function that yields values, "
-"rather than explicitly calling :c:func:`PyGen_New` "
-"or :c:func:`PyGen_NewWithQualName`."
+"They are normally created by calling a generator function, rather than "
+"explicitly calling :c:func:`PyGen_New` or :c:func:`PyGen_NewWithQualName`."
 msgstr ""
 
 #: c-api/gen.rst:15
@@ -51,14 +50,66 @@ msgstr ""
 #: c-api/gen.rst:37
 msgid ""
 "Create and return a new generator object based on the *frame* object. A "
-"reference to *frame* is stolen by this function. The argument must not be "
-"``NULL``."
+"reference to *frame* is \":term:`stolen <steal>`\" by this function (even on "
+"error). The argument must not be ``NULL``."
 msgstr ""
 
 #: c-api/gen.rst:43
 msgid ""
 "Create and return a new generator object based on the *frame* object, with "
 "``__name__`` and ``__qualname__`` set to *name* and *qualname*. A reference "
-"to *frame* is stolen by this function.  The *frame* argument must not be "
-"``NULL``."
+"to *frame* is \":term:`stolen <steal>`\" by this function (even on error).  "
+"The *frame* argument must not be ``NULL``."
+msgstr ""
+
+#: c-api/gen.rst:51
+msgid ""
+"Return a new :term:`strong reference` to the code object wrapped by *gen*. "
+"This function always succeeds."
+msgstr ""
+
+#: c-api/gen.rst:56
+msgid "Asynchronous Generator Objects"
+msgstr ""
+
+#: c-api/gen.rst:59
+msgid ":pep:`525`"
+msgstr ""
+
+#: c-api/gen.rst:63
+msgid ""
+"The type object corresponding to asynchronous generator objects. This is "
+"available as :class:`types.AsyncGeneratorType` in the Python layer."
+msgstr ""
+
+#: c-api/gen.rst:70
+msgid ""
+"Create a new asynchronous generator wrapping *frame*, with ``__name__`` and "
+"``__qualname__`` set to *name* and *qualname*. *frame* is \":term:`stolen "
+"<steal>`\" by this function (even on error) and must not be ``NULL``."
+msgstr ""
+
+#: c-api/gen.rst:75
+msgid ""
+"On success, this function returns a :term:`strong reference` to the new "
+"asynchronous generator. On failure, this function returns ``NULL`` with an "
+"exception set."
+msgstr ""
+
+#: c-api/gen.rst:83
+msgid ""
+"Return true if *op* is an asynchronous generator object, false otherwise. "
+"This function always succeeds."
+msgstr ""
+
+#: c-api/gen.rst:90
+msgid "Deprecated API"
+msgstr ""
+
+#: c-api/gen.rst:94
+msgid "This is an API that was included in Python's C API by mistake."
+msgstr ""
+
+#: c-api/gen.rst:97
+msgid "It is solely here for completeness; do not use this API."
 msgstr ""
