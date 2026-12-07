@@ -1,0 +1,66 @@
+name: reservation-stale
+# A reservation is valid for about a month. Once a week:
+# 1. label reservations that an open pull request will close with HAS_PR,
+#    so they never expire while the translation is in review;
+# 2. mark the others stale after 21 days without activity
+#    and close them 10 days later. Any comment resets the timer.
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+permissions:
+  issues: write
+concurrency:
+  group: reservation-stale
+env:
+  HAS_PR: has-pr
+jobs:
+  stale:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Label reservations with an open pull request
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const label = process.env.HAS_PR;
+            const { owner, repo } = context.repo;
+            const issues = await github.paginate(github.rest.issues.listForRepo, {
+              owner, repo, labels: "reservation", state: "open", per_page: 100,
+            });
+            for (const issue of issues) {
+              if (issue.pull_request) continue;
+              // Only pull requests into the default branch with `closes #N` are listed here.
+              const { repository } = await github.graphql(
+                `query($owner: String!, $repo: String!, $number: Int!) {
+                  repository(owner: $owner, name: $repo) {
+                    issue(number: $number) {
+                      closedByPullRequestsReferences(first: 10, includeClosedPrs: false) { totalCount }
+                    }
+                  }
+                }`,
+                { owner, repo, number: issue.number },
+              );
+              const hasPr = repository.issue.closedByPullRequestsReferences.totalCount > 0;
+              const labelled = issue.labels.some((l) => l.name === label);
+              if (hasPr && !labelled) {
+                await github.rest.issues.addLabels({ owner, repo, issue_number: issue.number, labels: [label] });
+              } else if (!hasPr && labelled) {
+                await github.rest.issues.removeLabel({ owner, repo, issue_number: issue.number, name: label });
+              }
+            }
+
+      - uses: actions/stale@4391f3da665fdf50b6810c1a66712fb9ba21aa93 # v11.0.0
+        with:
+          only-labels: reservation
+          exempt-issue-labels: ${{ env.HAS_PR }}
+          days-before-issue-stale: 21
+          days-before-issue-close: 10
+          days-before-pr-stale: -1
+          days-before-pr-close: -1
+          stale-issue-label: stale
+          close-issue-reason: not_planned
+          stale-issue-message: >-
+            Bu rezervasyonda üç haftadır bir hareket yok ve bağlı bir pull request de yok.
+            Hâlâ üzerinde çalışıyorsanız bir yorum bırakın; yoksa 10 gün sonra kapanacak ve dosya başkalarına açılacak.
+          close-issue-message: >-
+            Rezervasyon süresi dolduğu için kapatıyorum. Dosya üzerinde yeniden çalışmak isterseniz yeni bir rezervasyon açabilirsiniz.
