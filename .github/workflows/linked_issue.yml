@@ -1,5 +1,6 @@
 name: linked-issue
-# Every pull request must close an issue, normally the file's reservation issue
+# Every pull request that changes a .po file must close an issue,
+# normally the file's reservation issue
 # (`closes #123` in the description, or a link from the Development sidebar).
 # Without one, this fails the check, adds LABEL and comments once;
 # it removes the label once an issue is linked.
@@ -32,6 +33,20 @@ jobs:
             const marker = "<!-- linked-issue -->";
             const { owner, repo } = context.repo;
             const pr = context.payload.pull_request;
+            const hasLabel = pr.labels.some((l) => l.name === label);
+
+            const files = await github.paginate(github.rest.pulls.listFiles, {
+              owner, repo, pull_number: pr.number, per_page: 100,
+            });
+            if (!files.some((f) => f.filename.endsWith(".po"))) {
+              core.info(`#${pr.number} changes no .po file, skipping.`);
+              if (hasLabel) {
+                await github.rest.issues.removeLabel({
+                  owner, repo, issue_number: pr.number, name: label,
+                });
+              }
+              return;
+            }
 
             const result = await github.graphql(
               `query($owner: String!, $repo: String!, $number: Int!) {
@@ -44,7 +59,6 @@ jobs:
               { owner, repo, number: pr.number },
             );
             const linked = result.repository.pullRequest.closingIssuesReferences.totalCount;
-            const hasLabel = pr.labels.some((l) => l.name === label);
             core.info(`#${pr.number} closes ${linked} issue(s).`);
 
             if (linked > 0) {
