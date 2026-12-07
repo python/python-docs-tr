@@ -3,7 +3,8 @@ given branch.
 
 A CPython clone present in the venv/ directory is required if the --cpython_repo is not specified.
 
-This script is run automatically by the GitHub Actions workflow every first day of the month.
+Run it from the repository root: ``python scripts/merge.py 3.15``.
+The Update Doc GitHub Actions workflow runs it on the first day of every month.
 """
 
 import argparse

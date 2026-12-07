@@ -16,7 +16,7 @@ at the path and branch named in the `Makefile`
 - The default branch is `3.15`. Open pull requests against it.
 - `msgid` is the English source. Only `msgstr` is translated.
 - Never edit a `msgid`, the file header, or the `#:` location comments by hand.
-  `merge.py` regenerates them from CPython once a month (`.github/workflows/update_doc.yml`).
+  `scripts/merge.py` regenerates them from CPython once a month (`.github/workflows/update_doc.yml`).
 
 ## Contribution rules
 
@@ -73,7 +73,7 @@ Other `Makefile` targets: `make todo` (progress), `make fuzzy`, `make verifs`.
 ## Layout
 
 - `*.po`, `<section>/*.po`: translations, laid out like CPython's `Doc/`.
-- `merge.py`: pulls new strings from CPython into the `.po` files.
-- `scripts/`: helper scripts (`format_check.py`, `progress.py`, `translate.py`).
+- `scripts/merge.py`: pulls new strings from CPython into the `.po` files. Run it from the repository root.
+- `scripts/`: helper scripts (`merge.py`, `format_check.py`, `progress.py`, `translate.py`).
 - `.github/workflows/`: CI, monthly CPython sync, rewrap, and the PR limit check.
 - `TRANSLATORS`: contributor credits.
