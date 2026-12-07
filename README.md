@@ -41,8 +41,9 @@ Bu proje gönüllü çevirmenler ve python-docs-tr ekibi iş birliğinde sürdü
    - ``git checkout -b builtins-functions upstream/3.15``
 5. Gerekli paketleri yükleyin.
    - ``uv sync``
-6. Syntax hatalarını commit öncesi otomatik kontrol eden ``pre-commit`` 'i kurun.
-   - ``uv run pre-commit install``
+6. Syntax hatalarını commit öncesi otomatik kontrol eden ``prek`` 'i kurun.
+   - ``uv run prek install``
+   - Daha önce ``pre-commit install`` çalıştırdıysanız ``uv run prek install -f`` kullanın.
 
 
 #### Çalışma döngüsü

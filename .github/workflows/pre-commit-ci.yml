@@ -8,21 +8,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
-        id: setup_python
         with:
           python-version: "3.14"
 
-      - name: Install pre-commit
-        run: pip install pre-commit
-
-      - name: Cache pre-commit tools
-        uses: actions/cache@v6
-        with:
-          key: pre-commit-${{ runner.os }}-${{ steps.setup_python.outputs.python-version}}-${{ hashFiles('.pre-commit-config.yaml') }}
-          path: ~/.cache/pre-commit
-
-      - name: Run pre-commit
-        run: pre-commit run --all-files --show-diff-on-failure
+      # Runs `prek run --show-diff-on-failure --all-files` and caches the hook environments.
+      - name: Run prek
+        uses: j178/prek-action@ffc18817213fd6a7359ef0c4a8f3bcbc1590bee2 # v3.1.2
 
       - name: Run pre-commit-ci-lite
         uses: pre-commit-ci/lite-action@v1.0.2
