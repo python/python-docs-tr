@@ -22,6 +22,9 @@ repos:
     rev: v1.0.2
     hooks:
       - id: sphinx-lint
+        # The hook only selects .rst files by default; this repository has .po files only.
+        types: [pofile]
+        args: [--enable, default-role]
 
   - repo: local
     hooks:
