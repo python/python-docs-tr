@@ -54,14 +54,14 @@ Set up:
 
 ```sh
 uv sync                     # dev tools from pyproject.toml and uv.lock
-uv run pre-commit install
+uv run prek install
 ```
 
 Before committing a `.po` file:
 
 ```sh
 uv run powrap path/to/file.po    # rewrap to the project's line width
-uv run pre-commit run --files path/to/file.po
+uv run prek run --files path/to/file.po
 ```
 
 Build the HTML docs locally (clones CPython into `venv/cpython`):

@@ -1,0 +1,22 @@
+name: prek
+# Pushes run only on the version branches, so a pull request from a branch
+# in this repository is not checked twice.
+on:
+  pull_request:
+  push:
+    branches: ["3.*"]
+  workflow_dispatch:
+
+jobs:
+  prek:
+    name: "prek checks"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      # Runs `prek run --show-diff-on-failure --all-files` and caches the hook environments.
+      - name: Run prek
+        uses: j178/prek-action@ffc18817213fd6a7359ef0c4a8f3bcbc1590bee2 # v3.1.2
