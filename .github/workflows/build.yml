@@ -1,5 +1,11 @@
 name: Tests
-on: [push, pull_request, workflow_dispatch]
+# Pushes run only on the version branches, so a pull request from a branch
+# in this repository is not checked twice.
+on:
+  pull_request:
+  push:
+    branches: ["3.*"]
+  workflow_dispatch:
 
 jobs:
   sphinx:
