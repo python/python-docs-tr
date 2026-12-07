@@ -1,9 +1,15 @@
-name: pre-commit-ci
-on: [push, pull_request, workflow_dispatch]
+name: prek
+# Pushes run only on the version branches, so a pull request from a branch
+# in this repository is not checked twice.
+on:
+  pull_request:
+  push:
+    branches: ["3.*"]
+  workflow_dispatch:
 
 jobs:
-  pre-commit:
-    name: "Pre-commit checks"
+  prek:
+    name: "prek checks"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
