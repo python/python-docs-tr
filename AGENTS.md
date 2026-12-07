@@ -24,6 +24,9 @@ at the path and branch named in the `Makefile`
   `.github/workflows/pr_limit.yml` labels and comments on PRs over the limit.
   Finish or close one before you open another.
 - Work on one `.po` file per branch and pull request, as the README's steps do.
+- Pull request titles follow Conventional Commits, because pull requests are squash merged with the title as the commit message.
+  Translation pull requests use `docs(<path without .po>): translate`, e.g. `docs(library/glob): translate`.
+  `.github/workflows/pr_title.yml` checks this.
 - Reserve a file before translating it,
   with the "Rezervasyon" issue template (`.github/ISSUE_TEMPLATE/file_reservation.yml`).
   Do not translate a file someone else has reserved.
