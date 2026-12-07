@@ -1,7 +1,10 @@
 ci:
   autofix_prs: false
+  # Dependabot updates the hooks (.github/dependabot.yml). pre-commit.ci has no
+  # option to turn autoupdate off, so its PRs go to a branch that doesn't exist,
+  # at the longest schedule it offers.
   autoupdate_branch: "pre-commit-autoupdate"
-  autoupdate_schedule: weekly
+  autoupdate_schedule: quarterly
 
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
