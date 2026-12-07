@@ -15,7 +15,7 @@ Bu proje gönüllü çevirmenler ve python-docs-tr ekibi iş birliğinde sürdü
 - Bir [GitHub hesabı](https://github.com)
 - Yüklü bir [Git](https://git-scm.com/) istemcisi
 - ``.po`` dosyalarını düzenlemek için [poedit](https://poedit.net/) gibi bir program
-- Yüklü bir Python ve ``pip`` versiyonu (en son stabil olan versiyon önerilir)
+- Yüklü bir [uv](https://docs.astral.sh/uv/getting-started/installation/) (uv gerekirse Python'ı kendisi indirir)
 
 ### Adımlar
 
@@ -40,9 +40,9 @@ Bu proje gönüllü çevirmenler ve python-docs-tr ekibi iş birliğinde sürdü
    - ``git fetch upstream``
    - ``git checkout -b builtins-functions upstream/3.15``
 5. Gerekli paketleri yükleyin.
-   - ``python -m pip install --upgrade -r requirements-dev.txt``
+   - ``uv sync``
 6. Syntax hatalarını commit öncesi otomatik kontrol eden ``pre-commit`` 'i kurun.
-   - ``pre-commit install``
+   - ``uv run pre-commit install``
 
 
 #### Çalışma döngüsü

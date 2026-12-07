@@ -51,15 +51,15 @@ at the path and branch named in the `Makefile`
 Set up:
 
 ```sh
-python -m pip install --upgrade -r requirements-dev.txt
-pre-commit install
+uv sync                     # dev tools from pyproject.toml and uv.lock
+uv run pre-commit install
 ```
 
 Before committing a `.po` file:
 
 ```sh
-powrap path/to/file.po      # rewrap to the project's line width
-pre-commit run --files path/to/file.po
+uv run powrap path/to/file.po    # rewrap to the project's line width
+uv run pre-commit run --files path/to/file.po
 ```
 
 Build the HTML docs locally (clones CPython into `venv/cpython`):
