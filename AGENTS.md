@@ -25,7 +25,7 @@ at the path and branch named in the `Makefile`
   Finish or close one before you open another.
 - Work on one `.po` file per branch and pull request, as the README's steps do.
 - Reserve a file before translating it,
-  with the "Rezervasyon" issue template (`.github/ISSUE_TEMPLATE/file_reservation.md`).
+  with the "Rezervasyon" issue template (`.github/ISSUE_TEMPLATE/file_reservation.yml`).
   Do not translate a file someone else has reserved.
 - Link the reservation issue with `closes #<issue>` in the pull request description.
   `.github/workflows/linked_issue.yml` fails the check and adds the `needs-reservation` label until one is linked.
