@@ -4,6 +4,10 @@ on:
   schedule:
     - cron: "0 0 1 * *"
 
+# Read-only GITHUB_TOKEN; the bot pull requests are pushed with BOT_PAT.
+permissions:
+  contents: read
+
 jobs:
   create_pr:
     runs-on: ubuntu-latest
