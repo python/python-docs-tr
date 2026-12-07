@@ -11,18 +11,18 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v7
 
-      - name: Set Up Python 3.14
-        uses: actions/setup-python@v7
+      - name: Set up uv and Python 3.14
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: "3.14"
 
         # Install dependencies
       - name: Install dependencies
-        run: pip install poutils && sudo apt install -y gettext
+        run: uv sync --locked && sudo apt install -y gettext
 
         # Wrap all po files
       - name: Wrap
-        run: powrap *.po */*.po
+        run: uv run powrap *.po */*.po
 
         # Create pull request
       - name: Create Pull Request

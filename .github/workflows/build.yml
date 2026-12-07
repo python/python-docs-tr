@@ -52,7 +52,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: "3.14"
       - name: Prepare environment
@@ -60,8 +60,7 @@ jobs:
           pwd
           tree -L 2
           git clone https://github.com/python/cpython.git venv/cpython/
-          # Install the doc requirements of the commit `make` builds, not of main.
           git -C venv/cpython checkout "$(sed -n 's/^CPYTHON_CURRENT_COMMIT := //p' Makefile)"
-          pip install -r venv/cpython/Doc/requirements.txt
       - name: Make
-        run: make
+        # The doc requirements of the commit `make` builds, not of main.
+        run: uv run --no-project --with-requirements venv/cpython/Doc/requirements.txt make
