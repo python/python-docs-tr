@@ -1,0 +1,11 @@
+<!--
+Çeviri dışı bir pull request açıyorsanız (araçlar, workflow'lar, belgeler) bu şablonu silebilirsiniz.
+Çeviri pull request'lerinde rezervasyon issue'nuzun numarasını yazın. Bu satır olmadan "linked-issue" kontrolü geçmez.
+-->
+closes #
+
+- [ ] Tek bir `.po` dosyası üzerinde çalıştım ve bu dosyayı rezerve ettim.
+- [ ] `uv run powrap` ve `uv run pre-commit` çalıştırdım.
+- [ ] Rol ve bağlantı hedeflerini İngilizce bıraktım (`` :term:`dosya nesnesi <file object>` ``).
+- [ ] Terimleri depodaki önceki çevirilerle tutarlı kullandım (`string` → `dize`).
+- [ ] İsmimi `TRANSLATORS` dosyasına ekledim (isteğe bağlı).

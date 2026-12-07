@@ -1,0 +1,31 @@
+name: Rezervasyon
+description: Bir .po dosyası rezerve etmek istiyorum (üzerinde sadece kendim çalışmak istiyorum).
+title: foo/bar.po üzerinde çalışmak istiyorum.
+labels:
+  - reservation
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Başlıktaki `foo/bar.po` yerine çevirmek istediğiniz dosyanın yolunu yazın.
+
+        - Bir rezervasyon yalnızca bir ay geçerlidir. Gerekirse yorum yaparak yenileyin.
+        - Aynı anda en fazla 3 açık pull request'iniz olabilir. Daha fazlası `too-many-prs` etiketiyle işaretlenir.
+        - Pull request'inizin açıklamasına bu issue'yu `closes #<issue numarası>` biçiminde ekleyin.
+  - type: input
+    id: file
+    attributes:
+      label: Dosya
+      description: Çevirmek istediğiniz `.po` dosyasının depodaki yolu.
+      placeholder: builtins/functions.po
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Kontroller
+      options:
+        - label: Bu dosya için açık bir rezervasyon issue'su ya da pull request olmadığını kontrol ettim.
+          required: true
+        - label: README'deki çeviri kurallarını okudum.
+          required: true

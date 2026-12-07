@@ -1,0 +1,109 @@
+name: linked-issue
+# Every pull request that changes a .po file must close an issue,
+# normally the file's reservation issue
+# (`closes #123` in the description, or a link from the Development sidebar).
+# Without one, this fails the check, adds LABEL and comments once;
+# it removes the label once an issue is linked.
+#
+# pull_request_target runs with a write token, so this workflow must never
+# check out or run code from the pull request. It only calls the GitHub API.
+on:
+  pull_request_target:
+    types: [opened, edited, reopened, synchronize]
+permissions:
+  issues: write
+  pull-requests: write
+concurrency:
+  group: linked-issue-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+env:
+  LABEL: needs-reservation
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    # Maintainers and bots are exempt.
+    if: >-
+      github.event.pull_request.user.type != 'Bot' &&
+      !contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.pull_request.author_association)
+    steps:
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const label = process.env.LABEL;
+            const marker = "<!-- linked-issue -->";
+            const { owner, repo } = context.repo;
+            const pr = context.payload.pull_request;
+            const hasLabel = pr.labels.some((l) => l.name === label);
+
+            const files = await github.paginate(github.rest.pulls.listFiles, {
+              owner, repo, pull_number: pr.number, per_page: 100,
+            });
+            if (!files.some((f) => f.filename.endsWith(".po"))) {
+              core.info(`#${pr.number} changes no .po file, skipping.`);
+              if (hasLabel) {
+                await github.rest.issues.removeLabel({
+                  owner, repo, issue_number: pr.number, name: label,
+                });
+              }
+              return;
+            }
+
+            const result = await github.graphql(
+              `query($owner: String!, $repo: String!, $number: Int!) {
+                repository(owner: $owner, name: $repo) {
+                  pullRequest(number: $number) {
+                    closingIssuesReferences(first: 1) { totalCount }
+                  }
+                }
+              }`,
+              { owner, repo, number: pr.number },
+            );
+            const linked = result.repository.pullRequest.closingIssuesReferences.totalCount;
+            core.info(`#${pr.number} closes ${linked} issue(s).`);
+
+            if (linked > 0) {
+              if (hasLabel) {
+                await github.rest.issues.removeLabel({
+                  owner, repo, issue_number: pr.number, name: label,
+                });
+              }
+              return;
+            }
+
+            if (!hasLabel) {
+              try {
+                await github.rest.issues.getLabel({ owner, repo, name: label });
+              } catch (error) {
+                if (error.status !== 404) throw error;
+                await github.rest.issues.createLabel({
+                  owner, repo, name: label, color: "D93F0B",
+                  description: "Pull request does not close a reservation issue",
+                });
+              }
+              await github.rest.issues.addLabels({
+                owner, repo, issue_number: pr.number, labels: [label],
+              });
+            }
+
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner, repo, issue_number: pr.number, per_page: 100,
+            });
+            if (!comments.some((c) => c.body?.includes(marker))) {
+              const server = `${context.serverUrl}/${owner}/${repo}`;
+              await github.rest.issues.createComment({
+                owner, repo, issue_number: pr.number,
+                body: [
+                  marker,
+                  `Merhaba @${pr.user.login}, katkınız için teşekkürler!`,
+                  "",
+                  "Bu pull request bir rezervasyon issue'suna bağlı değil.",
+                  `Lütfen önce [rezervasyon şablonuyla](${server}/issues/new?template=file_reservation.yml) bir issue açın,`,
+                  "ardından bu pull request'in açıklamasına `closes #<issue numarası>` ekleyin.",
+                  "Açıklamayı düzenlediğinizde kontrol yeniden çalışır.",
+                  "",
+                  `Ayrıntılar için [README](${server}/blob/HEAD/README.md) dosyasına bakabilirsiniz.`,
+                ].join("\n"),
+              });
+            }
+
+            core.setFailed("This pull request does not close an issue. Add `closes #<issue>` to its description.");
