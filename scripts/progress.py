@@ -84,9 +84,13 @@ def progress(paths, total_progress=False):
     dir_path = args.path.replace(f"{git_root}", "/").replace("//", "/")
     total_progress_of = "/" if total_progress else dir_path
     print()
-    print(
-        f"Total progress of {total_progress_of}: {round(translated / total * 100, 2)}%"
-    ) if len(paths) > 1 else None
+    (
+        print(
+            f"Total progress of {total_progress_of}: {round(translated / total * 100, 2)}%"
+        )
+        if len(paths) > 1
+        else None
+    )
 
 
 @lru_cache(maxsize=1)
