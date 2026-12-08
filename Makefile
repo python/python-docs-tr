@@ -2,15 +2,17 @@
 #
 # Here is what you can do:
 #
-# - make  # Automatically build an HTML local version
-# - make todo  # To list remaining tasks and show current progression
-# - make verifs  # To check for correctness: wrapping, spelling
-# - make wrap  # To rewrap modified files
-# - make spell  # To check for spelling
-# - make clean # To remove build artifacts
-# - make fuzzy  # To find fuzzy strings
+# - make  # Build an HTML version locally (needs uv and git)
+# - make htmlview  # Build it and open it in a browser
+# - make todo  # List remaining files and show current progress
+# - make fuzzy  # List files with fuzzy strings
+# - make wrap  # Rewrap modified files
+# - make sphinx-lint  # Check reST syntax with the same rules as prek
+# - make verifs  # Run all prek checks
+# - make clean  # Remove build artifacts
 #
-# Modes are: autobuild-stable, autobuild-dev, and autobuild-html.
+# Tools come from `uv sync` (pyproject.toml); the build installs CPython's
+# Doc/requirements.txt for the checked-out commit through `uv run`.
 
 # Configuration
 
@@ -25,15 +27,14 @@ BRANCH := 3.15
 
 EXCLUDED := \
 	whatsnew/2.?.po \
-	whatsnew/3.[0-10].po
+	whatsnew/3.?.po \
+	whatsnew/3.10.po
 
 # Internal variables
 
 UPSTREAM := https://github.com/python/cpython
 
-PYTHON := $(shell which python3)
 MODE := html
-POSPELL_TMP_DIR := .pospell/
 JOBS := auto
 ADDITIONAL_ARGS := --keep-going --color
 SPHINXERRORHANDLING = -W
@@ -60,6 +61,7 @@ all: ensure_prerequisites
 	git -C venv/cpython checkout $(CPYTHON_CURRENT_COMMIT) || (git -C venv/cpython fetch && git -C venv/cpython checkout $(CPYTHON_CURRENT_COMMIT))
 	mkdir -p locales/$(LANGUAGE)/LC_MESSAGES/
 	$(CP_CMD) -u --parents *.po */*.po locales/$(LANGUAGE)/LC_MESSAGES/
+	uv run --no-project --with-requirements venv/cpython/Doc/requirements.txt \
 	$(MAKE) -C venv/cpython/Doc/ \
 	  JOBS='$(JOBS)'             \
 	  SPHINXOPTS='-D locale_dirs=$(abspath locales) \
@@ -82,11 +84,8 @@ venv/cpython/.git/HEAD:
 
 .PHONY: ensure_prerequisites
 ensure_prerequisites: venv/cpython/.git/HEAD
-	@if ! (blurb help >/dev/null 2>&1 && sphinx-build --version >/dev/null 2>&1); then \
-	    git -C venv/cpython/ checkout $(BRANCH); \
-	    echo "You're missing dependencies please install:"; \
-	    echo ""; \
-	    echo "  python -m pip install -r venv/cpython/Doc/requirements.txt"; \
+	@if ! uv --version >/dev/null 2>&1; then \
+	    echo "uv is missing, see https://docs.astral.sh/uv/getting-started/installation/"; \
 	    exit 1; \
 	fi
 
@@ -96,46 +95,29 @@ htmlview: all
 
 .PHONY: todo
 todo: ensure_prerequisites
-	potodo --exclude venv .venv $(EXCLUDED)
-
-.PHONY: wrap
-wrap: ensure_prerequisites
-	@echo "Re wrapping modified files"
-	powrap -m
-
-SRCS = $(shell git diff --name-only $(BRANCH) | grep '.po$$')
-# foo/bar.po => $(POSPELL_TMP_DIR)/foo/bar.po.out
-DESTS = $(addprefix $(POSPELL_TMP_DIR)/,$(addsuffix .out,$(SRCS)))
-
-.PHONY: spell
-spell: ensure_prerequisites $(DESTS)
-
-.PHONY: line-length
-line-length:
-	@echo "Searching for long lines..."
-	@awk '{if (length(gensub(/శ్రీనివాస్/, ".", "g", $$0)) > 80 && length(gensub(/[^ ]/, "", "g")) > 1) {print FILENAME ":" FNR, "line too long:", $$0; ERRORS+=1}} END {if (ERRORS>0) {exit 1}}' *.po */*.po
-
-.PHONY: sphinx-lint
-sphinx-lint:
-	@echo "Checking all files using sphinx-lint..."
-	@sphinx-lint --enable all --disable line-too-long *.po */*.po
-
-$(POSPELL_TMP_DIR)/%.po.out: %.po dict
-	@echo "Pospell checking $<..."
-	@mkdir -p $(@D)
-	pospell -p dict -l tr_TR $< && touch $@
+	uv run potodo --exclude venv .venv $(EXCLUDED)
 
 .PHONY: fuzzy
 fuzzy: ensure_prerequisites
-	potodo -f --exclude venv .venv $(EXCLUDED)
+	uv run potodo -f --exclude venv .venv $(EXCLUDED)
+
+.PHONY: wrap
+wrap:
+	@echo "Re wrapping modified files"
+	uv run powrap -m
+
+.PHONY: sphinx-lint
+sphinx-lint:
+	uv run prek run sphinx-lint --all-files
 
 .PHONY: verifs
-verifs: spell line-length sphinx-lint
+verifs:
+	uv run prek run --all-files
 
 .PHONY: clean
 clean:
-	@echo "Cleaning *.mo and $(POSPELL_TMP_DIR)"
-	rm -rf $(POSPELL_TMP_DIR) locales/$(LANGUAGE)/LC_MESSAGES/
+	@echo "Cleaning *.mo"
+	rm -rf locales/$(LANGUAGE)/LC_MESSAGES/
 	find -name '*.mo' -delete
 	@echo "Cleaning build directory"
 	$(MAKE) -C venv/cpython/Doc/ clean
