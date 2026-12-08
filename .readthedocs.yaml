@@ -10,9 +10,9 @@ build:
 
   commands:
     - git clone https://github.com/python/cpython.git venv/cpython/
-    # Install the doc requirements of the commit `make` builds, not of main.
     - git -C venv/cpython checkout $(grep ^CPYTHON_CURRENT_COMMIT Makefile | cut -d= -f2)
-    - python -m pip install -r venv/cpython/Doc/requirements.txt
+    # `make` installs the doc requirements of that commit with uv.
+    - python -m pip install uv
     - make
     - mkdir -p _readthedocs/html/
     - cp -r venv/cpython/Doc/build/html/* _readthedocs/html/
