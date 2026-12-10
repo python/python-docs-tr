@@ -19,16 +19,17 @@ jobs:
         # Clone the target branch so its own Doc/requirements.txt is installed below.
         run: git clone --branch ${{ github.ref_name }} https://github.com/python/cpython venv/cpython
 
-      - name: Set Up Python 3.14
-        uses: actions/setup-python@v7
+      - name: Set up uv and Python 3.14
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: "3.14"
 
       - name: Install dependencies
-        run: pip install tqdm poutils -r venv/cpython/Doc/requirements.txt && sudo apt install gettext -y
+        run: uv sync --locked && sudo apt install gettext -y
 
       - name: Run scripts/merge.py
-        run: python scripts/merge.py ${GITHUB_REF##*/}
+        # sphinx-build comes from the target branch's Doc/requirements.txt.
+        run: uv run --with-requirements venv/cpython/Doc/requirements.txt python scripts/merge.py ${GITHUB_REF##*/}
 
       - name: Commit changes
         run: |

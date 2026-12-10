@@ -13,16 +13,16 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Set Up Python 3.14
-        uses: actions/setup-python@v7
+      - name: Set up uv and Python 3.14
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: "3.14"
 
       - name: Install dependencies
-        run: pip install polib deep_translator && sudo apt update && sudo apt install gettext -y
+        run: uv sync --locked && sudo apt update && sudo apt install gettext -y
 
       - name: Run translate.py
-        run: python scripts/translate.py ${{ github.event.inputs.file }} -t google -s
+        run: uv run python scripts/translate.py ${{ github.event.inputs.file }} -t google -s
 
       - name: Commit changes
         run: |
