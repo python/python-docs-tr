@@ -52,9 +52,12 @@ Bu proje gönüllü çevirmenler ve python-docs-tr ekibi iş birliğinde sürdü
    - ``git checkout builtins-functions``
 2. Çevirmek istediğiniz dosyayı poedit ile açın.
 3. Çevirilerinizi yapın ve kaydedin.
-4. Çevirilerinizi kendi forkunuza yükleyin.
+4. Dosyayı projenin satır genişliğine göre yeniden sarın ve kontrolleri çalıştırın.
+   - ``uv run powrap builtins/functions.po``
+   - ``uv run prek run --files builtins/functions.po``
+5. Çevirilerinizi kendi forkunuza yükleyin.
    - ``git add builtins/functions.po``
-   - ``git commit -m "Çeviri tamamlandı."``
+   - ``git commit -m "docs(builtins/functions): translate"``
    - ``git push origin builtins-functions``
 
 

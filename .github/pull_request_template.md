@@ -5,7 +5,7 @@
 closes #
 
 - [ ] Tek bir `.po` dosyası üzerinde çalıştım ve bu dosyayı rezerve ettim.
-- [ ] `uv run powrap` ve `uv run prek` çalıştırdım.
+- [ ] `uv run powrap <dosya>` ve `uv run prek run --files <dosya>` çalıştırdım.
 - [ ] Rol ve bağlantı hedeflerini İngilizce bıraktım (`` :term:`dosya nesnesi <file object>` ``).
 - [ ] Terimleri depodaki önceki çevirilerle tutarlı kullandım (`string` → `dize`).
 - [ ] İsmimi `TRANSLATORS` dosyasına ekledim (isteğe bağlı).
