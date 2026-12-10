@@ -1,6 +1,9 @@
 name: Tests
 on: [push, pull_request, workflow_dispatch]
 
+permissions:
+  contents: read
+
 jobs:
   checks:
     # Using matrix-tool strategy in case we want to add more tools in the future
