@@ -76,6 +76,6 @@ Other `Makefile` targets: `make todo` (progress), `make fuzzy`, `make verifs`.
 
 - `*.po`, `<section>/*.po`: translations, laid out like CPython's `Doc/`.
 - `scripts/merge.py`: pulls new strings from CPython into the `.po` files. Run it from the repository root.
-- `scripts/`: helper scripts (`merge.py`, `format_check.py`, `progress.py`, `translate.py`).
+- `scripts/`: helper scripts (`merge.py`, `format_check.py`, `progress.py`).
 - `.github/workflows/`: CI, monthly CPython sync, rewrap, and the PR limit check.
 - `TRANSLATORS`: contributor credits.
