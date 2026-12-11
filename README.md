@@ -25,8 +25,10 @@ Bu proje gönüllü çevirmenler ve python-docs-tr ekibi iş birliğinde sürdü
 
 1. `Issues > New issue > Rezervasyon` düğmelerini takip ederek rezervasyon formunu açın.
 2. Başlıktaki foo/bar.po taslağını, çalışmak istediğiniz dosyanın yolu ile değiştirin ve formdaki alanları doldurun.
-   - Örnegin, "builtins/functions.po üzerinde çalışmak istiyorum".
+   - Örneğin, "builtins/functions.po üzerinde çalışmak istiyorum".
 3. Create düğmesine tıklayarak rezervasyonunuzu oluşturun ve çeviriyi üstlenin.
+   - Rezervasyon size atanır. Aynı dosya için açık bir rezervasyon varsa yeni issue kopya olarak kapatılır.
+   - Bağlı bir pull request'i olmayan ve üç hafta boyunca hareket görmeyen rezervasyonlar ``stale`` etiketiyle işaretlenir, 10 gün içinde yorum yapılmazsa kapatılır.
 
 #### Projeye ilk başlarken
 

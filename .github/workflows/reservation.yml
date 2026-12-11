@@ -1,0 +1,63 @@
+name: reservation
+# When a reservation issue is opened:
+# - if another open reservation already holds the same .po file,
+#   comment and close the new one as a duplicate;
+# - otherwise assign the issue to its author.
+on:
+  issues:
+    types: [opened]
+permissions:
+  issues: write
+jobs:
+  reservation:
+    runs-on: ubuntu-latest
+    if: contains(github.event.issue.labels.*.name, 'reservation')
+    steps:
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const issue = context.payload.issue;
+
+            // The issue form puts the path under "### Dosya";
+            // older reservations only have it in the title.
+            const fileOf = (i) => {
+              const field = (i.body || "").match(/^### Dosya\s*\n+\s*`?([^\s`]+\.po)`?/m);
+              const title = (i.title || "").match(/([\w./-]+\.po)\b/);
+              const file = field ? field[1] : title ? title[1] : null;
+              return file && file.replace(/^\.?\//, "").toLowerCase();
+            };
+
+            const file = fileOf(issue);
+            if (file) {
+              const open = await github.paginate(github.rest.issues.listForRepo, {
+                owner, repo, labels: "reservation", state: "open", per_page: 100,
+              });
+              const other = open.find(
+                (i) => i.number !== issue.number && !i.pull_request && fileOf(i) === file,
+              );
+              if (other) {
+                await github.rest.issues.createComment({
+                  owner, repo, issue_number: issue.number,
+                  body: [
+                    `Duplicate of #${other.number}`,
+                    "",
+                    `\`${file}\` için #${other.number} numaralı açık bir rezervasyon zaten var, bu yüzden bu issue'yu kopya olarak kapatıyorum.`,
+                    "Başka bir dosya seçebilir ya da o rezervasyon kapandığında yeniden açabilirsiniz.",
+                  ].join("\n"),
+                });
+                await github.rest.issues.update({
+                  owner, repo, issue_number: issue.number,
+                  state: "closed", state_reason: "duplicate",
+                });
+                return;
+              }
+            }
+
+            // GitHub silently skips assignees it doesn't allow, so check the result.
+            const { data } = await github.rest.issues.addAssignees({
+              owner, repo, issue_number: issue.number, assignees: [issue.user.login],
+            });
+            if (!data.assignees.some((a) => a.login === issue.user.login)) {
+              core.warning(`Could not assign ${issue.user.login} to #${issue.number}.`);
+            }
