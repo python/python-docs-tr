@@ -33,12 +33,12 @@ jobs:
         uses: peter-evans/create-pull-request@v8.1.3
         with:
           token: ${{ secrets.BOT_PAT }}
-          commit-message: "Wrap all files on: ${{ github.ref_name }}"
+          commit-message: "style: wrap all files on ${{ github.ref_name }}"
           branch: ${{ github.ref_name }}-wrapped
           delete-branch: true
           committer: python-docs-turkish <python.docs.tr@gmail.com>
           author: python-docs-turkish <python.docs.tr@gmail.com>
-          title: "Wrap branch: ${{ github.ref_name }}"
+          title: "style: wrap all files on ${{ github.ref_name }}"
           body: "Wrapped all files on branch: ${{ github.ref_name }}."
           labels: wrap
           reviewers: |
