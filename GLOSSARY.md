@@ -49,23 +49,22 @@ Yazım için [Türk Dil Kurumu Sözlüğü](https://sozluk.gov.tr/) esas alını
 ## Karar bekleyen terimler
 
 Bu terimler depoda birden fazla şekilde çevrilmiş.
-Parantez içindeki sayılar, terimi içeren çevrilmiş girdilerden kaçında o karşılığın geçtiğini gösterir (Aralık 2026).
 Karar verilene kadar çevirdiğiniz dosyada zaten kullanılan karşılığı koruyun.
 
 | İngilizce | Kullanılan karşılıklar | Not |
 | --- | --- | --- |
-| attribute | nitelik (69), öznitelik (35), özellik (23) | |
-| built-in | yerleşik (59), gömülü (28) | |
+| attribute | nitelik, öznitelik, özellik | |
+| built-in | yerleşik, gömülü | |
 | boolean | `bool` / boolean olarak bırakılmış | |
-| coroutine | eşyordam (5), coroutine (8) | |
-| exception | istisna (111), hata (41), özel durum (21) | |
-| function | fonksiyon (331), işlev (132) | |
-| generator | üreteç (7), jeneratör (6), oluşturucu (3) | |
-| immutable / mutable | değiştirilemez (11) / değişmez (7); değiştirilebilir (15) / değişebilir (3) | |
-| integer | tamsayı (39), tam sayı (37) | TDK yazımı: `tam sayı`. |
-| iterable | yinelenebilir (24), iterable (25) | |
-| keyword | anahtar kelime (48), anahtar sözcük (27) | İkisi de TDK'da var. |
-| method | yöntem (103), metot (52), metod (49) | TDK yazımı: `metot`; `metod` yanlış. |
-| statement | ifade (70), deyim (36) | `expression` da `ifade` olduğundan ikisi karışıyor. |
-| syntax | sözdizimi (38), söz dizimi (11) | TDK yazımı: `söz dizimi`. |
-| tuple | tuple (44), demet (25) | |
+| coroutine | eşyordam, coroutine | |
+| exception | istisna, hata, özel durum | |
+| function | fonksiyon, işlev | |
+| generator | üreteç, jeneratör, oluşturucu | |
+| immutable / mutable | değiştirilemez / değişmez; değiştirilebilir / değişebilir | |
+| integer | tamsayı, tam sayı | TDK yazımı: `tam sayı`. |
+| iterable | yinelenebilir, iterable | |
+| keyword | anahtar kelime, anahtar sözcük | İkisi de TDK'da var. |
+| method | yöntem, metot, metod | TDK yazımı: `metot`; `metod` yanlış. |
+| statement | ifade, deyim | `expression` da `ifade` olduğundan ikisi karışıyor. |
+| syntax | sözdizimi, söz dizimi | TDK yazımı: `söz dizimi`. |
+| tuple | tuple, demet | |
