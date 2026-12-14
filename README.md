@@ -82,8 +82,9 @@ Bu proje gönüllü çevirmenler ve python-docs-tr ekibi iş birliğinde sürdü
 2. Çevirilerinizde terimlerin doğru kullanılmasına dikkat edin. Örneğin:
    - ``string`` ve ``str`` terimleri aynı şeyi temsil etmemektedir.
    - ``string`` terimi, Python'da metinleri temsil etmek için kullanılan bir veri tipi olup, ``str`` ise bu veri tipiyle ilgili fonksiyonlar ve metotlarda kullanılan bir kısaltmadır.
-3. Çevirilerinizde bir terimin birden fazla çevirisi olması durumunda, önceki çevirilerde kullanılan çeviriyi kullanın.
-   - Örneğin, ``string`` terimi için ``dize`` ve ``metin`` çevirileri kullanılmıştır. Bu durumda ``dize`` terimini tercih edin.
+3. Terimleri [GLOSSARY.md](GLOSSARY.md) dosyasındaki karşılıklarıyla çevirin.
+   - Örneğin, ``string`` terimi için ``dize`` ve ``metin`` çevirileri kullanılmıştır. Sözlükte ``dize`` seçildiği için ``dize`` terimini kullanın.
+   - Terim sözlükte yoksa veya karar bekliyorsa, önceki çevirilerde kullanılan çeviriyi kullanın.
 4. Bağlantı ve rol hedeflerini çevirmeyin, yoksa dokümantasyon build'i hata verir.
    - ``:term:``, ``:func:``, ``:mod:`` gibi rollerde hedef İngilizce kalmalıdır. Türkçe metin göstermek için `` :term:`dosya nesnesi <file object>` `` biçimini kullanın.
    - `` `Documentation bugs`_ `` gibi isimli bağlantıların metnini değiştirmeyin.
