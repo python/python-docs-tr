@@ -35,18 +35,18 @@ jobs:
         run: |
           git config --local user.email "python.docs.tr@gmail.com"
           git config --local user.name "python-docs-turkish"
-          git commit -m "Get changes from CPython Doc for ${{ github.ref_name }}"
+          git commit -m "chore: get changes from CPython Doc for ${{ github.ref_name }}"
 
       - name: Create Pull Request
         uses: peter-evans/create-pull-request@v8.1.3
         with:
           token: ${{ secrets.BOT_PAT }}
-          commit-message: Get changes from CPython Doc for ${{ github.ref_name }}
+          commit-message: "chore: get changes from CPython Doc for ${{ github.ref_name }}"
           author: python-docs-turkish <python.docs.tr@gmail.com>
           committer: python-docs-turkish <python.docs.tr@gmail.com>
           branch: translation-update-${{ github.ref_name }}
           delete-branch: true
-          title: Translation Update ${{ github.ref_name }}
+          title: "chore: get changes from CPython Doc for ${{ github.ref_name }}"
           body: There are some changes, don't forget to translate them!
           labels: update
           reviewers: |
