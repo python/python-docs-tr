@@ -46,9 +46,11 @@ at the path and branch named in the `Makefile`
   - Named links: leave `` `Documentation bugs`_ `` untouched.
 - Keep reST markup, code samples, literals (` ``...`` `), and placeholders
   (`%s`, `{name}`) exactly as in the `msgid`.
-- Use the term already used elsewhere in the repository.
+- Use the terms in [GLOSSARY.md](GLOSSARY.md).
   For example `string` is `dize`, not `metin`.
-  Search existing `msgstr` entries with `rg` before choosing a term.
+  For a term that is missing or still undecided there,
+  use the term already used elsewhere in the repository:
+  search existing `msgstr` entries with `rg` before choosing it.
 - Write correct Turkish spelling, checked against the
   [TDK dictionary](https://sozluk.gov.tr/).
 
@@ -82,4 +84,5 @@ Other `Makefile` targets: `make todo` (progress), `make fuzzy`, `make verifs`.
 - `scripts/merge.py`: pulls new strings from CPython into the `.po` files. Run it from the repository root.
   It needs the gettext tools (`msgcat`, `msgmerge`); [wiki/gettext.md](wiki/gettext.md) shows how to install them.
 - `.github/workflows/`: CI, monthly CPython sync, rewrap, and the PR limit check.
+- `GLOSSARY.md`: agreed Turkish terms, and terms still waiting for a decision.
 - `TRANSLATORS`: contributor credits.
