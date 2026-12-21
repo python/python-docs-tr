@@ -3,11 +3,11 @@ name: pr-limit
 # This labels and comments on pull requests over the limit,
 # and removes the label once the author is back under it.
 #
-# pull_request_target runs with a write token, so this workflow must never
-# check out or run code from the pull request. It only calls the GitHub API.
+# This workflow runs only on workflow_call (no workflow calls it)
+# until we choose a replacement for the pull_request_target trigger.
+# See https://github.com/python/python-docs-tr/issues/313.
 on:
-  pull_request_target:
-    types: [opened, reopened, closed]
+  workflow_call:
 permissions:
   issues: write
   pull-requests: write

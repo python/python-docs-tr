@@ -5,11 +5,11 @@ name: linked-issue
 # Without one, this fails the check, adds LABEL and comments once;
 # it removes the label once an issue is linked.
 #
-# pull_request_target runs with a write token, so this workflow must never
-# check out or run code from the pull request. It only calls the GitHub API.
+# This workflow runs only on workflow_call (no workflow calls it)
+# until we choose a replacement for the pull_request_target trigger.
+# See https://github.com/python/python-docs-tr/issues/313.
 on:
-  pull_request_target:
-    types: [opened, edited, reopened, synchronize]
+  workflow_call:
 permissions:
   issues: write
   pull-requests: write
