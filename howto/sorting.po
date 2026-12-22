@@ -17,9 +17,8 @@ msgstr ""
 "X-Generator: Poedit 3.1\n"
 
 #: howto/sorting.rst:4
-#, fuzzy
 msgid "Sorting Techniques"
-msgstr "Sıralama Temelleri"
+msgstr "Sıralama Teknikleri"
 
 #: howto/sorting.rst:6
 msgid ""
@@ -28,8 +27,8 @@ msgid ""
 "new sorted list from an iterable."
 msgstr ""
 "Python listeleri, listeyi yerinde değiştiren yerleşik bir :meth:`list.sort` "
-"yöntemine sahiptir.  Ayrıca, bir yinelenebilirden yeni bir sıralanmış liste "
-"oluşturan bir :func:`sorted` yerleşik işlevi de vardır."
+"metoduna sahiptir.  Ayrıca, bir yinelenebilirden yeni bir sıralanmış liste "
+"oluşturan :func:`sorted` yerleşik fonksiyonu da vardır."
 
 #: howto/sorting.rst:10
 msgid ""
@@ -64,10 +63,10 @@ msgid ""
 "than :func:`sorted` - but if you don't need the original list, it's slightly "
 "more efficient."
 msgstr ""
-"Ayrıca :meth:`list.sort` yöntemini de kullanabilirsiniz. Listeyi yerinde "
-"modifiye eder (ve karışıklığı önlemek için ``None`` döndürür). "
-"Genellikle :func:`sorted` yönteminden daha az kullanışlıdır - ancak orijinal "
-"listeye ihtiyacınız yoksa, biraz daha verimlidir."
+"Ayrıca :meth:`list.sort` metodunu da kullanabilirsiniz. Listeyi yerinde "
+"değiştirir (ve karışıklığı önlemek için ``None`` döndürür). "
+"Genellikle :func:`sorted` fonksiyonundan daha az kullanışlıdır - ancak "
+"orijinal listeye ihtiyacınız yoksa, biraz daha verimlidir."
 
 #: howto/sorting.rst:29
 msgid ""
@@ -97,7 +96,6 @@ msgid "Key Functions"
 msgstr "Anahtar Fonksiyonları"
 
 #: howto/sorting.rst:47
-#, fuzzy
 msgid ""
 "The :meth:`list.sort` method and the "
 "functions :func:`sorted`, :func:`min`, :func:`max`, :func:`heapq.nsmallest`, "
@@ -105,18 +103,19 @@ msgid ""
 "other callable) to be called on each list element prior to making "
 "comparisons."
 msgstr ""
-"Hem :meth:`list.sort` hem de :func:`sorted`, karşılaştırma yapmadan önce "
-"listenin her öğesi üzerinde çağrılacak bir işlevi (veya başka bir "
-"çağrılabiliri) özellikle belirtmek için bir *key* parametresine sahiptir."
+":meth:`list.sort` metodu "
+"ile :func:`sorted`, :func:`min`, :func:`max`, :func:`heapq.nsmallest` "
+"ve :func:`heapq.nlargest` fonksiyonlarının, karşılaştırma yapmadan önce "
+"listenin her öğesi üzerinde çağrılacak bir fonksiyonu (veya başka bir "
+"çağrılabiliri) belirtmek için bir *key* parametresi vardır."
 
 #: howto/sorting.rst:53
-#, fuzzy
 msgid ""
 "For example, here's a case-insensitive string comparison "
 "using :meth:`str.casefold`:"
 msgstr ""
-"Örneğin, büyük/küçük harfe duyarlı olmayan bir dize karşılaştırması bu "
-"şekilde yapılmaktadır:"
+"Örneğin, :meth:`str.casefold` kullanan, büyük/küçük harfe duyarsız bir dize "
+"karşılaştırması:"
 
 #: howto/sorting.rst:56
 msgid ""
@@ -133,8 +132,8 @@ msgid ""
 msgstr ""
 "*key* (anahtar) parametresinin değeri, tek bir argüman alan ve sıralama "
 "amacıyla kullanılacak bir anahtarı döndürecek bir fonksiyon (veya başka bir "
-"çağrılabilir) olmalıdır. Bu teknik, hızlı çalışır çünkü anahtar işlevi her "
-"girdi (input) kaydı için tam olarak bir kez çağrılır."
+"çağrılabilir) olmalıdır. Bu teknik hızlı çalışır, çünkü anahtar fonksiyonu "
+"her girdi kaydı için tam olarak bir kez çağrılır."
 
 #: howto/sorting.rst:66
 msgid ""
@@ -188,14 +187,15 @@ msgid ""
 "or they can be instances of :class:`~dataclasses.dataclass` or "
 "a :term:`named tuple`."
 msgstr ""
+"Adlandırılmış niteliklere sahip nesneler, yukarıda gösterildiği gibi normal "
+"bir sınıfla oluşturulabilir veya :class:`~dataclasses.dataclass` ya "
+"da :term:`adlandırılmış demet <named tuple>` örnekleri olabilir."
 
 #: howto/sorting.rst:104
-#, fuzzy
 msgid "Operator Module Functions and Partial Function Evaluation"
-msgstr "Operatör Modülü İşlevleri"
+msgstr "Operatör Modülü Fonksiyonları ve Kısmi Fonksiyon Değerlendirmesi"
 
 #: howto/sorting.rst:106
-#, fuzzy
 msgid ""
 "The :term:`key function` patterns shown above are very common, so Python "
 "provides convenience functions to make accessor functions easier and faster. "
@@ -203,11 +203,11 @@ msgid ""
 "has :func:`~operator.itemgetter`, :func:`~operator.attrgetter`, and "
 "a :func:`~operator.methodcaller` function."
 msgstr ""
-"Yukarıda gösterilen anahtar-fonksiyon kalıpları çok yaygındır. Bu nedenle "
-"Python, erişim fonksiyonlarını daha kolay ve hızlı hale getirmek için bazı "
-"kolaylık fonksiyonları sağlar. :mod:`operator` "
-"modülü :func:`~operator.itemgetter`, :func:`~operator.attrgetter` ve "
-"bir :func:`~operator.methodcaller` fonksiyonuna sahiptir."
+"Yukarıda gösterilen :term:`anahtar fonksiyonu <key function>` kalıpları çok "
+"yaygındır. Bu nedenle Python, erişim fonksiyonları yazmayı daha kolay ve "
+"hızlı hale getiren kolaylık fonksiyonları sağlar. :mod:`operator` "
+"modülünde :func:`~operator.itemgetter`, :func:`~operator.attrgetter` "
+"ve :func:`~operator.methodcaller` fonksiyonları bulunur."
 
 #: howto/sorting.rst:111
 msgid "Using those functions, the above examples become simpler and faster:"
@@ -250,6 +250,10 @@ msgid ""
 "<https://en.wikipedia.org/wiki/Arity>`_ of a multi-argument function making "
 "it suitable for use as a key-function."
 msgstr ""
+":mod:`functools` modülü, anahtar fonksiyonları oluşturmak için yararlı bir "
+"araç daha sağlar.  :func:`~functools.partial` fonksiyonu, çok argümanlı bir "
+"fonksiyonun `argüman sayısını <https://en.wikipedia.org/wiki/Arity>`_ "
+"azaltarak onu anahtar fonksiyonu olarak kullanılmaya uygun hale getirebilir."
 
 #: howto/sorting.rst:139
 msgid ""
@@ -419,9 +423,9 @@ msgid ""
 "items are compared; if they are the same then the second items are compared, "
 "and so on."
 msgstr ""
-"Bu deyim, veri çiftleri leksikografik (sözlükbilimsel) olarak "
-"karşılaştırıldığı için işe yarar: İlk öğeler karşılaştırılır, aynılarsa "
-"ikinci öğeler karşılaştırılır ve bu böyle devam eder."
+"Bu deyim, demetler leksikografik (sözlükbilimsel) olarak karşılaştırıldığı "
+"için işe yarar: İlk öğeler karşılaştırılır, aynılarsa ikinci öğeler "
+"karşılaştırılır ve bu böyle devam eder."
 
 #: howto/sorting.rst:235
 msgid ""
@@ -446,9 +450,9 @@ msgid ""
 "example the original list could contain complex numbers which cannot be "
 "sorted directly."
 msgstr ""
-"Orijinal öğelerin karşılaştırılabilir olması gerekmez çünkü dekore edilmiş "
-"çiftlerin sıralaması en fazla ilk iki öğe tarafından belirlenecektir. "
-"Örneğin orijinal liste doğrudan sıralanamayan karmaşık sayılar içerebilir."
+"Orijinal öğelerin karşılaştırılabilir olması gerekmez, çünkü dekore edilmiş "
+"demetlerin sıralaması en fazla ilk iki öğe tarafından belirlenecektir. "
+"Örneğin orijinal liste, doğrudan sıralanamayan karmaşık sayılar içerebilir."
 
 #: howto/sorting.rst:246
 msgid ""
@@ -477,8 +481,8 @@ msgid ""
 "Unlike key functions that return an absolute value for sorting, a comparison "
 "function computes the relative ordering for two inputs."
 msgstr ""
-"Sıralama için mutlak bir değer döndüren anahtar işlevlerinin aksine, "
-"karşılaştırma işlevi iki girdi için göreceli bir sıralamayı hesaplar."
+"Sıralama için mutlak bir değer döndüren anahtar fonksiyonlarının aksine, "
+"karşılaştırma fonksiyonu iki girdi için göreceli bir sıralamayı hesaplar."
 
 #: howto/sorting.rst:258
 msgid ""
@@ -522,17 +526,20 @@ msgstr ""
 
 #: howto/sorting.rst:276
 msgid "Strategies For Unorderable Types and Values"
-msgstr ""
+msgstr "Sıralanamayan Türler ve Değerler İçin Stratejiler"
 
 #: howto/sorting.rst:278
 msgid ""
 "A number of type and value issues can arise when sorting. Here are some "
 "strategies that can help:"
 msgstr ""
+"Sıralama sırasında türler ve değerlerle ilgili bazı sorunlar ortaya "
+"çıkabilir. Yardımcı olabilecek bazı stratejiler şunlardır:"
 
 #: howto/sorting.rst:281
 msgid "Convert non-comparable input types to strings prior to sorting:"
 msgstr ""
+"Karşılaştırılamayan girdi türlerini sıralamadan önce dizelere dönüştürün:"
 
 #: howto/sorting.rst:283
 msgid ""
@@ -545,10 +552,12 @@ msgstr ""
 msgid ""
 "This is needed because most cross-type comparisons raise a :exc:`TypeError`."
 msgstr ""
+"Bu gereklidir, çünkü farklı türler arasındaki karşılaştırmaların "
+"çoğu :exc:`TypeError` hatası verir."
 
 #: howto/sorting.rst:292
 msgid "Remove special values prior to sorting:"
-msgstr ""
+msgstr "Özel değerleri sıralamadan önce kaldırın:"
 
 #: howto/sorting.rst:294
 msgid ""
@@ -565,10 +574,13 @@ msgid ""
 "IEEE_754>`_ specifies that, \"Every NaN shall compare unordered with "
 "everything, including itself.\""
 msgstr ""
+"Bu gereklidir, çünkü `IEEE-754 standardı <https://en.wikipedia.org/wiki/"
+"IEEE_754>`_, \"Her NaN, kendisi dahil her şeyle sırasız olarak "
+"karşılaştırılır.\" kuralını koyar."
 
 #: howto/sorting.rst:306
 msgid "Likewise, ``None`` can be stripped from datasets as well:"
-msgstr ""
+msgstr "Benzer şekilde, ``None`` da veri kümelerinden çıkarılabilir:"
 
 #: howto/sorting.rst:308
 msgid ""
@@ -579,11 +591,12 @@ msgstr ""
 
 #: howto/sorting.rst:314
 msgid "This is needed because ``None`` is not comparable to other types."
-msgstr ""
+msgstr "Bu gereklidir, çünkü ``None`` diğer türlerle karşılaştırılamaz."
 
 #: howto/sorting.rst:316
 msgid "Convert mapping types into sorted item lists before sorting:"
 msgstr ""
+"Eşleme türlerini sıralamadan önce sıralanmış öğe listelerine dönüştürün:"
 
 #: howto/sorting.rst:318
 msgid ""
@@ -596,10 +609,12 @@ msgstr ""
 msgid ""
 "This is needed because dict-to-dict comparisons raise a :exc:`TypeError`."
 msgstr ""
+"Bu gereklidir, çünkü sözlükler arası karşılaştırmalar :exc:`TypeError` "
+"hatası verir."
 
 #: howto/sorting.rst:327
 msgid "Convert set types into sorted lists before sorting:"
-msgstr ""
+msgstr "Küme türlerini sıralamadan önce sıralanmış listelere dönüştürün:"
 
 #: howto/sorting.rst:329
 msgid ""
@@ -614,6 +629,9 @@ msgid ""
 "deterministic order.  For example, ``list({'a', 'b'})`` may produce either "
 "``['a', 'b']`` or ``['b', 'a']``."
 msgstr ""
+"Bu gereklidir, çünkü küme türlerinin içerdiği öğelerin belirli bir sırası "
+"yoktur.  Örneğin, ``list({'a', 'b'})`` ifadesi ``['a', 'b']`` ya da ``['b', "
+"'a']`` üretebilir."
 
 #: howto/sorting.rst:340
 msgid "Odds and Ends"
@@ -626,11 +644,11 @@ msgid ""
 "because \"alphabetical\" sort orderings can vary across cultures even if the "
 "underlying alphabet is the same."
 msgstr ""
-"Yerel ayarlara duyarlı sıralama yapmak istiyorsanız, anahtar işlevleri "
-"için :func:`locale.strxfrm` ve karşılaştırma işlevleri "
-"için :func:`locale.strcoll` kullanabilirsiniz. Bu gereklidir çünkü "
-"\"alfabetik\" sıralamalar, temel alfabe aynı olsa bile kültürler arasında "
-"farklılık gösterebilir."
+"Yerel ayarlara duyarlı sıralama yapmak istiyorsanız, anahtar fonksiyonu "
+"olarak :func:`locale.strxfrm` veya karşılaştırma fonksiyonu "
+"olarak :func:`locale.strcoll` kullanın.  Bu gereklidir, çünkü \"alfabetik\" "
+"sıralamalar, temel alfabe aynı olsa bile kültürler arasında farklılık "
+"gösterebilir."
 
 #: howto/sorting.rst:347
 msgid ""
@@ -656,15 +674,14 @@ msgid ""
 msgstr ""
 
 #: howto/sorting.rst:361
-#, fuzzy
 msgid ""
 "The sort routines use ``<`` when making comparisons between two objects. So, "
 "it is easy to add a standard sort order to a class by defining "
 "an :meth:`~object.__lt__` method:"
 msgstr ""
 "Sıralama rutinleri, iki nesne arasında karşılaştırma yaparken ``<`` "
-"kullanır. Bu nedenle, bir :meth:`__lt__` yöntemi tanımlayarak, bir sınıfa "
-"standart bir sıralama düzeni eklemek kolaydır:"
+"kullanır. Bu nedenle, bir :meth:`~object.__lt__` metodu tanımlayarak bir "
+"sınıfa standart bir sıralama düzeni eklemek kolaydır:"
 
 #: howto/sorting.rst:365
 msgid ""
@@ -681,6 +698,12 @@ msgid ""
 "six comparison methods be implemented. The :deco:`~functools.total_ordering` "
 "decorator is provided to make that task easier."
 msgstr ""
+"Ancak, :meth:`~object.__lt__` uygulanmamışsa ``<`` "
+"operatörünün :meth:`~object.__gt__` metoduna başvurabileceğini unutmayın "
+"(işleyişin ayrıntıları için bkz. :func:`object.__lt__`).  Sürprizlerden "
+"kaçınmak için :pep:`8`, altı karşılaştırma metodunun tamamının uygulanmasını "
+"önerir. :deco:`~functools.total_ordering` dekoratörü bu işi kolaylaştırmak "
+"için sağlanmıştır."
 
 #: howto/sorting.rst:378
 msgid ""
@@ -689,10 +712,10 @@ msgid ""
 "grades are stored in a dictionary, they can be used to sort a separate list "
 "of student names:"
 msgstr ""
-"Anahtar işlevlerinin doğrudan sıralanan nesnelere bağlı olması gerekmez. Bir "
-"anahtar işlevi, harici kaynaklara da erişebilir. Örneğin, öğrenci notları "
-"bir sözlükte saklanıyorsa, öğrenci adlarından oluşan ayrı bir listenin "
-"sıralanmasında da kullanılabilirler:"
+"Anahtar fonksiyonlarının doğrudan sıralanan nesnelere bağlı olması gerekmez. "
+"Bir anahtar fonksiyonu, harici kaynaklara da erişebilir. Örneğin, öğrenci "
+"notları bir sözlükte saklanıyorsa, öğrenci adlarından oluşan ayrı bir "
+"listenin sıralanmasında da kullanılabilirler:"
 
 #: howto/sorting.rst:383
 msgid ""
@@ -704,13 +727,15 @@ msgstr ""
 
 #: howto/sorting.rst:391
 msgid "Partial Sorts"
-msgstr ""
+msgstr "Kısmi Sıralamalar"
 
 #: howto/sorting.rst:393
 msgid ""
 "Some applications require only some of the data to be ordered.  The standard "
 "library provides several tools that do less work than a full sort:"
 msgstr ""
+"Bazı uygulamalar, verilerin yalnızca bir kısmının sıralanmasını gerektirir.  "
+"Standart kütüphane, tam bir sıralamadan daha az iş yapan birkaç araç sağlar:"
 
 #: howto/sorting.rst:396
 msgid ""
@@ -718,6 +743,9 @@ msgid ""
 "respectively.  These functions make a single pass over the input data and "
 "require almost no auxiliary memory."
 msgstr ""
+":func:`min` ve :func:`max`, sırasıyla en küçük ve en büyük değeri döndürür.  "
+"Bu fonksiyonlar girdi verilerinin üzerinden tek bir kez geçer ve neredeyse "
+"hiç ek bellek gerektirmez."
 
 #: howto/sorting.rst:400
 msgid ""
@@ -727,6 +755,11 @@ msgid ""
 "that are small relative to the number of inputs, these functions make far "
 "fewer comparisons than a full sort."
 msgstr ""
+":func:`heapq.nsmallest` ve :func:`heapq.nlargest`, sırasıyla en küçük ve en "
+"büyük *n* değeri döndürür.  Bu fonksiyonlar verilerin üzerinden tek bir kez "
+"geçer ve bellekte aynı anda yalnızca *n* öğe tutar.  *n* değeri girdi "
+"sayısına göre küçük olduğunda, bu fonksiyonlar tam bir sıralamadan çok daha "
+"az karşılaştırma yapar."
 
 #: howto/sorting.rst:406
 msgid ""
@@ -735,6 +768,10 @@ msgid ""
 "position ``0``.  These functions are suitable for implementing priority "
 "queues which are commonly used for task scheduling."
 msgstr ""
+":func:`heapq.heappush` ve :func:`heapq.heappop`, en küçük öğeyi ``0`` "
+"konumunda tutan, kısmen sıralanmış bir veri düzeni oluşturur ve bu düzeni "
+"korur.  Bu fonksiyonlar, görev zamanlamada yaygın olarak kullanılan öncelik "
+"kuyruklarını uygulamak için uygundur."
 
 #~ msgid "Author"
 #~ msgstr "Yazar"
