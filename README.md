@@ -69,6 +69,7 @@ Bu proje gönüllü çevirmenler ve python-docs-tr ekibi iş birliğinde sürdü
 2. GitHub üzerinden çevirilerinizi göndermek için ``3.15`` branch'ine bir pull request oluşturun.
    - Aynı anda en fazla **3** açık pull request'iniz olabilir. Daha fazlasını açarsanız pull request'iniz ``too-many-prs`` etiketiyle işaretlenir. Yeni bir pull request açmadan önce açık olanlardan birinin birleştirilmesini ya da kapatılmasını bekleyin.
    - Pull request açıklamasına rezervasyon issue'nuzu ``closes #<issue numarası>`` biçiminde ekleyin. ``.po`` dosyası değiştiren ve bağlı bir issue'su olmayan pull request'ler ``needs-reservation`` etiketiyle işaretlenir ve kontrolden geçmez.
+   - Pull request başlığını [Conventional Commits](https://www.conventionalcommits.org/tr/v1.0.0/) biçiminde yazın: ``docs(library/glob): translate``. Parantez içine çevirdiğiniz dosyanın yolunu ``.po`` uzantısı olmadan yazın. Pull request'ler birleştirilirken başlık commit mesajı olur, bu yüzden biçime uymayan başlıklar ``pr-title`` kontrolünden geçmez.
 3. Çevirilerinizin kabul edilmesini bekleyin.
    - Bu süreçte çevirileriniz, uygunluğunu ve yazım hatalarını değerlendirmek için birkaç kişi tarafından incelenecektir.
    - İncelemenin sonucunda bazı değişiklikler yapmanız istenebilir.

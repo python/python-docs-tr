@@ -1,6 +1,7 @@
 <!--
 Çeviri dışı bir pull request açıyorsanız (araçlar, workflow'lar, belgeler) bu şablonu silebilirsiniz.
 Çeviri pull request'lerinde rezervasyon issue'nuzun numarasını yazın. Bu satır olmadan "linked-issue" kontrolü geçmez.
+Başlığı "docs(library/glob): translate" biçiminde yazın. Parantez içine dosyanın yolunu ".po" olmadan yazın.
 -->
 closes #
 
