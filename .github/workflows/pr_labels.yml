@@ -1,0 +1,168 @@
+name: pr-labels
+# Runs after linked_issue.yml on a pull request, with a write token, and:
+# - adds RESERVATION_LABEL and comments once when a pull request changes a .po file
+#   but closes no issue, and removes the label once it does;
+# - adds LIMIT_LABEL and comments once when the author has more than MAX_OPEN_PRS
+#   open pull requests, and removes it from their pull requests once they are back under.
+#
+# workflow_run runs the copy of this file on the default branch, with a write token.
+# So it must never check out or run code from the pull request.
+# It reads no artifact either: it finds the pull request by the commit the check ran on
+# and works everything out again from the GitHub API.
+# This replaces the pull_request_target trigger, see
+# https://github.com/python/python-docs-tr/issues/313.
+on:
+  workflow_run:
+    workflows: [linked-issue]
+    types: [completed]
+permissions:
+  issues: write
+  pull-requests: write
+env:
+  MAX_OPEN_PRS: 3
+  LIMIT_LABEL: too-many-prs
+  RESERVATION_LABEL: needs-reservation
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    if: github.event.workflow_run.event == 'pull_request'
+    steps:
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const run = context.payload.workflow_run;
+            const server = `${context.serverUrl}/${owner}/${repo}`;
+            const readme = `${server}/blob/HEAD/README.md`;
+
+            const candidates = await github.paginate(github.rest.pulls.list, {
+              owner, repo, state: "all", per_page: 100,
+              head: `${run.head_repository?.owner.login}:${run.head_branch}`,
+            });
+            const pr = candidates.find((p) => p.head.sha === run.head_sha);
+            if (!pr) {
+              core.info(`No pull request has head ${run.head_sha}, skipping.`);
+              return;
+            }
+
+            // Maintainers and bots are exempt.
+            if (
+              pr.user.type === "Bot" ||
+              ["OWNER", "MEMBER", "COLLABORATOR"].includes(pr.author_association)
+            ) {
+              core.info(`#${pr.number} is by a maintainer or a bot, skipping.`);
+              return;
+            }
+
+            const hasLabel = (p, name) => p.labels.some((l) => l.name === name);
+            const removeLabel = async (number, name) => {
+              try {
+                await github.rest.issues.removeLabel({ owner, repo, issue_number: number, name });
+              } catch (error) {
+                if (error.status !== 404) throw error;
+              }
+            };
+            const addLabel = async (number, name, description) => {
+              try {
+                await github.rest.issues.getLabel({ owner, repo, name });
+              } catch (error) {
+                if (error.status !== 404) throw error;
+                await github.rest.issues.createLabel({
+                  owner, repo, name, color: "D93F0B", description,
+                });
+              }
+              await github.rest.issues.addLabels({
+                owner, repo, issue_number: number, labels: [name],
+              });
+            };
+
+            // Reservation: a pull request that changes a .po file must close an issue.
+            if (pr.state === "open") {
+              const label = process.env.RESERVATION_LABEL;
+              const marker = "<!-- linked-issue -->";
+              const files = await github.paginate(github.rest.pulls.listFiles, {
+                owner, repo, pull_number: pr.number, per_page: 100,
+              });
+              let linked = 1;
+              if (files.some((f) => f.filename.endsWith(".po"))) {
+                const result = await github.graphql(
+                  `query($owner: String!, $repo: String!, $number: Int!) {
+                    repository(owner: $owner, name: $repo) {
+                      pullRequest(number: $number) {
+                        closingIssuesReferences(first: 1) { totalCount }
+                      }
+                    }
+                  }`,
+                  { owner, repo, number: pr.number },
+                );
+                linked = result.repository.pullRequest.closingIssuesReferences.totalCount;
+              }
+              core.info(`#${pr.number} needs a reservation: ${linked === 0}.`);
+
+              if (linked > 0) {
+                if (hasLabel(pr, label)) await removeLabel(pr.number, label);
+              } else {
+                if (!hasLabel(pr, label)) {
+                  await addLabel(pr.number, label, "Pull request does not close a reservation issue");
+                }
+                const comments = await github.paginate(github.rest.issues.listComments, {
+                  owner, repo, issue_number: pr.number, per_page: 100,
+                });
+                if (!comments.some((c) => c.body?.includes(marker))) {
+                  await github.rest.issues.createComment({
+                    owner, repo, issue_number: pr.number,
+                    body: [
+                      marker,
+                      `Merhaba @${pr.user.login}, katkınız için teşekkürler!`,
+                      "",
+                      "Bu pull request bir rezervasyon issue'suna bağlı değil.",
+                      `Lütfen önce [rezervasyon şablonuyla](${server}/issues/new?template=file_reservation.yml) bir issue açın,`,
+                      "ardından bu pull request'in açıklamasına `closes #<issue numarası>` ekleyin.",
+                      "Açıklamayı düzenlediğinizde kontrol yeniden çalışır.",
+                      "",
+                      `Ayrıntılar için [README](${readme}) dosyasına bakabilirsiniz.`,
+                    ].join("\n"),
+                  });
+                }
+              }
+            }
+
+            // Limit: at most MAX_OPEN_PRS open pull requests per author.
+            const max = Number(process.env.MAX_OPEN_PRS);
+            const label = process.env.LIMIT_LABEL;
+            const author = pr.user.login;
+            const open = (
+              await github.paginate(github.rest.pulls.list, {
+                owner, repo, state: "open", per_page: 100,
+              })
+            ).filter((p) => p.user.login === author);
+            core.info(`${author} has ${open.length} open pull request(s).`);
+
+            if (open.length <= max) {
+              for (const p of open.filter((p) => hasLabel(p, label))) {
+                await removeLabel(p.number, label);
+              }
+              return;
+            }
+            if (pr.state !== "open" || hasLabel(pr, label)) return;
+
+            await addLabel(pr.number, label, `Author has more than ${max} open pull requests`);
+            const list = open
+              .filter((p) => p.number !== pr.number)
+              .map((p) => `- #${p.number}`)
+              .join("\n");
+            await github.rest.issues.createComment({
+              owner, repo, issue_number: pr.number,
+              body: [
+                `Merhaba @${author}, katkınız için teşekkürler!`,
+                "",
+                `Şu anda ${open.length} açık pull request'iniz var.`,
+                `Her katkıyı dikkatle inceleyebilmek için bir kişinin aynı anda en fazla ${max} açık pull request'i olabilir.`,
+                "Lütfen yeni bir pull request açmadan önce açık olanlardan birinin birleştirilmesini ya da kapatılmasını bekleyin.",
+                "",
+                "Diğer açık pull request'leriniz:",
+                list,
+                "",
+                `Ayrıntılar için [README](${readme}) dosyasına bakabilirsiniz.`,
+              ].join("\n"),
+            });

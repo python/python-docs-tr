@@ -21,7 +21,7 @@ at the path and branch named in the `Makefile`
 ## Contribution rules
 
 - **At most 3 open pull requests per author at a time.**
-  `.github/workflows/pr_limit.yml` labels and comments on PRs over the limit.
+  `.github/workflows/pr_labels.yml` labels and comments on PRs over the limit.
   Finish or close one before you open another.
 - Work on one `.po` file per branch and pull request, as the README's steps do.
 - Reserve a file before translating it,
@@ -32,7 +32,8 @@ at the path and branch named in the `Makefile`
   `.github/workflows/reservation_stale.yml` marks reservations without an open pull request stale
   after 21 days without activity and closes them 10 days later.
 - Link the reservation issue with `closes #<issue>` in the pull request description.
-  For PRs that change a `.po` file, `.github/workflows/linked_issue.yml` fails the check and adds the `needs-reservation` label until one is linked.
+  For PRs that change a `.po` file, `.github/workflows/linked_issue.yml` fails the check until one is linked,
+  and `.github/workflows/pr_labels.yml` adds the `needs-reservation` label.
 - Entries flagged `#, fuzzy` are not used in the build.
   Remove the flag only after you have checked and updated the translation.
 
