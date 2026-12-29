@@ -1,0 +1,70 @@
+name: powrap
+# Checks that the .po files changed in a pull request are wrapped the way powrap wraps them.
+# The result depends on the gettext version: 0.21 (Ubuntu 22.04 and 24.04) wraps differently from 0.23 and later.
+# So this uses the same runner image as wrap_branch.yml,
+# and prints a patch for contributors who cannot get the same result locally.
+on:
+  pull_request:
+    paths: ["**.po"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: powrap-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  powrap:
+    name: "powrap check"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The merge commit and its parents: HEAD^1 is the base branch.
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.14"
+      - name: Install dependencies
+        run: |
+          uv sync --locked
+          sudo apt-get update
+          sudo apt-get install -y gettext
+          msgcat --version | head -n 1
+      - name: Rewrap the changed .po files
+        run: |
+          git diff --name-only --diff-filter=d -z HEAD^1 HEAD -- '*.po' |
+            xargs -0 --no-run-if-empty uv run --locked powrap --quiet --
+      - name: Fail if powrap changed anything
+        run: |
+          if git diff --quiet -- '*.po'; then
+            echo "All changed .po files are wrapped correctly."
+            exit 0
+          fi
+          git diff --no-ext-diff -- '*.po' | tee powrap.patch
+          {
+            echo "### Satırların yeniden sarılması gerekiyor"
+            echo
+            echo "Şu komutu çalıştırıp değişikliği commit edin:"
+            echo
+            echo '```sh'
+            echo "uv run powrap $(git diff --name-only -- '*.po' | paste -sd ' ' -)"
+            echo '```'
+            echo
+            echo "Komut hiçbir şeyi değiştirmiyorsa gettext sürümünüz eski olabilir (\`msgcat --version\`, en az 0.23 gerekir)."
+            echo "Bu durumda aşağıdaki yamayı \`powrap.patch\` adıyla kaydedip \`git apply powrap.patch\` ile uygulayın."
+            echo
+            echo '<details><summary>Yama</summary>'
+            echo
+            echo '````diff'
+            # A job summary may hold at most 1 MiB.
+            head -c 900000 powrap.patch
+            echo '````'
+            echo
+            echo '</details>'
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "::error::powrap would rewrap the changed .po files. See the job summary for the fix."
+          exit 1
