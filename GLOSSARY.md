@@ -6,6 +6,8 @@ Terim burada yoksa depodaki mevcut `msgstr` girdilerinde nasıl çevrildiğine b
 ve yeni terimi bu dosyaya ekleyen bir pull request açın.
 
 Yazım için [Türk Dil Kurumu Sözlüğü](https://sozluk.gov.tr/) esas alınır.
+Diğer çeviri kuralları [STYLE_GUIDE.md](STYLE_GUIDE.md) dosyasındadır.
+Transifex üzerinden çeviri yapanlar da bu sözlüğe uyar.
 
 ## Kararlaştırılmış terimler
 
@@ -58,7 +60,7 @@ Yazım için [Türk Dil Kurumu Sözlüğü](https://sozluk.gov.tr/) esas alını
 | subclass | alt sınıf | |
 | syntax | söz dizimi | `sözdizimi` değil. |
 | thread | iş parçacığı | |
-| token | token | Çevrilmez. Ekler kesme işaretiyle eklenir: `token'lar`. |
+| token | token | Her anlamda çevrilmez: söz dizimi birimi de, `secrets` modülündeki güvenlik token'ı da. Ekler kesme işaretiyle eklenir: `token'lar`. |
 | tuple | demet | Tür adı olduğu yerde ``tuple`` olarak kalır. |
 | variable | değişken | |
 | warning | uyarı | |

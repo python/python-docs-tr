@@ -38,6 +38,8 @@ at the path and branch named in the `Makefile`
 
 ## Translation rules
 
+[STYLE_GUIDE.md](STYLE_GUIDE.md) holds the full rules in Turkish. In short:
+
 - Keep role and link targets in English, or the Sphinx build fails
   (`i18n.inconsistent_references`).
   - Roles: translate only the shown text,
@@ -51,6 +53,10 @@ at the path and branch named in the `Makefile`
   For a term that is missing or still undecided there,
   use the term already used elsewhere in the repository:
   search existing `msgstr` entries with `rg` before choosing it.
+- Address the reader as `siz`, not `sen`.
+- Put suffixes on untranslated English words, roles, links and literals after an apostrophe:
+  `token'lar`, `` :mod:`tkinter`'ın ``.
+- If a `msgid` ends in `::`, the `msgstr` ends in `::` too.
 - Write correct Turkish spelling, checked against the
   [TDK dictionary](https://sozluk.gov.tr/).
 
@@ -85,4 +91,5 @@ Other `Makefile` targets: `make todo` (progress), `make fuzzy`, `make verifs`.
   It needs the gettext tools (`msgcat`, `msgmerge`); [wiki/gettext.md](wiki/gettext.md) shows how to install them.
 - `.github/workflows/`: CI, monthly CPython sync, rewrap, and the PR limit check.
 - `GLOSSARY.md`: agreed Turkish terms, and terms still waiting for a decision.
+- `STYLE_GUIDE.md`: translation style rules (tone, spelling, markup, `.po` handling).
 - `TRANSLATORS`: contributor credits.
